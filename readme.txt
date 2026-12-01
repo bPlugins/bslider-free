@@ -1,7 +1,7 @@
 === bSlider – Build Sliders That Bring Your Content to Life ===
 Contributors: bplugins, abuhayat, btechnologies, farazi1, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, carousel, slider, templates, Gutenberg block
+Tags: slider, carousel, slideshow, gutenberg slider, instagram slider
 Requires at least: 6.6
 Tested up to: 7.1
 Stable tag: 2.4.0
