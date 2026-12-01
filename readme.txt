@@ -339,7 +339,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.4.0 - 23 November, 2026 =
+= 2.4.0 - 1 December, 2026 =
 * New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
 * New: Three photo sources in one tab: Openverse (public domain), Pixabay and Unsplash. Switch between them and keep your search word.
 * New: One click puts the photo on your slide. Openverse and Pixabay photos are added to your Media Library with the photographer's credit in the description, and picking the same photo again reuses the copy already there.
