@@ -5,7 +5,6 @@ import './BFCMBanner.scss';
 /**
  * BFCM 2026 Banner Component for bSlider
  * Follows Design #5: Dual-Tone Asymmetric Ribbon with Feature Badges.
- * Expires after December 5, 2026.
  */
 const BFCMBanner = ({ bfcm, isPremium }) => {
     const [isDismissed, setIsDismissed] = useState(false);
@@ -16,8 +15,8 @@ const BFCMBanner = ({ bfcm, isPremium }) => {
         }
     }, []);
 
-    // Expire after 5th December 2026
-    const isExpired = new Date() > new Date('2026-12-05T23:59:59');
+    // Ends with the sale page (B_SLIDER\Deal)
+    const isExpired = !bfcm?.endTime || Date.now() > bfcm.endTime;
 
     // Do not show if expired, dismissed, or already premium
     if (isExpired || isDismissed || isPremium || (bfcm && bfcm.show === false)) {
@@ -51,7 +50,7 @@ const BFCMBanner = ({ bfcm, isPremium }) => {
             {/* Main Content Area */}
             <div className='bsbBfcmContent'>
                 <div className='bsbBfcmHeaderRow'>
-                    <h3 className='bsbBfcmTitle'>{"bSlider's Biggest Black Friday Sale is Live – Up to 45% OFF!"}</h3>
+                    <h3 className='bsbBfcmTitle'>{`bSlider's Biggest Black Friday Sale is Live – Save ${bfcm?.offText || '45%'}!`}</h3>
                 </div>
 
                 <p className='bsbBfcmDesc'>
@@ -87,8 +86,6 @@ const BFCMBanner = ({ bfcm, isPremium }) => {
                 </button>
                 <a
                     href={pricingUrl}
-                    target='_blank'
-                    rel='noopener noreferrer'
                     className='bsbBfcmCtaBtn'
                 >
                     Unlock PRO Features &rarr;

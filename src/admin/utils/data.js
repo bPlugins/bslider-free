@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { image as imageIcon, postDoc as postIcon, woo as wooIcon, video as videoIcon, socialFeed as socialFeedIcon, layers as layersIcon, instagramIcon, youtubeIcon, rssIcon, syncIcon } from '../../utils/icons';
 import { businessDemoIcon, fashionDemoIcon, realEstateDemoIcon, shopDemoIcon, elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
@@ -47,6 +48,54 @@ export const dashboardInfo = (info) => {
         }
     }
 }
+
+// Sale page (the "Black Friday" submenu); dates, discount and coupon come from PHP (B_SLIDER\Deal)
+export const dealPageInfo = (info) => {
+    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+    const { media, freemius } = dashboardInfo({ version });
+    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+    return {
+        name: 'B Slider Block',
+        version,
+        media,
+        freemius,
+        deal: {
+            endTime,
+            discount,
+            upTo,
+            coupon,
+            label: __('Black Friday · Cyber Monday', 'b-slider'),
+            licenses: [1, 3, null],
+            featured: 'unlimited',
+            hero: {
+                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock video lightboxes, layer galleries, animated counters and Ken Burns backgrounds.', 'b-slider')
+            },
+            spotlight: {
+                licenses: 1,
+                cycle: 'lifetime',
+                items: [
+                    { title: __('Open a video in the lightbox', 'b-slider'), description: __('Not just a picture: YouTube, Vimeo or a self-hosted file', 'b-slider') },
+                    { title: __('Open several images as a gallery', 'b-slider'), description: __('From one layer, with its own captions', 'b-slider') },
+                    { title: __('Frosted glass captions', 'b-slider'), description: __('Blur the caption and the backdrop behind it', 'b-slider') },
+                    { title: __('Animated number counters', 'b-slider'), description: __('Count up as the slide arrives, with a prefix and suffix', 'b-slider') },
+                    { title: __('Progress ring around a counter', 'b-slider'), description: __('Draw the ring as the number counts', 'b-slider') },
+                    { title: __('Ken Burns backgrounds', 'b-slider'), description: __('Slowly zoom a slide background', 'b-slider') }
+                ]
+            },
+            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+            supportUrl: 'https://bplugins.com/support/',
+            dashboardUrl,
+            terms: sprintf(
+                /* translators: %s: Last day of the sale. */
+                __('Sale ends %s. Prices are in USD.', 'b-slider'),
+                endDate
+            )
+        }
+    };
+};
 
 export const demoInfo = {
     allInOneLabel: 'See All Demos',

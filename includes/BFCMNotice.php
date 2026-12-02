@@ -3,7 +3,6 @@
  * BFCM 2026 Banner & Admin Notice for bSlider
  *
  * Handles the Black Friday / Cyber Monday 2026 promotion banner and notice.
- * Expiry: December 5, 2026.
  *
  * @package B_Slider
  */
@@ -16,11 +15,6 @@ if ( ! class_exists( 'BSB_BFCM_Notice' ) ) {
     class BSB_BFCM_Notice {
 
         private static $instance = null;
-
-        /**
-         * End date for BFCM 2026 promotion (December 5, 2026 23:59:59 UTC).
-         */
-        const EXPIRY_TIMESTAMP = 1796515199;
 
         public static function get_instance() {
             if ( null === self::$instance ) {
@@ -38,15 +32,11 @@ if ( ! class_exists( 'BSB_BFCM_Notice' ) ) {
          * Check if promotion is currently active and not dismissed.
          */
         public function is_active() {
-            if ( time() > self::EXPIRY_TIMESTAMP ) {
+            if ( ! \B_SLIDER\Deal::isActive() ) {
                 return false;
             }
 
             if ( get_user_meta( get_current_user_id(), 'bsb_bfcm_2026_dismissed', true ) ) {
-                return false;
-            }
-
-            if ( function_exists( 'b_slider_fs' ) && b_slider_fs() && b_slider_fs()->can_use_premium_code() ) {
                 return false;
             }
 
@@ -87,7 +77,6 @@ if ( ! class_exists( 'BSB_BFCM_Notice' ) ) {
             }
 
             $nonce       = wp_create_nonce( 'bsb_bfcm_dismiss_nonce' );
-            $pricing_url = 'https://bplugins.com/products/b-slider/pricing/?utm_source=all_sliders&utm_medium=bfcm_banner&utm_campaign=bfcm2026';
             ?>
             <div id="bsbBfcmBannerWrap" style="display:none;">
                 <style>
@@ -268,7 +257,11 @@ if ( ! class_exists( 'BSB_BFCM_Notice' ) ) {
 
                     <div class="bsbBfcmContent">
                         <div class="bsbBfcmHeaderRow">
-                            <h3 class="bsbBfcmTitle"><?php esc_html_e( "bSlider's Biggest Black Friday Sale is Live – Up to 45% OFF!", 'b-slider' ); ?></h3>
+                            <h3 class="bsbBfcmTitle"><?php echo esc_html( sprintf(
+                                /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                __( "bSlider's Biggest Black Friday Sale is Live – Save %s!", 'b-slider' ),
+                                \B_SLIDER\Deal::offText()
+                            ) ); ?></h3>
                         </div>
 
                         <p class="bsbBfcmDesc"><?php esc_html_e( 'The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to bSlider Pro at an exclusive price. Unlock 100+ templates, AI-powered slider builder, layer animations, and everything you need to take your sliders to the next level!', 'b-slider' ); ?></p>
@@ -283,7 +276,7 @@ if ( ! class_exists( 'BSB_BFCM_Notice' ) ) {
 
                     <div class="bsbBfcmAction">
                         <button type="button" class="bsbBfcmCloseBtn" id="bsbBfcmCloseBtn" aria-label="Dismiss banner" title="Dismiss">&times;</button>
-                        <a href="<?php echo esc_url( $pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="bsbBfcmCtaBtn">
+                        <a href="<?php echo esc_url( \B_SLIDER\Deal::url() ); ?>" class="bsbBfcmCtaBtn">
                             <?php esc_html_e( 'Unlock PRO Features →', 'b-slider' ); ?>
                         </a>
                     </div>

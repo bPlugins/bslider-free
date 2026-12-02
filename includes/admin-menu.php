@@ -43,7 +43,9 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
                         'show'       => class_exists( 'BSB_BFCM_Notice' ) ? \BSB_BFCM_Notice::get_instance()->is_active() : false,
                         'nonce'      => wp_create_nonce( 'bsb_bfcm_dismiss_nonce' ),
                         'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-                        'pricingUrl' => 'https://bplugins.com/products/b-slider/pricing/?utm_source=plugin_dashboard&utm_medium=bfcm_banner&utm_campaign=bfcm2026',
+                        'pricingUrl' => \B_SLIDER\Deal::url(),
+                        'endTime'    => \B_SLIDER\Deal::endTime() * 1000,
+                        'offText'    => \B_SLIDER\Deal::offText(),
                     ],
                 ] ) ); ?>'
             >
