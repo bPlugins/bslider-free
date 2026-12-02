@@ -40,65 +40,24 @@ Build each slide out of real Gutenberg blocks headings, images, buttons, columns
 https://www.youtube.com/watch?v=Zy23dW0uQDc
 
 === Key Features –  Free Version ===
-- **Shortcode Support**: Insert sliders anywhere, even outside Gutenberg.
-- **Gutenberg Block**: Add and configure sliders in the block editor.
-- **Unlimited Slides**: As many slides as you need.
-- **Easy Slide Management**: Duplicate or remove slides in a click.
+- **Block & Shortcode**: Build sliders in the block editor, or place one anywhere with a shortcode.
+- **Unlimited Slides**: Add, duplicate, remove and drag to reorder.
 - **Gutenberg Blocks Source**: Build each slide from real WordPress blocks — headings, images, buttons, columns.
-- **Layer Animations**: Give any block in a slide an entry animation, with preset delays.
-- **Loop Animations**: Keep a layer moving after it arrives — Pulse and Bounce.
+- **Layer Animations**: Entry animations with preset delays, plus Pulse and Bounce loops.
 - **Hover & Click Actions**: Grow, lift or fade on hover; open a link, scroll, or move the slider on click.
 - **Visual Timeline**: Every animated layer on one timeline, with its delay editable in place.
-- **Layer Typography**: Font, size, weight and spacing on any text layer, Google Fonts included.
-- **Responsive Layers**: Hide a layer per device, or show it without animating.
+- **Layer Styling**: Typography with Google Fonts, and hide any layer per device.
 - **Slide Styling**: Background, overlay, border, radius, padding and alignment, per slide.
-- **Auto Word-Wrap**: Long links break to fit the slide instead of spilling past it.
-- **Carousel Layout**: Looping autoplay carousels, horizontal or vertical.
-- **Grid Layout**: Responsive grids with adjustable column and row gaps.
-- **Thumbnails Layout**: Thumbnail navigation with overlay, autoplay and border options.
-- **Grid Flexibility**: Items per page, with Standard Button or Load More pagination.
-- **Custom Slider Height**: Set the height that suits your slider.
-- **Slide Animations**: Fade, slide and flip transitions.
-- **Autoplay Controls**: Autoplay on or off, with custom duration per slide.
-- **Hover Pause**: Pause the slider while the visitor is pointing at it.
-- **Navigation Buttons**: Left and right arrows with size, colour and radius controls.
-- **Arrow Styling**: Arrow size, height, width, border and colour.
-- **Slide Indicators**: Several indicator styles and positions.
-- **Dynamic Indicators**: Indicator type, position and direction.
-- **Carousel Enhancements**: Toggle arrows and indicators in one click.
-- **Overlay Colors**: Colour overlays for contrast behind text.
-- **Content Positioning**: Align slide content to the default or middle area.
-- **Customizable Content Styles**: Typography and design controls for titles and descriptions.
-- **Slide Content Panel**: Show or hide a slide's title, description and button, and set the button label.
-- **Content on Hover**: Reveal the title, description and button only on hover.
-- **Content Background**: Tint the whole picture, fade colour in behind the text, or neither.
-- **Picture Hover Effects**: Zoom in, zoom out, or hold the picture grey until hover.
-- **Linked Slide Pictures**: The whole picture links where the button points, with a new-tab switch.
-- **Selective Hover Controls**: Choose exactly which parts appear on hover, independently.
-- **Post Slider Options**: Query posts by category or tag, with excerpts and content length.
-- **Default Post Types**: Posts, Pages and WooCommerce Products.
-- **Post Per Page**: Control how many items a slider pulls.
-- **Advanced Sorting**: Order by your own criteria, ascending or descending.
-- **Post Offset**: Skip posts to avoid duplication across layouts.
-- **WooCommerce Slider**: Product sliders with content length and excerpt controls.
-- **ACF Fields on Slides**: Up to three Advanced Custom Fields per slide, placed anywhere.
-- **ACF Display Presets**: Six looks for your fields, each with icon, label, prefix and suffix.
-- **ACF Content Mapping**: Use an ACF field as the slide image, title, description or button.
-- **Post Badges**: Publish date and author over a slide, each with its own icon and placement.
-- **WooCommerce Product Price Badge**: Regular and sale prices as a badge, or the sale price alone.
-- **WooCommerce Sale Badge**: A "Sale!" badge or the exact discount percentage.
-- **Badge Animation**: Pick the effect and delay, and space several so they cascade.
-- **Badge Styling**: One set of typography and colours for every badge.
-- **Video Slider Options**: Popup playback with repeat, mute, autoplay, reset or hidden controls.
-- **Basic Video Controls**: A large play button and a restart option.
-- **Playback Settings**: Auto-play, loop and muted starts.
-- **Comprehensive Player Controls**: Play/Pause, Mute, Rewind, Fast-Forward, progress, current time and duration.
-- **Image Lightbox on Click**: Click a slide picture to open it full size — images, posts and products alike, on every layout.
-- **Lightbox Gallery**: The pictures of one slider open as a single gallery, with arrows, keyboard, swipe and pinch-to-zoom.
-- **Lightbox Caption**: Show the image caption, or the slide, post or product title, under the picture — with colour, background, margin and alignment.
-- **Lightbox Caption Typography**: Font, weight, size per device, style, transform, line height and letter spacing for the caption, and a switch between a box that hugs its text and one that spans the picture.
-- **Lightbox Toolbar**: Counter, thumbnail strip, zoom, slideshow, fullscreen, rotate, flip and download, each its own switch.
-- **Lightbox Backdrop**: Set the colour and opacity behind the picture from the panel.
+- **Layouts**: Slider, carousel (horizontal or vertical), grid with Load More, and thumbnails.
+- **Transitions & Autoplay**: Fade, slide and flip, custom height, autoplay duration and pause on hover.
+- **Arrows & Indicators**: Arrow size, colour and border; indicator style, position and direction.
+- **Slide Content**: Show, hide and style the title, description and button, or reveal them only on hover.
+- **Overlays & Picture Effects**: Colour overlays, zoom or grey until hover, and whole-picture links.
+- **Post & Product Sliders**: Posts, pages or WooCommerce products by category or tag, with count, order, offset and excerpt length.
+- **ACF Fields**: Up to three fields per slide in six display presets, or use a field as the slide image, title, description or button.
+- **Post & Product Badges**: Date, author, price, sale or discount badges, animated and styled.
+- **Video Sliders**: Popup playback with autoplay, loop, mute and full player controls.
+- **Image Lightbox**: Open slide pictures full size as one gallery, with captions, zoom, slideshow, fullscreen and download.
 - **Stock Images**: Search free photos from Openverse, Pixabay and Unsplash inside the media window and add one to your slide in a click.
 
 === bSlider Pro – Unlock Premium Features ===
@@ -106,61 +65,25 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 
 ==What’s New in the Pro Version?==
 
-- **Social & External Feeds Source**: Build a slider from a YouTube channel, Instagram account, RSS feed or any JSON endpoint, cached on your schedule.
-- **Feed Presets**: Ready-made feed sliders — channel grid, player grid, theater, reels, card and hover-overlay.
-- **Profile Header Card**: Name, picture and follower count above the slider, with a Follow button.
-- **Mini Player**: A video that docks into a corner and keeps playing as the visitor scrolls.
-- **Hover Preview**: Point at a video slide and a preview plays in place.
-- **YouTube Feed Controls**: Filter by search term, playlist, or privacy status; group results and set thumbnail quality.
-- **Player Options**: Player theme, progress bar colour and lazy loading.
-- **Dynamic Content**: Bind a post or product to a slide and drop in Post Field blocks.
-- **Post Field per Block**: Point each field at its own post, so one slide can show several.
-- **Convert to Core Blocks**: Turn a Post Field into a real Heading, Paragraph or Image.
-- **Carousel Layout for Block Slides**: Two or three block-built slides side by side, with Swiper effects.
-- **Lottie Animation Layer**: Drop a Lottie JSON into a slide and play it as the slide arrives.
-- **Exit Animations**: Animate a layer out as its slide leaves, not only in.
-- **Fine-tuned Timing**: Set an exact delay and duration on any layer.
-- **Advanced Loop Animations**: Float, Flash, Shake and Swing, on top of the free Pulse and Bounce.
-- **Word by Word Animation**: Animate a heading or paragraph one word at a time.
-- **Badge a Word**: Give one word its own background, padding, corners and border, inside the sentence.
-- **Hover Colour**: Change a layer's text and background colour on hover.
-- **ACF Query – Sort by Custom Field**: Order slides by any ACF field, as numbers or text, either direction.
-- **ACF Query – Filter by Custom Field**: Show only posts matching your rules, with all or any of them.
-- **Rules Built From Your Fields**: Each rule offers the comparisons and choices that suit the field.
-- **Unlimited ACF Fields**: As many Advanced Custom Fields per slide as you need.
-- **Custom Post Type Sliders**: Build a slider from any registered CPT — portfolio, services, testimonials.
-- **Include/Exclude Posts & Products**: Pick exactly which items to show or hide.
-- **Exclude Current Post**: Keep the post being viewed out of its own slider.
+- **Social & External Feeds**: Sliders from a YouTube channel, Instagram account, RSS feed or JSON endpoint, with ready-made presets and a profile header card.
+- **Video Extras**: A mini player that follows the scroll, hover previews, YouTube filters, player theme and lazy loading.
+- **Dynamic Content**: Bind a post or product to a slide and drop in Post Field blocks, each pointing at its own post, or turn them into core blocks.
+- **Block Slides Carousel**: Two or three block-built slides side by side, with Swiper effects.
+- **Lottie Layer**: Play a Lottie animation as the slide arrives.
+- **Advanced Layer Animation**: Exit animations, exact delay and duration, more loops, and word by word text.
+- **Badge a Word & Hover Colour**: Highlight one word inside a sentence, and change a layer's colours on hover.
+- **ACF Query**: Sort and filter slides by any ACF field, and show unlimited fields per slide.
+- **More Post Control**: Any custom post type, include or exclude items, and skip the current post.
 - **List Layout**: A dedicated list layout with its own styling panel.
-- **Advanced Carousel Styles**: Ticker, grid and 3D carousel effects.
-- **Slider Transition Effects**: Professional animation effects between slides.
-- **Dual Slide Direction**: Horizontal and vertical movement paths.
-- **Slide on Mouse Wheel**: Navigate slides with the scroll wheel.
-- **Slide on Mouse Drag**: Drag-to-slide for a tactile feel.
-- **Arrow Follow Mouse**: Navigation arrows that follow the cursor.
-- **Grab Cursor Interaction**: A grab icon that shows the carousel can be dragged.
-- **Thumbnail Direction & Navigation**: Thumbnail flow with its own arrows.
-- **Thumbnail Styling**: Position, dimensions, borders and colour overlays.
-- **Box Model Controls**: Margin, padding, border and border radius throughout.
-- **Advanced Typography**: Fonts, sizes and text behaviour on every part of a slide.
-- **Interactive Color States**: Separate colours for standard and hover states.
-- **Animation Timing**: Control animation duration and start delay.
-- **Clickable CTA Buttons**: Custom button labels and URLs in slide content.
-- **Smart Link Behavior**: Open button links in a new tab.
-- **Badge & Field Icon Library**: Icons from Font Awesome, Bootstrap or Lucide instead of emoji.
-- **Custom HTML Wrapper Tags**: Tags like h1–h6 for better structure and SEO.
-- **Left/Right Inner Gap**: Internal spacing between slider items.
-- **Pagination Position**: Alignment for pagination buttons in grid layouts.
-- **Lazy Load Enable**: Defer offscreen images for faster pages.
-- **Advanced Video Tools**: Mute, PIP, AirPlay, Download and Fullscreen.
-- **Video Reset On End**: Restart a video from the beginning once it finishes.
-- **Video Auto Hide Controls**: Hide the playback UI while the visitor is idle.
-- **Lightbox Glass Effect**: Frost the caption and the backdrop instead of tinting them flat — the picture behind stays visible through the blur.
-- **Lightbox Button Styling**: Colour, size, corner radius, spacing and edge distance for the close, arrow and toolbar buttons, gradients included.
-- **Custom Lightbox Caption**: Type a caption per slide, separate from the title the slide already shows.
-- **Lightbox Image per Device**: Open a different file than the slide shows — the original on desktop, something lighter on a phone.
-- **Per-Slide Lightbox Control**: Decide picture by picture which ones open a lightbox, so a banner can sit out of a gallery of photographs.
-- **Lightbox Size and Loop**: Cap how large a picture opens, and choose whether the gallery wraps from the last back to the first.
+- **Carousel Effects**: Ticker, grid and 3D carousels, more transitions, and vertical direction.
+- **Mouse Interaction**: Slide by mouse wheel or drag, a grab cursor, and arrows that follow the cursor.
+- **Thumbnail Controls**: Direction, arrows, position, size, borders and overlays.
+- **Full Styling**: Margin, padding, borders, typography and hover colours on every part of a slide.
+- **Buttons & Tags**: Custom button labels and links, new tab optional, and h1–h6 wrapper tags for SEO.
+- **Icon Library**: Font Awesome, Bootstrap or Lucide icons for badges and fields.
+- **Layout Details**: Inner gap, pagination position and lazy loading.
+- **Advanced Video Tools**: Mute, PIP, AirPlay, Download, Fullscreen, reset on end and auto-hide controls.
+- **Advanced Lightbox**: Glass effect, button styling, custom captions, an image per device, per-slide control, size and loop.
 - **Stock Image Filters**: Find portrait, landscape or square photos in the colour you need.
 
 [Upgrade to Pro](https://bplugins.com/products/b-slider/pricing/) to unlock all premium features.
@@ -339,13 +262,12 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.4.0 - 1 December, 2026 =
+= 2.4.0 - 2 December, 2026 =
 * New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
 * New: Three photo sources in one tab: Openverse (public domain), Pixabay and Unsplash. Switch between them and keep your search word.
 * New: One click puts the photo on your slide. Openverse and Pixabay photos are added to your Media Library with the photographer's credit in the description, and picking the same photo again reuses the copy already there.
 * New: Unsplash photos are shown straight from Unsplash, as Unsplash asks, so they don't fill up your Media Library.
-* New (Pro): Orientation filter in the Stock Images tab: Landscape, Portrait or Square photos.
-* New (Pro): Colour filter for Pixabay and Unsplash photos: black and white, or one colour such as blue, red or green.
+* New: Black Friday deal page under the bSlider menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
 * Improvement: A licence line under the photos links to each source's licence: free to use, also for commercial work, with no credit needed.
 * Improvement: Load more for more results, and in windows that pick several images at once, each click adds a photo to the pick.
 
@@ -353,38 +275,29 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Security: Users who may not add scripts to posts (such as Contributors and Authors) can no longer add HTML that the slider script would run on the page. If your site uses a page cache, clear it after updating.
 * New: Create with AI in the setup wizard: say what the slider is for and the AI writes the slides, all of them editable. Uses the AI service set up under Settings → Connectors (WordPress 7.0 and newer). Authors and above can use it.
 * New: Slides with AI panel for Gutenberg Blocks sliders: add or replace slides from one line at any time.
-* New (Pro): Style with AI for Gutenberg Blocks sliders: arrows, dots, corners, height and slide transition, also offered right after Create with AI.
-* New (Pro): Rewrite with AI for a single slide, in Gutenberg Blocks sliders (with an optional instruction such as "shorter") and Custom Images sliders.
-* New (Pro): AI features can use the WordPress AI Connector (Settings → Connectors), so a separate bSlider AI key is no longer needed.
 * New: Make many slides at once for Custom Images sliders: choose images from the Media Library or paste image links, one slide per picture.
 * New: Show Pause Button: a small button that stops and starts autoplay, for visitors who need the slider to stand still (WCAG 2.2.2).
 * New: Click a slider, then use the left and right arrow keys to change slides.
 * New: More layer entry animations: Wipe In from four sides, Mask Reveal Up, Scale In, Rotate In, Tilt In (3D), Skew In, Custom (move, scale and rotate together) and Fade In from each corner.
-* New (Pro): Fine-tune an entry: start scale, angle, start X and Y, distance, and the point the layer grows or turns from.
-* New (Pro): Easing for each layer: Ease Out Quart, Ease Out Expo and Spring.
-* New (Pro): Line by line entry, next to word by word.
-* New (Pro): Start a layer's entry while the slide is still moving in, and play an entry only once.
 * New: Text Effects for layers: gradient text, text shadow, curved text and vertical text.
 * New: Glass Effect (background blur and tint) and Image Filters (brightness, saturation and recolour) for layers.
 * New: Font size in cqw, so text grows and shrinks with the slider's width.
 * New: Clip overflowing content on group and column layers, and Rotation and Z-Index for layers that are not absolutely positioned.
 * New: Block order on tablet and mobile, for example text before the photo on phones.
 * New: Shadow on hover for layers.
-* New (Pro): Border colour and picture colour on hover for layers.
 * New: Two more Google Fonts: Kaisei Tokumin and Be Vietnam Pro.
 * New: Reveal on first view: the whole slider fades, zooms or wipes in the first time it scrolls into view.
 * New: Slider border, and a box behind the caption text for Image sliders.
-* New: Separate background for the next arrow. (Pro) Separate icon colour for the next arrow.
+* New: Separate background for the next arrow.
 * New: Arrow entrance: arrows fade, slide or zoom in when the slider comes into view or on mouse over.
 * New: Right to left (RTL) slide direction for the Default, Carousel and Thumbnails layouts.
 * New: Wipe, Wave and Parallax slide transitions.
 * New: Transition Speed setting.
-* New (Pro): Ticker Speed setting.
 * New: Slider Width, for a boxed slider with its own width on each device.
 * New: Post Types sliders can show the title, text and button below or beside the picture, not only over it.
-* New: Title and description over Video slides. (Pro) A button too.
+* New: Title and description over Video slides.
 * New: Cover Video controls in Gutenberg Blocks sliders: play only on its own slide, a sound button and a play/pause button.
-* Improvement: Ken Burns zoom on slide background images no longer needs Pro. Zoom Out and the duration stay Pro.
+* Improvement: Ken Burns zoom on slide background images no longer needs Pro.
 * Improvement: Arrow hover colours, all six arrow styles and the mouse wheel option no longer need Pro.
 * Improvement: The mouse wheel now works in Firefox, changes one slide per scroll, and lets the page scroll on at the first and last slide.
 * Improvement: Screen readers now announce the slider, each slide ("2 of 5") and every slide change, and the arrows and dots have clear names that can be translated.
@@ -395,9 +308,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: An animating layer could show above a layer placed over it.
 * Fix: Google Fonts on layers did not show in the editor, and only the 400 weight loaded.
 * Fix: Layers made with Pro settings (lightbox, entry distance, hover colours) showed "Attempt Block Recovery" without an active Pro licence.
-* Fix (Pro): In Carousel sliders made with Gutenberg Blocks, layer animations and the arrows did not work.
-* Fix (Pro): Style with AI could replace the dot settings, and its arrow size did not apply.
-* Fix (Pro): AI requests fail less often when Google's default Gemini model is busy or retired.
 
 = 2.2.6 - 17 November, 2026 =
 * New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
@@ -415,12 +325,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * New: Auto-scale layers (Layers panel): the whole slide design shrinks evenly on smaller screens.
 * New: Breakpoints panel: choose the widths where Tablet and Mobile settings begin.
 * New: Absolute Position for the Title, Description and Button of Image, Posts and WooCommerce sliders, with Tablet and Mobile places, Auto-scale placed parts and Z-Index.
-* New (Pro): Rulers & Guides: drag out your own guide lines, and layers snap to them.
-* New (Pro): Group layers, so they move, rotate and animate as one.
-* New (Pro): Follow layer: pin a layer to a point of another layer.
-* New (Pro): Parallax depth: layers drift with the mouse, the page scroll or a phone's tilt.
-* New (Pro): 3D tilt and Background parallax (Layers panel).
-* New (Pro): Image indicators for Gutenberg Blocks sliders: round thumbnails of each slide's first picture.
 * Improvement: Layers hidden on the current device stay visible, faded, on the editor canvas.
 * Fix: A button set to Next slide, Previous slide or Scroll to a section no longer also follows its own link.
 * Fix: Layer fonts now load in the weight you pick, so bold and semi-bold text no longer shows as regular.
@@ -446,9 +350,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * New: Gutenberg Blocks source — build each slide from real WordPress blocks;
 * New: Layer animations, loop animations, hover and click actions, a visual timeline, and per-layer typography and responsive controls;
 * New: Per-slide background, overlay, border, padding and alignment;
-
-= 2.1.0 - 22 August, 2026 =
-* New: Social Feeds source and List layout shown in the editor as Pro options;
 
 = 2.0.20 - 19 August, 2026 =
 * New: No limit on the number of ACF fields per slide;
@@ -516,6 +417,14 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
+
+== 💙 Love bSlider? ==
+
+👥 [Join our Facebook Community](https://facebook.com/groups/1828495198556137)
+
+🎬 [Watch Video Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
+
+⭐ [Rate us on WordPress.org](https://wordpress.org/support/plugin/b-slider/reviews/#new-post)
 
 == External Services ==
 
