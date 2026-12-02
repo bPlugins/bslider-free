@@ -2,7 +2,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { Button, ExternalLink, Notice, SearchControl, SelectControl, Spinner } from '@wordpress/components';
-import useStockSearch from '../../../../hooks/useStockSearch';
+import useStockSearch, { fetchOpenversePhoto } from '../../../../hooks/useStockSearch';
 import './style.scss';
 
 const UNSPLASH = 'https://unsplash.com/?utm_source=bslider&utm_medium=referral';
@@ -44,6 +44,23 @@ const COLORS = [
 	{ value: 'brown', label: __('Brown', 'b-slider') },
 ];
 
+const importPhoto = async (id, source) => {
+	const request = photo => apiFetch({ path: '/bsb/v1/stock/import', method: 'POST', data: { id, source, ...(photo ? { photo } : {}) } });
+
+	try {
+		return await request();
+	} catch (e) {
+		if ('openverse' !== source || 'bsb_stock_unreachable' !== e?.code) {
+			throw e;
+		}
+		const photo = await fetchOpenversePhoto(id).catch(() => null);
+		if (!photo) {
+			throw e;
+		}
+		return request(photo);
+	}
+};
+
 const StockBrowser = ({ onImported, multiple = false }) => {
 	const [query, setQuery] = useState('');
 	const [from, setFrom] = useState('openverse');
@@ -54,6 +71,7 @@ const StockBrowser = ({ onImported, multiple = false }) => {
 
 
 	useEffect(() => {
+		setImportError('');
 		const timer = setTimeout(() => search(query, from), 500);
 		return () => clearTimeout(timer);
 	}, [query, from]);
@@ -67,11 +85,11 @@ const StockBrowser = ({ onImported, multiple = false }) => {
 		setImportError('');
 
 		try {
-			const media = await apiFetch({ path: '/bsb/v1/stock/import', method: 'POST', data: { id: item.id, source: from } });
+			const media = await importPhoto(item.id, from);
 			await onImported(media);
 			setAdded(prev => [...prev, `${from}:${item.id}`]);
 		} catch (e) {
-			setImportError(e?.message || __('The image could not be added to the Media Library.', 'b-slider'));
+			setImportError(e?.message || __('The image could not be added. Your site’s server did not respond, please try again.', 'b-slider'));
 		}
 
 		setImporting('');
