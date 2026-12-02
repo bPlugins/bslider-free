@@ -46,6 +46,10 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                         'required' => true,
                         'pattern'  => '^[A-Za-z0-9_-]{1,40}$',
                     ],
+                    'photo'  => [
+                        'type'    => 'object',
+                        'default' => [],
+                    ],
                 ],
             ] );
 
@@ -122,7 +126,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             }
 
             if ( 200 !== $code || ! is_array( $body ) ) {
-                return new \WP_Error( 'bsb_stock_unreachable', __( 'The photo service could not be reached. Please try again.', 'b-slider' ), [ 'status' => 502 ] );
+                return new \WP_Error( 'bsb_stock_unreachable', __( 'The photo service could not be reached. Please try again.', 'b-slider' ), [ 'status' => 503 ] );
             }
 
             return $body;
@@ -193,7 +197,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 return rest_ensure_response( self::media( $existing ) );
             }
 
-            $photo = 'pixabay' === $source ? self::pixabay_photo( $id ) : self::openverse_photo( $id );
+            $photo = 'pixabay' === $source ? self::pixabay_photo( $id ) : self::openverse_photo( $id, (array) $request->get_param( 'photo' ) );
 
             if ( is_wp_error( $photo ) ) {
                 return $photo;
@@ -222,8 +226,12 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             return $found ? (int) $found[0] : 0;
         }
 
-        private static function openverse_photo( $id ) {
+        private static function openverse_photo( $id, $given = [] ) {
             $image = self::remote( 'GET', self::OPENVERSE . rawurlencode( $id ) . '/' );
+
+            if ( is_wp_error( $image ) && 'bsb_stock_unreachable' === $image->get_error_code() && strtolower( (string) ( $given['id'] ?? '' ) ) === $id ) {
+                $image = array_filter( $given, 'is_scalar' );
+            }
 
             if ( is_wp_error( $image ) ) {
                 return $image;
@@ -335,7 +343,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
                 wp_delete_file( $tmp );
 
-                return new \WP_Error( 'bsb_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 502 ] );
+                return new \WP_Error( 'bsb_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 503 ] );
             }
 
             return $tmp;
