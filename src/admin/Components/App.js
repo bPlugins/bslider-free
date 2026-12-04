@@ -8,16 +8,22 @@ import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import { Settings } from '../../../../bpl-tools/Admin';
 
 import Layout from './Layout';
+import QuickCreate from './QuickCreate';
 import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
     const { adminUrl } = props;
 
+    const welcomePage = <div className='bsbWelcomePage'>
+        <QuickCreate adminUrl={adminUrl} />
+        <Welcome {...props} {...welcomeInfo(adminUrl)} />
+    </div>;
+
     return <Router>
         <Routes>
             <Route path='/' element={<Layout {...props} />}>
-                <Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-                <Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
+                <Route index element={welcomePage} />
+                <Route path='welcome' element={welcomePage} />
                 <Route path='demos' element={<Demos {...props} demoInfo={demoInfo} />} />
                 <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
                 <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />

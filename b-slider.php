@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
+ * Plugin Name: bSlider – Slider, Carousel & Slideshow Block for Gutenberg
  * Plugin URI: http://bplugins.com
  * Description: Simple slider with bootstrap.
  * Version: 2.4.0

@@ -1,4 +1,4 @@
-=== bSlider – Build Sliders That Bring Your Content to Life ===
+=== bSlider – Slider, Carousel & Slideshow Block for Gutenberg ===
 Contributors: bplugins, abuhayat, btechnologies, farazi1, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: slider, carousel, slideshow, gutenberg slider, instagram slider
@@ -9,167 +9,117 @@ Requires PHP: 7.2
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Responsive sliders from images, posts, WooCommerce, videos or blocks — or start from 100+ ready-made templates. Block editor & shortcode.
+Build image sliders, post sliders, video sliders and WooCommerce product carousels in the block editor, or start from a ready-made template.
 
 == Description ==
 
-**Create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks — or start from more than 100 ready-made templates — with multiple layouts, animations, and styling controls, right in the block editor.**
-
-[Documentation](https://bplugins.com/docs/bslider) | [Demo](https://bplugins.com/products/b-slider/#demos) | [Pricing](https://bplugins.com/products/b-slider/pricing/) | [Support](https://bplugins.com/support/)
-
 https://www.youtube.com/watch?v=DOvUG5ArWHE
 
-bSlider makes it easy to build engaging sliders without coding. Choose transitions like fade, slide or flip, customize titles, buttons, indicators and arrows, reorder slides by drag-and-drop, and adjust settings per device.
+[Demo](https://bplugins.com/products/b-slider/#demos) | [Documentation](https://bplugins.com/docs/bslider) | [Video Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs) | [Support](https://wordpress.org/support/plugin/b-slider/) | [Pro](https://bplugins.com/products/b-slider/pricing/)
 
-Use it for product showcases, portfolios, testimonials or hero sections. It works with any theme add the Gutenberg block, or place a shortcode anywhere.
+bSlider adds a slider block to the WordPress block editor. Build sliders from your images, posts, WooCommerce products, videos or Gutenberg blocks, or start from a ready-made template and change anything you like. No code needed.
 
-Start from a ready-made design. The Template Library, opened from the block editor toolbar, has more than 92 sliders for agencies, shops, restaurants, real estate, portfolios, video and social feeds. Pick one, click Import, and change anything you like:
+=== Build sliders right in the block editor ===
+
+Add the bSlider block, choose where the slides come from, then pick a layout. Every setting is in the sidebar, and what you see in the editor is what your visitors see. To show the same slider somewhere else, paste its shortcode.
+
+=== Start from a template ===
+
+The Template Library opens from the block editor toolbar. It has ready-made sliders for agencies, shops, restaurants, real estate and portfolios. Import one and replace the pictures and text with your own.
 
 https://www.youtube.com/watch?v=y7jrdRujlpY
 
-In [bSlider Pro](https://bplugins.com/products/b-slider/pricing/), describe the look you want in one sentence and Style with AI sets the slider's colours, type, buttons and arrows. It also writes each slide's title, description, button label and alt text from its picture, using your own Google Gemini key:
+=== Build slides from Gutenberg blocks ===
 
-https://www.youtube.com/watch?v=wF-Jh-O3dig
+Make each slide out of real blocks: headings, paragraphs, images, buttons and columns. Give any block an entry animation, set its delay on a visual timeline, and hide it on phones when you need to.
 
-Show your Advanced Custom Fields on a slide choosing which fields appear, picking a display preset, and using a field for the slide image, title, description or button:
+=== Looks right on every screen ===
 
-https://www.youtube.com/watch?v=Pj7veTzHbQk
+Sliders fit desktop, tablet and mobile, and you can set the height, width and layers for each device. Visitors can change slides with the keyboard, screen readers announce every slide, and autoplay stays off for visitors who ask their device for less motion.
 
-Build each slide out of real Gutenberg blocks headings, images, buttons, columns, anything in your editor instead of a fixed title, image and button:
+=== Free photos without leaving WordPress ===
 
-https://www.youtube.com/watch?v=Zy23dW0uQDc
+The Stock Images tab in the media window searches Openverse, Unsplash and Pixabay. Pick a photo and it goes straight onto your slide. No API key or account needed.
 
-=== Key Features –  Free Version ===
-- **Shortcode Support**: Insert sliders anywhere, even outside Gutenberg.
-- **Gutenberg Block**: Add and configure sliders in the block editor.
-- **Unlimited Slides**: As many slides as you need.
-- **Easy Slide Management**: Duplicate or remove slides in a click.
-- **Gutenberg Blocks Source**: Build each slide from real WordPress blocks — headings, images, buttons, columns.
-- **Layer Animations**: Give any block in a slide an entry animation, with preset delays.
-- **Loop Animations**: Keep a layer moving after it arrives — Pulse and Bounce.
-- **Hover & Click Actions**: Grow, lift or fade on hover; open a link, scroll, or move the slider on click.
-- **Visual Timeline**: Every animated layer on one timeline, with its delay editable in place.
-- **Layer Typography**: Font, size, weight and spacing on any text layer, Google Fonts included.
-- **Responsive Layers**: Hide a layer per device, or show it without animating.
-- **Slide Styling**: Background, overlay, border, radius, padding and alignment, per slide.
-- **Auto Word-Wrap**: Long links break to fit the slide instead of spilling past it.
-- **Carousel Layout**: Looping autoplay carousels, horizontal or vertical.
-- **Grid Layout**: Responsive grids with adjustable column and row gaps.
-- **Thumbnails Layout**: Thumbnail navigation with overlay, autoplay and border options.
-- **Grid Flexibility**: Items per page, with Standard Button or Load More pagination.
-- **Custom Slider Height**: Set the height that suits your slider.
-- **Slide Animations**: Fade, slide and flip transitions.
-- **Autoplay Controls**: Autoplay on or off, with custom duration per slide.
-- **Hover Pause**: Pause the slider while the visitor is pointing at it.
-- **Navigation Buttons**: Left and right arrows with size, colour and radius controls.
-- **Arrow Styling**: Arrow size, height, width, border and colour.
-- **Slide Indicators**: Several indicator styles and positions.
-- **Dynamic Indicators**: Indicator type, position and direction.
-- **Carousel Enhancements**: Toggle arrows and indicators in one click.
-- **Overlay Colors**: Colour overlays for contrast behind text.
-- **Content Positioning**: Align slide content to the default or middle area.
-- **Customizable Content Styles**: Typography and design controls for titles and descriptions.
-- **Slide Content Panel**: Show or hide a slide's title, description and button, and set the button label.
-- **Content on Hover**: Reveal the title, description and button only on hover.
-- **Content Background**: Tint the whole picture, fade colour in behind the text, or neither.
-- **Picture Hover Effects**: Zoom in, zoom out, or hold the picture grey until hover.
-- **Linked Slide Pictures**: The whole picture links where the button points, with a new-tab switch.
-- **Selective Hover Controls**: Choose exactly which parts appear on hover, independently.
-- **Post Slider Options**: Query posts by category or tag, with excerpts and content length.
-- **Default Post Types**: Posts, Pages and WooCommerce Products.
-- **Post Per Page**: Control how many items a slider pulls.
-- **Advanced Sorting**: Order by your own criteria, ascending or descending.
-- **Post Offset**: Skip posts to avoid duplication across layouts.
-- **WooCommerce Slider**: Product sliders with content length and excerpt controls.
-- **ACF Fields on Slides**: Up to three Advanced Custom Fields per slide, placed anywhere.
-- **ACF Display Presets**: Six looks for your fields, each with icon, label, prefix and suffix.
-- **ACF Content Mapping**: Use an ACF field as the slide image, title, description or button.
-- **Post Badges**: Publish date and author over a slide, each with its own icon and placement.
-- **WooCommerce Product Price Badge**: Regular and sale prices as a badge, or the sale price alone.
-- **WooCommerce Sale Badge**: A "Sale!" badge or the exact discount percentage.
-- **Badge Animation**: Pick the effect and delay, and space several so they cascade.
-- **Badge Styling**: One set of typography and colours for every badge.
-- **Video Slider Options**: Popup playback with repeat, mute, autoplay, reset or hidden controls.
-- **Basic Video Controls**: A large play button and a restart option.
-- **Playback Settings**: Auto-play, loop and muted starts.
-- **Comprehensive Player Controls**: Play/Pause, Mute, Rewind, Fast-Forward, progress, current time and duration.
-- **Image Lightbox on Click**: Click a slide picture to open it full size — images, posts and products alike, on every layout.
-- **Lightbox Gallery**: The pictures of one slider open as a single gallery, with arrows, keyboard, swipe and pinch-to-zoom.
-- **Lightbox Caption**: Show the image caption, or the slide, post or product title, under the picture — with colour, background, margin and alignment.
-- **Lightbox Caption Typography**: Font, weight, size per device, style, transform, line height and letter spacing for the caption, and a switch between a box that hugs its text and one that spans the picture.
-- **Lightbox Toolbar**: Counter, thumbnail strip, zoom, slideshow, fullscreen, rotate, flip and download, each its own switch.
-- **Lightbox Backdrop**: Set the colour and opacity behind the picture from the panel.
-- **Stock Images**: Search free photos from Openverse, Pixabay and Unsplash inside the media window and add one to your slide in a click.
+=== Slide sources in the free version ===
 
-=== bSlider Pro – Unlock Premium Features ===
-[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) gives you more design power and control. Add advanced effects, flexible layouts, and interactive options to create engaging, professional sliders.
+* **Images** – pictures from your Media Library, or many slides at once from a selection.
+* **Posts and pages** – by category or tag, with order, offset and excerpt length.
+* **WooCommerce products** – with price, sale and discount badges.
+* **Videos** – with popup playback and full player controls.
+* **Gutenberg blocks** – any block as a slide layer, with animations.
 
-==What’s New in the Pro Version?==
+=== Slide sources in bSlider Pro ===
 
-- **Social & External Feeds Source**: Build a slider from a YouTube channel, Instagram account, RSS feed or any JSON endpoint, cached on your schedule.
-- **Feed Presets**: Ready-made feed sliders — channel grid, player grid, theater, reels, card and hover-overlay.
-- **Profile Header Card**: Name, picture and follower count above the slider, with a Follow button.
-- **Mini Player**: A video that docks into a corner and keeps playing as the visitor scrolls.
-- **Hover Preview**: Point at a video slide and a preview plays in place.
-- **YouTube Feed Controls**: Filter by search term, playlist, or privacy status; group results and set thumbnail quality.
-- **Player Options**: Player theme, progress bar colour and lazy loading.
-- **Dynamic Content**: Bind a post or product to a slide and drop in Post Field blocks.
-- **Post Field per Block**: Point each field at its own post, so one slide can show several.
-- **Convert to Core Blocks**: Turn a Post Field into a real Heading, Paragraph or Image.
-- **Carousel Layout for Block Slides**: Two or three block-built slides side by side, with Swiper effects.
-- **Lottie Animation Layer**: Drop a Lottie JSON into a slide and play it as the slide arrives.
-- **Exit Animations**: Animate a layer out as its slide leaves, not only in.
-- **Fine-tuned Timing**: Set an exact delay and duration on any layer.
-- **Advanced Loop Animations**: Float, Flash, Shake and Swing, on top of the free Pulse and Bounce.
-- **Word by Word Animation**: Animate a heading or paragraph one word at a time.
-- **Badge a Word**: Give one word its own background, padding, corners and border, inside the sentence.
-- **Hover Colour**: Change a layer's text and background colour on hover.
-- **ACF Query – Sort by Custom Field**: Order slides by any ACF field, as numbers or text, either direction.
-- **ACF Query – Filter by Custom Field**: Show only posts matching your rules, with all or any of them.
-- **Rules Built From Your Fields**: Each rule offers the comparisons and choices that suit the field.
-- **Unlimited ACF Fields**: As many Advanced Custom Fields per slide as you need.
-- **Custom Post Type Sliders**: Build a slider from any registered CPT — portfolio, services, testimonials.
-- **Include/Exclude Posts & Products**: Pick exactly which items to show or hide.
-- **Exclude Current Post**: Keep the post being viewed out of its own slider.
-- **List Layout**: A dedicated list layout with its own styling panel.
-- **Advanced Carousel Styles**: Ticker, grid and 3D carousel effects.
-- **Slider Transition Effects**: Professional animation effects between slides.
-- **Dual Slide Direction**: Horizontal and vertical movement paths.
-- **Slide on Mouse Wheel**: Navigate slides with the scroll wheel.
-- **Slide on Mouse Drag**: Drag-to-slide for a tactile feel.
-- **Arrow Follow Mouse**: Navigation arrows that follow the cursor.
-- **Grab Cursor Interaction**: A grab icon that shows the carousel can be dragged.
-- **Thumbnail Direction & Navigation**: Thumbnail flow with its own arrows.
-- **Thumbnail Styling**: Position, dimensions, borders and colour overlays.
-- **Box Model Controls**: Margin, padding, border and border radius throughout.
-- **Advanced Typography**: Fonts, sizes and text behaviour on every part of a slide.
-- **Interactive Color States**: Separate colours for standard and hover states.
-- **Animation Timing**: Control animation duration and start delay.
-- **Clickable CTA Buttons**: Custom button labels and URLs in slide content.
-- **Smart Link Behavior**: Open button links in a new tab.
-- **Badge & Field Icon Library**: Icons from Font Awesome, Bootstrap or Lucide instead of emoji.
-- **Custom HTML Wrapper Tags**: Tags like h1–h6 for better structure and SEO.
-- **Left/Right Inner Gap**: Internal spacing between slider items.
-- **Pagination Position**: Alignment for pagination buttons in grid layouts.
-- **Lazy Load Enable**: Defer offscreen images for faster pages.
-- **Advanced Video Tools**: Mute, PIP, AirPlay, Download and Fullscreen.
-- **Video Reset On End**: Restart a video from the beginning once it finishes.
-- **Video Auto Hide Controls**: Hide the playback UI while the visitor is idle.
-- **Lightbox Glass Effect**: Frost the caption and the backdrop instead of tinting them flat — the picture behind stays visible through the blur.
-- **Lightbox Button Styling**: Colour, size, corner radius, spacing and edge distance for the close, arrow and toolbar buttons, gradients included.
-- **Custom Lightbox Caption**: Type a caption per slide, separate from the title the slide already shows.
-- **Lightbox Image per Device**: Open a different file than the slide shows — the original on desktop, something lighter on a phone.
-- **Per-Slide Lightbox Control**: Decide picture by picture which ones open a lightbox, so a banner can sit out of a gallery of photographs.
-- **Lightbox Size and Loop**: Cap how large a picture opens, and choose whether the gallery wraps from the last back to the first.
-- **Stock Image Filters**: Find portrait, landscape or square photos in the colour you need.
+* **Custom post types** – portfolio, services, testimonials or any other registered type.
+* **YouTube, Instagram, RSS and JSON feeds** – with ready-made feed presets and a profile header card.
+* **ACF queries** – sort and filter slides by any Advanced Custom Field.
+* **Dynamic content** – bind a post or product to a slide and show its fields.
 
-[Upgrade to Pro](https://bplugins.com/products/b-slider/pricing/) to unlock all premium features.
+=== Features ===
 
-=== Getting Started ===
+**Layouts and motion**
 
-Add the **bSlider** block, choose a source and layout, then publish — or paste the generated shortcode anywhere.
+* Slider, Carousel (horizontal or vertical), Grid with Load More, and Thumbnails layouts.
+* Fade, slide, flip, wipe, wave and parallax transitions.
+* Autoplay, loop, pause on hover, a pause button and right-to-left direction.
+* Reveal the slider the first time it scrolls into view.
 
-[Live Demo](https://bplugins.com/products/b-slider/#demos) | [Try Pro](https://bplugins.com/products/b-slider/pricing/) | [Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
+**Design**
+
+* Six arrow styles, plus dots with their own style, size, colour and position.
+* Google Fonts and colours for titles and descriptions.
+* Colour overlays, picture zoom on hover and Ken Burns zoom.
+* Text effects, glass effect and image filters for layers.
+
+**Content**
+
+* Up to three Advanced Custom Fields per slide, in six display presets.
+* Date, author, price and sale badges, with animation.
+* An image lightbox gallery with captions, zoom, fullscreen and download.
+* Create with AI: describe the slider and the AI writes the slides (WordPress 7.0 and newer, with an AI service set up under Settings → Connectors).
+
+**Editing**
+
+* Unlimited slides: add, duplicate, remove and drag to reorder.
+* Use the block, or the shortcode anywhere else.
+* Per-device settings for height, width, layers and block order.
+
+=== bSlider Pro ===
+
+[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) adds the Pro slide sources above, and more ways to design and animate:
+
+* Style with AI and Rewrite with AI.
+* List layout, plus Ticker, Grid and 3D carousels.
+* Exit animations, word by word and line by line text, and Lottie animation layers.
+* Drag to slide, a grab cursor, and arrows that follow the mouse.
+* Full styling: margin, padding, borders, buttons and hover colours on every part of a slide.
+* Advanced video tools: PIP, AirPlay, download, reset on end and auto-hide controls.
+* Advanced lightbox: glass effect, custom captions and an image per device.
+* An icon library for badges and fields, and filters for stock photos.
+
+[Upgrade to Pro](https://bplugins.com/products/b-slider/pricing/)
+
+=== What users say ===
+
+> "Super easy to use, and responsive support." – [sboutsource](https://wordpress.org/support/topic/super-easy-to-use-and-responsive-support/)
+
+> "Even better than some premium blocks!" – [stlcodescape](https://wordpress.org/support/topic/just-what-i-needed-1237/)
+
+=== Is bSlider the slider you've been looking for? ===
+
+* Watch the [video tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs).
+* Read the [documentation](https://bplugins.com/docs/bslider).
+* Join our [Facebook community](https://facebook.com/groups/1828495198556137).
+* Ask a question in the [support forum](https://wordpress.org/support/plugin/b-slider/).
+* Like bSlider? [Rate it on WordPress.org](https://wordpress.org/support/plugin/b-slider/reviews/#new-post).
+
+=== Our other plugins ===
+
+* [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – an audio player for WordPress.
+* [PDF Poster](https://bplugins.com/products/pdf-poster/) – a PDF viewer for WordPress.
+* [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – a radio player for WordPress.
+* [3D Viewer](https://bplugins.com/products/3d-viewer/) – interactive 3D models on your pages.
 
 
 == Installation ==
@@ -198,21 +148,41 @@ https://www.youtube.com/watch?v=bZo16kmZiXE
 
 == Frequently Asked Questions ==
 
-= Is Slider Block free? =
+= Is bSlider free? What does Pro add? =
 
-Yes, Slider Block is a free Gutenberg block plugin.
+Yes. bSlider is free and has no limit on sliders or slides. bSlider Pro adds Social & External Feeds (YouTube, Instagram, RSS and JSON), Style with AI and more. [Compare Free and Pro](https://bplugins.com/products/b-slider/pricing/).
 
-= Does it work with any WordPress theme? =
+= How do I add a slider to a post or page? =
 
-Yes, it will work with any standard WordPress theme.
+In the block editor, add the bSlider block, then pick a source and a layout, or import a slider from the Template Library. You can also make a slider under bSlider in the admin menu and paste its shortcode, such as [bsb-slider id=123], anywhere shortcodes work.
 
-= Can I change block settings? =
+= How do I add a slider to a PHP template or header.php? =
 
-Yes, you can change block settings from the Gutenberg block editor's right sidebar.
+Make the slider under bSlider in the admin menu, note its ID, and add this line to your template:
+`<?php echo do_shortcode( '[bsb-slider id="123"]' ); ?>`
 
-= How many times can I reuse a block? =
+= Does it work with Elementor, Divi and block themes? =
 
-You can use unlimited times as you want.
+Yes. In block themes and the Site Editor, use the bSlider block. In Elementor, Divi or another page builder, paste the slider's shortcode into the builder's Shortcode widget or module.
+
+= How do I make a full-width slider? =
+
+Select the bSlider block and choose Full width from the alignment button in the block toolbar. Your theme must support full-width blocks; most block themes do.
+
+= Is the slider mobile-friendly? =
+
+Yes. Sliders are responsive, and you can set height, columns, arrows and text sizes separately for Desktop, Tablet and Mobile. Under Custom Breakpoints you can change the widths where Tablet and Mobile start.
+
+= Can I show more than one slider on a page? =
+
+Yes. Add as many bSlider blocks or shortcodes as you need; each one works on its own.
+
+= The slider doesn't show or looks broken. What can I do? =
+
+1. Clear your cache plugin, server cache and CDN.
+2. If you use a plugin that combines, defers or delays JavaScript, exclude bSlider's files from it.
+3. Switch to a default theme for a moment to see if your theme causes it.
+4. Still stuck? Post the page link on the [support forum](https://wordpress.org/support/plugin/b-slider/).
 
 = Do I need Advanced Custom Fields to use bSlider? =
 
@@ -272,80 +242,28 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 Please report security bugs found in the source code of the bSlider plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc26-c6d5-4897-9a0e-866ad3861bd5). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
-== Reviews ==
-
-#### ⭐⭐⭐⭐⭐ [Super easy to use, and responsive support](https://wordpress.org/support/topic/super-easy-to-use-and-responsive-support/)
-
-❛❛***Been very happy with our pro purchase. Did have a few issues, but the developer is very responsive and supports this plugin well.!***❜❜
-
-***-[sboutsource](https://wordpress.org/support/users/sboutsource/)***
-
-
-#### ⭐⭐⭐⭐⭐ [Just what I needed](https://wordpress.org/support/topic/just-what-i-needed-1237/)
-
-❛❛***Even better than some premium blocks!***❜❜
-
-***-[stlcodescape](https://wordpress.org/support/users/stlcodescape/)***
-
-
-#### ⭐⭐⭐⭐⭐ [easy-to-use page image + dynamic text configuration plug-in](https://wordpress.org/support/topic/easy-to-use-page-image-dynamic-text-configuration-plug-in/)
-
-❛❛***Hello:***
-
-***Gutenberg’s simple and easy-to-use page image + dynamic text configuration plug-in look terrific!***
-
-***Thank you!***❜❜
-
-***-[hlv356168](https://wordpress.org/support/users/hlv008/)***
-
-
-#### ⭐⭐⭐⭐⭐ [Excelente plugin](https://wordpress.org/support/topic/excelente-plugin-1255/)
-
-❛❛***Very easy to use!***❜❜
-
-***-[jsdeoleo](https://wordpress.org/support/users/jsdeoleo/)***
-
-#### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
-
-== Our Other Plugins ==
-
-- [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – Best audio player plugin for WordPress.
-- [PDF Poster](https://bplugins.com/products/pdf-poster/) – A fully-featured PDF Viewer Plugin for WordPress.
-- [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – A fully-featured Radio Player Plugin for WordPress.
-- [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
-
 == Screenshots ==
 
-1. Choose Source Type
-2. Select Layout Type
-3. Style with AI (Pro) — describe the look in one sentence and the slider restyles itself
-4. Template Library — pick a ready-made slider and import it in one click
-5. Demo-1: Movie Showcase Slider — Counters, Gallery & Trailer Lightbox
-6. Demo-2: Luxury Real Estate Lightbox Slider
-7. Demo-3: Business Intro to Contact
-8. Demo-4: Full Page Portfolio
-9. Demo-5: Shoppable Instagram Feed & Product Wall
-10. Demo-6: Shoppable Instagram Reels Wall
-11. Demo-7: Live Outfit Video Showcase
-12. Demo-8: Vogue Fashion Runway & Cinema Lounge
-13. Demo-9:  Tech Reviews Channel Hub & Subscribe Booster
-14. Demo-10: freeCodeCamp Developer Learning Portal
-15. Demo-11: Dynamic E-Commerce & Product Showcase Grid
-16. Demo-12: Featured Article & Multi-Column Magazine Layout
-17. Demo-13: Automated RSS News Digest & Magazine Grid
-18. Demo-14: Agency Portfolio — Full-Screen Cover Slides
-19. Demo-15: What Our Customers Say
-20. Demo-16: WooCommerce Products — Live Product Carousel
+1. Build beautiful sliders right in the block editor, from images, posts, WooCommerce products, videos or blocks.
+2. Your first slider in a few clicks: choose where the slides come from, then pick a layout.
+3. Four layouts: Default, Carousel, Grid and Thumbnails.
+4. Template Library: start from a ready-made template and change anything you like.
+5. Build slides from Gutenberg blocks and give each block an entry animation.
+6. Stock Images: search free photos from Openverse, Unsplash and Pixabay in the media window.
+7. Autoplay, loop, speed, direction, arrows and dots, all in the sidebar.
+8. Style the arrows, dots, titles and descriptions.
+9. WooCommerce products in a carousel.
+10. Looks right on desktop, tablet and mobile.
+11. Free templates for agencies, shops, fashion, real estate and more.
+12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
 
-= 2.4.0 - 23 November, 2026 =
+= 2.4.0 - 2 December, 2026 =
 * New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
 * New: Three photo sources in one tab: Openverse (public domain), Pixabay and Unsplash. Switch between them and keep your search word.
 * New: One click puts the photo on your slide. Openverse and Pixabay photos are added to your Media Library with the photographer's credit in the description, and picking the same photo again reuses the copy already there.
 * New: Unsplash photos are shown straight from Unsplash, as Unsplash asks, so they don't fill up your Media Library.
-* New (Pro): Orientation filter in the Stock Images tab: Landscape, Portrait or Square photos.
-* New (Pro): Colour filter for Pixabay and Unsplash photos: black and white, or one colour such as blue, red or green.
 * Improvement: A licence line under the photos links to each source's licence: free to use, also for commercial work, with no credit needed.
 * Improvement: Load more for more results, and in windows that pick several images at once, each click adds a photo to the pick.
 
@@ -353,38 +271,29 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Security: Users who may not add scripts to posts (such as Contributors and Authors) can no longer add HTML that the slider script would run on the page. If your site uses a page cache, clear it after updating.
 * New: Create with AI in the setup wizard: say what the slider is for and the AI writes the slides, all of them editable. Uses the AI service set up under Settings → Connectors (WordPress 7.0 and newer). Authors and above can use it.
 * New: Slides with AI panel for Gutenberg Blocks sliders: add or replace slides from one line at any time.
-* New (Pro): Style with AI for Gutenberg Blocks sliders: arrows, dots, corners, height and slide transition, also offered right after Create with AI.
-* New (Pro): Rewrite with AI for a single slide, in Gutenberg Blocks sliders (with an optional instruction such as "shorter") and Custom Images sliders.
-* New (Pro): AI features can use the WordPress AI Connector (Settings → Connectors), so a separate bSlider AI key is no longer needed.
 * New: Make many slides at once for Custom Images sliders: choose images from the Media Library or paste image links, one slide per picture.
 * New: Show Pause Button: a small button that stops and starts autoplay, for visitors who need the slider to stand still (WCAG 2.2.2).
 * New: Click a slider, then use the left and right arrow keys to change slides.
 * New: More layer entry animations: Wipe In from four sides, Mask Reveal Up, Scale In, Rotate In, Tilt In (3D), Skew In, Custom (move, scale and rotate together) and Fade In from each corner.
-* New (Pro): Fine-tune an entry: start scale, angle, start X and Y, distance, and the point the layer grows or turns from.
-* New (Pro): Easing for each layer: Ease Out Quart, Ease Out Expo and Spring.
-* New (Pro): Line by line entry, next to word by word.
-* New (Pro): Start a layer's entry while the slide is still moving in, and play an entry only once.
 * New: Text Effects for layers: gradient text, text shadow, curved text and vertical text.
 * New: Glass Effect (background blur and tint) and Image Filters (brightness, saturation and recolour) for layers.
 * New: Font size in cqw, so text grows and shrinks with the slider's width.
 * New: Clip overflowing content on group and column layers, and Rotation and Z-Index for layers that are not absolutely positioned.
 * New: Block order on tablet and mobile, for example text before the photo on phones.
 * New: Shadow on hover for layers.
-* New (Pro): Border colour and picture colour on hover for layers.
 * New: Two more Google Fonts: Kaisei Tokumin and Be Vietnam Pro.
 * New: Reveal on first view: the whole slider fades, zooms or wipes in the first time it scrolls into view.
 * New: Slider border, and a box behind the caption text for Image sliders.
-* New: Separate background for the next arrow. (Pro) Separate icon colour for the next arrow.
+* New: Separate background for the next arrow.
 * New: Arrow entrance: arrows fade, slide or zoom in when the slider comes into view or on mouse over.
 * New: Right to left (RTL) slide direction for the Default, Carousel and Thumbnails layouts.
 * New: Wipe, Wave and Parallax slide transitions.
 * New: Transition Speed setting.
-* New (Pro): Ticker Speed setting.
 * New: Slider Width, for a boxed slider with its own width on each device.
 * New: Post Types sliders can show the title, text and button below or beside the picture, not only over it.
-* New: Title and description over Video slides. (Pro) A button too.
+* New: Title and description over Video slides.
 * New: Cover Video controls in Gutenberg Blocks sliders: play only on its own slide, a sound button and a play/pause button.
-* Improvement: Ken Burns zoom on slide background images no longer needs Pro. Zoom Out and the duration stay Pro.
+* Improvement: Ken Burns zoom on slide background images no longer needs Pro.
 * Improvement: Arrow hover colours, all six arrow styles and the mouse wheel option no longer need Pro.
 * Improvement: The mouse wheel now works in Firefox, changes one slide per scroll, and lets the page scroll on at the first and last slide.
 * Improvement: Screen readers now announce the slider, each slide ("2 of 5") and every slide change, and the arrows and dots have clear names that can be translated.
@@ -395,9 +304,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: An animating layer could show above a layer placed over it.
 * Fix: Google Fonts on layers did not show in the editor, and only the 400 weight loaded.
 * Fix: Layers made with Pro settings (lightbox, entry distance, hover colours) showed "Attempt Block Recovery" without an active Pro licence.
-* Fix (Pro): In Carousel sliders made with Gutenberg Blocks, layer animations and the arrows did not work.
-* Fix (Pro): Style with AI could replace the dot settings, and its arrow size did not apply.
-* Fix (Pro): AI requests fail less often when Google's default Gemini model is busy or retired.
 
 = 2.2.6 - 17 November, 2026 =
 * New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
@@ -415,12 +321,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * New: Auto-scale layers (Layers panel): the whole slide design shrinks evenly on smaller screens.
 * New: Breakpoints panel: choose the widths where Tablet and Mobile settings begin.
 * New: Absolute Position for the Title, Description and Button of Image, Posts and WooCommerce sliders, with Tablet and Mobile places, Auto-scale placed parts and Z-Index.
-* New (Pro): Rulers & Guides: drag out your own guide lines, and layers snap to them.
-* New (Pro): Group layers, so they move, rotate and animate as one.
-* New (Pro): Follow layer: pin a layer to a point of another layer.
-* New (Pro): Parallax depth: layers drift with the mouse, the page scroll or a phone's tilt.
-* New (Pro): 3D tilt and Background parallax (Layers panel).
-* New (Pro): Image indicators for Gutenberg Blocks sliders: round thumbnails of each slide's first picture.
 * Improvement: Layers hidden on the current device stay visible, faded, on the editor canvas.
 * Fix: A button set to Next slide, Previous slide or Scroll to a section no longer also follows its own link.
 * Fix: Layer fonts now load in the weight you pick, so bold and semi-bold text no longer shows as regular.
@@ -446,9 +346,6 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * New: Gutenberg Blocks source — build each slide from real WordPress blocks;
 * New: Layer animations, loop animations, hover and click actions, a visual timeline, and per-layer typography and responsive controls;
 * New: Per-slide background, overlay, border, padding and alignment;
-
-= 2.1.0 - 22 August, 2026 =
-* New: Social Feeds source and List layout shown in the editor as Pro options;
 
 = 2.0.20 - 19 August, 2026 =
 * New: No limit on the number of ACF fields per slide;

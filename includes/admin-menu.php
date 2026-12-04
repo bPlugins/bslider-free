@@ -9,6 +9,16 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
         public function __construct() {
             add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
             add_action( 'admin_menu', [$this, 'adminMenu'] );
+            add_filter( 'default_content', [$this, 'newSliderContent'], 10, 2 );
+        }
+
+        public function newSliderContent( $content, $post ) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if ( empty( $_GET['bsb-new-slider'] ) || '' !== $content || 'page' !== $post->post_type ) {
+                return $content;
+            }
+
+            return '<!-- wp:bsb/slider /-->';
         }
 
         public function adminEnqueueScripts($hook) {
