@@ -49,7 +49,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
                 <source src={video?.url} type="video/mp4" /></video>;
             const caption = <VideoCaption slider={slider} attributes={attributes} classNames={classNames} />;
             const captioned = Boolean((attributes?.title?.isVisible !== false && slider?.title) || (attributes?.desc?.isVisible !== false && slider?.desc));
-            const linkProps = { 'data-fancybox': galleryOf(id), 'data-caption': '', href: safeMediaUrl(video?.url), 'data-type': 'html5video', onClick: isBackEnd ? (e) => { e.preventDefault(); if (blockActivated) { e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } else { setBlockActivated(true); } } : undefined };
+            const linkProps = { 'data-peekbox': galleryOf(id), 'data-caption': '', href: safeMediaUrl(video?.url), 'data-type': 'html5video', onClick: isBackEnd ? (e) => { e.preventDefault(); if (blockActivated) { e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } else { setBlockActivated(true); } } : undefined };
             const poster = <div className={`contentArea`}>
                 <div className="img">
                     <img className="rounded" src={posterImage || placeholderImg} alt={img?.caption || img?.alt || img?.title} />

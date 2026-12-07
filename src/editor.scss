@@ -371,16 +371,6 @@ svg#bsbSlider {
                     font-weight: 700;
                 }
             }
-
-            /* A Pro source tile stays visible but is dimmed and refuses the click. */
-            &.is-locked-tile {
-                opacity: 0.65;
-                cursor: not-allowed;
-
-                &:hover {
-                    border-color: rgba(255, 122, 0, 0.4);
-                }
-            }
         }
     }
 }
@@ -436,12 +426,6 @@ svg#bsbSlider {
     .components-checkbox-control .components-base-control__label::after,
     .components-radio-control .components-base-control__label::after {
         content: none;
-    }
-
-    /* The Pro badge is right aligned by default, which would eat the space the rule needs. */
-    .labelPro {
-        margin-left: 0;
-        flex: 0 0 auto;
     }
 
     /* Spacing comes from the `mb*` wrapper on each field, not from the control itself. */
@@ -562,11 +546,6 @@ svg#bsbSlider {
             height: 6px;
             margin-top: 12px;
         }
-    }
-
-    /* Free users get a dimmed control plus the upsell, so keep it visibly inert. */
-    .bplProIdentifier input[type="text"] {
-        background: var(--bsb-surface-soft);
     }
 
     /**
@@ -986,128 +965,6 @@ svg#bsbSlider {
     }
 }
 
-/* One badge definition for the whole editor; panels only adjust its placement. */
-.labelPro {
-    display: inline-block;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--bsb-primary);
-    color: var(--bsb-surface);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    line-height: 1.6;
-}
-
-.bsbProModal {
-
-    .components-modal__content {
-        margin-top: 30px;
-
-        .components-modal__header {
-            padding-top: 10px;
-
-            .components-modal__header-heading-container {
-                margin-bottom: 10px;
-            }
-        }
-    }
-
-    .proList {
-
-        .title {
-            margin: 10px 0 0;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--bsb-line);
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--bsb-ink);
-            letter-spacing: -0.2px;
-        }
-
-        .list {
-            margin: 12px 0;
-            padding-left: 0;
-
-            /* Bullets swapped for check marks: this is a feature list, not prose. */
-            .feature {
-                position: relative;
-                list-style: none;
-                margin: 0;
-                padding: 5px 0 5px 26px;
-                font-size: 13px;
-                font-weight: 500;
-                line-height: 1.6;
-                color: var(--bsb-text);
-
-                &::before {
-                    content: '';
-                    position: absolute;
-                    left: 0;
-                    top: 9px;
-                    width: 16px;
-                    height: 16px;
-                    border-radius: var(--bsb-radius-pill);
-                    background: var(--bsb-primary-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23186cf5' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
-                }
-            }
-        }
-    }
-
-    .bsbProFeature {
-        text-align: left;
-        margin-top: 16px;
-
-        .upgradeBtn {
-            position: relative;
-            z-index: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            overflow: hidden;
-            padding: 12px 28px;
-            border: none;
-            border-radius: var(--bsb-radius);
-            outline: 0;
-            background: var(--bsb-primary);
-            color: var(--bsb-surface);
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            box-shadow: var(--bsb-shadow-primary);
-            transition: box-shadow 0.3s var(--bsb-ease), transform 0.3s var(--bsb-ease);
-
-            &::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 0;
-                z-index: -1;
-                width: 0;
-                height: 100%;
-                background: var(--bsb-ink);
-                transition: width 0.4s var(--bsb-ease);
-            }
-
-            &:hover {
-                transform: translateY(-1px);
-                box-shadow: var(--bsb-shadow-lg);
-
-                &::before {
-                    width: 100%;
-                }
-            }
-
-            &:focus-visible {
-                box-shadow: var(--bsb-ring);
-            }
-        }
-
-    }
-}
-
 .bsb-backend-inner-item {
     display: none;
 }
@@ -1327,35 +1184,6 @@ svg#bsbSlider {
                 }
             }
 
-            /* A Pro layout card stays visible but is dimmed and refuses the click. */
-            &.is-locked-layout {
-                opacity: 0.75;
-                cursor: not-allowed;
-
-                &:hover {
-                    border-color: rgba(255, 122, 0, 0.4);
-                }
-            }
-
-            .pro {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-
-                p {
-                    margin: 0;
-                    font-size: 10px;
-                    font-weight: 700;
-                    background: var(--bsb-accent);
-                    padding: 2px 8px;
-                    color: var(--bsb-surface);
-                    border-radius: 12px;
-                    text-transform: uppercase;
-                    letter-spacing: 0.5px;
-                    box-shadow: 0 2px 6px rgba(255, 122, 0, 0.3);
-                }
-            }
-
             .bsb_card_flag {
                 position: absolute;
                 top: 10px;
@@ -1375,11 +1203,6 @@ svg#bsbSlider {
                 &.is-new p {
                     background: #2e7d32;
                     box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);
-                }
-
-                &.is-pro p {
-                    background: var(--bsb-accent);
-                    box-shadow: 0 2px 6px rgba(255, 122, 0, 0.3);
                 }
             }
         }
@@ -1707,42 +1530,6 @@ svg#bsbSlider {
             }
         }
 
-        .bsb_pro_promo_editor_btn {
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 50%, #e879f9 100%);
-            color: #1e1b4b;
-            font-size: 13px;
-            font-weight: 800;
-            text-decoration: none;
-            white-space: nowrap;
-            box-shadow:
-                0 4px 16px rgba(167, 139, 250, 0.4),
-                0 1px 0 rgba(255, 255, 255, 0.2) inset;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-
-            svg {
-                fill: #1e1b4b;
-            }
-
-            &:hover,
-            &:focus {
-                color: #1e1b4b;
-                transform: translateY(-2px) scale(1.03);
-                box-shadow:
-                    0 8px 28px rgba(167, 139, 250, 0.55),
-                    0 1px 0 rgba(255, 255, 255, 0.25) inset;
-            }
-
-            &:focus-visible {
-                outline: 2px solid #e9d5ff;
-                outline-offset: 3px;
-            }
-        }
     }
 }
 

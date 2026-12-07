@@ -10,6 +10,7 @@ import PostsGridFront from './Components/Frontend/PostsGridFront';
 import Layout from './Components/Common/Layouts/Layout';
 import Default from './Components/Common/Layouts/Default';
 import { setSliderMounter } from './utils/sliderMounter';
+import { syncGoogleFonts } from './utils/fontLink';
 
 // Sliders
 document.addEventListener('DOMContentLoaded', () => {
@@ -69,6 +70,8 @@ export const mountSliders = (scope = document) => {
 		} catch (e) {
 			return;
 		}
+		// The site's "Load Google Fonts" setting, from render.php; bpl-tools keeps them off until told.
+		syncGoogleFonts(attributes);
 		const nonce = JSON.parse(sliderEl.dataset.nonce);
 		const totalPosts = parseInt(sliderEl.dataset.totalposts);
 		const id = sliderEl?.id;
@@ -91,7 +94,7 @@ export const mountSliders = (scope = document) => {
 		 *
 		 * A layer's "Open Lightbox" action opens from a DOM handler with no React props to read
 		 * — `layerAnimations` is handed the carousel node alone — so without this the lightbox
-		 * would open with Fancybox's own defaults and ignore every setting in the panel. */
+		 * would open with Peekbox's own defaults and ignore every setting in the panel. */
 		sliderEl._bsbAttributes = attributes;
 	});
 };

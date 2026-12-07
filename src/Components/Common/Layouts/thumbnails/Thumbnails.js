@@ -23,7 +23,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
     const prevRef = useRef(null);
     const nextRef = useRef(null);
 
-    const { sourceType, sliders, carousel, arrow, arrowStyle, columns, columnGap, thumbnails, videoConf } = attributes;
+    const { sourceType, sliders, carousel, arrow, arrowStyle, columns, columnGap, videoConf } = attributes;
     const rtl = isRtlSlider(attributes);
     const { clientId, activeIndex, isBackEnd, isSelected = false } = commonDeProps;
 
@@ -32,9 +32,10 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
             swiperRef.current.slideTo(activeIndex || 0);
         }
     }, [activeIndex]);
-    const { loop, isAutoPlay, autoPlayDelay, mousewheel, grabCursor, caroDirection } = carousel;
+    const { loop, isAutoPlay, autoPlayDelay, mousewheel } = carousel;
     const { isPopup, icon } = videoConf;
-    const { position } = thumbnails;
+    // Thumbnails sit under the slider.
+    const position = { desktop: 'bottom' };
     // const autoplay = isAutoPlay ? { delay: autoPlayDelay } : false;
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
 
@@ -60,7 +61,6 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         mousewheel: mousewheel ? { releaseOnEdges: true } : false,
         autoplay: isAutoPlay ? { delay: autoPlayDelay } : false,
         className: "bsb-main-slider",
-        direction: caroDirection,
         // navigation: arrow?.visibility,
 
         navigation: arrow?.visibility ? {
@@ -72,18 +72,15 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
 
     const thumbnailsSliderEle = {
         modules: [FreeMode, Thumbs],
-        direction: ['left', 'right'].includes(position?.desktop) ? 'vertical' : 'horizontal',
         freeMode: true,
         loop: true,
-        grabCursor,
         spaceBetween: columnGap,
         breakpoints,
         watchSlidesProgress: true,
         className: `bsb-slider-thumbnail bsb-thumbnail-${position?.desktop}`
     }
 
-    const isSideBySide = position?.desktop === 'left' || position?.desktop === 'right';
-    const wrapperClass = `bsb-main-carousel-wrapper ${isSideBySide ? `side-by-side ${position?.desktop}` : `top-by-bottom ${position?.desktop}`}`;
+    const wrapperClass = `bsb-main-carousel-wrapper top-by-bottom ${position.desktop}`;
 
     useEffect(() => {
         bsb_lightbox_config(clientId, attributes);
@@ -148,7 +145,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
                                             <video controls poster={slide?.img?.url} className="bsbvid" id="player">
                                                 <source src={slide?.video?.url} type="video/mp4" /></video>
                                         </div> :
-                                            <a data-fancybox={galleryOf(clientId)} data-caption="" className={`lightboxArea db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type={'html5video'} onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } : undefined}> <div className={`contentArea popContentArea`}>
+                                            <a data-peekbox={galleryOf(clientId)} data-caption="" className={`lightboxArea db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type={'html5video'} onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } : undefined}> <div className={`contentArea popContentArea`}>
                                                 <div className="img">
                                                     <img className="rounded" src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
                                                     {icon && <div className="play">

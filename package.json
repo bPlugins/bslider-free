@@ -1,6 +1,6 @@
 {
 	"name": "slider-block",
-	"version": "2.4.0",
+	"version": "2.4.1",
 	"description": "Bootstrap Slider Plugin",
 	"main": "build/index.js",
 	"scripts": {
@@ -11,34 +11,28 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/b-slider.pot --exclude=\"src\" && cp ./languages/b-slider.pot ./languages/b-slider-en_US.po",
+		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/b-slider-js.pot",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js b-slider build/index.js build/Blocks/Slide/index.js && wp i18n make-pot . languages/b-slider.pot --exclude=\"src,b-slider\" --merge=languages/b-slider-js.pot && cp ./languages/b-slider.pot ./languages/b-slider-en_US.po",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"find-ds": "find . -name '.DS_Store' -delete",
-		"zip": "npm run build && npm run i18n && npm run find-ds && rm -f b-slider.zip && cd .. && zip -r b-slider/b-slider.zip b-slider/b-slider.php b-slider/index.php b-slider/includes b-slider/assets b-slider/build b-slider/languages b-slider/vendor b-slider/readme.txt -x '*/.DS_Store' '*/.map'"
+		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f b-slider.zip && cd .. && zip -r b-slider/b-slider.zip b-slider/b-slider.php b-slider/index.php b-slider/uninstall.php b-slider/includes b-slider/assets b-slider/build b-slider/languages b-slider/readme.txt -x '*/.DS_Store' '*.map' '*-js.pot'"
 	},
 	"dependencies": {
-		"@fancyapps/ui": "^5.0.33",
 		"@svgr/webpack": "^8.1.0",
 		"@wordpress/components": "^29.0.0",
-		"ace-builds": "^1.43.2",
 		"animate.css": "^4.1.1",
-		"immer": "^10.1.1",
-		"react-ace": "^13.0.0",
+		"immer": "^11.2.14",
+		"peekbox": "github:bPlugins/peekbox#v1.0.0",
 		"react-dom": "^19.1.1",
-		"react-hot-toast": "^2.5.2",
-		"react-justified-grid": "^1.0.0",
-		"react-responsive-masonry": "^2.3.0",
-		"react-router-dom": "^7.7.1",
-		"react-sortable-hoc": "^2.0.0",
-		"react-toastify": "^10.0.6",
-		"select-pure": "^0.6.2",
-		"swiper": "^11.1.9",
+		"react-router-dom": "^7.18.7",
+		"swiper": "^14.5.0",
 		"url-loader": "^4.1.1"
 	},
 	"devDependencies": {
+		"@wordpress/babel-plugin-makepot": "^7.3.0",
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
 		"string-replace-loader": "^3.3.0"

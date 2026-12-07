@@ -1,6 +1,8 @@
+import { googleFontsOn } from './fontLink';
+
 /** Loads a layer's Google font (family + weight) into the editor and its canvas iframe; render.php does the front end. */
 export const loadEditorFont = (family, weight) => {
-	if (!family || 'Default' === family) {
+	if (!family || 'Default' === family || !googleFontsOn()) {
 		return;
 	}
 

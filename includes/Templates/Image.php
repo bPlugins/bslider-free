@@ -109,11 +109,22 @@ class Image {
 
 		$filename = sanitize_file_name( basename( (string) wp_parse_url( $attachment['url'], PHP_URL_PATH ) ) );
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
+		// admin-ajax has these loaded already; anywhere else they are loaded once here.
+		if ( ! function_exists( 'media_handle_sideload' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+		}
 
+		// download_url() takes no request args; this keeps the site's address out of the User-Agent.
+		$userAgent = function ( $args ) {
+			$args['user-agent'] = 'bSlider/' . B_SLIDER_PLUGIN_VERSION;
+			return $args;
+		};
+
+		add_filter( 'http_request_args', $userAgent );
 		$tmp = download_url( $attachment['url'], 30 );
+		remove_filter( 'http_request_args', $userAgent );
 
 		if ( is_wp_error( $tmp ) ) {
 			return $attachment;

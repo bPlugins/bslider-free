@@ -1,8 +1,9 @@
-import { Fancybox } from '@fancyapps/ui';
+import Peekbox from 'peekbox';
 import { lightboxCaption, ownCarouselItems, safeMediaUrl, sanitizeHref } from './functions';
-import { bsb_fancybox_options } from './config';
+import { bsb_lightbox_options } from './config';
 import { drawCurvesIn, watchCurvesIn } from './curvedText';
 import { playCoverVideos, resetCoverVideos, setupCoverVideos } from './coverVideo';
+import { LOOP_EFFECTS } from './options';
 
 const ANIMATED = 'animate__animated';
 const PENDING = 'bsb-anim-pending';
@@ -27,6 +28,10 @@ const playEntry = (el, index, offset) => {
 	const effect = el.dataset.bsbEntry;
 	if (!effect) return;
 
+	// Entries play at animate.css's own speed; any other saved duration is left out.
+	el.style.removeProperty('--animate-duration');
+	el.style.removeProperty('--bsb-anim-duration');
+
 	removeAnimationClasses(el);
 	void el.offsetWidth;
 
@@ -44,7 +49,7 @@ const playEntry = (el, index, offset) => {
 		removeAnimationClasses(el);
 
 		const loop = el.dataset.bsbLoop;
-		if (loop) {
+		if (LOOP_EFFECTS.includes(loop)) {
 			// Held back until now because both animations want `animation-name` on this one
 			// element — see the note in layerProps.js.
 			const duration = el.style.getPropertyValue('--bsb-loop-duration');
@@ -123,8 +128,8 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 	 * the front end the slide markup arrives as a string with no React component behind it to
 	 * carry props. `Sliders.js` leaves the attributes on the slider element for exactly this.
 	 *
-	 * An empty object is a working answer — `bsb_fancybox_options` reads every key with a
-	 * fallback, so a lightbox with no settings saved opens with Fancybox's own.
+	 * An empty object is a working answer — `bsb_lightbox_options` reads every key with a
+	 * fallback, so a lightbox with no settings saved opens with Peekbox's own.
 	 */
 	const getSliderAttributes = () => {
 		try {
@@ -262,8 +267,7 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 			const sliderAttrs = getSliderAttributes();
 
 			/* What opens is the slide's own picture: its background image, or the first `img` in
-			   it if the background is not where the picture lives. Choosing a gallery or a video
-			   instead is Premium — see `PRO_FEATURES.lightbox`. */
+			   it if the background is not where the picture lives. */
 			const slide = el.closest('.carousel-item, .bsb-slide');
 			if (!slide) return;
 
@@ -292,7 +296,7 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 			 * than to a figure, so it carries none of these and none is invented for it.
 			 *
 			 * Through `lightboxCaption` like every other source, so `None` means no attribute at
-			 * all and the text is stripped of markup before Fancybox assigns it with `innerHTML`.
+			 * all and the text is stripped of markup before Peekbox assigns it with `innerHTML`.
 			 */
 			const figure = pictureEl?.closest('figure');
 			const caption = lightboxCaption(sliderAttrs?.lightbox?.caption, {
@@ -302,16 +306,16 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 					|| ''
 			});
 
-			// `type` is fixed because Fancybox would otherwise guess it from the extension, and a guessed
+			// `type` is fixed because Peekbox would otherwise guess it from the extension, and a guessed
 			// `html5video` pastes the URL into its player markup as a string.
 			const src = safeMediaUrl(imgUrl);
 
 			if (src) {
-				// Spread, so the key is absent rather than empty: Fancybox renders its caption
+				// Spread, so the key is absent rather than empty: Peekbox renders its caption
 				// element for an empty string too, which changes the layout of every lightbox.
-				Fancybox.show(
+				Peekbox.show(
 					[caption ? { src, type: 'image', caption } : { src, type: 'image' }],
-					bsb_fancybox_options(sliderAttrs)
+					bsb_lightbox_options(sliderAttrs)
 				);
 			}
 		}

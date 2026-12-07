@@ -4,7 +4,7 @@ import { useSelect, useDispatch } from '@wordpress/data';
  * The ancestor slider's `lightbox` attribute, reachable from inside a layer.
  *
  * **Why the settings live up there and not on the layer.** A slider opens one lightbox, not one
- * per button — Fancybox is configured once per gallery (`config.js`) and painted once per slider
+ * per button — Peekbox is configured once per gallery (`config.js`) and painted once per slider
  * (`paintLightbox`), both of which read `bsb/slider`'s own `lightbox`. Writing these from the
  * layer panel into the layer's own attributes would mean a second read path through save, render
  * and config for values that can only ever have one winner, and two buttons on one slide could

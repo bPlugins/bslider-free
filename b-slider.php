@@ -3,7 +3,9 @@
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: http://bplugins.com
  * Description: Simple slider with bootstrap.
- * Version: 2.4.0
+ * Version: 2.4.1
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv2 or later
@@ -13,43 +15,19 @@
 
     if (!defined('ABSPATH')) {exit;}
 
-    if (defined('WP_DEBUG') && WP_DEBUG === true) {
-        define('B_SLIDER_PLUGIN_VERSION', time());
-    } else {
-        define('B_SLIDER_PLUGIN_VERSION', '2.4.0');
-    }
+    define('B_SLIDER_PLUGIN_VERSION', '2.4.1');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
     define('B_SLIDER_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
 
     define( 'BSB_JSON_IN_HTML', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 
-    if(!function_exists('b_slider_fs')) {
-        
-        function b_slider_fs() 
-        {
-            global $b_slider_fs;
-
-            if ( !isset( $b_slider_fs ) ) {
-                require_once dirname(__FILE__) . '/vendor/freemius-lite/start.php';
-
-                $b_slider_fs = fs_lite_dynamic_init([
-                    'id'                  => '19318',
-                    'slug'                => 'b-slider',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_b24b0b3f21a9dbfaff418c0c40fc1',
-                    'is_premium'          => false, 
-                    'menu' => array(
-                        'slug'           => 'edit.php?post_type=bsb',
-                        'first-path'     => 'edit.php?post_type=bsb&page=b-slider#/welcome',
-                        'support'     => false,
-                    )
-                ]);
-            }
-            return $b_slider_fs;
+    // bSlider Pro looks for this function to tell that the free plugin is loaded, and switches the free
+    // plugin off when Pro is activated. It does nothing else.
+    if ( ! function_exists( 'b_slider_fs' ) ) {
+        function b_slider_fs() {
+            return null;
         }
-        b_slider_fs();
-        do_action('b_slider_fs_loaded'); 
     }
 
     require_once plugin_dir_path(__FILE__) . '/includes/Posts.php';
@@ -57,6 +35,7 @@
     require_once plugin_dir_path(__FILE__) . '/includes/AcfFields.php';
     require_once plugin_dir_path(__FILE__) . '/includes/AiSlides.php';
     require_once plugin_dir_path(__FILE__) . '/includes/StockImporter.php';
+    require_once plugin_dir_path(__FILE__) . '/includes/GoogleFonts.php';
 
     // The editor's Template Library modal: AJAX proxy to templates.bplugins.com.
     require_once plugin_dir_path(__FILE__) . '/includes/Templates/Templates.php';
@@ -90,8 +69,6 @@
         public function load_classes () {
             require_once plugin_dir_path(__FILE__) . '/includes/admin-menu.php';
             require_once plugin_dir_path(__FILE__) . '/includes/custom-post.php';
-            require_once plugin_dir_path(__FILE__) . '/includes/Deal.php';
-            require_once plugin_dir_path(__FILE__) . '/includes/BFCMNotice.php';
             new B_SLIDER\CustomPost();
         }
 
@@ -102,22 +79,9 @@
                 $dashboardLink = admin_url( 'edit.php?post_type=bsb&page=b-slider' );
 
                  
-                $links['go_pro'] = sprintf( '<a href="%s" style="%s" target="__blank">%s</a>', 'https://bplugins.com/products/b-slider/pricing', 'color:#f18500;font-weight:bold', __( 'Go Pro!', 'b-slider' ) );
+                $links['go_pro'] = sprintf( '<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( 'https://bplugins.com/products/b-slider/pricing' ), esc_attr( 'color:#f18500;font-weight:bold' ), esc_html__( 'Go Pro!', 'b-slider' ) );
 
-                if ( B_SLIDER\Deal::isActive() ) {
-                    $links['bfcm-deal'] = sprintf(
-                        '<a href="%s" style="%s">%s</a>',
-                        esc_url( B_SLIDER\Deal::url() ),
-                        esc_attr( 'color: #dc2626; font-weight: 700;' ),
-                        esc_html( sprintf(
-                            /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-                            __( 'Get Pro Now and Save %s in this BFCM!', 'b-slider' ),
-                            B_SLIDER\Deal::offText()
-                        ) )
-                    );
-                }
-
-                $links['dashboard'] = sprintf( '<a href="%s" style="%s" target="__blank">%s</a>', $dashboardLink, 'color:#f18500;font-weight:bold', __( 'Dashboard!', 'b-slider' ) );
+                $links['dashboard'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $dashboardLink ), esc_attr( 'color:#f18500;font-weight:bold' ), esc_html__( 'Dashboard!', 'b-slider' ) );
             }
  
             return $links;
@@ -128,20 +92,24 @@
             $demosLine = admin_url( 'edit.php?post_type=bsb&page=b-slider#/demos' );
 
             if ($file == 'b-slider/b-slider.php') {
-                $links[] = sprintf('<a href="https://bplugins.com/docs/b-slider/" target="_blank">' . __('Docs & FAQs', 'b-slider') . '</a>');
+                $links[] = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( 'https://bplugins.com/docs/b-slider/' ), esc_html__( 'Docs & FAQs', 'b-slider' ) );
 
-                $links[] = sprintf('<a href="%s" target="_blank">' . __('Demos', 'b-slider') . '</a>', $demosLine);
+                $links[] = sprintf( '<a href="%s">%s</a>', esc_url( $demosLine ), esc_html__( 'Demos', 'b-slider' ) );
             }
             return $links;
         }
 
         public function enqueueBlockAssets(){
-            wp_register_style('bootstrap', B_SLIDER_ASSETS_DIR . 'css/bootstrap.min.css', [], B_SLIDER_PLUGIN_VERSION);
+            wp_register_style('bsb-bootstrap', B_SLIDER_ASSETS_DIR . 'css/bootstrap.min.css', [], B_SLIDER_PLUGIN_VERSION);
             wp_register_style('b-slider-plyr-style', B_SLIDER_ASSETS_DIR . 'css/plyr.min.css', [], B_SLIDER_PLUGIN_VERSION);
 
-            wp_register_script('bootstrap', B_SLIDER_ASSETS_DIR . 'js/bootstrap.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
-            wp_register_script('lazyLoad', B_SLIDER_ASSETS_DIR . 'js/lazyLoad.js', [], B_SLIDER_PLUGIN_VERSION, true);
+            wp_register_script('bsb-bootstrap', B_SLIDER_ASSETS_DIR . 'js/bootstrap.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
             wp_register_script('b-slider-plyr-script', B_SLIDER_ASSETS_DIR . 'js/plyr.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
+            // Plyr's icons and blank video from this plugin instead of cdn.plyr.io, and the plugin's own pictures.
+            wp_add_inline_script( 'b-slider-plyr-script', 'window.bsbPlyrAssets = ' . wp_json_encode( [
+                'iconUrl'    => B_SLIDER_ASSETS_DIR . 'plyr/plyr.svg',
+                'blankVideo' => B_SLIDER_ASSETS_DIR . 'plyr/blank.mp4',
+            ] ) . '; window.bsbAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
  
              
         }
@@ -180,18 +148,26 @@
 
             wp_set_script_translations( 'bsb-template-library', 'b-slider', B_SLIDER_DIR_PATH . 'languages' );
 
-            // Only the nonce. The free plugin declares no `bsbpipecheck`, and `TemplateLibrary.js` reads
-            // it through `typeof`, so Pro templates show as locked here. Pro declares it on `wp-blocks`;
-            // declaring it here too would be a second `const` of the same name in global scope.
+            // The AJAX nonce, and whether an administrator has connected the library (nothing is
+            // requested from templates.bplugins.com before that). It lists only free templates (see Templates::freeOnly()).
             wp_add_inline_script(
                 'bsb-template-library',
-                'const bsbtemplatenonce = "' . esc_js( wp_create_nonce( 'bsb_template' ) ) . '";',
+                'window.bsbTemplateLibrary = ' . wp_json_encode( [
+                    'nonce'   => wp_create_nonce( 'bsb_template' ),
+                    'consent' => [
+                        'granted'  => \B_SLIDER\Templates\Templates::has_consent(),
+                        'canGrant' => current_user_can( 'manage_options' ),
+                    ],
+                ] ) . ';',
                 'before'
             );
         }
 
+        // Only the All Sliders list needs these: its Shortcode column has the copy button.
         public function adminEnqueueScripts($hook){
-            if ('edit.php' === $hook || 'post.php' === $hook) {
+            $screen = get_current_screen();
+
+            if ('edit.php' === $hook && $screen && 'edit-bsb' === $screen->id) {
                 wp_enqueue_style('b-slider-admin', B_SLIDER_ASSETS_DIR . 'css/admin.css', [], B_SLIDER_PLUGIN_VERSION);
                 wp_enqueue_script('b-slider-admin', B_SLIDER_ASSETS_DIR . 'js/admin.js', ['wp-i18n'], B_SLIDER_PLUGIN_VERSION, true);
             }
@@ -220,6 +196,12 @@
         public function onInit(){
             register_block_type( __DIR__ . '/build' );
             register_block_type( __DIR__ . '/build/Blocks/Slide' );
+
+            // Core registers block.json scripts without a translations path, so the local JSON files need this.
+            $languages = B_SLIDER_DIR_PATH . 'languages';
+            wp_set_script_translations( generate_block_asset_handle( 'bsb/slider', 'editorScript' ), 'b-slider', $languages );
+            wp_set_script_translations( generate_block_asset_handle( 'bsb/slider', 'viewScript' ), 'b-slider', $languages );
+            wp_set_script_translations( generate_block_asset_handle( 'bsb/slide', 'editorScript' ), 'b-slider', $languages );
         }
     }
     B_Slider::get_instance();

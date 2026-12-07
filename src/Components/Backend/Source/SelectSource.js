@@ -3,10 +3,8 @@ import { useState, useEffect } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { sourceItem } from '../Source/source-json-item';
 import SelectLayout from '../Layout/SelectLayout';
-import ProPostTypesPromo from '../ProPostTypesPromo';
 import ProSocialPromo from '../ProSocialPromo';
-import { lock, wordpress, woo } from '../../../utils/icons';
-import { adminUrl, isPostTypeLocked } from '../../../utils/functions';
+import { wordpress, woo } from '../../../utils/icons';
 import { VideoHelpLink, videoLabels } from '../../../utils/videos';
 import AiCreateCard from './AiCreateCard';
 
@@ -102,15 +100,13 @@ const SelectSource = (props) => {
         apiFetch({ path: '/bsb/v1/post-types' })
             .then(res => {
                 if (Array.isArray(res)) {
-                    // The route already says what this licence may query. Only the fallback below
-                    // has to work the `locked` flag out for itself.
                     setFetchedPostTypes(res);
                 }
             })
             .catch(() => {
                 setFetchedPostTypes([
-                    { label: __('Posts', 'b-slider'), value: 'post', locked: false },
-                    { label: __('Pages', 'b-slider'), value: 'page', locked: false }
+                    { label: __('Posts', 'b-slider'), value: 'post' },
+                    { label: __('Pages', 'b-slider'), value: 'page' }
                 ]);
             });
     }, []);
@@ -128,11 +124,6 @@ const SelectSource = (props) => {
             setAttributes({ sourceType: item.sourceType });
         }
     };
-
-    // `locked` comes off the REST route, which knows about the `b_slider_free_post_types` filter;
-    // the local check only covers the offline fallback list, which carries no flag.
-    const isLocked = (pt) => (undefined === pt.locked ? isPostTypeLocked(pt.value) : Boolean(pt.locked));
-    const lockedPostTypes = fetchedPostTypes.filter(isLocked);
 
     const handlePostTypeSelect = (postTypeSlug) => {
         if (postTypeSlug === 'product') {
@@ -162,7 +153,7 @@ const SelectSource = (props) => {
 
                 <div className="bsb_parent_area source_grid">
                     {fetchedPostTypes && fetchedPostTypes.length > 0 ? (
-                        fetchedPostTypes.filter(pt => !isLocked(pt)).map((pt, index) => {
+                        fetchedPostTypes.map((pt, index) => {
                             const isWoo = pt.value === 'product';
                             const iconFn = isWoo ? woo : wordpress;
 
@@ -201,7 +192,6 @@ const SelectSource = (props) => {
                     )}
                 </div>
 
-                <ProPostTypesPromo lockedTypes={lockedPostTypes} />
             </div>
         );
     }

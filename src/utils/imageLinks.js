@@ -31,7 +31,7 @@ export const isLoadable = url => new Promise(resolve => {
 });
 
 /** Where the plugin's own sample pictures live — the block's defaults and the Add button's. */
-const SAMPLE_IMAGE = /^https:\/\/templates\.bplugins\.com\/wp-content\/uploads\//;
+const SAMPLE_IMAGE = /^(?:bsb-sample:|https:\/\/templates\.bplugins\.com\/wp-content\/uploads\/)/;
 
 /** Sample descriptions from block.json plus the Add button's numbered one. */
 const SAMPLE_DESCS = (metadata?.attributes?.sliders?.default || []).map(slide => slide?.desc).filter(Boolean);

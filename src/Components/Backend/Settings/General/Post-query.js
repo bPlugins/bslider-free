@@ -25,7 +25,7 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
     const itemLabel = 'posts' === sourceType ? __('Post', 'b-slider') : __('Product', 'b-slider');
 
     return (
-        <PanelBody className='bPlPanelBody' title={sprintf(__('%s Query', 'b-slider'), itemLabel)} initialOpen={false}>
+        <PanelBody className='bPlPanelBody' title={sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Query', 'b-slider'), itemLabel)} initialOpen={false}>
             <div className="mb20">
                 <Label className='mb5'>{sourceType === 'woo' ? __('Select Product Categories:', 'b-slider') : __('Select Categories:', 'b-slider')}</Label>
                 <SelectTokenField
@@ -50,7 +50,7 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
             <div className="mb20">
                 <RangeControl
                     __nextHasNoMarginBottom
-                    label={sprintf(__('%s Per Page:', 'b-slider'), itemLabel)}
+                    label={sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Per Page:', 'b-slider'), itemLabel)}
                     value={per_page}
                     onChange={val => updateObject("postsQuery", "per_page", val)}
                     min={-1}
@@ -61,17 +61,17 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
             </div>
 
             <div className="mb20">
-                <Label className='mb10'>{sprintf(__('%s Order By:', 'b-slider'), itemLabel)}</Label>
+                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order By:', 'b-slider'), itemLabel)}</Label>
                 <SelectControl value={orderby} onChange={val => updateObject("postsQuery", "orderby", val)} options={postsOrdersBy} />
             </div>
 
             <div className="mb20">
-                <Label className='mb10'>{sprintf(__('%s Order:', 'b-slider'), itemLabel)}</Label>
+                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order:', 'b-slider'), itemLabel)}</Label>
                 <SelectControl value={order} onChange={val => updateObject("postsQuery", "order", val)} options={postsOrders} />
             </div>
 
             <div className="mb20">
-                <Label className='mb10'>{sprintf(__('%s Offset:', 'b-slider'), itemLabel)}</Label>
+                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Offset:', 'b-slider'), itemLabel)}</Label>
                 {/* An emptied field parses to NaN, which would wipe the attribute. */}
                 <NumberControl value={offset} onChange={val => updateObject("postsQuery", "offset", parseInt(val, 10) || 0)} min={0} />
                 <small className="bsb_field_hint">{__('Skips the first N posts. Ignored when `Per Page` is -1.', 'b-slider')}</small>

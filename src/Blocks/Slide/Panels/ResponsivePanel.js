@@ -54,7 +54,7 @@ const ResponsivePanel = ({ layer, update }) => {
 				sprintf(__('Hide on %s', 'b-slider'), label)}
 			checked={Boolean(hideOn[key])}
 			onChange={val => setFlag('hideOn', key, val)}
-			tip={sprintf(__('The layer is not drawn at all on %s.', 'b-slider'), label)}
+			tip={sprintf(/* translators: %s: device name, such as Mobile */ __('The layer is not drawn at all on %s.', 'b-slider'), label)}
 		/>)}
 
 		{!layer.position?.absolute && ['tablet', 'mobile'].map(key => <NumberControl

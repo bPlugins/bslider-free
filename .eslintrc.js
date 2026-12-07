@@ -20,8 +20,7 @@ module.exports = {
 		bootstrap: 'readonly',
 		bsbInfo: 'readonly',
 		Plyr: 'readonly',
-		bsbpipecheck: 'readonly',
-		bsbtemplatenonce: 'readonly'
+		bsbpipecheck: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

@@ -23,25 +23,9 @@
     }
 
     .bsbStockFilters {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        .components-base-control {
-            min-width: 160px;
-        }
-    }
-
-    .bsbStockPro {
-        margin-left: 6px;
-        padding: 0 6px;
-        border-radius: 8px;
-        background: #ff7a00;
-        color: #070127;
-        font-size: 10px;
-        font-weight: 600;
-        line-height: 16px;
-        text-transform: uppercase;
+        margin: 0;
+        color: #757575;
+        font-size: 12px;
     }
 
     .bsbStockCell {

@@ -825,16 +825,6 @@
                     font-variant: unicase;
                 }
             }
-
-            &.arrowMouseEffect {
-                button {
-                    width: 50% !important;
-
-                    .bsbArrowButton {
-                        display: none;
-                    }
-                }
-            }
         }
 
         .item {
@@ -861,89 +851,11 @@
 
         }
 
-        &.flip {
-
-            .carousel-item-next:not(.carousel-item-start),
-            .active.carousel-item-end,
-            .carousel-item-prev:not(.carousel-item-end),
-            .active.carousel-item-start {
-                transform: rotateY(180deg);
-            }
-
-            &.vertical {
-
-                .carousel-item-next:not(.carousel-item-start),
-                .active.carousel-item-end,
-                .carousel-item-prev:not(.carousel-item-end),
-                .active.carousel-item-start {
-                    transform: rotateX(180deg);
-                }
-            }
-        }
 
         &.default {
             .carousel-indicators {
                 // gap: 10px;
             }
-        }
-
-        &.vertical {
-            .item {
-                overflow: hidden;
-            }
-
-            .carousel-item-next:not(.carousel-item-start),
-            .active.carousel-item-end {
-                transform: translateY(100%);
-            }
-
-            .carousel-item-prev:not(.carousel-item-end),
-            .active.carousel-item-start {
-                transform: translateY(-100%);
-            }
-
-            .carousel-control-prev,
-            .carousel-control-next {
-                width: 100%;
-                height: 60px;
-            }
-
-            .carousel-control-prev-icon,
-            .carousel-control-next-icon {
-                transform: rotateZ(90deg);
-            }
-
-            .carousel-control-next {
-                top: unset;
-                bottom: 0;
-            }
-
-            .bsbButtonDesign {
-                .bsbArrowButton {
-                    transform: rotateZ(90deg);
-                }
-            }
-
-            .arrowMouseEffect {
-                .carousel-control-prev {
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                    height: 50%;
-                }
-
-                button.carousel-control-next {
-                    bottom: 0;
-                    right: 0;
-                    width: 100%;
-                    height: 50%;
-                }
-
-            }
-        }
-
-        &.mouseDrag {
-            cursor: grabbing;
         }
 
         @media all and (max-width: 767px) {
@@ -1134,23 +1046,6 @@
                 }
             }
 
-            // two side thumbnails
-            &.side-by-side {
-                display: flex;
-                gap: 15px;
-
-                .bsb-thumbnail-left {}
-
-                .carousel-wrapper {}
-
-
-                &.right {
-                    flex-direction: row-reverse;
-                }
-
-
-            }
-
             &.top-by-bottom {
                 display: flex;
                 flex-direction: column;
@@ -1214,10 +1109,6 @@
                         }
                     }
                 }
-            }
-
-            &.bsb-thumbnail-top {
-                margin-bottom: 20px;
             }
 
             &.bsb-thumbnail-bottom {
@@ -1406,27 +1297,6 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     cursor: pointer;
 }
 
-/* animate.css has no gentle drift of its own, and Float is the loop people actually ask for.
-   Reachable only through Premium — see PRO_LOOP_EFFECTS in utils/options.js — but the keyframe
-   itself has to ship in the free build, since a slider saved under an active licence still needs
-   its CSS after the licence lapses. */
-@keyframes bsbFloat {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-.animate__bsbFloat {
-    animation-name: bsbFloat;
-    animation-timing-function: ease-in-out;
-}
-
 /* Reveals: a clip-path wipe from one edge, and a mask the layer rises out of (clip and move cancel, so its box stays put). */
 @keyframes bsbWipeInLeft {
     from {
@@ -1508,11 +1378,11 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Scale, Rotate, Tilt (3D), Skew and Custom start from `--bsb-anim-scale` / `-rotate` / `-x` / `-y` (Pro settings) or these fallbacks. */
+/* Scale, Rotate, Tilt (3D), Skew and Custom start from these fixed values. */
 @keyframes bsbScaleIn {
     from {
         opacity: 0;
-        transform: scale(var(--bsb-anim-scale, 1.2));
+        transform: scale(1.2);
     }
 
     to {
@@ -1524,7 +1394,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbRotateIn {
     from {
         opacity: 0;
-        transform: rotate(var(--bsb-anim-rotate, -15deg));
+        transform: rotate(-15deg);
     }
 
     to {
@@ -1536,7 +1406,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbTiltIn {
     from {
         opacity: 0;
-        transform: perspective(1000px) rotateX(var(--bsb-anim-rotate, 60deg));
+        transform: perspective(1000px) rotateX(60deg);
     }
 
     to {
@@ -1548,7 +1418,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbSkewIn {
     from {
         opacity: 0;
-        transform: skewX(var(--bsb-anim-rotate, -20deg));
+        transform: skewX(-20deg);
     }
 
     to {
@@ -1560,7 +1430,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbCustomIn {
     from {
         opacity: 0;
-        transform: translate3d(var(--bsb-anim-x, 0px), var(--bsb-anim-y, 60px), 0) scale(var(--bsb-anim-scale, 0.8)) rotate(var(--bsb-anim-rotate, -10deg));
+        transform: translate3d(0px, 60px, 0) scale(0.8) rotate(-10deg);
     }
 
     to {
@@ -1598,11 +1468,11 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* Diagonal entries: both axes travel `--bsb-anim-distance` (default the layer's own width and height). */
+/* Diagonal entries: both axes travel the layer's own width and height. */
 @keyframes bsbFadeInTopLeft {
     from {
         opacity: 0;
-        transform: translate3d(calc(-1 * var(--bsb-anim-distance, 100%)), calc(-1 * var(--bsb-anim-distance, 100%)), 0);
+        transform: translate3d(-100%, -100%, 0);
     }
 
     to {
@@ -1614,7 +1484,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbFadeInTopRight {
     from {
         opacity: 0;
-        transform: translate3d(var(--bsb-anim-distance, 100%), calc(-1 * var(--bsb-anim-distance, 100%)), 0);
+        transform: translate3d(100%, -100%, 0);
     }
 
     to {
@@ -1626,7 +1496,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbFadeInBottomLeft {
     from {
         opacity: 0;
-        transform: translate3d(calc(-1 * var(--bsb-anim-distance, 100%)), var(--bsb-anim-distance, 100%), 0);
+        transform: translate3d(-100%, 100%, 0);
     }
 
     to {
@@ -1638,7 +1508,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 @keyframes bsbFadeInBottomRight {
     from {
         opacity: 0;
-        transform: translate3d(var(--bsb-anim-distance, 100%), var(--bsb-anim-distance, 100%), 0);
+        transform: translate3d(100%, 100%, 0);
     }
 
     to {
@@ -1669,7 +1539,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 .animate__bsbTiltIn,
 .animate__bsbSkewIn,
 .animate__bsbCustomIn {
-    transform-origin: var(--bsb-anim-origin, center);
+    transform-origin: center;
 }
 
 /**
@@ -1686,10 +1556,6 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     .bsb-hover--lift:hover,
     .bsb-hover--lift:focus-within {
         transform: none;
-    }
-
-    .animate__bsbFloat {
-        animation: none;
     }
 
     .animate__bsbWipeInLeft,
@@ -2050,31 +1916,26 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 /**
  * The lightbox's backdrop and caption — the Lightbox panel's colour fields.
  *
- * **Why these rules exist rather than just setting Fancybox's variables.** Fancybox shares its
- * variables across the whole overlay: `--fancybox-opacity` dims the backdrop, the caption, the
- * toolbar, the nav arrows and the thumbnail strip together, and `--fancybox-color` paints the caption
- * and every toolbar button from one value. So "make the backdrop 40%" faded the arrows, and "make the
- * caption red" turned the buttons red. Our variables are read only here, by rules that name one
- * element each.
+ * The backdrop colour is Peekbox's own `--peekbox-backdrop-bg` (written by `paintLightbox`); the rest
+ * are our `--bsb-lb-*` variables, read only here by rules that name one element each, so dimming the
+ * backdrop leaves the arrows and toolbar alone.
  *
- * **Every selector is two classes deep, and that is the whole reason they work.** Fancybox's own
- * `.fancybox__caption { color: ... }` is a single class, so a rule of ours written the same way ties
- * it on specificity — and `config.js` imports `fancybox.css`, which webpack emits *after* this file.
- * The tie went to whichever came last, which was theirs. `.fancybox__container` is the element these
- * variables are written onto, and an ancestor of both, so naming it wins the tie.
+ * **Every selector is two classes deep.** Peekbox's own `.peekbox__caption { … }` is a single class,
+ * and `config.js` imports `peekbox.css`, which webpack emits *after* this file, so a rule of ours
+ * written the same way would lose the tie. `.peekbox` is the element these variables are written onto,
+ * and an ancestor of both, so naming it wins.
  *
  * Top level and not nested under `#bsbCarousel-<id>`, because the overlay is appended to a `body`.
- * Every value falls back to what Fancybox already does, so a slider that set none of them renders
- * exactly as before.
+ * Every value falls back to what the lightbox did before, so a slider that set none of them renders
+ * as it did.
  */
-.fancybox__container .fancybox__backdrop {
-    /* Fancybox's own `opacity: var(--fancybox-opacity, 1)` still applies; this multiplies it, which is
-       why the fallback is 1 and not the value of theirs. */
-    opacity: var(--bsb-lb-backdrop-opacity, 1);
+.peekbox .peekbox__backdrop {
+    /* Peekbox fades the backdrop while it is dragged to close (`--peekbox-drag-opacity`), so the two are multiplied. */
+    opacity: calc(var(--bsb-lb-backdrop-opacity, 1) * var(--peekbox-drag-opacity, 1));
 }
 
-.fancybox__container .fancybox__caption {
-    color: var(--bsb-lb-caption-color, var(--fancybox-color, currentColor));
+.peekbox .peekbox__caption {
+    color: var(--bsb-lb-caption-color, var(--peekbox-caption-color, currentColor));
     text-align: var(--bsb-lb-caption-align, center);
 
     /* No padding until there is a background to pad — an unset background with padding would move the
@@ -2082,13 +1943,12 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     background: var(--bsb-lb-caption-bg, transparent);
     padding: var(--bsb-lb-caption-pad, 14px 0 4px 0);
 
-    /* Fancybox sets `margin: 0` on its caption, so this needs to be here to be overridable at all. */
+    /* Peekbox sets `margin: 0` on its caption, so this needs to be here to be overridable at all. */
     margin: var(--bsb-lb-caption-margin, 0);
 }
 
-/* The footer variant Fancybox pads to 24px, which is two classes on their side — so this needs three
-   to stay ahead of it. */
-.fancybox__container .fancybox__footer .fancybox__caption {
+/* The footer variant (a caption under the strip) is two classes on Peekbox's side, so this needs three. */
+.peekbox .peekbox__footer .peekbox__caption {
     padding: var(--bsb-lb-caption-pad, 24px);
     text-align: var(--bsb-lb-caption-align, center);
     margin: var(--bsb-lb-caption-margin, 0);
@@ -2097,28 +1957,16 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 /**
  * What the alignment control moves: the caption box itself, not the text inside a full-width bar.
  *
- * **Why `text-align` alone does nothing here.** `.fancybox__slide` is a flex column with
- * `align-items: center`, and Fancybox puts `align-self: center` on the caption — so the box is only as
- * wide as its own text. `text-align` inside a box that hugs its text has nothing to move: measured in
- * a browser, the caption was 86px wide inside a 528px slide, and `text-align: right` computed
- * correctly while changing nothing on screen.
+ * `.peekbox__slide` is a flex column with `align-items: center`, so the caption box is only as wide
+ * as its own text and `text-align` inside it has nothing to move. `align-self` places the box instead
+ * (the slide is a column, so `align-self` is what moves a child across it), and `text-align` still
+ * lines up the lines of a caption long enough to wrap.
  *
- * **Why not `align-self: stretch`, which is what this used to do.** Stretching made `text-align` bite,
- * but it stretched the *box* to the full width of the slide — which is wider than the picture, since
- * the picture is a sibling that sits at its own size. With a background colour set, the result was a
- * bar running the whole width of the overlay with a few words adrift in the middle of it. The pane is
- * meant to be the caption, not a band across the screen.
- *
- * So the box keeps hugging its text and `align-self` places it instead. `justify-content` is not the
- * lever here — the slide is a column, so its main axis is vertical and `align-self` is what moves a
- * child across it. `text-align` still rides along for the multi-line case: a caption long enough to
- * wrap is a block of several lines, and those line up inside the box the way the control asks.
- *
- * `max-width: 100%` is Fancybox's own and stays: it is what keeps a long caption inside the slide
- * rather than pushing the overlay wider.
+ * Stretching the box instead would make it as wide as the slide — wider than the picture — so with a
+ * background colour set it became a band across the screen.
  */
-.fancybox__container[style*="--bsb-lb-caption-align"] .fancybox__caption,
-.fancybox__container[style*="--bsb-lb-caption-width"] .fancybox__caption {
+.peekbox[style*="--bsb-lb-caption-align"] .peekbox__caption,
+.peekbox[style*="--bsb-lb-caption-width"] .peekbox__caption {
     align-self: var(--bsb-lb-caption-self, center);
 
     /* `Fit to Content` writes `fit-content` here and `Full width` writes `100%`, so one property
@@ -2127,22 +1975,15 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     width: var(--bsb-lb-caption-width, fit-content);
 }
 
-/**
- * The footer caption is a full-width bar by design, so only its text moves.
- *
- * Fancybox gives `.fancybox__footer .fancybox__caption` `width: 100%` — the compact/mobile layout
- * where the caption is a strip pinned to the bottom of the screen. Hugging the text there would
- * detach the strip from the bar it belongs to, so this variant keeps its width and lets `text-align`
- * do the aligning, which is the one case where that works on its own.
- */
-.fancybox__container .fancybox__footer .fancybox__caption {
+/* The footer caption is a full-width bar by design, so only its text moves. */
+.peekbox .peekbox__footer .peekbox__caption {
     align-self: stretch;
 }
 
 /* The padding a background needs, applied only when one was set. `:not()` on a custom property is not
    possible, so this leans on the variable being present in the container's inline style. */
-.fancybox__container[style*="--bsb-lb-caption-bg"] .fancybox__caption,
-.fancybox__container[style*="--bsb-lb-caption-bg"] .fancybox__footer .fancybox__caption {
+.peekbox[style*="--bsb-lb-caption-bg"] .peekbox__caption,
+.peekbox[style*="--bsb-lb-caption-bg"] .peekbox__footer .peekbox__caption {
     padding: 10px 16px;
     border-radius: 4px;
 }
@@ -2279,14 +2120,9 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     transform: none !important;
 }
 
-.carousel-inner > .carousel-item.active .bsb-slide-bg.bsb-ken-burns--in,
-.bsbCarousel .carousel-item.active .bsb-slide-bg.bsb-ken-burns--in {
-    animation: bsbKenBurnsIn var(--bsb-kb-duration, 8s) cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-.carousel-inner > .carousel-item.active .bsb-slide-bg.bsb-ken-burns--out,
-.bsbCarousel .carousel-item.active .bsb-slide-bg.bsb-ken-burns--out {
-    animation: bsbKenBurnsOut var(--bsb-kb-duration, 8s) cubic-bezier(0.25, 1, 0.5, 1) forwards;
+.carousel-inner > .carousel-item.active .bsb-slide-bg.bsb-ken-burns,
+.bsbCarousel .carousel-item.active .bsb-slide-bg.bsb-ken-burns {
+    animation: bsbKenBurnsIn 8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 @keyframes bsbKenBurnsIn {
@@ -2295,15 +2131,6 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     }
     100% {
         transform: scale(1.22);
-    }
-}
-
-@keyframes bsbKenBurnsOut {
-    0% {
-        transform: scale(1.22);
-    }
-    100% {
-        transform: scale(1);
     }
 }
 
@@ -2544,7 +2371,7 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 
 /* Right to left (isRtl): slides move the other way, next arrow on the left; positions set by the author stay put. */
 .wp-block-bsb-slider .bsb-rtl {
-    .bsbCarousel.slide:not(.carousel-fade):not(.flip):not(.vertical):not(.bsb-wipe):not(.bsb-wave):not(.bsb-parallax) > .carousel-inner {
+    .bsbCarousel.slide:not(.carousel-fade):not(.bsb-wipe):not(.bsb-wave):not(.bsb-parallax) > .carousel-inner {
         > .carousel-item-next:not(.carousel-item-start),
         > .active.carousel-item-end {
             transform: translateX(-100%);
@@ -2625,8 +2452,7 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
 .wp-block-bsb-slider .bsbCarousel {
     &.bsb-wipe,
     &.bsb-wave {
-        > .carousel-inner > .carousel-item,
-        &.vertical > .carousel-inner > .carousel-item {
+        > .carousel-inner > .carousel-item {
             transform: none;
         }
 
@@ -2642,9 +2468,8 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
         }
     }
 
-    /* Clip edge: from the right for next, the left for prev; from the bottom / top when vertical. */
-    &.bsb-wipe,
-    &.bsb-wave.vertical {
+    /* Clip edge: from the right for next, the left for prev. */
+    &.bsb-wipe {
         > .carousel-inner > .carousel-item-next {
             clip-path: inset(0 0 0 100%);
         }
@@ -2658,18 +2483,10 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
             clip-path: inset(0);
             transition: clip-path 0.9s $bsb-trans-ease;
         }
-
-        &.vertical > .carousel-inner > .carousel-item-next:not(.carousel-item-start) {
-            clip-path: inset(100% 0 0 0);
-        }
-
-        &.vertical > .carousel-inner > .carousel-item-prev:not(.carousel-item-end) {
-            clip-path: inset(0 0 100% 0);
-        }
     }
 
     /* Wavy edge: a 3-wide mask slides across, transparent third first. */
-    &.bsb-wave:not(.vertical) {
+    &.bsb-wave {
         > .carousel-inner > .carousel-item-next,
         > .carousel-inner > .carousel-item-prev {
             -webkit-mask-repeat: no-repeat;
@@ -2725,20 +2542,12 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
             transform: translateX(30%);
             filter: brightness(0.6);
         }
-
-        &.vertical > .carousel-inner > .active.carousel-item-start {
-            transform: translateY(-30%);
-        }
-
-        &.vertical > .carousel-inner > .active.carousel-item-end {
-            transform: translateY(30%);
-        }
     }
 }
 
 /* Right to left: mirrored. */
 .wp-block-bsb-slider .bsb-rtl .bsbCarousel {
-    &.bsb-wipe:not(.vertical) {
+    &.bsb-wipe {
         > .carousel-inner > .carousel-item-next {
             clip-path: inset(0 100% 0 0);
         }
@@ -2753,7 +2562,7 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
         }
     }
 
-    &.bsb-wave:not(.vertical) {
+    &.bsb-wave {
         > .carousel-inner > .carousel-item-next {
             -webkit-mask-image: $bsb-wave-prev;
             mask-image: $bsb-wave-prev;
@@ -2779,7 +2588,7 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
         }
     }
 
-    &.bsb-parallax:not(.vertical) {
+    &.bsb-parallax {
         > .carousel-inner > .carousel-item-next:not(.carousel-item-start) {
             transform: translateX(-100%);
         }
@@ -2888,10 +2697,15 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
 }
 
 /* Bootstrap's arrows span the slide's full height; with cover video buttons only the arrow itself takes clicks. */
-.bsbCarousel:has(.bsbCvBar) > .bsbButtonDesign:not(.arrowMouseEffect) > :is(.carousel-control-prev, .carousel-control-next) {
+.bsbCarousel:has(.bsbCvBar) > .bsbButtonDesign > :is(.carousel-control-prev, .carousel-control-next) {
     pointer-events: none;
 
     > * {
         pointer-events: auto;
     }
+}
+
+// Only Pulse and Bounce loop here; any other saved loop effect stays still.
+.wp-block-bsb-slider .animate__infinite:is(.animate__flash, .animate__headShake, .animate__swing) {
+	animation-name: none;
 }

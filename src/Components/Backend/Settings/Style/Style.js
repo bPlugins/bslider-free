@@ -3,6 +3,7 @@ import DefaultStyle from './DefaultStyle';
 import GridStyle from './GridStyle';
 import ThumbnailsStyle from './ThumbnailsStyle';
 import BadgeStyle from './BadgeStyle';
+import GoogleFontsPanel from './GoogleFontsPanel';
 import ProPanel from '../../../Panel/ProPanel';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
 import { TUTORIAL_VIDEOS } from '../../../../utils/videos';
@@ -24,6 +25,8 @@ const Style = ({ attributes, setAttributes, updateObject, multipleAttrChange }) 
             drawn are settings for nothing, but either of the two draws it. */}
         {(!!attributes?.postsQuery?.selectedBadges?.length
             || !!attributes?.postsQuery?.selectedAcfFields?.length) && <BadgeStyle {...defaultStyleProps} />}
+
+        <GoogleFontsPanel />
     </div>
 }
 export default Style;

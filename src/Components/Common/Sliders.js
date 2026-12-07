@@ -10,11 +10,14 @@ import { scaleLayersIn } from '../../utils/layerScale';
 import { reviveSlideScripts } from '../../utils/reviveSlideScripts';
 import { mountSlidersIn } from '../../utils/sliderMounter';
 import arrows from '../../utils/arrows';
+import { animationFreeOptions } from '../../utils/options';
 
 
 const Sliders = (props) => {
 	const { attributes, clientId, carousel = null, setCarousel, isBackend = false, children, firstPosts, products } = props;
-	const { options, arrow, arrowStyle, indicator, animation, direction, sourceType, isMouseWheel } = attributes;
+	const { options, arrow, arrowStyle, indicator, sourceType, isMouseWheel } = attributes;
+	// A saved transition this plugin does not draw plays as the default slide.
+	const animation = animationFreeOptions.some(o => o.value === attributes.animation) ? attributes.animation : 'default';
 
 	const sliderDom = useRef();
 	const rtl = isRtlSlider(attributes);
@@ -227,7 +230,7 @@ const Sliders = (props) => {
 	const carouselProps = isBackend ? {} : { role: 'region', 'aria-roledescription': __('carousel', 'b-slider'), 'aria-label': __('Slider', 'b-slider'), tabIndex: -1 };
 
 	// Return All Slider
-	return <div className={`bsbCarousel slide carousel ${sourceType} ${animation === 'default' ? '' : animation} ${direction}`} ref={sliderDom} id={`bsbCarouselInner-${clientId}`} {...carouselProps}>
+	return <div className={`bsbCarousel slide carousel ${sourceType} ${animation === 'default' ? '' : animation} default`} ref={sliderDom} id={`bsbCarouselInner-${clientId}`} {...carouselProps}>
 		{
 			/* A `blocks` slider draws its dots from the DOM — see `SourceType/Blocks`. It has no
 			   `sliders` attribute to count, so for a while it had no indicators at all: the

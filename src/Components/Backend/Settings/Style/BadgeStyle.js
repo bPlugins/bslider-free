@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody } from '../../../Panel/AccordionPanel';
 import ColorsControl from '../../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
+import GoogleFontHint from '../../../Panel/GoogleFontHint';
 /**
  * How everything on the slide's overlay looks — one set of values, not one per chip.
  *
@@ -33,6 +34,7 @@ const BadgeStyle = ({ attributes, setAttributes }) => {
                 onChange={val => set('typo', val)}
                 defaults={{ fontSize: 12 }}
             />
+            <GoogleFontHint typo={badgeStyle?.typo} />
 
             {/* Text and background as one control, because on a chip they are one decision: a colour that
                 cannot be read on its background is the only way to get this wrong. */}

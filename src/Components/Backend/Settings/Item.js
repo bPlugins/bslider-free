@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { TextControl, TextareaControl } from "@wordpress/components";
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
-import { isPostSource, updateArrayItem } from '../../../utils/functions';
+import { isPostSource, localSamplePicture, updateArrayItem } from '../../../utils/functions';
 import ProNotice from '../../Panel/ProNotice';
 import { PRO_FEATURES } from '../../../utils/pro-features';
 
@@ -21,7 +21,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
             {sourceType === 'video' && <InlineDetailMediaUpload className='mt10' value={video} types={['video']} onChange={val => updateSlider('video', val)} placeholder={__('Enter Video URL', 'b-slider')} />}
 
-            <InlineDetailMediaUpload label={`${sourceType === 'video' ? 'Poster Url' : ''}`} value={img} types={['image']} onChange={val => updateSlider('img', val)} placeholder={__('Enter Image URL', 'b-slider')} />
+            <InlineDetailMediaUpload label={`${sourceType === 'video' ? 'Poster Url' : ''}`} value={img?.url ? { ...img, url: localSamplePicture(img.url) } : img} types={['image']} onChange={val => updateSlider('img', val)} placeholder={__('Enter Image URL', 'b-slider')} />
 
             {/* Where Pro has its per-slide Rewrite with AI button. */}
             {'image' === sourceType && <ProNotice className='mt10 mb10' features={PRO_FEATURES.slideRewriteAi} />}

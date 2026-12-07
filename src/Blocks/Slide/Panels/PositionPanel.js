@@ -173,8 +173,7 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 				</span>
 
 				{position[device] && <Button variant='link' onClick={() => update('position', { [device]: undefined })}>
-					{/* translators: %s: Desktop or Tablet */}
-					{sprintf(__('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
+					{sprintf(/* translators: %s: Desktop or Tablet */ __('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
 				</Button>}
 			</Flex>}
 

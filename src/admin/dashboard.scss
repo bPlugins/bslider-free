@@ -10,3 +10,13 @@
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
+// Demo cards are links; keep their text free of the admin link underline.
+.bPlDashboardDemos a.card {
+    text-decoration: none;
+
+    &:hover,
+    &:focus,
+    * {
+        text-decoration: none;
+    }
+}

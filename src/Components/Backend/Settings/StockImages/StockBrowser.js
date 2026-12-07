@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
-import { Button, ExternalLink, Notice, SearchControl, SelectControl, Spinner } from '@wordpress/components';
+import { Button, ExternalLink, Notice, SearchControl, Spinner } from '@wordpress/components';
 import useStockSearch, { fetchOpenversePhoto } from '../../../../hooks/useStockSearch';
 import './style.scss';
 
@@ -18,30 +18,6 @@ const SOURCES = [
 	{ value: 'openverse', label: 'Openverse' },
 	{ value: 'unsplash', label: 'Unsplash' },
 	{ value: 'pixabay', label: 'Pixabay' },
-];
-
-const ORIENTATIONS = [
-	{ value: '', label: __('Any orientation', 'b-slider') },
-	{ value: 'landscape', label: __('Landscape', 'b-slider') },
-	{ value: 'portrait', label: __('Portrait', 'b-slider') },
-	{ value: 'square', label: __('Square', 'b-slider') },
-];
-
-const COLORS = [
-	{ value: '', label: __('Any colour', 'b-slider') },
-	{ value: 'grayscale', label: __('Black and white', 'b-slider') },
-	{ value: 'black', label: __('Black', 'b-slider') },
-	{ value: 'white', label: __('White', 'b-slider') },
-	{ value: 'gray', label: __('Grey', 'b-slider') },
-	{ value: 'red', label: __('Red', 'b-slider') },
-	{ value: 'orange', label: __('Orange', 'b-slider') },
-	{ value: 'yellow', label: __('Yellow', 'b-slider') },
-	{ value: 'green', label: __('Green', 'b-slider') },
-	{ value: 'teal', label: __('Teal', 'b-slider') },
-	{ value: 'blue', label: __('Blue', 'b-slider') },
-	{ value: 'purple', label: __('Purple', 'b-slider') },
-	{ value: 'pink', label: __('Pink', 'b-slider') },
-	{ value: 'brown', label: __('Brown', 'b-slider') },
 ];
 
 const importPhoto = async (id, source) => {
@@ -114,31 +90,7 @@ const StockBrowser = ({ onImported, multiple = false }) => {
 					</Button>)}
 				</div>
 
-				<div className='bsbStockFilters'>
-					<SelectControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize={false}
-						size='compact'
-						label={__('Orientation', 'b-slider')}
-						hideLabelFromVision
-						value=''
-						options={ORIENTATIONS}
-						onChange={() => {}}
-						disabled
-					/>
-					<SelectControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize={false}
-						size='compact'
-						label={__('Colour', 'b-slider')}
-						hideLabelFromVision
-						value=''
-						options={COLORS}
-						onChange={() => {}}
-						disabled
-					/>
-					<span className='bsbStockPro'>{__('Pro', 'b-slider')}</span>
-				</div>
+				<p className='bsbStockFilters'>{__('Orientation and colour filters are available in bSlider Pro, a separate plugin.', 'b-slider')}</p>
 			</div>
 
 			<SearchControl

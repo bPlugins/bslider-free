@@ -17,19 +17,3 @@ export const SlideSpeed = ({ attributes, setAttributes, initial = 600, className
     allowReset
     resetFallbackValue={undefined}
 />;
-
-/** Seconds one slide takes to scroll past in a ticker; empty = 9. */
-export const TickerSpeed = ({ attributes, setAttributes, className = 'mt10' }) => <RangeControl
-    className={className}
-    label={<>{__('Ticker Speed (seconds per slide)', 'b-slider')} <HelpTip label={__('About ticker speed', 'b-slider')}>
-        {__('How long one slide takes to scroll past. A lower number moves faster.', 'b-slider')}
-    </HelpTip></>}
-    value={attributes.tickerSpeed}
-    onChange={val => setAttributes({ tickerSpeed: val })}
-    min={1}
-    max={30}
-    step={1}
-    initialPosition={9}
-    allowReset
-    resetFallbackValue={undefined}
-/>;

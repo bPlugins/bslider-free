@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="bPlugins">
+	<description>WordPress coding standards with the bPlugins house style: camelCase names, short arrays, tab-aligned assignments.</description>
+
+	<arg name="extensions" value="php"/>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*.asset.php</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+
+	<rule ref="WordPress">
+		<!-- House style: camelCase variables and methods, PascalCase class files -->
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+		<exclude name="WordPress.NamingConventions.ValidFunctionName"/>
+		<exclude name="WordPress.Files.FileName"/>
+
+		<!-- House style: short array syntax and tab-aligned assignments -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.WhiteSpace.DisallowInlineTabs"/>
+		<exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+		<exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+
+		<!-- Class and method docblocks are required; a file docblock is not -->
+		<exclude name="Squiz.Commenting.FileComment"/>
+		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
+	</rule>
+</ruleset>

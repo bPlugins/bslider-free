@@ -50,26 +50,11 @@ if(!class_exists( __NAMESPACE__ . '\Posts' )){
 
         const ACF_ROLE_KEYS = [ 'imageField', 'buttonTextField', 'buttonLinkField', 'titleField', 'descField' ];
 
-        const FREE_POST_TYPES = [ 'post', 'page', 'product' ];
+        // The post types a slider can show: posts, pages and WooCommerce products.
+        const POST_TYPES = [ 'post', 'page', 'product' ];
 
-        static function freePostTypes() {
-            $types = apply_filters( 'b_slider_free_post_types', self::FREE_POST_TYPES );
-
-            return is_array( $types ) ? $types : self::FREE_POST_TYPES;
-        }
-
-        static function isPostTypeAllowed( $post_type ) {
-            if ( function_exists( 'bsbIsPremium' ) && bsbIsPremium() ) {
-                return true;
-            }
-
-            return in_array( $post_type, self::freePostTypes(), true );
-        }
-
-        static function isPostTypePublic( $post_type ) {
-            $object = get_post_type_object( $post_type );
-
-            return $object && ! empty( $object->public );
+        static function isSupportedPostType( $post_type ) {
+            return in_array( $post_type, self::POST_TYPES, true ) && post_type_exists( $post_type );
         }
 
         
@@ -233,20 +218,16 @@ if(!class_exists( __NAMESPACE__ . '\Posts' )){
         static function query( $attributes ){
             $postsQuery           = $attributes['postsQuery'] ?? [];
             $post_type            = $postsQuery['post_type'] ?? $attributes['post_type'] ?? 'post';
-            if ( $post_type && ! self::isPostTypeAllowed( $post_type ) ) {
-                $post_type = 'post';
-            }
-            if ( ! self::isPostTypePublic( $post_type ) ) {
+            if ( ! is_string( $post_type ) || ! self::isSupportedPostType( $post_type ) ) {
                 $post_type = 'post';
             }
             // -1 is the panel's "all posts"; anything above the AJAX cap is not a value the panel can set.
             $per_page             = min( (int) ( $postsQuery['per_page'] ?? $attributes['per_page'] ?? 10 ), PostsAjax::MAX_PER_PAGE );
             $orderby              = $postsQuery['orderby'] ?? $attributes['orderby'] ?? 'date';
+            $orderby              = in_array( $orderby, [ 'author', 'title', 'date', 'modified' ], true ) ? $orderby : 'date';
             $order                = $postsQuery['order'] ?? $attributes['order'] ?? 'DESC';
-            $offset               = (int) ( $postsQuery['offset'] ?? $attributes['offset'] ?? 0 );
-            $isExcludeCurrent     = $postsQuery['isExcludeCurrent'] ?? $attributes['isExcludeCurrent'] ?? false;
-            $isExcludeCurrent     = filter_var( $isExcludeCurrent, FILTER_VALIDATE_BOOLEAN );
-            $include              = $postsQuery['include'] ?? $attributes['include'] ?? [];
+            $order                = is_string( $order ) && 'ASC' === strtoupper( $order ) ? 'ASC' : 'DESC';
+            $offset               = max( 0, (int) ( $postsQuery['offset'] ?? $attributes['offset'] ?? 0 ) );
 
             $selectedTaxonomies   = $postsQuery['selectedTaxonomies'] ?? [];
             $selectedTaxonomies   = is_array( $selectedTaxonomies ) ? $selectedTaxonomies : [];
@@ -291,10 +272,6 @@ if(!class_exists( __NAMESPACE__ . '\Posts' )){
                 }
             }
 
-            $postsInclude = self::filterNaN( $include ?? [] );
-            $post__in = !empty( $postsInclude ) ? [ 'post__in' => $postsInclude ] : [];
-            $postsExclude = self::filterNaN( $postsQuery['exclude'] ?? [] );
-
             $query = array_merge( [
                 'post_type'			=> $post_type,
                 'posts_per_page'	=> $per_page,
@@ -303,11 +280,9 @@ if(!class_exists( __NAMESPACE__ . '\Posts' )){
                 // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
                 'tax_query'			=> $termsQuery,
                 'offset'			=> $offset,
-                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
-                'post__not_in'		=> $isExcludeCurrent ? array_merge( [ get_the_ID() ], $postsExclude ) : $postsExclude,
                 'has_password'		=> false,
                 'post_status'		=> 'publish'
-            ], $post__in, $defaultPostQuery );
+            ], $defaultPostQuery );
 
             if ( $per_page < 0 ) {
                 $query['posts_per_page'] = -1;
@@ -327,8 +302,6 @@ if(!class_exists( __NAMESPACE__ . '\Posts' )){
             $metaDateFormat       = $postsQuery['metaDateFormat'] ?? $attributes['metaDateFormat'] ?? 'M j, Y';
             $isExcerptFromContent = $postsQuery['isExcerptFromContent'] ?? $attributes['isExcerptFromContent'] ?? true;
             $excerptLength        = self::excerptLengthOf( $postsQuery );
-            $isExcludeCurrent     = $postsQuery['isExcludeCurrent'] ?? $attributes['isExcludeCurrent'] ?? false;
-            $isExcludeCurrent     = $isExcludeCurrent || 'true' === $isExcludeCurrent;
             $newArgs = self::query( $attributes );
 
             if ( $per_page > 0 ) {

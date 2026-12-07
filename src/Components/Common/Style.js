@@ -1,8 +1,7 @@
 import { getBoxValue } from '../../../../bpl-tools/utils/functions';
-import { isRtlSlider, postContentLayout, slideSpeedMs } from '../../utils/functions';
+import { cssSafeAttributes, cssSafeId, isRtlSlider, postContentLayout, slideSpeedMs } from '../../utils/functions';
 import { getTypoCSS, getColorsCSS } from '../../../../bpl-tools/utils/getCSS';
 import { fontLinkCSS } from '../../utils/fontLink';
-import arrows from '../../utils/arrows';
 import { breakpointsOf, hasOwnBreakpoints, toPluginBreakpoints } from '../../utils/breakpoints';
 import { deviceRulesCSS } from '../../utils/deviceRules';
 import { ANCHORS } from './single-item/AcfFields';
@@ -29,11 +28,13 @@ const arrowGroupAlign = (position) => {
 /** A plain CSS length or a safe fallback; the value is printed into the slider's stylesheet. */
 const safeLength = (value, fallback) => (/^\d+(\.\d+)?(px|em|rem|%|vw|vh)$/.test(String(value || '').trim()) ? String(value).trim() : fallback);
 
-const Style = ({ attributes, clientId, postsCount, products, device }) => {
-	const { badgeStyle = {}, sliders, slideInnerGap, slideInnerGapDevice, titleTypo, titleColor, descTypo, descColor, titleMargin, descMargin, arrow, arrowStyle, indicator, SliderOverly, height, sliderHeight, borderRadius, arrowWidth, deviceArrowWidth, arrowHeight, deviceArrowHeight, arrowRadius, arrowOffset, arrowPlacement, arrowGroupPosition, arrowGap, arrowGroupDirection, arrowOffsetY, arrowHideOn = {}, arrowHov = {}, arrowNext = {}, btnColors, btnHovColors, btnPadding, btnBorder, btnRadius, direction, columnGap, rowGap, grid, arrowBorder, thumbnails, sourceType, carousel, caption, image, title, desc, button, postsQuery, layoutType } = attributes;
+const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, products, device }) => {
+	// Everything below lands in a <style> tag, so the settings are cleaned first (see cssSafeAttributes).
+	const attributes = cssSafeAttributes(savedAttributes);
+	const clientId = cssSafeId(blockId);
+	const { badgeStyle = {}, sliders, titleTypo, titleColor, descTypo, descColor, titleMargin, descMargin, arrow, arrowStyle, indicator, SliderOverly, height, sliderHeight, borderRadius, arrowWidth, deviceArrowWidth, arrowHeight, deviceArrowHeight, arrowRadius, arrowOffset, arrowPlacement, arrowGroupPosition, arrowGap, arrowGroupDirection, arrowOffsetY, arrowHideOn = {}, arrowHov = {}, arrowNext = {}, btnColors = {}, columnGap, rowGap, grid, arrowBorder, thumbnails, sourceType, caption, image, title, desc, button, postsQuery, layoutType } = attributes;
 	const { loadMoreBtn } = grid;
-	const { overly, height: thumbnailsHeight, width: thumbnailsWidth, active } = thumbnails;
-	const { carouselStyle } = carousel;
+	const { overly } = thumbnails;
 	const isVertical = 'vertical' === indicator?.direction;
 
 
@@ -122,13 +123,6 @@ const Style = ({ attributes, clientId, postsCount, products, device }) => {
 		transition-delay: ${speed / 1000}s !important;
 	}` : '';
 
-	const leftCursor = encodeURIComponent(arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color, direction))
-		.replace(/'/g, '%27')
-		.replace(/"/g, '%22');
-
-	const rightCursor = encodeURIComponent(arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrowNext?.color || arrow?.color, direction))
-		.replace(/'/g, '%27')
-		.replace(/"/g, '%22');
 
 	/**
 	 * One slide of a `blocks` slider, in both shapes it comes in.
@@ -226,8 +220,7 @@ const Style = ({ attributes, clientId, postsCount, products, device }) => {
 	/**
 	 * The title, description and button, coming in when a slide is pointed at and leaving the same way.
 	 *
-	 * **The timings are fixed here, and that is deliberate.** Choosing the caption's effect, delay and
-	 * duration is a Pro setting — this build writes the same three animate.css classes on every slider
+	 * **The timings are fixed here, and that is deliberate.** This build writes the same three animate.css classes on every slider
 	 * (`fadeInLeft`, `fadeInRight`, `zoomIn`, see `classProps` in Default) and the same delays into the
 	 * rules above. The values below are those, so a caption revealed on hover arrives exactly as it does
 	 * anywhere else, and no control leaks in that this build does not offer.
@@ -626,7 +619,7 @@ ${layerMotionCSS}
 	 * so nothing changes for a slider that never chose a colour.
 	 */
 	const badgeCSS = `
-	${fontLinkCSS(bStyle.typo)}
+	${fontLinkCSS(bStyle.typo, attributes)}
 	${getTypoCSS(badgeItem, bStyle.typo)?.styles || ''}
 
 	${badgeItem} {
@@ -706,9 +699,9 @@ ${layerMotionCSS}
 		__html: atWidths(`
 	${ownBreakpoints ? deviceRulesCSS(`#bsbCarousel-${clientId}`, attributes) : ''}
 	${placeCSS}
-	${fontLinkCSS(loadMoreBtn?.typo)}
-	${fontLinkCSS(titleTypo)}
-	${fontLinkCSS(descTypo)}
+	${fontLinkCSS(loadMoreBtn?.typo, attributes)}
+	${fontLinkCSS(titleTypo, attributes)}
+	${fontLinkCSS(descTypo, attributes)}
 	 
 	${getTypoCSS(`#bsbCarousel-${clientId} .grid-wrapper .load-more button`, loadMoreBtn?.typo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} .bsbTitle`, titleTypo)?.styles}
@@ -739,21 +732,20 @@ ${layerMotionCSS}
 	}
 
 	#bsbCarousel-${clientId} .carousel-button a {
-		${getColorsCSS(btnColors)};
-		padding: ${getBoxValue(btnPadding || {})};
-		border: ${getBoxValue(btnBorder || {})};
-		border-radius: ${btnRadius};
+		${getColorsCSS({ color: btnColors.color || '#fff', bg: '' })};
+		padding: 5px 8px;
+		border: 3px solid #e1e1e1;
+		border-radius: 0px;
 		transition:0.3s;
 	}
 
 	#bsbCarousel-${clientId} .carousel-button a:hover {
-		${getColorsCSS(btnHovColors)};
+		${getColorsCSS({ color: '#000', bg: '#fff' })};
 		transition:0.3s;
 	}
 
 	#bsbCarousel-${clientId} .item,
-	#bsbCarousel-${clientId} .videoItem,
-	#bsbCarousel-${clientId} .thumbnails .side-by-side .bsb-slider-thumbnail{
+	#bsbCarousel-${clientId} .videoItem{
 		position:relative;
 		height: ${sliderHeight?.desktop || height};
 		border-radius: ${getBoxValue(borderRadius)};
@@ -787,12 +779,8 @@ ${layerMotionCSS}
 	}
 	` : ''}
 
-	#bsbCarousel-${clientId} .thumbnails .side-by-side .bsb-slider-thumbnail{
-		width:100%;
-	}
-
 	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail {
-		height: ${thumbnailsHeight?.desktop};
+		height: 120px;
 	}
 
 	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .img {
@@ -801,14 +789,6 @@ ${layerMotionCSS}
 
 	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .img::after{
 		background: ${overly?.color};
-	}
-
-	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide.swiper-slide-thumb-active .img::after{
-		background: ${active?.color};
-	}
-
-	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide.swiper-slide-thumb-active .img{
-		border: ${getBoxValue(active?.border || {})};
 	}
 
 	#bsbCarousel-${clientId} .swiper .swiper-wrapper .swiper-slide .item {
@@ -905,10 +885,6 @@ ${layerMotionCSS}
 		#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .bsb-main-slider {
 			width:calc(100% - (${deviceArrowWidth?.tablet} + ${deviceArrowWidth?.tablet} + 10px));
 		}
-
-		#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail {
-			height: ${thumbnailsHeight?.tablet};
-		}
 	}
 
 	@media (max-width: 576px) { 
@@ -920,10 +896,6 @@ ${layerMotionCSS}
 		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper .carousel .swiper,
 		#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .bsb-main-slider {
 			width:calc(100% - (${deviceArrowWidth?.mobile} + ${deviceArrowWidth?.mobile} + 10px));
-		}
-
-		#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail {
-			height: ${thumbnailsHeight?.mobile};
 		}
 	}
 
@@ -952,12 +924,12 @@ ${layerMotionCSS}
 	}` : ''}
 
 	${'group' === arrowPlacement ? (() => {
-		/* Grouped: both arrows side by side (stacked for vertical sliders) at one matrix spot,
+		/* Grouped: both arrows side by side (or stacked) at one matrix spot,
 		   inset by Edge Spacing. Overrides the split layout's full-height buttons, hence the
 		   !important on position and size. */
 		const { v, h } = arrowGroupAlign(arrowGroupPosition);
-		// Auto follows the slide direction; Side by side / Stacked override it.
-		const isColumn = 'column' === arrowGroupDirection || ('row' !== arrowGroupDirection && 'vertical' === direction);
+		// Side by side unless set to Stacked.
+		const isColumn = 'column' === arrowGroupDirection;
 		const edge = safeLength(arrowOffset, '40px');
 		// Top/Bottom Spacing left empty = same as Edge Spacing.
 		const edgeY = safeLength(arrowOffsetY, edge);
@@ -1053,7 +1025,7 @@ ${layerMotionCSS}
 	/*
 	 * Move From Edge. Only when it was set in this plugin (customEdge): older sliders still carry
 	 * a moveFromEdge the free build never applied (the -15px default, or 50% from a position
-	 * change), and applying it now would shift their dots. Same edge logic as Pro.
+	 * change), and applying it now would shift their dots.
 	 */
 	${(() => {
 		const edge = String(indicator?.moveFromEdge || '').trim();
@@ -1114,14 +1086,6 @@ ${layerMotionCSS}
 		border: ${getBoxValue(indicator?.activeBorder || {})};
 	}
 
-	#bsbCarousel-${clientId} .arrowMouseEffect .carousel-control-prev:hover {
-		cursor: url("data:image/svg+xml,${leftCursor}"), default;
-	}
-
-	#bsbCarousel-${clientId} .arrowMouseEffect .carousel-control-next:hover {
-		cursor: url("data:image/svg+xml,${rightCursor}"), default;
-	}
-
 	@media (max-width: 768px) {
 		#bsbCarousel-${clientId} .item, #bsbCarousel-${clientId} .videoItem {
 			height: ${sliderHeight?.tablet || sliderHeight?.desktop || height};
@@ -1147,39 +1111,23 @@ ${layerMotionCSS}
 	}
 
 	#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
-		width:calc(100% - ${slideInnerGapDevice?.desktop || slideInnerGap});
+		width:calc(100% - 180px);
 	}
 
 	@media (max-width: 768px) { 
 		#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
-			width:calc(100% - ${slideInnerGapDevice?.tablet || slideInnerGapDevice?.desktop || slideInnerGap});
-		}
-
-		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .bsb-thumbnail-left{
-			width: ${thumbnailsWidth?.tablet};
-		}
-
-		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .carousel-wrapper{
-			width: calc( 100% - ${thumbnailsWidth?.tablet} );
+			width:calc(100% - 140px);
 		}
 	}
 
 	@media (max-width: 576px) { 
 		#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
-			width:calc(100% - ${slideInnerGapDevice?.mobile || slideInnerGapDevice?.tablet || slideInnerGapDevice?.desktop || slideInnerGap});
-		}
-
-		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .bsb-thumbnail-left{
-			width: ${thumbnailsWidth?.mobile};
-		}
-
-		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .carousel-wrapper{
-			width: calc( 100% - ${thumbnailsWidth?.mobile} );
+			width:calc(100% - 100px);
 		}
 	}
 
 	#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .swiper {
-		${(arrow?.visibility && carouselStyle !== "ticker") ? `width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));` : ''}
+		${arrow?.visibility ? `width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));` : ''}
 	}
 
 	#bsbCarousel-${clientId} .grid-wrapper .pagination button, #bsbCarousel-${clientId} .grid-wrapper .load-more button{
@@ -1189,25 +1137,12 @@ ${layerMotionCSS}
 		border-radius:${getBoxValue(loadMoreBtn?.radius)};
 	}
 
-	#bsbCarousel-${clientId} .grid-wrapper .button_area{
-		text-align: ${loadMoreBtn?.align};
-		justify-content: ${loadMoreBtn?.align};
-	}
-
 	#bsbCarousel-${clientId} .grid-wrapper .pagination button:hover, #bsbCarousel-${clientId} .grid-wrapper .load-more button:hover{
 		${getColorsCSS(loadMoreBtn?.hovColors)};
 	}
 
 	#bsbCarousel-${clientId} .grid-wrapper .pagination button.active {
 		${getColorsCSS(loadMoreBtn?.hovColors)};
-	}
-
-	#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .bsb-thumbnail-left{
-		width: ${thumbnailsWidth?.desktop};
-	}
-
-	#bsbCarousel-${clientId} .bsb-main-carousel-wrapper.side-by-side .carousel-wrapper{
-		width: calc( 100% - ${thumbnailsWidth?.desktop} );
 	}
 
 	`.replace(/\s+/g, ' '))

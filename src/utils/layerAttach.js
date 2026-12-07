@@ -28,25 +28,3 @@ export const ownShift = (anchor) => {
 	return x || y ? `${-x * 100}% ${-y * 100}%` : '';
 };
 
-/** Front end: saved left/top are the offsets; once the browser can, they count from the target's point. */
-export const attachLayersIn = (root) => {
-	if (!root || 'undefined' === typeof CSS || !CSS.supports?.('anchor-name', '--a')) {
-		return;
-	}
-
-	root.querySelectorAll('[data-bsb-layer-id]').forEach(el => {
-		el.style.anchorName = anchorName(el.dataset.bsbLayerId);
-	});
-
-	root.querySelectorAll('[data-bsb-to]').forEach(el => {
-		if (el.dataset.bsbAttached) {
-			return;
-		}
-
-		const { x, y } = pointSides(el.dataset.bsbToPoint);
-
-		el.dataset.bsbAttached = '1';
-		el.style.left = insetFrom(el.dataset.bsbTo, x, el.style.left || '0px');
-		el.style.top = insetFrom(el.dataset.bsbTo, y, el.style.top || '0px');
-	});
-};

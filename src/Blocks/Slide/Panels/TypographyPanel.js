@@ -3,6 +3,8 @@ import { Button, Flex, __experimentalUnitControl as UnitControl } from '@wordpre
 import Typography from '../../../../../bpl-tools/Components/Typography/Typography';
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 import HelpTip from '../../../Components/Panel/HelpTip';
+import GoogleFontHint from '../../../Components/Panel/GoogleFontHint';
+import { syncGoogleFonts } from '../../../utils/fontLink';
 
 const SIZE_UNITS = [
 	{ value: 'px', label: 'px', default: 16 },
@@ -28,6 +30,7 @@ const withUnit = (size) => ('number' === typeof size ? `${size}px` : size || '')
  * from the page as it always did.
  */
 const TypographyPanel = ({ layer, update, device = 'desktop' }) => {
+	syncGoogleFonts();
 	const typo = layer.typo || {};
 
 	/* The size follows the editor's preview device; an empty one takes the device above's. */
@@ -43,6 +46,8 @@ const TypographyPanel = ({ layer, update, device = 'desktop' }) => {
 			value={typo}
 			onChange={val => update('typo', val, true)}
 		/>
+
+		<GoogleFontHint typo={typo} />
 
 		<Flex className='mt15 bsb-device-place' align='center'>
 			<Label className=''>
@@ -62,8 +67,7 @@ const TypographyPanel = ({ layer, update, device = 'desktop' }) => {
 		/>
 
 		{'desktop' !== device && withUnit(sizes[device]) && <Button className='mt5' variant='link' onClick={() => setSize(null)}>
-			{/* translators: %s: Desktop or Tablet */}
-			{sprintf(__('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
+			{sprintf(/* translators: %s: Desktop or Tablet */ __('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
 		</Button>}
 	</>;
 };

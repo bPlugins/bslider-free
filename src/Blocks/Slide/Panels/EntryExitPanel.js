@@ -2,7 +2,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { SelectControl } from '@wordpress/components';
 import { AccordionGroup, PanelBody } from '../../../Components/Panel/AccordionPanel';
 import ProNotice from '../../../Components/Panel/ProNotice';
-import { PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../../bpl-tools/ProControls/PremiumPanel';
 import { adminUrl, DEMO_URL } from '../../../utils/functions';
 import { proFeatureSentence, PRO_FEATURES } from '../../../utils/pro-features';
 import { entryDelayOpt, entryEffectOpt } from '../../../utils/options';
@@ -44,7 +45,7 @@ const EntryExitPanel = ({ layer, update }) => {
 		<AccordionGroup>
 			<PanelBody className='bPlPanelBody mt10' title={<>{__('Exit Animation', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 				<PremiumPanel
-					title={sprintf(__('Premium %s', 'b-slider'), __('Exit Animation', 'b-slider'))}
+					title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Exit Animation', 'b-slider'))}
 					description={proFeatureSentence(PRO_FEATURES.layerTiming)}
 					pricingUrl={adminUrl()}
 					demoUrl={DEMO_URL}

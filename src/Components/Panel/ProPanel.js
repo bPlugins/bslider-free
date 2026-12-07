@@ -14,7 +14,8 @@
 import { __, sprintf } from '@wordpress/i18n';
 
 import { PanelBody } from './AccordionPanel';
-import { PremiumBadge, PremiumPanel } from '../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../bpl-tools/ProControls/PremiumPanel';
 import { adminUrl, DEMO_URL } from '../../utils/functions';
 import { proFeatureSentence } from '../../utils/pro-features';
 
@@ -22,7 +23,7 @@ const ProPanel = ({ title, proTitle, features = [], initialOpen = false, demoUrl
 	/* `bPlPanelBody` carries the panel look — open border and title colour — like every other panel. */
 	return <PanelBody className='bPlPanelBody' title={<> {title}<PremiumBadge /></>} initialOpen={initialOpen}>
 		<PremiumPanel
-			title={proTitle || sprintf(__('Premium %s', 'b-slider'), title)}
+			title={proTitle || sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), title)}
 			description={proFeatureSentence(features)}
 			pricingUrl={adminUrl()}
 			demoUrl={demoUrl}

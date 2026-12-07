@@ -12,13 +12,14 @@ import Layout from '../Common/Layouts/Layout';
 import Sliders from '../Common/Sliders';
 import SlideTabs from './SlideTabs';
 import PostsGridBack from './PostsGridBack';
-import { filterNaN, filterObject, filterPassword, filterSelected, isRtlSlider, postTypeTaxonomies, updateArrayItem, wordCount } from '../../utils/functions';
+import { filterObject, filterPassword, filterSelected, isRtlSlider, postTypeTaxonomies, samplePictureName, updateArrayItem, withLocalPlaceholders, wordCount } from '../../utils/functions';
 import { allowedAcfFields, FIELD_ROLES } from '../Common/single-item/AcfFields';
 import SelectSource from './Source/SelectSource';
 import AiStyleStepPromo from './Source/AiStyleStepPromo';
 import Default from '../Common/Layouts/Default';
 import ClipBoard from './ClipBoard';
 import { hasOwnBreakpoints } from '../../utils/breakpoints';
+import { syncGoogleFonts } from '../../utils/fontLink';
 import { useLayerDevice } from '../../Blocks/Slide/extensions/layerDevice';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 // The sidebar markup leans on bpl-tools' `mt*`/`mb*` spacing classes, which live here.
@@ -32,6 +33,9 @@ const Edit = (props) => {
 	// `isSelected` comes from WordPress, and a linked slide picture waits for it: the first click on an
 	// unselected slider is how the block is selected, so the link must not take it — see the hook.
 	const { attributes, setAttributes, clientId, isSelected, totalPosts, posts, allCategories, selectBlock, CPTType, currentPostId } = props;
+
+	// bpl-tools keeps Google Fonts off until told; this follows the site's "Load Google Fonts" setting.
+	syncGoogleFonts();
 
 	useIframeAssetSync(['bsb-slider-style-css', 'bootstrap-css', 'bsb-slider-editor-style-css', 'bsb-slider-editor-script-js', 'bootstrap-js']);
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]);
@@ -110,7 +114,7 @@ const Edit = (props) => {
 			sliders: [
 				...sliders,
 				{
-					img: { url: 'https://templates.bplugins.com/wp-content/uploads/2025/02/n-37.jpg' },
+					img: { url: 'bsb-sample:n-37.jpg' },
 					video: "",
 					title: null,
 					desc: `This is description here-${sliders?.length + 1}`,
@@ -165,8 +169,8 @@ const Edit = (props) => {
 	const commonDeProps = { clientId, activeIndex, carousel, setCarousel, updateSlider, isBackEnd: true, isSelected };
 	const settingsProps = { clientId, attributes, setAttributes, updateSlider, addSlider, removeSlider, duplicateSlider, activeIndex, setActiveIndex, allCategories, multipleAttrChange, updateObject, queriedPosts: formattedPosts };
 
-	const isOld = !layoutType && sliders[0]?.img?.url !== 'https://templates.bplugins.com/wp-content/uploads/2025/02/n-39.jpg';
-	const LayoutEl = <Layout {...{ attributes, firstPosts: formattedPosts, products: formattedPosts, totalPosts, setAttributes, commonDeProps, PostsGrid: PostsGridBack, updateObject }} />;
+	const isOld = !layoutType && 'n-39.jpg' !== samplePictureName(sliders[0]?.img?.url);
+	const LayoutEl = <Layout {...{ attributes: withLocalPlaceholders(attributes), firstPosts: formattedPosts, products: formattedPosts, totalPosts, setAttributes, commonDeProps, PostsGrid: PostsGridBack, updateObject }} />;
 
 	const shortcode = `[bsb-slider id=${currentPostId}]`;
 
@@ -205,21 +209,17 @@ const Edit = (props) => {
 													<InnerBlocks
 														allowedBlocks={['bsb/slide']}
 														template={[['bsb/slide'], ['bsb/slide']]}
-														/* The `bsb` post type is registered with
-														   `template_lock => 'all'` so the slider
-														   block itself cannot be deleted or added
-														   to (see `includes/custom-post.php`).
-														   Core hands that lock down to any child
-														   `InnerBlocks` that does not set the prop
-														   itself, and a locked list refuses every
-														   insertion — `insertBlocks` filters
-														   through `canInsertBlockType` and
-														   dispatches nothing when it comes back
-														   empty, so the tab bar's Add Slide would
-														   silently do nothing. `false` stops the
-														   lock here; `allowedBlocks` above still
-														   says a slide is the only thing that may
-														   be inserted. */
+														/* A locked post template or pattern hands
+														   its lock down to any child `InnerBlocks`
+														   that does not set the prop itself, and a
+														   locked list refuses every insertion —
+														   `insertBlocks` filters through
+														   `canInsertBlockType` and dispatches
+														   nothing when it comes back empty, so the
+														   tab bar's Add Slide would silently do
+														   nothing. `false` stops the lock here;
+														   `allowedBlocks` above still says a slide
+														   is the only thing that may be inserted. */
 														templateLock={false}
 														templateInsertUpdatesSelection={false}
 														/* Adding a slide is what the tab bar above
@@ -260,7 +260,7 @@ export default compose(
 
 		const { getUsers, getEntityRecords, getTaxonomies, getMedia, getComments } = select('core');
 		const { postsQuery, grid } = attributes;
-		const { post_type, selectedTaxonomies = {}, selectedCategories = [], selectedTags = [], per_page, orderby, order, offset, include, exclude, isExcludeCurrent, paginationCurrentPage, fImgSize = 'full', metaDateFormat = 'M j, Y' } = postsQuery;
+		const { post_type, selectedTaxonomies = {}, selectedCategories = [], selectedTags = [], per_page, orderby, order, offset, paginationCurrentPage, fImgSize = 'full', metaDateFormat = 'M j, Y' } = postsQuery;
 		const { paginationType } = grid;
 
 		const { targetPostType, catTaxSlug, tagTaxSlug } = postTypeTaxonomies(post_type, attributes.sourceType);
@@ -313,8 +313,6 @@ export default compose(
 			filterObject(selectedTaxonomies, key => key !== 'category' && key !== 'post_tag')
 		);
 
-		const includes = Array.isArray(include) ? filterNaN(include)?.length ? { include: filterNaN(include) } : {} : {};
-		const verifiedExclude = Array.isArray(exclude) ? filterNaN(exclude) : []
 		// Post Query
 		const query = {
 			...filterTaxonomies,
@@ -324,8 +322,6 @@ export default compose(
 			orderby,
 			order,
 			offset,
-			...includes,
-			exclude: isExcludeCurrent ? [select('core/editor').getCurrentPostId(), ...verifiedExclude] : verifiedExclude,
 			status: 'publish'
 		}
 

@@ -79,8 +79,7 @@ const PartPlacement = ({ part, name, place = {}, onChange }) => {
 				<span className='bsb-device-badge'>{DEVICE_NAMES[device]}</span>
 
 				{place[device] && <Button variant='link' onClick={sameAsAbove}>
-					{/* translators: %s: Desktop or Tablet */}
-					{sprintf(__('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
+					{sprintf(/* translators: %s: Desktop or Tablet */ __('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
 				</Button>}
 			</Flex>}
 

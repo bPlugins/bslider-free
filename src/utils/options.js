@@ -71,13 +71,6 @@ export const videoControlOpt = [
     { key: 'mute', label: __('Mute', 'b-slider') },
 ];
 
-export const thumbnailsPositionOpt = [
-    { label: __('Bottom', 'b-slider'), value: 'bottom' },
-    { label: __('Top', 'b-slider'), value: 'top' },
-    { label: __('Left', 'b-slider'), value: 'left' },
-    { label: __('Right', 'b-slider'), value: 'right' },
-]
-
 export const caroDirectionOpt = [
     { label: __('Vertical', 'b-slider'), value: 'vertical' },
     { label: __('Horizontal', 'b-slider'), value: 'horizontal' },
@@ -86,15 +79,6 @@ export const caroDirectionOpt = [
 export const carouselStyOpt = [
     { label: __('Standard', 'b-slider'), value: 'standard' },
     { label: __('Center', 'b-slider'), value: 'center' }
-]
-
-export const effectOpt = [
-    { label: __('Default', 'b-slider'), value: 'none' },
-    // { label: __('Fade', 'b-slider'), value: 'fade' },
-    { label: __('Cards', 'b-slider'), value: 'cards' },
-    // { label: __('Flip', 'b-slider'), value: 'flip' },
-    { label: __('Coverflow', 'b-slider'), value: 'coverflow' },
-    // { label: __('Cube', 'b-slider'), value: 'cube' },
 ]
 
 export const alignBtnOpt = [
@@ -127,12 +111,6 @@ export const contentAniOption = [
     { label: __('Slide In Right', 'b-slider'), value: 'slideInRight' },
 ]
 
-export const animationOptions = [
-    { label: __('Default', 'b-slider'), value: 'default' },
-    { label: __('Fade', 'b-slider'), value: 'carousel-fade' },
-    { label: __('Flip', 'b-slider'), value: 'flip' },
-]
-
 export const animationFreeOptions = [
     { label: __('Default', 'b-slider'), value: 'default' },
     { label: __('Fade', 'b-slider'), value: 'carousel-fade' },
@@ -140,11 +118,6 @@ export const animationFreeOptions = [
     { label: __('Wave', 'b-slider'), value: 'bsb-wave' },
     { label: __('Parallax', 'b-slider'), value: 'bsb-parallax' },
 ];
-
-export const sliderOption = [
-    { label: __('Default', 'b-slider'), value: 'default' },
-    { label: __('Vertical', 'b-slider'), value: 'vertical' },
-]
 
 export const tabs = [
     {
@@ -173,8 +146,8 @@ export const styles = [
 /**
  * The Layer-Based Builder's own option lists (Gutenberg Blocks source).
  *
- * Every value here is an animate.css class minus the `animate__` prefix, except `bsbFloat` — a
- * custom keyframe of this plugin's own, in style.scss.
+ * Every value here is an animate.css class minus the `animate__` prefix, or a `bsb…` keyframe of
+ * this plugin's own, in style.scss.
  */
 export const entryEffectOpt = [
     { label: __('None', 'b-slider'), value: '' },
@@ -214,18 +187,15 @@ export const entryDelayOpt = [
     { label: __('1s', 'b-slider'), value: 1 },
 ];
 
-/** Pulse and Bounce are free; the rest are marked "- Pro" wherever this list is shown. */
+/** The loop effects this plugin plays. */
 export const loopEffectOpt = [
     { label: __('None', 'b-slider'), value: '' },
     { label: __('Pulse', 'b-slider'), value: 'pulse' },
     { label: __('Bounce', 'b-slider'), value: 'bounce' },
-    { label: __('Float', 'b-slider'), value: 'bsbFloat' },
-    { label: __('Flash', 'b-slider'), value: 'flash' },
-    { label: __('Shake', 'b-slider'), value: 'headShake' },
-    { label: __('Swing', 'b-slider'), value: 'swing' },
 ];
 
-export const PRO_LOOP_EFFECTS = ['bsbFloat', 'flash', 'headShake', 'swing'];
+/** The loop effects the front end plays; any other saved value is left still. */
+export const LOOP_EFFECTS = ['pulse', 'bounce'];
 
 export const loopSpeedOpt = [
     { label: __('Slow', 'b-slider'), value: 3 },

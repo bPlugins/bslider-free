@@ -1,8 +1,8 @@
-import { Fancybox } from '@fancyapps/ui';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
+import Peekbox from 'peekbox';
+import 'peekbox/style.css';
 import { getTypoCSS } from '../../../bpl-tools/utils/getCSS';
 import { fontLinkCSS } from './fontLink';
-import { safeMediaUrl } from './functions';
+import { cssSafeAttributes, safeMediaUrl } from './functions';
 
 export const controlsHandler = (controls) => {
     const newControls = [];
@@ -14,19 +14,32 @@ export const controlsHandler = (controls) => {
     return newControls;
 };
 
+/* Buttons the player always shows (volume, settings, fullscreen) or never shows (PIP, AirPlay, download). */
+const FIXED_CONTROLS = { volume: true, pip: false, airplay: false, settings: true, download: false, fullscreen: true };
+
+/* Plyr's icons and blank video from this plugin (b-slider.php), so no player ever fetches them from cdn.plyr.io. */
+const plyrAssets = () => {
+    const { iconUrl, blankVideo } = ('undefined' !== typeof window && window.bsbPlyrAssets) || {};
+
+    return {
+        ...(iconUrl ? { iconUrl } : { loadSprite: false }),
+        ...(blankVideo ? { blankVideo } : {}),
+    };
+};
+
 export const plyrConfig = (attributes) => {
     const { videoConf } = attributes;
-    const { controls, repeat, muted, resetOnEnd, autoHideControl } = videoConf;
+    const { controls = {}, repeat, muted } = videoConf;
     const mutedProps = muted ? { storage: { enabled: false, key: 'plyr' }, volume: 0 } : {};
 
     return {
-        controls: controlsHandler(controls),
+        ...plyrAssets(),
+        controls: controlsHandler({ ...controls, ...FIXED_CONTROLS }),
         clickToPlay: true,
         loop: { active: repeat },
         muted,
         ...mutedProps,
-        resetOnEnd,
-        hideControls: autoHideControl,
+        hideControls: true,
         playsinline: true
     }
 }
@@ -105,31 +118,23 @@ export const manageVideo = (player) => {
             screen?.orientation?.lock("portrait");
         });
     }
-
-    player.elements?.container?.classList?.add('fancybox__content');
 }
 
 /* Exported so a layer's "Open Lightbox" action can open with the same settings the slider's own
    gallery uses — see `layerAnimations`. One options builder, so the two cannot drift apart. */
-export const bsb_fancybox_options = (attributes) => ({
+export const bsb_lightbox_options = (attributes) => ({
     on: {
-        done: (fancybox) => {
-            paintLightbox(fancybox, attributes);
+        done: (peekbox) => {
+            paintLightbox(peekbox, attributes);
 
-            const videoElement = document.querySelectorAll('.fancybox__html5video');
-            const youtubeVideos = document.querySelectorAll('.has-youtube .fancybox__content');
-            const vimeoVideos = document.querySelectorAll('.has-vimeo .fancybox__content');
+            // The lightbox opens slides as pictures or as plain video files, so only those get a Plyr player.
+            const videoElement = document.querySelectorAll('.peekbox__html5video');
 
             const videoPlayers = Plyr.setup(videoElement, plyrConfig(attributes), {
                 fullscreen: { enabled: true, fallback: true, iosNative: true, container: null }
             });
 
-            const youtubePlayers = Plyr.setup(youtubeVideos);
-            const vimeoPlayers = Plyr.setup(vimeoVideos);
-
             videoPlayers?.forEach(player => manageVideo(player));
-            youtubePlayers?.forEach(player => manageVideo(player));
-            vimeoPlayers?.forEach(player => manageVideo(player));
         }
     },
     autoFocus: false,
@@ -141,12 +146,12 @@ export const bsb_fancybox_options = (attributes) => ({
     defaultDisplay: "flex",
 
     /**
-     * The toolbar, built from the switches rather than left to Fancybox's own list.
+     * The toolbar, built from the switches rather than left to the lightbox's own list.
      *
-     * **Every one of these is on unless it is switched off, and that is deliberate.** Fancybox v5
-     * ships its toolbar enabled — `["infobar"]` on the left, `["iterateZoom","slideshow",
-     * "fullscreen","thumbs","close"]` on the right — so all of it is already what a visitor sees in
-     * the video lightbox. Defaulting the switches to `false` would not be adding a feature, it would
+     * **Every one of these is on unless it is switched off, and that is deliberate.** The lightbox
+     * has always shown `infobar` on the left and `iterateZoom`, `slideshow`, `fullscreen`, `thumbs`
+     * and `close` on the right, so all of it is already what a visitor sees in the video lightbox.
+     * Defaulting the switches to `false` would not be adding a feature, it would
      * be taking one away from every site that already has it, which is why `block.json` defaults them
      * all to `true`. Read with `!== false` on top of that, so a slider saved before the keys existed
      * keeps the toolbar it was showing.
@@ -155,7 +160,7 @@ export const bsb_fancybox_options = (attributes) => ({
      * on any device without a keyboard, and Esc and the backdrop are not discoverable enough to be the
      * only ways out.
      *
-     * `infobar` is the counter — the "3 / 9" in the top left; the name is Fancybox's rather than ours.
+     * `infobar` is the counter — the "3 / 9" in the top left; the name is the lightbox's rather than ours.
      */
     Toolbar: {
         display: {
@@ -194,9 +199,9 @@ export const bsb_fancybox_options = (attributes) => ({
  * baked into its markup. Renaming it now would leave those slides in a gallery of their own.
  *
  * One name for both kinds, so a slider holding images and videos opens as a single gallery —
- * Fancybox groups by the attribute's value, and two names would split it in half, stopping the
+ * Peekbox groups by the attribute's value, and two names would split it in half, stopping the
  * arrows at the first boundary. What tells the two apart inside is `data-type`: videos carry
- * `html5video`, images carry nothing and take Fancybox's own `image` default.
+ * `html5video`, images carry nothing and take Peekbox's own `image` default.
  */
 /**
  * A `BoxControl` value as a CSS shorthand, read by side name.
@@ -211,7 +216,7 @@ export const bsb_fancybox_options = (attributes) => ({
  * rather than being left out, because a shorthand with a hole in it is a different shorthand.
  *
  * @return {string} `top right bottom left`, or `''` where no side was filled in at all — the caller
- *                  writes nothing in that case rather than `0 0 0 0` over what Fancybox had.
+ *                  writes nothing in that case rather than `0 0 0 0` over what Peekbox had.
  */
 /**
  * The `align-self` that puts the caption box where the `Caption Alignment` control asks.
@@ -253,19 +258,20 @@ const boxShorthand = box => {
 /**
  * The caption's colours and the backdrop, painted on the overlay itself.
  *
- * Fancybox appends its overlay to a `body`, so nothing `Style.js` writes under `#bsbCarousel-<id>`
+ * Peekbox appends its overlay to a `body`, so nothing `Style.js` writes under `#bsbCarousel-<id>`
  * can reach it. Setting variables on the container works because our own rules in `style.scss` read
  * them from there.
  *
- * **Our own variables rather than Fancybox's.** `--fancybox-opacity` is spent on five things at once
- * — backdrop, caption, toolbar, nav arrows, thumbnail strip — so writing it to dim the backdrop dims
- * the arrows too; `--fancybox-color` paints the caption *and* every toolbar button. `--bsb-lb-*` is
- * read only by rules that name one element each.
+ * **Our own variables for the caption and the backdrop's opacity.** `--bsb-lb-*` is read only by
+ * rules that name one element each, so dimming the backdrop leaves the arrows and toolbar alone.
+ * The backdrop colour is Peekbox's own `--peekbox-backdrop-bg`, which paints the backdrop only.
  *
  * Only what was actually set is written, so a slider that set nothing renders exactly as before.
  */
-const paintLightbox = (fancybox, attributes) => {
-    const el = fancybox?.container;
+const paintLightbox = (peekbox, savedAttributes) => {
+    // These settings end up in the overlay's own <style> tag (paintCaptionTypo), so they are cleaned first.
+    const attributes = cssSafeAttributes(savedAttributes);
+    const el = peekbox?.container;
     const conf = attributes?.lightbox || {};
 
     if (!el) {
@@ -275,7 +281,7 @@ const paintLightbox = (fancybox, attributes) => {
     const set = (prop, value) => el.style.setProperty(prop, value);
 
     if (conf.backdrop) {
-        set('--fancybox-bg', conf.backdrop);
+        set('--peekbox-backdrop-bg', conf.backdrop);
     }
 
     const opacity = Number(conf.backdropOpacity);
@@ -319,12 +325,12 @@ const paintLightbox = (fancybox, attributes) => {
     const margin = boxShorthand(conf.captionMargin);
 
     /* Only where a side was actually filled in — four blanks would write `margin: 0 0 0 0` over
-       whatever Fancybox had. */
+       whatever Peekbox had. */
     if (margin) {
         set('--bsb-lb-caption-margin', margin);
     }
 
-    paintCaptionTypo(el, conf.captionTypo);
+    paintCaptionTypo(el, conf.captionTypo, attributes);
 };
 
 /**
@@ -335,7 +341,7 @@ const paintLightbox = (fancybox, attributes) => {
  * style, transform, decoration, line height and letter spacing — which is a block of rules, and
  * `getTypoCSS` already builds exactly that block for the rest of the plugin.
  *
- * Scoped to this overlay rather than to the slider. Fancybox appends its container to `body`, out
+ * Scoped to this overlay rather than to the slider. Peekbox appends its container to `body`, out
  * of reach of anything `Style.js` writes under `#bsbCarousel-<id>`, so the container is given a
  * one-off id and the rules are written against it. Two sliders open one at a time, and the element
  * is destroyed on close, so the id need only be unique while it exists.
@@ -343,7 +349,7 @@ const paintLightbox = (fancybox, attributes) => {
  * Nothing set takes the stylesheet back out, rather than leaving stale rules behind for the next
  * lightbox to inherit.
  */
-const paintCaptionTypo = (el, typo) => {
+const paintCaptionTypo = (el, typo, attributes) => {
     const styleId = `bsbLightboxTypo-${el.id || (el.id = `bsbLb-${Math.random().toString(36).slice(2, 9)}`)}`;
     const existing = document.getElementById(styleId);
 
@@ -353,8 +359,8 @@ const paintCaptionTypo = (el, typo) => {
         return;
     }
 
-    const { styles = '' } = getTypoCSS(`#${el.id} .fancybox__caption`, typo) || {};
-    const googleFontLink = fontLinkCSS(typo);
+    const { styles = '' } = getTypoCSS(`#${el.id} .peekbox__caption`, typo) || {};
+    const googleFontLink = fontLinkCSS(typo, attributes);
 
     const style = existing || document.createElement('style');
 
@@ -369,21 +375,21 @@ const paintCaptionTypo = (el, typo) => {
 export const galleryOf = id => `${id}-video-gallery`;
 
 /** The selector matching every trigger of one slider's gallery. */
-const gallerySelector = id => `[data-fancybox='${galleryOf(id)}']`;
+const gallerySelector = id => `[data-peekbox='${galleryOf(id)}']`;
 
 export const bsb_lightbox_config = (id, attributes) => {
-    // A blocks slide carries no trigger of its own, so any `data-fancybox` in its saved HTML was written by hand; its lightbox opens through layerAnimations.
+    // A blocks slide carries no trigger of its own, so any `data-peekbox` in its saved HTML was written by hand; its lightbox opens through layerAnimations.
     if ('blocks' === attributes?.sourceType) {
         return;
     }
 
-    Fancybox.bind(gallerySelector(id), bsb_fancybox_options(attributes));
+    Peekbox.bind(gallerySelector(id), bsb_lightbox_options(attributes));
 }
 
 /**
- * The same lightbox, opened without waiting for Fancybox to notice the click.
+ * The same lightbox, opened without waiting for Peekbox to notice the click.
  *
- * **Why the editor needs this.** Fancybox opens from a delegated click handler, and the first thing
+ * **Why the editor needs this.** Peekbox opens from a delegated click handler, and the first thing
  * that handler does is give up if anything has already called `preventDefault` on the event. Inside
  * the editor canvas a click on a slide is not just a click — it is also how a block is selected —
  * and by the time it reaches the slider the default is long gone. So the popup simply never opened
@@ -395,10 +401,10 @@ export const bsb_lightbox_config = (id, attributes) => {
  * what a slide is, and the two would drift.
  */
 export const bsb_open_popup = (id, attributes, trigger, container = null) => {
-    /* Nothing to do if a lightbox is already up: Fancybox's delegated listener sits on the slider
+    /* Nothing to do if a lightbox is already up: Peekbox's delegated listener sits on the slider
        itself, so on a click it runs first, and where it succeeds this would open a second lightbox
        on top of the one already showing. */
-    if (Fancybox.getInstance()) {
+    if (Peekbox.getInstance()) {
         return;
     }
 
@@ -409,8 +415,8 @@ export const bsb_open_popup = (id, attributes, trigger, container = null) => {
         return;
     }
 
-    Fancybox.fromNodes(triggers, {
-        ...bsb_fancybox_options(attributes),
+    Peekbox.fromNodes(triggers, {
+        ...bsb_lightbox_options(attributes),
         /* `indexOf` can only miss if the trigger sits outside the container it was given, which would
            be a wiring mistake rather than a state to handle — opening at the first slide is a better
            answer to it than opening nothing. */
@@ -425,5 +431,5 @@ export const bsb_open_video_popup = (sliders, index, attributes) => {
         type: 'html5video',
         caption: ''
     }));
-    Fancybox.show(items, { ...bsb_fancybox_options(attributes), startIndex: index });
+    Peekbox.show(items, { ...bsb_lightbox_options(attributes), startIndex: index });
 }

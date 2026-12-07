@@ -3,6 +3,26 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 call_user_func( function( $attributes, $content ) {
 
+    // Style.js writes these settings into a <style> tag, and any contributor can save them by hand, so nothing may
+    // close the rule it sits in or start a CSS comment. Real colours, sizes, gradients, fonts and url(...) never
+    // contain these characters. The slides and the post query are cleaned further down.
+    $css_safe = function( $value ) use ( &$css_safe ) {
+        if ( is_array( $value ) ) {
+            return array_map( $css_safe, $value );
+        }
+
+        return is_string( $value ) ? str_replace( [ '{', '}', '\\', '/*', '*/' ], '', $value ) : $value;
+    };
+
+    foreach ( $attributes as $key => $value ) {
+        if ( ! in_array( $key, [ 'sliders', 'postsQuery' ], true ) ) {
+            $attributes[ $key ] = $css_safe( $value );
+        }
+    }
+
+    // The slider id goes into CSS selectors and the wrapper's id.
+    $attributes['cId'] = isset( $attributes['cId'] ) && is_scalar( $attributes['cId'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $attributes['cId'] ) : '';
+
     // Both end up inside quoted SVG attributes in arrows.js, so only a number and a plain colour pass.
     if ( isset( $attributes['arrow'] ) && is_array( $attributes['arrow'] ) ) {
         if ( isset( $attributes['arrow']['size'] ) ) {
@@ -41,6 +61,9 @@ call_user_func( function( $attributes, $content ) {
         $wrapper_extra['data-bsb-arrow-on']   = isset( $attributes['arrowAnimOn'] ) && 'hover' === $attributes['arrowAnimOn'] ? 'hover' : 'view';
     }
 
+    // The browser builds Google Fonts links only when the site has turned them on (Settings: Load Google Fonts).
+    $attributes['_googleFonts'] = \B_SLIDER\GoogleFonts::isOn();
+
     if ( 'blocks' === ( isset( $attributes['sourceType'] ) ? $attributes['sourceType'] : '' ) ) {
 
         // The slides reach the browser as a string that JS drops in with innerHTML, so nothing
@@ -72,7 +95,7 @@ call_user_func( function( $attributes, $content ) {
             }
         }
 
-        foreach ( $font_weights as $family => $weights ) {
+        foreach ( ( $attributes['_googleFonts'] ? $font_weights : [] ) as $family => $weights ) {
             foreach ( array_keys( $weights ) as $weight ) {
                 $handle = 'bsb-font-' . sanitize_title( $family ) . ( 400 === $weight ? '' : '-' . $weight );
                 $query  = str_replace( ' ', '+', $family ) . ( 400 === $weight ? '' : ':wght@' . $weight );
@@ -129,11 +152,16 @@ call_user_func( function( $attributes, $content ) {
             }
 
             if ( isset( $slider['img']['url'] ) && is_string( $slider['img']['url'] ) ) {
+                // The new-slider pictures ship with the plugin: `bsb-sample:n-39.jpg`, or the old bPlugins address in blocks saved before 2.4.1.
+                if ( preg_match( '~^(?:bsb-sample:|https://templates\.bplugins\.com/wp-content/uploads/2025/02/)(n-3[789]\.jpg)$~', $slider['img']['url'], $placeholder ) ) {
+                    $slider['img']['url'] = B_SLIDER_ASSETS_DIR . 'images/' . $placeholder[1];
+                }
+
                 $slider['img']['url'] = $clean_url( $slider['img']['url'] );
             }
         }
 
-        // Fancybox pastes the video URL into its player markup as a string, so it has to be a clean URL.
+        // Peekbox pastes the video URL into its player markup as a string, so it has to be a clean URL.
         if ( isset( $slider['video']['url'] ) && is_string( $slider['video']['url'] ) ) {
             $slider['video']['url'] = $clean_url( $slider['video']['url'] );
         }

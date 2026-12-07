@@ -6,19 +6,14 @@ export const adminUrl = () => {
     return window.location.origin + '/wp-admin/edit.php?post_type=bsb&page=b-slider#/pricing';
 }
 
-/** Whether the Pro code is licensed. */
-export const isProActive = () => typeof bsbpipecheck !== 'undefined' && Boolean(bsbpipecheck);
-
-/** The post types a slider can query without a Pro licence. */
-export const FREE_POST_TYPES = ['post', 'page', 'product'];
-
-/** Whether this post type is Pro-only for the current licence. */
-export const isPostTypeLocked = slug => !isProActive() && !FREE_POST_TYPES.includes(slug);
 
 /** Where every `Premium` card sends people to see the feature working. */
 export const DEMO_URL = 'https://bplugins.com/products/b-slider/#demos';
 
 export const getBoxValue = object => Object.values(object).join(" ");
+
+/** The post types a slider can show: posts, pages and WooCommerce products (the same list as Posts::POST_TYPES). */
+export const POST_TYPES = ['post', 'page', 'product'];
 
 /** Sources that draw their slides from a query rather than from the `Slides` panel. */
 export const isPostSource = sourceType => 'posts' === sourceType || 'woo' === sourceType;
@@ -74,31 +69,20 @@ export const slideSpeedMs = ({ slideSpeed } = {}) => {
     return Number.isFinite(ms) && ms > 0 ? Math.min(Math.max(ms, 100), 3000) : undefined;
 };
 
-/** Ticker: ms one slide takes to pass (1–30 s), 9 s when unset. */
-export const tickerSpeedMs = ({ tickerSpeed } = {}) => {
-    const s = Number(tickerSpeed);
+/** Right-to-left only where slides move sideways: Default, Thumbnails, and a horizontal Carousel. */
+// Direction applies to Standard and Ticker only; Center, Grid and 3D always ran horizontally.
+export const isVerticalCarousel = (carousel = {}) => 'vertical' === carousel?.caroDirection && ['standard', 'ticker'].includes(carousel?.carouselStyle || 'standard');
 
-    return (Number.isFinite(s) && s > 0 ? Math.min(Math.max(s, 1), 30) : 9) * 1000;
-};
-
-/** Right-to-left only where slides move sideways: Default, Carousel and Thumbnails, not vertical. */
-export const isRtlSlider = ({ isRtl, layoutType, direction, carousel = {}, sourceType } = {}) => {
+export const isRtlSlider = ({ isRtl, layoutType, carousel = {}, sourceType } = {}) => {
     if (!isRtl) {
         return false;
     }
 
-    const layout = 'blocks' === sourceType && 'carousel' !== layoutType ? 'default' : layoutType;
-    const style = carousel?.carouselStyle || 'standard';
-
-    if ('default' === layout) {
-        return 'vertical' !== direction;
+    if ('blocks' !== sourceType && 'carousel' === layoutType) {
+        return !isVerticalCarousel(carousel);
     }
 
-    if ('carousel' === layout) {
-        return !(['standard', 'ticker'].includes(style) && 'vertical' === carousel?.caroDirection);
-    }
-
-    return 'thumbnails' === layout && 'vertical' !== carousel?.caroDirection;
+    return 'grid' !== layoutType || 'blocks' === sourceType;
 };
 
 export const checkDirection = (val) => {
@@ -314,9 +298,67 @@ export const sanitizeHref = (url) => {
 };
 
 /**
- * A slide's video or picture URL, safe to hand to Fancybox.
+ * The new-slider sample pictures ship with the plugin. Blocks store them as `bsb-sample:n-39.jpg`;
+ * blocks saved before 2.4.1 store the old bPlugins address. Both show the local copy, and nothing is
+ * loaded from bPlugins (render.php does the same for the front end).
+ */
+const SAMPLE_PICTURE = /^(?:bsb-sample:|https:\/\/templates\.bplugins\.com\/wp-content\/uploads\/2025\/02\/)(n-3[789]\.jpg)$/;
+
+/** The sample picture's file name (`n-39.jpg`), or null when the URL is not a sample picture. */
+export const samplePictureName = (url) => SAMPLE_PICTURE.exec('string' === typeof url ? url : '')?.[1] || null;
+
+/** The local address of a sample picture; any other URL comes back unchanged. */
+export const localSamplePicture = (url) => {
+    const name = samplePictureName(url);
+    const base = 'undefined' !== typeof window ? window.bsbAssetsUrl : '';
+
+    return name && base ? `${base}images/${name}` : url;
+};
+
+export const withLocalPlaceholders = (attributes) => {
+    if (!Array.isArray(attributes?.sliders) || !attributes.sliders.some(slide => samplePictureName(slide?.img?.url))) {
+        return attributes;
+    }
+
+    return {
+        ...attributes,
+        sliders: attributes.sliders.map(slide => samplePictureName(slide?.img?.url) ? { ...slide, img: { ...slide.img, url: localSamplePicture(slide.img.url) } } : slide),
+    };
+};
+
+// Slider settings that end up in a <style> tag (Style.js, the lightbox). Any contributor can save the block's
+// settings by hand, so nothing in them may close the rule it sits in or start or end a CSS comment: curly
+// brackets, backslashes and comment marks are dropped. Real colours, sizes, gradients, fonts and url(...) never
+// contain them. The slides and the post query are cleaned on their own. render.php does the same on the front end.
+const CSS_BREAKOUT = /[{}\\]|\/\*|\*\//g;
+
+const cssSafe = (value) => {
+    if ('string' === typeof value) {
+        return value.replace(CSS_BREAKOUT, '');
+    }
+
+    if (Array.isArray(value)) {
+        return value.map(cssSafe);
+    }
+
+    if (value && 'object' === typeof value) {
+        return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cssSafe(item)]));
+    }
+
+    return value;
+};
+
+export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
+    Object.entries(attributes || {}).map(([key, value]) => [key, ['sliders', 'postsQuery'].includes(key) ? value : cssSafe(value)])
+);
+
+/** The slider id goes into CSS selectors: letters, digits, `-` and `_` only. */
+export const cssSafeId = (id) => String(id ?? '').replace(/[^A-Za-z0-9_-]/g, '');
+
+/**
+ * A slide's video or picture URL, safe to hand to Peekbox.
  *
- * Fancybox builds its video player by pasting the URL into `<source src="{{src}}">` as a string, so a
+ * Peekbox builds its video player by pasting the URL into `<source src="{{src}}">` as a string, so a
  * quote in the URL would end the attribute and let the rest add its own. `URL` percent-encodes quotes
  * in the path and query, but not in the host, so whatever still holds one after parsing is refused.
  * Anything that is not http(s), or not a URL at all, gives `undefined`.
@@ -341,7 +383,7 @@ export const safeMediaUrl = (url) => {
  * the two grid renderers each draw a lightbox trigger, and a caption that meant something different
  * in one of them would be a second description of the same setting.
  *
- * **Off is the absence of the attribute, not an empty one.** Fancybox reads `data-caption` off the
+ * **Off is the absence of the attribute, not an empty one.** Peekbox reads `data-caption` off the
  * trigger's dataset, and an empty string still counts as a caption — it renders the caption element,
  * which changes the layout of every existing lightbox. So this answers `''` and the callers leave the
  * attribute off altogether, which is what `none` has to mean for a setting that ships off.
@@ -367,7 +409,7 @@ export const lightboxCaption = (mode, sources = {}) => {
 /**
  * Caption text with its markup taken out.
  *
- * Fancybox assigns a caption through `innerHTML`, so whatever reaches it is parsed as markup — and the
+ * Peekbox assigns a caption through `innerHTML`, so whatever reaches it is parsed as markup — and the
  * strings here are not all ours to trust: an image caption is typed into the media library and a post
  * title can hold whatever an editor put there. `<img onerror>` in either would run.
  *

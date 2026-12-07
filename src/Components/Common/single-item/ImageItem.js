@@ -9,8 +9,8 @@ import FreeParts, { isPlaced } from './FreeParts';
  * **Off means no anchor at all**, which is the whole of the off state: the markup is exactly what it
  * was before the setting existed, so a slider saved without it renders byte for byte as it did.
  *
- * No `data-type`: Fancybox's `defaultType` is `image`, and that is what this is. Videos carry
- * `html5video` on their own triggers — the two share one `data-fancybox` value so that a slider
+ * No `data-type`: Peekbox's `defaultType` is `image`, and that is what this is. Videos carry
+ * `html5video` on their own triggers — the two share one `data-peekbox` value so that a slider
  * holding both opens as a single gallery, and `data-type` is what keeps them told apart inside it.
  */
 const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, isBackEnd = false, isSelected = false, children }) => {
@@ -18,15 +18,15 @@ const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, is
     const wasSelected = useRef(false);
 
     /**
-     * Opening the lightbox in the editor, where Fancybox's own listener cannot be relied on.
+     * Opening the lightbox in the editor, where Peekbox's own listener cannot be relied on.
      *
      * A click on a slide in the canvas is also how the block gets selected, so something has usually
-     * called `preventDefault` before Fancybox's delegated listener sees it, and it gives up.
+     * called `preventDefault` before Peekbox's delegated listener sees it, and it gives up.
      * `bsb_open_popup` does what that handler would have done.
      *
      * The first click on an unselected slider is not the lightbox's to take: it is how the editor
      * selects the block. Declining has to `preventDefault` rather than simply return, because
-     * `Fancybox.bind` is listening on an ancestor and would otherwise open the lightbox on the very
+     * `Peekbox.bind` is listening on an ancestor and would otherwise open the lightbox on the very
      * click this one passed on. Native listeners rather than React props, because React dispatches
      * from the canvas root — above the slide area — so a React handler runs after the delegated one,
      * too late to prevent anything. And `wasSelected` is recorded on mousedown because selecting a
@@ -74,11 +74,11 @@ const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, is
     return <a
         ref={anchor}
         className='bsbLightboxImage'
-        data-fancybox={galleryOf(clientId)}
+        data-peekbox={galleryOf(clientId)}
         href={href}
-        /* Fancybox fills its thumbnail and video poster templates from this, unescaped, instead of the inner img. */
+        /* Peekbox fills its thumbnail and video poster templates from this, unescaped, instead of the inner img. */
         data-thumb-src={href}
-        /* Left off entirely where there is no caption, rather than set empty: Fancybox reads this off
+        /* Left off entirely where there is no caption, rather than set empty: Peekbox reads this off
            the dataset and an empty string is still a caption to it — it renders the caption element
            and every existing lightbox gets a taller pane. Absence is the off state. */
         {...(caption ? { 'data-caption': caption } : {})}
@@ -111,7 +111,7 @@ const ImageItem = (props) => {
      *
      * Without it the click never reaches the anchor: `Style.js` lays `.item:after` across the whole
      * slide to paint the overlay tint, and a pseudo-element is credited to the element it belongs to,
-     * so hit-testing names `.item` and Fancybox's `closest()` finds no trigger. The rule that makes
+     * so hit-testing names `.item` and Peekbox's `closest()` finds no trigger. The rule that makes
      * that layer transparent to clicks lives behind this class — see `.item.is-linked` in style.scss.
      */
     const isLightbox = 'lightbox' === image?.link && !!img?.url;

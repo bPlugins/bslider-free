@@ -1,46 +1,46 @@
 import { __ } from '@wordpress/i18n';
-import { adminUrl, isProActive } from '../../utils/functions';
-import { crown, lock, youtubeIcon, instagramIcon, rssIcon, syncIcon } from '../../utils/icons';
+import { adminUrl } from '../../utils/functions';
+import { crown, youtubeIcon, instagramIcon, rssIcon, syncIcon } from '../../utils/icons';
 
+/**
+ * An advert for the social and external feed sources of bSlider Pro, a separate plugin.
+ * Nothing of those sources is in this plugin.
+ */
 const ProSocialPromo = ({ variant = 'full' }) => {
-    if (isProActive()) {
-        return null;
-    }
-
-    const upgradeBtn = (
+    const proBtn = (
         <a className="bsb_pro_promo_btn" href={adminUrl()} target="_blank" rel="noreferrer">
             {crown(14, 14)}
-            <span>{__('Unlock with Pro', 'b-slider')}</span>
+            <span>{__('Get bSlider Pro', 'b-slider')}</span>
         </a>
     );
 
     if ('compact' === variant) {
         return (
             <div className="bsb_pro_promo is_compact">
-                <div className="bsb_pro_promo_icon">{lock(16, 16)}</div>
+                <div className="bsb_pro_promo_icon">{crown(16, 16)}</div>
 
                 <div className="bsb_pro_promo_body">
                     <p className="bsb_pro_promo_text">
-                        {__('Social & external feeds are Pro only.', 'b-slider')}
+                        {__('Social and external feeds are available in bSlider Pro.', 'b-slider')}
                     </p>
                 </div>
 
-                {upgradeBtn}
+                {proBtn}
             </div>
         );
     }
 
     return (
         <div className="bsb_pro_promo">
-            <div className="bsb_pro_promo_icon">{lock(20, 20)}</div>
+            <div className="bsb_pro_promo_icon">{crown(20, 20)}</div>
 
             <div className="bsb_pro_promo_body">
-                <span className="bsb_pro_promo_badge">{__('Pro Feature', 'b-slider')}</span>
+                <span className="bsb_pro_promo_badge">{__('bSlider Pro', 'b-slider')}</span>
 
                 <h4 className="bsb_pro_promo_title">{__('Display social & external feeds', 'b-slider')}</h4>
 
                 <p className="bsb_pro_promo_text">
-                    {__('Upgrade to Pro to fetch, cache and display slides straight from YouTube, Instagram, RSS, or custom JSON feeds, auto-synced on your schedule.', 'b-slider')}
+                    {__('bSlider Pro, a separate plugin, adds slides from YouTube, Instagram, RSS and JSON feeds, synced on a schedule.', 'b-slider')}
                 </p>
 
                 <ul className="bsb_pro_promo_perks is-social-perks">
@@ -51,7 +51,7 @@ const ProSocialPromo = ({ variant = 'full' }) => {
                 </ul>
             </div>
 
-            {upgradeBtn}
+            {proBtn}
         </div>
     );
 };

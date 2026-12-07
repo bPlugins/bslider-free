@@ -10,6 +10,7 @@ import Label from '../../../../../../bpl-tools/Components/Label/Label';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import { arrowAnimOnOpt, arrowAnimOpt, emUnit, perUnit, pxUnit, styles, vhUnit } from '../../../../utils/options';
 import HelpTip from '../../../Panel/HelpTip';
+import GoogleFontHint from '../../../Panel/GoogleFontHint';
 import ProNotice from '../../../Panel/ProNotice';
 import ProPanel from '../../../Panel/ProPanel';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
@@ -51,6 +52,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
         {'blocks' !== sourceType && <>
         <PanelBody className='bPlPanelBody' title={__('Title', 'b-slider')} initialOpen={false}>
             <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: 25 }} produce={produce} />
+            <GoogleFontHint typo={titleTypo} />
 
             <ColorControl className='mb20' label={__('Color', 'b-slider')} value={titleColor} defaultColor="#fff" onChange={val => setAttributes({ titleColor: val })} />
 
@@ -61,6 +63,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
 
         <PanelBody className='bPlPanelBody' title={__('Description', 'b-slider')} initialOpen={false}>
             <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={descTypo} onChange={val => setAttributes({ descTypo: val })} defaults={{ fontSize: 25 }} produce={produce} />
+            <GoogleFontHint typo={descTypo} />
 
             <ColorControl className='mb20' label={__('Color', 'b-slider')} value={descColor} defaultColor="#000" onChange={val => { setAttributes({ descColor: val }) }} />
 
@@ -138,9 +141,8 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
 
                         <UnitControl className='mt10' label={__('Gap Between Arrows', 'b-slider')} labelPosition='left' value={arrowGap} onChange={val => setAttributes({ arrowGap: val })} units={[pxUnit(100)]} isResetValueOnUnitChange={true} />
 
-                        <SelectControl className='mt10' label={__('Arrow Direction', 'b-slider')} labelPosition='left' value={arrowGroupDirection}
+                        <SelectControl className='mt10' label={__('Arrow Direction', 'b-slider')} labelPosition='left' value={'column' === arrowGroupDirection ? 'column' : 'row'}
                             options={[
-                                { label: __('Auto (follow slide direction)', 'b-slider'), value: 'auto' },
                                 { label: __('Side by side', 'b-slider'), value: 'row' },
                                 { label: __('Stacked', 'b-slider'), value: 'column' },
                             ]}

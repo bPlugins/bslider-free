@@ -45,7 +45,7 @@ const WooItem = (props) => {
        `custom` has no per-slide field on a product slide — see the note in `PostItem`. */
     const captionMode = 'custom' === lightbox?.caption ? 'title' : lightbox?.caption;
 
-    // Decoded for the `aria-label` only. Fancybox sets the caption with `innerHTML`, so it keeps the entities.
+    // Decoded for the `aria-label` only. Peekbox sets the caption with `innerHTML`, so it keeps the entities.
     const accessibleLabel = plainText(wooTitle);
 
     const lbCaption = isLightbox

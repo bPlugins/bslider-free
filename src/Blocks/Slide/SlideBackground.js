@@ -1,4 +1,9 @@
-/** Animated background (e.g. Ken Burns), behind content so scaling never scales the text. */
+/**
+ * Animated background (Ken Burns zoom in), behind content so scaling never scales the text.
+ *
+ * Saved markup: the direction class and duration variable are written as they always were, so
+ * slides saved earlier stay valid. This plugin's CSS plays one zoom in at a fixed speed.
+ */
 const SlideBackground = ({ attributes }) => {
 	const { background = {}, kenBurns, kenBurnsDirection = 'in', kenBurnsDuration = 8 } = attributes || {};
 	const { type = 'solid', image, position, size, repeat } = background;

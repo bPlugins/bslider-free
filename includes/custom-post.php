@@ -39,7 +39,6 @@ class CustomPost{
 			'show_in_rest'			=> true,							
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
 			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
@@ -47,7 +46,6 @@ class CustomPost{
 			'rewrite'				=> [ 'slug' => 'bsb' ],
 			'supports'				=> [ 'title', 'editor' ],
 			'template'				=> [ ['bsb/slider'] ],
-			'template_lock'			=> 'all',
 		]);
 	}
 
@@ -87,14 +85,23 @@ class CustomPost{
     }
 	
     public function displayContent( $post ){
+        // A slider post may hold a Shortcode block that points back at itself (or at a post that
+        // points back), which would render forever. A post already being rendered shows nothing.
+        static $rendering = [];
+
+        if ( isset( $rendering[ $post->ID ] ) ) {
+            return '';
+        }
+        $rendering[ $post->ID ] = true;
+
         $blocks = parse_blocks( $post->post_content );
 
         $output = '';
 
         foreach ( $blocks as $block ) {
-            // parse_blocks() hands back the whitespace between blocks as entries with no
-            // blockName. Rendering those emits stray text, and taking $blocks[0] blindly
-            // missed the slider whenever the content did not start on the block comment.
+            // The shortcode shows the slider post as it looks in the editor: the slider plus any
+            // blocks placed around it. parse_blocks() also returns the whitespace between blocks
+            // as entries with no blockName; those are skipped.
             if ( empty( $block['blockName'] ) ) {
                 continue;
             }
@@ -102,13 +109,19 @@ class CustomPost{
             $output .= render_block( $block );
         }
 
+        // WordPress does not run shortcodes found in another shortcode's output, so a Shortcode
+        // block in the slider post would print as plain text. Run them here, as the_content does.
+        $output = do_shortcode( $output );
+
+        unset( $rendering[ $post->ID ] );
+
         return $output;
     }
 
 	function manageLPBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'Shortcode', 'b-slider' );
+		$defaults['date'] = __( 'Date', 'b-slider' );
 		return $defaults;
 	}
 

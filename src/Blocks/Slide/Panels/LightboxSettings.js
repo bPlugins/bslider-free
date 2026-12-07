@@ -3,6 +3,8 @@ import { RangeControl, SelectControl, ToggleControl, __experimentalBoxControl as
 import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/ColorControl';
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 import Typography from '../../../../../bpl-tools/Components/Typography/Typography';
+import GoogleFontHint from '../../../Components/Panel/GoogleFontHint';
+import { syncGoogleFonts } from '../../../utils/fontLink';
 /**
  * Everything the lightbox looks like, as a body that two panels can host.
  *
@@ -24,6 +26,7 @@ import Typography from '../../../../../bpl-tools/Components/Typography/Typograph
  * `PRO_FEATURES.lightbox` is what names them, and the host renders that notice.
  */
 const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionCustom = true, captionTitleLabel: titleLabelProp }) => {
+	syncGoogleFonts();
 	/* Worked out here rather than as a destructuring default, which cannot see `sourceType`.
 	   `undefined` means "the caller did not say", and the wording follows the source as it always
 	   has; `null` is the caller deliberately dropping the option. */
@@ -87,7 +90,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 	  * The line under the picture, and where it comes from.
 	  *
 	  * `none` by default, so no existing lightbox gains a caption on update — and the off state is
-	  * the `data-caption` attribute being absent rather than empty, since Fancybox renders the
+	  * the `data-caption` attribute being absent rather than empty, since Peekbox renders the
 	  * caption element for an empty one too.
 	  *
 	  * Named for what the slide actually is: a post slide's title is the post's, a product slide's
@@ -143,7 +146,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		  * lightbox overlay is appended to a `body`, out of its reach. The rules are written into a
 		  * stylesheet of the overlay's own instead — see `paintCaptionTypo`.
 		  *
-		  * No `defaults`, deliberately. An empty value is what leaves Fancybox's own caption sizing
+		  * No `defaults`, deliberately. An empty value is what leaves Peekbox's own caption sizing
 		  * alone, and naming a default size here would set one on every slider that never opened
 		  * this panel.
 		  */}
@@ -153,6 +156,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 			value={lightbox?.captionTypo || {}}
 			onChange={val => setLightbox({ captionTypo: val })}
 		/>
+		<GoogleFontHint typo={lightbox?.captionTypo} />
 
 		<SelectControl
 			className='mt10'
@@ -195,7 +199,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 
 	<Label className='mt15'>{__('Backdrop', 'b-slider')}</Label>
 
-	{/* Empty leaves Fancybox's own near-black in place — `paintLightbox` only writes a variable
+	{/* Empty leaves Peekbox's own dark backdrop in place — `paintLightbox` only writes a variable
 	    that was actually set. */}
 	<ColorControl
 		className='mt10 mb20'

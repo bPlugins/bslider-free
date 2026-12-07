@@ -5,7 +5,8 @@ import { useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { InspectorControls } from '@wordpress/block-editor';
 import { AccordionGroup, PanelBody } from '../../../Components/Panel/AccordionPanel';
-import { PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../../bpl-tools/ProControls/PremiumPanel';
 import { adminUrl, DEMO_URL } from '../../../utils/functions';
 import { proFeatureSentence, PRO_FEATURES } from '../../../utils/pro-features';
 import { canCarryCounter, canCarryLayer, canCarryImageFilter, canClip, canCarryTypography, WORD_STAGGER_BLOCKS } from './allowedLayerBlocks';
@@ -179,7 +180,7 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 			    Word panel on an Image or a Button would be a control with nothing to act on. */}
 			{WORD_STAGGER_BLOCKS.includes(name) && <PanelBody className='bPlPanelBody' title={<>{__('Word / Line by Line', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 				<PremiumPanel
-					title={sprintf(__('Premium %s', 'b-slider'), __('Word / Line by Line', 'b-slider'))}
+					title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Word / Line by Line', 'b-slider'))}
 					description={proFeatureSentence(PRO_FEATURES.wordStagger)}
 					pricingUrl={adminUrl()}
 					demoUrl={DEMO_URL}
@@ -191,7 +192,7 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 			    Only on the blocks whose text is a figure — see `COUNTER_BLOCKS`. */}
 			{canCarryCounter(name) && <PanelBody className='bPlPanelBody' title={<>{__('Number Counter', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 				<PremiumPanel
-					title={sprintf(__('Premium %s', 'b-slider'), __('Number Counter', 'b-slider'))}
+					title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Number Counter', 'b-slider'))}
 					description={proFeatureSentence(PRO_FEATURES.numberCounter)}
 					pricingUrl={adminUrl()}
 					demoUrl={DEMO_URL}

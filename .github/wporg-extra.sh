@@ -1,0 +1,70 @@
+# .github/wporg-extra.sh: this plugin's own rules for bpl-wporg-ci (bash, optional).
+# Sourced after the shared checks. Available helpers:
+#   report <error|warning> <rule-id> <message> <perl-regex> <git-pathspecs...>   (extra_source)
+#   report <error|warning> <rule-id> <message> <grep -E regex> <file-globs...>   (extra_build)
+#   guard <file> <perl-regex> <message>    error when a fix's code is gone from the file (extra_source)
+#   annotate <error|warning> <file> <line> <message>
+# Variables: SLUG, MAIN_FILE, TEXT_DOMAIN, OWN_PHP, JS_SRC; in extra_build also DIR (the build).
+
+# Checks on the git checkout.
+extra_source() {
+	# Regression guards: one line per fixed bug, so it never comes back.
+	# guard inc/Admin.php 'check_ajax_referer\(\s*.myp_save' "settings save lost its nonce check (1.2.1)"
+
+	# Stored XSS: slider data comes from a text/plain script element post content can't forge (2.2.6, 360291b).
+	guard src/render.php '<script type="text/plain" class="bsb-slider-data"><\?php echo esc_html\( base64_encode\( wp_json_encode\( \$attributes \) \) \)' "slider attributes are no longer printed base64 in the bsb-slider-data script element (2.2.6)"
+	guard src/view.js "readSliderData\(sliderEl, 'bsb-slider-data'\)" "view.js no longer reads attributes from the bsb-slider-data script element (2.2.6)"
+	# Stored XSS through the arrow SVG and Style.js CSS (Patchstack, 2.2.4, 98dcc34).
+	guard src/render.php "\\\$attributes\['arrow'\]\['color'\] = '#fff';" "render.php lost the arrow colour allow-list (2.2.4)"
+	guard src/render.php "str_replace\( \[ '\{', '\}', '\\\\\\\\', '/\*', '\*/' \], '', \\\$value \)" "render.php lost the CSS-breakout strip on attributes (2.2.4)"
+	guard src/render.php "preg_replace\( '/\[\^A-Za-z0-9_-\]/', '', \(string\) \\\$attributes\['cId'\] \)" "render.php lost the cId clean-up (2.2.4)"
+	guard src/utils/arrows.js 'left: \(size, color, direction\) => cleanSVG\(left\(safeSize\(size\), safeColor\(color\)' "arrows.js no longer passes size and colour through safeSize/safeColor (2.2.4)"
+	# Stored XSS through slide titles, captions, image and video URLs (Patchstack, 2.2.4).
+	guard src/render.php "\\\$slider\['title'\] = isset\( \\\$slider\['title'\] \) && is_string\( \\\$slider\['title'\] \) \? wp_kses_post\(" "slide titles are no longer run through wp_kses_post (2.2.4)"
+	guard src/render.php "\\\$slider\['desc'\] = isset\( \\\$slider\['desc'\] \) && is_string\( \\\$slider\['desc'\] \) \? wp_kses_post\(" "slide descriptions are no longer run through wp_kses_post (2.2.4)"
+	guard src/render.php "\\\$slider\['video'\]\['url'\] = \\\$clean_url\(" "slide video URLs are no longer cleaned (2.2.4)"
+	guard src/render.php "\\\$slider\['img'\]\['url'\] = \\\$clean_url\(" "slide image URLs are no longer cleaned (2.2.4)"
+	guard src/utils/config.js 'src: safeMediaUrl\(slide\?\.video\?\.url\)' "the video lightbox no longer passes URLs through safeMediaUrl (2.2.4)"
+	guard includes/AcfFields.php "\\\$out\['value'\] = wp_kses_post\( trim\(" "ACF values are no longer run through wp_kses_post (2.2.4)"
+	guard includes/AcfFields.php "\\\$out\['url'\]   = esc_url_raw\( trim\(" "ACF URLs are no longer run through esc_url_raw (2.2.4)"
+	# Posts AJAX: nonce, per_page cap, signed ACF fields (2.2.4), published posts only without a password (1b70262).
+	guard includes/PostsAjax.php 'if\( !wp_verify_nonce\( \$nonce, self::NONCE_ACTION \)\)\{\s*wp_send_json_error' "bsbPosts lost its nonce check"
+	guard includes/PostsAjax.php 'if \( \$per_page < 1 \|\| \$per_page > self::MAX_PER_PAGE \)' "bsbPosts lost its per_page cap (2.2.4)"
+	guard includes/PostsAjax.php "hash_equals\( Posts::querySignature\( \\\$postsQuery \), \\\$sig \)" "bsbPosts no longer checks the signed ACF fields and excerpt length (2.2.4)"
+	guard includes/Posts.php "'has_password'\s*=> false,\s*'post_status'\s*=> 'publish'" "post queries no longer limit to published posts without a password"
+	guard includes/Posts.php "return in_array\( \\\$post_type, self::POST_TYPES, true \) && post_type_exists\( \\\$post_type \);" "post types are no longer limited to the allow-list (2.4.1)"
+	# Password-protected and private posts through the ACF REST route (closure audit item 26).
+	guard includes/AcfFields.php "if \( ! current_user_can\( 'read_post', \\\$id \) \)" "post-acf-values lost its read_post check"
+	guard includes/AcfFields.php "if \( post_password_required\( \\\$id \) && ! current_user_can\( 'edit_post', \\\$id \) \)" "post-acf-values exposes password-protected posts again (2.4.1)"
+	guard includes/AcfFields.php "is_protected_meta\( \\\$field_name, 'post' \)" "ACF lookups no longer skip protected meta"
+	# Shortcode shows drafts, private and password-protected sliders only to those allowed.
+	guard includes/custom-post.php "if \( post_password_required\( \\\$post \) \) \{\s*return get_the_password_form\( \\\$post \);" "the slider shortcode no longer checks the post password"
+	guard includes/custom-post.php "case 'private':\s*if \( current_user_can\( 'read_post', \\\$post_id \) \)" "the slider shortcode shows private sliders to anyone again"
+	# Template Library: nonce + edit_posts, fixed favourites option key, image host allow-list, consent (2.2.4, 2.4.1).
+	guard includes/Templates/Templates.php "if \( ! current_user_can\( 'edit_posts' \) \) \{\s*wp_send_json_error\( 'Insufficient Permissions' \);" "Template Library handlers lost their edit_posts check"
+	guard includes/Templates/Templates.php "\\\$optionKey = 'bsbFavoritesTemplates';" "the favourites option key can be chosen by the request again (2.2.4)"
+	guard includes/Templates/Image.php "if \( 'bplugins\.com' !== \\\$host && '\.bplugins\.com' !== substr\( \\\$host, -13 \) \)" "template image import no longer limits hosts to bplugins.com (2.2.4)"
+	guard includes/Templates/Image.php '\$tmp = download_url\( \$attachment\[.url.\], 30 \);' "template image import no longer goes through download_url + media_handle_sideload (2.2.4)"
+	guard includes/Templates/Templates.php "check_ajax_referer\( 'bsb_template', '_wpnonce' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Template Library connect step lost its nonce or manage_options check (2.4.1)"
+	guard includes/Templates/Templates.php "private static function requireConsent\(\) \{\s*if \( ! self::has_consent\(\) \)" "the Template Library calls templates.bplugins.com before consent again (2.4.1)"
+	guard includes/Templates/Templates.php "'user-agent' => 'bSlider/' \. B_SLIDER_PLUGIN_VERSION," "template requests send WordPress's User-Agent (the site address) again (2.4.1)"
+	guard includes/Templates/Templates.php "&& ! self::isProTemplate\( \\\$pattern \)" "the Template Library lists Pro templates in the free plugin again (trialware, 2.4.1)"
+	# Google Fonts only after the site owner turns them on (closure: G7/G8, 2.4.1).
+	guard includes/GoogleFonts.php "return \(bool\) get_option\( self::OPTION, false \);" "Google Fonts are no longer off by default (2.4.1)"
+	guard src/render.php "foreach \( \( \\\$attributes\['_googleFonts'\] \? \\\$font_weights : \[\] \)" "render.php enqueues Google Fonts without the setting again (2.4.1)"
+	guard includes/GoogleFonts.php "public function turnOn\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "Turn on Google Fonts lost its nonce or capability check (2.4.1)"
+	guard includes/GoogleFonts.php "public function dismissNotice\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Google Fonts notice dismiss lost its nonce or capability check (2.4.1)"
+	# Plyr's sprite and blank video come from the plugin, not cdn.plyr.io (closure audit item 19, 2.4.1).
+	guard b-slider.php "wp_add_inline_script\( 'b-slider-plyr-script', 'window\.bsbPlyrAssets = '" "Plyr's local sprite and blank video are no longer passed in (2.4.1)"
+	guard src/utils/config.js '\.\.\.\(iconUrl \? \{ iconUrl \} : \{ loadSprite: false \}\),' "Plyr falls back to cdn.plyr.io for its sprite again (2.4.1)"
+	# Escaped plugin action links (closure audit item 23), fixed version constant (never time()).
+	guard b-slider.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.4.1)"
+	guard b-slider.php "define\('B_SLIDER_PLUGIN_VERSION', '[0-9.]+'\);" "B_SLIDER_PLUGIN_VERSION is no longer a fixed string"
+	# Pro's free-plugin detection needs the stub after freemius-lite's removal (2.4.1).
+	guard b-slider.php "function b_slider_fs\(\) \{\s*return null;" "the b_slider_fs() stub is gone: activating Pro would fatal (2.4.1)"
+}
+
+# Checks on the built plugin.
+extra_build() {
+	:
+}

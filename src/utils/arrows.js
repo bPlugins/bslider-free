@@ -1,3 +1,4 @@
+import { sanitizeSVG } from '../../../bpl-tools/utils/common';
 
 // Size and colour land inside quoted SVG attributes, so only a number and a plain colour get through.
 const safeSize = size => {
@@ -60,9 +61,20 @@ const arrows = {
 
 }
 
+// Every SVG string that goes into the page passes sanitizeSVG; the result is cached, since arrows re-render often.
+const sanitized = new Map();
+
+const cleanSVG = svg => {
+    if (!sanitized.has(svg)) {
+        sanitized.set(svg, sanitizeSVG(svg));
+    }
+
+    return sanitized.get(svg);
+};
+
 const safeArrows = Object.fromEntries(Object.entries(arrows).map(([style, { left, right }]) => [style, {
-    left: (size, color, direction) => left(safeSize(size), safeColor(color), direction),
-    right: (size, color, direction) => right(safeSize(size), safeColor(color), direction)
+    left: (size, color, direction) => cleanSVG(left(safeSize(size), safeColor(color), direction)),
+    right: (size, color, direction) => cleanSVG(right(safeSize(size), safeColor(color), direction))
 }]));
 
 export default safeArrows;

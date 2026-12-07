@@ -14,7 +14,7 @@ const CarouselVideoItem = ({ sliders, videoRefs, attributes, id }) => {
                 <source src={img?.url} type="video/mp4" /></video>
         </div>
         </SwiperSlide>
-        // <a data-fancybox={`${id}-video-gallery`} data-caption="" className={`carousel-item ${index === 0 ? 'active' : ''}`} href={img?.url} data-type={'html5video'}>
+        // <a data-peekbox={`${id}-video-gallery`} data-caption="" className={`carousel-item ${index === 0 ? 'active' : ''}`} href={img?.url} data-type={'html5video'}>
         //     <div className={`contentArea`}>
         //         <div className="img">
         //             <img className="rounded" src={posterImage || placeholderImg} alt={img?.caption || img?.alt || img?.title} />

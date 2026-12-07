@@ -8,10 +8,9 @@ import { withSelect } from '@wordpress/data';
 import HelpPanel from '../../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
 import Label from '../../../../../../bpl-tools/Components/Label/Label';
 import MainItem from '../MainItem';
-import ProPostTypesPromo from '../../ProPostTypesPromo';
 import ProSocialPromo from '../../ProSocialPromo';
 import ProListLayoutPromo from '../../ProListLayoutPromo';
-import { isPostTypeLocked, postContentLayout } from '../../../../utils/functions';
+import { POST_TYPES, postContentLayout } from '../../../../utils/functions';
 import ContentLayout from './ContentLayout';
 import DefaultGeneral from './DefaultGeneral';
 import GridGeneral from '../GridGeneral';
@@ -31,12 +30,12 @@ import ImageLinksPanel from './ImageLinksPanel';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
 import { VideoHelpLink, videoLabels, TUTORIAL_VIDEOS } from '../../../../utils/videos';
 
-const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIndex, updateObject, multipleAttrChange, getTaxonomy, premiumProps, postTypes, queriedPosts, hasSlideBlocks }) => {
+const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIndex, updateObject, multipleAttrChange, getTaxonomy, postTypes, queriedPosts, hasSlideBlocks }) => {
 
     const [device, setDevice] = useState('desktop');
     const [gapDevice, setGapDevice] = useState('desktop');
     const { layoutType, sourceType, title, desc, caption, image, button, postsQuery } = attributes;
-    const itemsProps = { attributes, setAttributes, arrKey: 'sliders', activeIndex, setActiveIndex, premiumProps };
+    const itemsProps = { attributes, setAttributes, arrKey: 'sliders', activeIndex, setActiveIndex };
 
     /**
      * The gap every control in the Slide Content panel carries.
@@ -98,30 +97,19 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
     // The dropdown drives both attributes: `post_type` is the real query target, while
     // `sourceType` only distinguishes WooCommerce rendering from plain post rendering.
     const handlePostTypeSelect = (val) => {
-        if (postTypes?.find(pt => pt.value === val)?.locked) {
-            return;
-        }
-
         updateObject('postsQuery', 'post_type', val);
         setAttributes({ sourceType: val === 'product' ? 'woo' : 'posts' });
     };
 
-    // Custom post types are hidden from the dropdown in the free version; the promo component
-    // below tells the user they exist and how to unlock them.
-    const lockedPostTypes = postTypes?.filter(pt => pt.locked) || [];
-    const postTypeOptions = postTypes
-        ?.filter(pt => !pt.locked)
-        ?.map(({ label, value }) => ({ value, label }));
+    const postTypeOptions = postTypes?.map(({ label, value }) => ({ value, label }));
 
-    // If the saved post type is locked (e.g. Pro licence lapsed), the dropdown has no
-    // matching option. Fall back to 'post' so the control renders correctly.
-    const isCurrentLocked = lockedPostTypes.some(pt => pt.value === currentPostType);
-    const dropdownValue = isCurrentLocked ? 'post' : currentPostType;
+    // A slider saved with a post type this plugin does not query (one made with bSlider Pro)
+    // shows Posts, which is also what the front end falls back to.
+    const dropdownValue = postTypeOptions?.some(pt => pt.value === currentPostType) ? currentPostType : 'post';
 
     const commonProps = {
         attributes,
         setAttributes,
-        premiumProps,
         updateObject
     }
 
@@ -131,28 +119,17 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
         <PanelBody className='bPlPanelBody bsb_panel_source_layout' title={__('Source & Layout', 'b-slider')} initialOpen={true}>
             <Label className="mt10 mb5">{__('Source Type', 'b-slider')}</Label>
             <div className="bsb_panel_grid_selector">
-                {sourceTypeOpt.map((opt) => {
-                    // A Pro source draws its tile greyed out and inert rather than being left
-                    // out entirely, so a free user can still see the source exists.
-                    const handleTileClick = () => {
-                        if (opt.isPro) {
-                            return;
-                        }
-                        handleSourceSelect(opt.value);
-                    };
-
-                    return (
-                        <button
-                            key={opt.value}
-                            type="button"
-                            className={`bsb_panel_tile_btn ${(sourceType || 'image') === opt.value ? 'is-active' : ''} ${opt.isPro ? 'is-locked-tile' : ''}`}
-                            onClick={handleTileClick}
-                        >
-                            <span className="bsb_tile_icon">{opt.icon}</span>
-                            <span className="bsb_tile_label">{opt.label}</span>
-                        </button>
-                    );
-                })}
+                {sourceTypeOpt.map((opt) => (
+                    <button
+                        key={opt.value}
+                        type="button"
+                        className={`bsb_panel_tile_btn ${(sourceType || 'image') === opt.value ? 'is-active' : ''}`}
+                        onClick={() => handleSourceSelect(opt.value)}
+                    >
+                        <span className="bsb_tile_icon">{opt.icon}</span>
+                        <span className="bsb_tile_label">{opt.label}</span>
+                    </button>
+                ))}
             </div>
 
             {/* Under the tiles, and only once Blocks is the chosen source. Picking it empties the
@@ -169,18 +146,12 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
                         <Label className="mt15 mb5">{__('Post Type', 'b-slider')}</Label>
                         <SelectControl value={dropdownValue} onChange={handlePostTypeSelect} options={postTypeOptions} />
                     </div>
-                    <ProPostTypesPromo lockedTypes={lockedPostTypes} variant="compact" />
                 </>
             )}
 
             <Label className="mt15 mb5">{__('Select Layout', 'b-slider')}</Label>
             <div className="bsb_panel_grid_selector">
-                {/* Grid and Thumbnails are left out for a `blocks` slider. Its content arrives on
-                    the front end as one HTML blob (see render.php's `_blocksHtml` bridge), and
-                    those two want each slide as a discrete item with a picture to crop and a
-                    thumbnail to draw — neither of which a slide built from blocks has. Default
-                    and Carousel both work: Default hands the blob to Bootstrap, and Carousel
-                    splits it back into slides for Swiper (see Layouts/Carousel.js). */}
+                {/* A `blocks` slider has one layout, Default: its slides arrive as one HTML blob for Bootstrap. */}
                 {(sourceType === 'blocks' ? selectLayoutOpt.filter(opt => opt.value === 'default') : selectLayoutOpt).map((opt) => (
                     <button
                         key={opt.value}
@@ -428,7 +399,7 @@ export default withSelect((select, { attributes, clientId }) => {
         // slide actually has content built into it.
         hasSlideBlocks: (select('core/block-editor').getBlock(clientId)?.innerBlocks?.length || 0) > 0,
 
-        postTypes: getPostTypes({ per_page: -1 })?.filter(p => !['apb', 'attachment', 'nav_menu_item', 'bsb'].includes(p.slug) && !p.slug.startsWith('wp_'))?.map(({ name, slug }) => ({ label: name, value: slug, locked: isPostTypeLocked(slug) })),
+        postTypes: getPostTypes({ per_page: -1 })?.filter(p => POST_TYPES.includes(p.slug))?.map(({ name, slug }) => ({ label: name, value: slug })),
 
         currentPostType: getCurrentPostType(),
 

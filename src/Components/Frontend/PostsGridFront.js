@@ -60,7 +60,7 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
                     // and `LinkedPicture` renders the bare `<img>` when there is no link to make.
                     const isLightbox = isLightboxOn && !!slideImg?.url;
                     const imageHref = isLightbox ? slideImg.url : (resolveButtonLink(post, attributes) || '');
-                    // Decoded for the `aria-label` only. Fancybox sets the caption with `innerHTML`, so it keeps the entities.
+                    // Decoded for the `aria-label` only. Peekbox sets the caption with `innerHTML`, so it keeps the entities.
                     const plainTitle = plainText(postTitle);
                     const lbCaption = isLightbox
                         ? lightboxCaption(captionMode, { imageCaption: slideImg?.alt || '', title: String(postTitle || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() })

@@ -6,7 +6,8 @@ import { AccordionGroup, PanelBody } from '../../Components/Panel/AccordionPanel
 import { TipRange, TipToggle } from '../../Components/Panel/TipField';
 import Background from '../../../../bpl-tools/Components/Background/Background';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
-import { PremiumBadge, PremiumPanel } from '../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../bpl-tools/ProControls/PremiumPanel';
 import { adminUrl, DEMO_URL } from '../../utils/functions';
 import { proFeatureSentence, PRO_FEATURES } from '../../utils/pro-features';
 import ProNotice from '../../Components/Panel/ProNotice';
@@ -50,7 +51,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 						    showing — the timing of how it arrives is the smaller question. */}
 						<PanelBody className='bPlPanelBody' title={<>{__('Dynamic Content', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 							<PremiumPanel
-								title={sprintf(__('Premium %s', 'b-slider'), __('Dynamic Content', 'b-slider'))}
+								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Dynamic Content', 'b-slider'))}
 								description={proFeatureSentence(PRO_FEATURES.dynamicContent)}
 								pricingUrl={adminUrl()}
 								demoUrl={DEMO_URL}
@@ -59,7 +60,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
 						<PanelBody className='bPlPanelBody' title={<>{__('Lottie Animation', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 							<PremiumPanel
-								title={sprintf(__('Premium %s', 'b-slider'), __('Lottie Animation', 'b-slider'))}
+								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Lottie Animation', 'b-slider'))}
 								description={proFeatureSentence(PRO_FEATURES.lottie)}
 								pricingUrl={adminUrl()}
 								demoUrl={DEMO_URL}
@@ -126,12 +127,10 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 						</PanelBody>
 
 						{/* After Background, because a shape is drawn over whatever the background
-						    is — and before Border, which is the frame around the whole thing. The
-						    same place it sits in Pro, so the panel does not move when the licence
-						    arrives. */}
+						    is — and before Border, which is the frame around the whole thing. */}
 						<PanelBody className='bPlPanelBody' title={<>{__('Decorations', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 							<PremiumPanel
-								title={sprintf(__('Premium %s', 'b-slider'), __('Decorations', 'b-slider'))}
+								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Decorations', 'b-slider'))}
 								description={proFeatureSentence(PRO_FEATURES.decorations)}
 								pricingUrl={adminUrl()}
 								demoUrl={DEMO_URL}
@@ -232,13 +231,9 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 				<SlidePlaceholder clientId={clientId} />
 
 				{/*
-				  * `templateLock={false}` breaks an inherited lock, and there is one to break:
-				  * the `bsb` post type registers `template_lock => 'all'` (see
-				  * `includes/custom-post.php`) to keep the slider block itself from being
-				  * deleted or added to. That lock is inherited all the way down — through the
-				  * slider's `InnerBlocks` and into this one — and a locked `InnerBlocks` takes
-				  * no insertions at all, so without this a slide cannot be filled with
-				  * anything. The lock is still doing its job one level up, where it is wanted.
+				  * `templateLock={false}` stops a lock from a parent (a locked post template or
+				  * pattern) from reaching the slide. A locked `InnerBlocks` takes no insertions
+				  * at all, so without this a slide inside one could not be filled with anything.
 				  */}
 				<InnerBlocks templateLock={false} renderAppender={InnerBlocks.ButtonBlockAppender} />
 			</div>

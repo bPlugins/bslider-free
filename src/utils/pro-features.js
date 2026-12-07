@@ -157,9 +157,10 @@ export const proFeatureSentence = (features = []) => {
 	}
 
 	return sprintf(
+		/* translators: %s: a list of features */
 		_n(
-			'%s is available in the Premium version.',
-			'%s are available in the Premium version.',
+			'%s is available in bSlider Pro, a separate plugin.',
+			'%s are available in bSlider Pro, a separate plugin.',
 			list.length,
 			'b-slider'
 		),

@@ -124,6 +124,11 @@ class AcfFields {
                 continue;
             }
 
+            // read_post passes for a published post behind a password, so the password is checked here too.
+            if ( post_password_required( $id ) && ! current_user_can( 'edit_post', $id ) ) {
+                continue;
+            }
+
             $results[ $id ] = self::get_fields_for_post( self::allowedFields( $fields, get_post_type( $id ) ), $id );
         }
 
@@ -509,19 +514,17 @@ class AcfFields {
     }
 
     public function get_all_post_types() {
-        $post_types = get_post_types( [ 'public' => true ], 'objects' );
-        $excluded   = [ 'attachment', 'bsb', 'apb', 'nav_menu_item', 'revision', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation', 'wp_global_styles' ];
-        $list       = [];
+        $list = [];
 
-        foreach ( $post_types as $slug => $pt ) {
-            if ( in_array( $slug, $excluded, true ) || strpos( $slug, 'wp_' ) === 0 ) {
+        foreach ( Posts::POST_TYPES as $slug ) {
+            $pt = get_post_type_object( $slug );
+            if ( ! $pt ) {
                 continue;
             }
             $list[] = [
                 'value' => $slug,
                 'label' => ! empty( $pt->labels->name ) ? $pt->labels->name : ( ! empty( $pt->label ) ? $pt->label : ucfirst( $slug ) ),
                 'singular' => ! empty( $pt->labels->singular_name ) ? $pt->labels->singular_name : ucfirst( $slug ),
-                'locked' => ! Posts::isPostTypeAllowed( $slug )
             ];
         }
 
@@ -569,7 +572,10 @@ class AcfFields {
     }
 
     public function get_acf_fields( \WP_REST_Request $request ) {
-        $post_type = sanitize_text_field( $request->get_param( 'post_type' ) ?: 'post' );
+        $post_type = sanitize_key( (string) ( $request->get_param( 'post_type' ) ?: 'post' ) );
+        if ( ! Posts::isSupportedPostType( $post_type ) ) {
+            $post_type = 'post';
+        }
 
         return rest_ensure_response( [
             'isActive' => self::acf_is_active(),

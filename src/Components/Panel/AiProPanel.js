@@ -1,5 +1,6 @@
 import { PanelBody } from './AccordionPanel';
-import { PremiumBadge, PremiumPanel } from '../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../bpl-tools/ProControls/PremiumPanel';
 import { adminUrl } from '../../utils/functions';
 import { TUTORIAL_VIDEOS } from '../../utils/videos';
 

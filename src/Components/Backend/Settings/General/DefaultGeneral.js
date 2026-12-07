@@ -24,7 +24,9 @@ import { checkDirection, isDefaultLayout } from '../../../../utils/functions';
 const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDevice }) => {
 
     const { sliderWidth = {}, layoutType, titleFCaption, options, arrow, arrowStyle, indicator, carousel, columns, rowGap, columnGap, position, animation, sliderHeight, height, sourceType, image, lightbox } = attributes;
-    const { carouselStyle, reverseDirection, caroDirection } = carousel;
+    const { caroDirection } = carousel;
+    // A style this plugin does not draw (one saved by bSlider Pro) is shown, and drawn, as Standard.
+    const carouselStyle = carouselStyOpt.some(o => o.value === carousel.carouselStyle) ? carousel.carouselStyle : 'standard';
 
     /** The plain slider — the only layout that gets the autoplay, animation and indicator panels. */
     const isDefault = isDefaultLayout(layoutType);
@@ -61,24 +63,16 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
 
                 <SelectControl label={__('Carousel Style', 'b-slider')} value={carouselStyle} options={carouselStyOpt} onChange={val => updateObject("carousel", "carouselStyle", val)} />
 
-                {carouselStyle !== "ticker" && <>
-                    <Controls attributes={attributes} setAttributes={setAttributes} updateObject={updateObject} />
-                </>}
+                <Controls attributes={attributes} setAttributes={setAttributes} updateObject={updateObject} />
 
-                {carouselStyle === "ticker" && <ToggleControl className='mt10' label={__("Reverse Direction", 'b-slider')} checked={reverseDirection} onChange={val => updateObject("carousel", "reverseDirection", val)} />}
+                {carousel?.isAutoPlay && pauseButtonToggle}
 
-                {('ticker' === carouselStyle || carousel?.isAutoPlay) && pauseButtonToggle}
-
-                {(carouselStyle === "standard" || carouselStyle === "ticker") && <SelectControl className='mt10' label={__('Direction', 'b-slider')} value={caroDirection} options={caroDirectionOpt} onChange={val => updateObject("carousel", "caroDirection", val)} />}
+                {carouselStyle === "standard" && <SelectControl className='mt10' label={__('Direction', 'b-slider')} value={caroDirection} options={caroDirectionOpt} onChange={val => updateObject("carousel", "caroDirection", val)} />}
 
                 <RtlToggle attributes={attributes} setAttributes={setAttributes} />
 
-                {carouselStyle !== "ticker" && visibilityToggles()}
+                {visibilityToggles()}
 
-                {/* One notice for the panel. `Controls` above no longer brings its own, which used
-                    to sit here as a second notice repeating Mouse Wheel and Grab Cursor — and
-                    offering Direction and Show Arrow/Navigation as Premium directly beneath the
-                    free controls for both. */}
                 <ProNotice features={PRO_FEATURES.carouselControls} />
             </PanelBody>
         }
@@ -180,7 +174,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
           * Everything the lightbox does, in one panel.
           *
           * **The toolbar switches are all on by default, which is not the usual rule for a new
-          * setting.** Fancybox v5 ships its toolbar enabled, so every one of them is already in the
+          * setting.** The lightbox has always shown its toolbar, so every one of them is already in the
           * video lightbox before any of them was a switch — see `Toolbar` in `config.js`. Defaulting
           * them off would take working controls away from every site that has them rather than add
           * anything. Every read is `!== false`, so a slider saved before the keys existed keeps what
@@ -189,7 +183,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
           * `close` is deliberately not a switch — a lightbox with no close button is a trap on a touch
           * device, where Esc does not exist and the backdrop is a guess.
           *
-          * **Not for `blocks`.** A slide built from blocks carries no `data-fancybox` of its own: its
+          * **Not for `blocks`.** A slide built from blocks carries no `data-peekbox` of its own: its
           * lightbox exists only where an author set some layer to "On click → Open Lightbox" in
           * Hover & Click, so the settings live in that panel now, beside the dropdown that brings the
           * lightbox into being — see `InteractivityPanel`. They still write the attribute below;
@@ -223,7 +217,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
               *
               * An image, post or product slider opens one only when the picture is set to — so with
               * `Lightbox on click` off there is no lightbox and nothing for these to configure. A
-              * video slider is the other case: its slides carry `data-fancybox` outright, so it never
+              * video slider is the other case: its slides carry `data-peekbox` outright, so it never
               * asks that switch and its toolbar has to stay reachable.
               *
               * A free build has no per-slide override, so the slider's own switch is the whole answer

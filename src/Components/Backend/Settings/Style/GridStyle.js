@@ -4,6 +4,7 @@ import { PanelBody } from '../../../Panel/AccordionPanel';
 import ColorsControl from '../../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import { emUnit, pxUnit } from '../../../../utils/options';
+import GoogleFontHint from '../../../Panel/GoogleFontHint';
 
 
 const GridStyle = ({ attributes, multipleAttrChange }) => {
@@ -14,6 +15,7 @@ const GridStyle = ({ attributes, multipleAttrChange }) => {
     return (
         paginationType !== 'none' && <PanelBody className='bPlPanelBody' title={`${paginationType === 'pagination' ? 'Pagination' : 'Load More'} Button`} initialOpen={false}>
             <Typography className="mt20" label={__('Typography:', 'b-slider')} value={typo} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'typo', val)} defaults={{ fontSize: 14 }} />
+            <GoogleFontHint typo={typo} />
 
             <ColorsControl className='' label={__('Colors', 'b-slider')} value={colors} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'colors', val)} defaults={{ color: '#fff', bg: '#ff3b5c' }} />
 

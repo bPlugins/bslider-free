@@ -1,0 +1,13 @@
+{
+	"name": "bpl-wporg-ci",
+	"private": true,
+	"description": "WordPress.org compliance CI shared by bPlugins plugins",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"test": "bash tests/run.sh"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.59.1",
+		"@wp-playground/cli": "^3.1.15"
+	}
+}

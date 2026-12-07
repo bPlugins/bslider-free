@@ -17,6 +17,57 @@ plugins.push(new DependencyExtractionWebpackPlugin({
 	requestToHandle: request => (isJsxRuntime(request) ? 'react-jsx-runtime' : undefined),
 }));
 
+/**
+ * Takes the Google Fonts `@import` out of the built CSS.
+ *
+ * The shared dashboard styles (bpl-tools, read-only here) import Lato and Roboto from
+ * fonts.googleapis.com. The dashboard then uses the system font stack, and no admin page asks
+ * Google for anything.
+ */
+class StripGoogleFontsImport {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+
+		compiler.hooks.thisCompilation.tap('StripGoogleFontsImport', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'StripGoogleFontsImport', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 }, assets => {
+				Object.keys(assets).filter(name => name.endsWith('.css')).forEach(name => {
+					const css = assets[name].source().toString();
+					const stripped = css.replace(/@import\s+url\(\s*["']?https?:\/\/fonts\.googleapis\.com[^)]*\)\s*;?/g, '');
+
+					if (stripped !== css) {
+						compilation.updateAsset(name, new sources.RawSource(stripped));
+					}
+				});
+			});
+		});
+	}
+}
+
+/**
+ * Puts the ABSPATH guard at the top of every generated `*.asset.php`.
+ *
+ * WordPress.org asks that no PHP file in a plugin can be opened directly by URL. wp-scripts writes these
+ * files fresh on each build, so the guard is added here rather than by hand.
+ */
+class AssetPhpAbspathGuard {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		const guard = "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ";
+
+		compiler.hooks.thisCompilation.tap('AssetPhpAbspathGuard', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'AssetPhpAbspathGuard', stage: Compilation.PROCESS_ASSETS_STAGE_REPORT }, assets => {
+				Object.keys(assets).filter(name => name.endsWith('.asset.php')).forEach(name => {
+					const php = assets[name].source().toString();
+
+					if (php.startsWith('<?php ') && !php.includes("defined( 'ABSPATH' )")) {
+						compilation.updateAsset(name, new sources.RawSource(guard + php.slice('<?php '.length)));
+					}
+				});
+			});
+		});
+	}
+}
+
 module.exports = {
 	...defaultConfig,
 	entry: {
@@ -42,7 +93,9 @@ module.exports = {
 	},
 	plugins: [
 		...plugins,
-		new ESLintPlugin()
+		new ESLintPlugin(),
+		new StripGoogleFontsImport(),
+		new AssetPhpAbspathGuard()
 	],
 	optimization: {}
 };

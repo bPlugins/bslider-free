@@ -9,15 +9,14 @@ import { blockIcon } from '../utils/icons';
  * bSlider's Template Library — the modal behind the editor toolbar's button.
  *
  * Everything inside the modal is `bpl-tools/TemplateLibrary`, shared with the other bPlugins block
- * plugins. This file is the wiring: branding, the endpoint names, and the licence it gates Pro
- * cards with. The endpoints themselves are in includes/Templates/Templates.php, which proxies
+ * plugins. This file is the wiring: branding and the endpoint names. The endpoints themselves are in includes/Templates/Templates.php, which proxies
  * templates.bplugins.com.
  *
  * `prefix` drives the Favorites feature on the shared side — it builds both the option name
  * (`bsbFavoritesTemplates`) and the AJAX action (`bsb_template_favorites`) from it, so it has to
  * match what Templates.php registers.
  *
- * Both globals below are printed by `enqueueTemplateLibrary()` in b-slider.php.
+ * `window.bsbTemplateLibrary` (nonce and connection state) is printed by `enqueueTemplateLibrary()` in b-slider.php.
  */
 
 /**
@@ -58,8 +57,7 @@ const TemplateLibrary = () => {
  * placeholder is never seen to be replaced.
  */
 const Library = () => {
-	const nonce = typeof bsbtemplatenonce !== 'undefined' ? bsbtemplatenonce : '';
-	const isPremium = typeof bsbpipecheck !== 'undefined' ? Boolean(bsbpipecheck) : false;
+	const { nonce = '', consent = {} } = window.bsbTemplateLibrary || {};
 	const ref = useRef();
 
 	useLayoutEffect(() => {
@@ -85,7 +83,16 @@ const Library = () => {
 		ajaxActionCounts='bsb_template_counts'
 
 		nonce={nonce}
-		isPremium={isPremium}
+
+		// Connect screen: nothing is requested from the template server until an administrator connects.
+		consent={{
+			granted: !!consent.granted,
+			canGrant: !!consent.canGrant,
+			ajaxAction: 'bsb_template_consent',
+			host: 'templates.bplugins.com',
+			termsUrl: 'https://bplugins.com/terms-of-service/',
+			privacyUrl: 'https://bplugins.com/privacy-policy/'
+		}}
 	/></div>;
 };
 
