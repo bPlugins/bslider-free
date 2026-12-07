@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { Button, ExternalLink, Notice, SearchControl, Spinner } from '@wordpress/components';
 import useStockSearch, { fetchOpenversePhoto } from '../../../../hooks/useStockSearch';
+import StockConnect, { setStockConsent } from './StockConnect';
 import './style.scss';
 
 const UNSPLASH = 'https://unsplash.com/?utm_source=bslider&utm_medium=referral';
@@ -37,12 +38,13 @@ const importPhoto = async (id, source) => {
 	}
 };
 
-const StockBrowser = ({ onImported, multiple = false }) => {
+const StockSearch = ({ onImported, multiple = false, canConnect, onDisconnected }) => {
 	const [query, setQuery] = useState('');
 	const [from, setFrom] = useState('openverse');
 	const [importing, setImporting] = useState('');
 	const [importError, setImportError] = useState('');
 	const [added, setAdded] = useState([]);
+	const [disconnecting, setDisconnecting] = useState(false);
 	const { items, loading, error, term, search, loadMore, hasMore } = useStockSearch();
 
 
@@ -69,6 +71,19 @@ const StockBrowser = ({ onImported, multiple = false }) => {
 		}
 
 		setImporting('');
+	};
+
+	const disconnect = async () => {
+		setDisconnecting(true);
+		setImportError('');
+
+		try {
+			await setStockConsent(false);
+			onDisconnected();
+		} catch (e) {
+			setImportError(e?.message || __('Stock Images could not be disconnected. Please try again.', 'b-slider'));
+			setDisconnecting(false);
+		}
 	};
 
 	// translators: %s: search term.
@@ -148,15 +163,38 @@ const StockBrowser = ({ onImported, multiple = false }) => {
 			{'unsplash' === from && <>{__('Photos from', 'b-slider')} <ExternalLink href={UNSPLASH}>Unsplash</ExternalLink>.</>}
 			{'pixabay' === from && <>{__('Images from', 'b-slider')} <ExternalLink href={PIXABAY}>Pixabay</ExternalLink>.</>}
 			{'openverse' === from && <>{__('Public domain photos (CC0 / PDM) from', 'b-slider')} <ExternalLink href='https://openverse.org/'>Openverse</ExternalLink>.</>}
-			{' '}{'unsplash' === from
-				? (multiple ? __('Click photos to add them to this pick. They are shown straight from Unsplash.', 'b-slider') : __('Clicking a photo uses it straight from Unsplash.', 'b-slider'))
-				: (multiple ? __('Click photos to add them to your Media Library and to this pick.', 'b-slider') : __('Clicking a photo adds it to your Media Library and selects it.', 'b-slider'))}
+			{' '}{multiple ? __('Click photos to add them to your Media Library and to this pick.', 'b-slider') : __('Clicking a photo adds it to your Media Library and selects it.', 'b-slider')}
 		</p>
 
 		<p className='bsbStockLicense'>
 			{__('Free to use, also for commercial work. No credit needed.', 'b-slider')} <ExternalLink href={LICENSES[from].url}>{LICENSES[from].label}</ExternalLink>
 		</p>
+
+		{canConnect && <p className='bsbStockDisconnect'>
+			<Button variant='link' isDestructive onClick={disconnect} disabled={disconnecting || !!importing}>
+				{__('Disconnect Stock Images', 'b-slider')}
+			</Button>
+		</p>}
 	</div>;
+};
+
+// The search only appears once an administrator has connected the tab; until then the Connect screen does.
+const StockBrowser = props => {
+	const settings = window.bsbStockImages || {};
+	const canConnect = !!settings.canConnect;
+	const [connected, setConnected] = useState(!!settings.connected);
+
+	// Kept on the page's settings too, so the next media window opens in the same state.
+	const change = value => {
+		if (window.bsbStockImages) {
+			window.bsbStockImages.connected = value;
+		}
+		setConnected(value);
+	};
+
+	return connected
+		? <StockSearch {...props} canConnect={canConnect} onDisconnected={() => change(false)} />
+		: <StockConnect canConnect={canConnect} onConnected={() => change(true)} />;
 };
 
 export default StockBrowser;

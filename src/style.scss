@@ -2704,8 +2704,3 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
         pointer-events: auto;
     }
 }
-
-// Only Pulse and Bounce loop here; any other saved loop effect stays still.
-.wp-block-bsb-slider .animate__infinite:is(.animate__flash, .animate__headShake, .animate__swing) {
-	animation-name: none;
-}

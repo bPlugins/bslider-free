@@ -10,12 +10,14 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
 
         const PROXY = 'https://api.bplugins.com/wp-json/bpl-stock/v1';
 
+        // bSlider's settings array; the Stock Images connection is its `stock_consent` key.
+        const OPTIONS_KEY = 'bsb_options';
+
         const META = [
             'openverse' => '_b_slider_openverse_id',
             'pixabay'   => '_b_slider_pixabay_id',
+            'unsplash'  => '_b_slider_unsplash_id',
         ];
-
-        const HOTLINK_WIDTH = 2400;
 
         const LICENSES = [ 'pdm', 'cc0' ];
 
@@ -28,13 +30,43 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
 
         public function __construct() {
             add_action( 'rest_api_init', [ $this, 'register_routes' ] );
+            add_action( 'enqueue_block_editor_assets', [ $this, 'editor_data' ] );
+        }
+
+        // Connected by an administrator from the tab's Connect screen; a missing key means not connected.
+        public static function has_consent() {
+            return ! empty( ( (array) get_option( self::OPTIONS_KEY, [] ) )['stock_consent'] );
+        }
+
+        // The tab shows the Connect screen until this says connected.
+        public function editor_data() {
+            $handle = generate_block_asset_handle( 'bsb/slider', 'editorScript' );
+
+            if ( wp_script_is( $handle, 'registered' ) ) {
+                wp_add_inline_script( $handle, 'window.bsbStockImages = ' . wp_json_encode( [
+                    'connected'  => self::has_consent(),
+                    'canConnect' => current_user_can( 'manage_options' ),
+                ] ) . ';', 'before' );
+            }
         }
 
         public function register_routes() {
+            register_rest_route( 'bsb/v1', '/stock/consent', [
+                'methods'             => 'POST',
+                'callback'            => [ $this, 'consent' ],
+                'permission_callback' => [ __CLASS__, 'can_connect' ],
+                'args'                => [
+                    'allow' => [
+                        'type'     => 'boolean',
+                        'required' => true,
+                    ],
+                ],
+            ] );
+
             register_rest_route( 'bsb/v1', '/stock/import', [
                 'methods'             => 'POST',
                 'callback'            => [ $this, 'import' ],
-                'permission_callback' => [ __CLASS__, 'can_upload' ],
+                'permission_callback' => [ __CLASS__, 'can_use' ],
                 'args'                => [
                     'source' => [
                         'type'    => 'string',
@@ -56,7 +88,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             register_rest_route( 'bsb/v1', '/stock/search', [
                 'methods'             => 'GET',
                 'callback'            => [ $this, 'search' ],
-                'permission_callback' => [ __CLASS__, 'can_upload' ],
+                'permission_callback' => [ __CLASS__, 'can_use' ],
                 'args'                => [
                     'source'      => [
                         'type'     => 'string',
@@ -78,8 +110,30 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             ] );
         }
 
-        public static function can_upload() {
-            return current_user_can( 'upload_files' );
+        public static function can_connect() {
+            return current_user_can( 'manage_options' );
+        }
+
+        // Nothing is searched or imported until an administrator has connected the tab.
+        public static function can_use() {
+            if ( ! current_user_can( 'upload_files' ) ) {
+                return false;
+            }
+
+            if ( ! self::has_consent() ) {
+                return new \WP_Error( 'bsb_stock_not_connected', __( 'Stock Images is not connected. An administrator has to connect it first.', 'b-slider' ), [ 'status' => 403 ] );
+            }
+
+            return true;
+        }
+
+        // Connect (allow true) or disconnect (allow false).
+        public function consent( \WP_REST_Request $request ) {
+            $options = (array) get_option( self::OPTIONS_KEY, [] );
+            $options['stock_consent'] = (bool) $request->get_param( 'allow' );
+            update_option( self::OPTIONS_KEY, $options );
+
+            return rest_ensure_response( [ 'connected' => self::has_consent() ] );
         }
 
         private static function proxy() {
@@ -94,12 +148,12 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             return 'bSlider/' . $version . ' (+https://bplugins.com)';
         }
 
-        private static function is_unsplash_image( $url ) {
-            return 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) && 'images.unsplash.com' === wp_parse_url( $url, PHP_URL_HOST );
-        }
-
         private static function is_pixabay_image( $url ) {
             return 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) && in_array( wp_parse_url( $url, PHP_URL_HOST ), [ 'pixabay.com', 'cdn.pixabay.com' ], true );
+        }
+
+        private static function is_unsplash_image( $url ) {
+            return 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) && 'images.unsplash.com' === wp_parse_url( $url, PHP_URL_HOST );
         }
 
         private static function is_source_image( $source, $url ) {
@@ -175,15 +229,11 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             $source = (string) $request->get_param( 'source' );
             $id     = (string) $request->get_param( 'id' );
 
-            if ( 'unsplash' === $source ) {
-                return self::unsplash_hotlink( $id );
-            }
-
             if ( 'pixabay' === $source ) {
                 if ( ! preg_match( '/^[0-9]{1,12}$/', $id ) ) {
                     return new \WP_Error( 'rest_invalid_param', __( 'Invalid photo.', 'b-slider' ), [ 'status' => 400 ] );
                 }
-            } else {
+            } elseif ( 'openverse' === $source ) {
                 $id = strtolower( $id );
 
                 if ( ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $id ) ) {
@@ -197,7 +247,13 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 return rest_ensure_response( self::media( $existing ) );
             }
 
-            $photo = 'pixabay' === $source ? self::pixabay_photo( $id ) : self::openverse_photo( $id, (array) $request->get_param( 'photo' ) );
+            if ( 'pixabay' === $source ) {
+                $photo = self::pixabay_photo( $id );
+            } elseif ( 'unsplash' === $source ) {
+                $photo = self::unsplash_photo( $id );
+            } else {
+                $photo = self::openverse_photo( $id, (array) $request->get_param( 'photo' ) );
+            }
 
             if ( is_wp_error( $photo ) ) {
                 return $photo;
@@ -227,10 +283,13 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
         }
 
         private static function openverse_photo( $id, $given = [] ) {
-            $image = self::remote( 'GET', self::OPENVERSE . rawurlencode( $id ) . '/' );
+            $image   = self::remote( 'GET', self::OPENVERSE . rawurlencode( $id ) . '/' );
+            $trusted = true;
 
+            // Details sent by the browser are used for this import only, never shared with later imports of the same photo.
             if ( is_wp_error( $image ) && 'bsb_stock_unreachable' === $image->get_error_code() && strtolower( (string) ( $given['id'] ?? '' ) ) === $id ) {
-                $image = array_filter( $given, 'is_scalar' );
+                $image   = array_filter( $given, 'is_scalar' );
+                $trusted = false;
             }
 
             if ( is_wp_error( $image ) ) {
@@ -251,6 +310,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 'url'         => $image['url'],
                 'title'       => $title,
                 'description' => self::openverse_credit( $image, $title ),
+                'trusted'     => $trusted,
             ];
         }
 
@@ -278,7 +338,8 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             ];
         }
 
-        private static function unsplash_hotlink( $id ) {
+        // The proxy's download call also tells Unsplash the photo was used, as the Unsplash API asks.
+        private static function unsplash_photo( $id ) {
             $photo = self::remote( 'POST', self::proxy() . '/unsplash/download', [
                 'headers' => [ 'Accept' => 'application/json', 'Content-Type' => 'application/json' ],
                 'body'    => wp_json_encode( [ 'id' => $id ] ),
@@ -294,31 +355,17 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
 
             $creator = self::clean( $photo['creator'] ?? '' );
             $title   = self::clean( $photo['title'] ?? '' );
-            $width   = max( 0, (int) ( $photo['width'] ?? 0 ) );
-            $height  = max( 0, (int) ( $photo['height'] ?? 0 ) );
-
-            if ( $width > self::HOTLINK_WIDTH ) {
-                $height = (int) round( $height * self::HOTLINK_WIDTH / $width );
-                $width  = self::HOTLINK_WIDTH;
-            }
 
             if ( '' === $title && $creator ) {
                 /* translators: %s: photographer name. */
                 $title = sprintf( __( 'Photo by %s', 'b-slider' ), $creator );
             }
 
-            return rest_ensure_response( [
-                'id'         => 0,
-                'hotlink'    => true,
-                'url'        => esc_url_raw( $photo['url'] ),
-                'alt'        => $title,
-                'title'      => $title,
-                'caption'    => '',
-                'width'      => $width,
-                'height'     => $height,
-                'creator'    => $creator,
-                'creatorUrl' => esc_url_raw( $photo['creatorUrl'] ?? '' ),
-            ] );
+            return [
+                'url'         => $photo['url'],
+                'title'       => $title,
+                'description' => self::unsplash_credit( $photo, $creator ),
+            ];
         }
 
         private static function clean( $text ) {
@@ -387,7 +434,9 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 return new \WP_Error( 'bsb_stock_save', __( 'The photo could not be added to the Media Library.', 'b-slider' ), [ 'status' => 500 ] );
             }
 
-            update_post_meta( $attachment, self::META[ $source ], $id );
+            if ( $photo['trusted'] ?? true ) {
+                update_post_meta( $attachment, self::META[ $source ], $id );
+            }
 
             if ( $title ) {
                 update_post_meta( $attachment, '_wp_attachment_image_alt', $title );
@@ -425,6 +474,18 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 ? sprintf( __( 'Image by %1$s from %2$s', 'b-slider' ), self::link( $photo['creatorUrl'] ?? '', $creator ), $pixabay )
                 /* translators: %s: Pixabay. */
                 : sprintf( __( 'Image from %s', 'b-slider' ), $pixabay );
+
+            return wp_kses_post( $credit );
+        }
+
+        private static function unsplash_credit( $photo, $creator ) {
+            $unsplash = self::link( $photo['link'] ?? 'https://unsplash.com/?utm_source=bslider&utm_medium=referral', 'Unsplash' );
+
+            $credit = $creator
+                /* translators: 1: photographer name, 2: Unsplash. */
+                ? sprintf( __( 'Photo by %1$s on %2$s', 'b-slider' ), self::link( $photo['creatorUrl'] ?? '', $creator ), $unsplash )
+                /* translators: %s: Unsplash. */
+                : sprintf( __( 'Photo from %s', 'b-slider' ), $unsplash );
 
             return wp_kses_post( $credit );
         }

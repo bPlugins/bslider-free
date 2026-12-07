@@ -6,7 +6,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 
 delete_option( 'bsb_google_fonts' );
 delete_option( 'bsb_google_fonts_notice' );
-// The Template Library's connection.
+// The Template Library's and Stock Images' connections.
 delete_option( 'bsb_options' );
 // Left by the usage-data opt-in that earlier versions had.
 delete_option( 'b-slider-opt_in' );

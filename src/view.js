@@ -3,7 +3,7 @@ import { armFirstReveal } from './utils/firstReveal';
 import { armArrowReveal } from './utils/arrowReveal';
 import { isRtlSlider } from './utils/functions';
 import { createRoot } from 'react-dom';
-import 'animate.css';
+import './animate-effects.css';
 import './style.scss';
 import Style from './Components/Common/Style';
 import PostsGridFront from './Components/Frontend/PostsGridFront';

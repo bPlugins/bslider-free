@@ -84,15 +84,6 @@ export const PRO_FEATURES = {
 		__('Lazy Load Enable', 'b-slider'),
 	],
 	gridPagination: [__('Position (Left, Right, Center)', 'b-slider')],
-	video: [__('Reset On End', 'b-slider'), __('Auto Hide Control', 'b-slider')],
-	videoControls: [
-		__('Volume', 'b-slider'),
-		__('PIP', 'b-slider'),
-		__('Airplay', 'b-slider'),
-		__('Settings', 'b-slider'),
-		__('Download', 'b-slider'),
-		__('Fullscreen', 'b-slider'),
-	],
 
 	/* Style tab */
 	styleWithAi: [__('Styling the slider from one sentence', 'b-slider'), __('AI-written slide text and alt text', 'b-slider')],

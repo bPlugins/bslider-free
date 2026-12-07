@@ -1,8 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { ToggleControl } from "@wordpress/components";
 import { PanelBody } from '../../../Panel/AccordionPanel';
-import ProNotice from '../../../Panel/ProNotice';
-import { PRO_FEATURES } from '../../../../utils/pro-features';
 import { videoControlOpt } from '../../../../utils/options';
 
 const VideoGeneral = ({ attributes, setAttributes, updateObject }) => {
@@ -24,8 +22,6 @@ const VideoGeneral = ({ attributes, setAttributes, updateObject }) => {
             <small>{__('Autoplay might require muting based on the browser.', 'b-slider')}</small>
 
             <ToggleControl className='mt10' label={__('Muted', 'b-slider')} checked={muted} onChange={val => updateObject('videoConf', 'muted', val)} />
-
-            <ProNotice features={PRO_FEATURES.video} />
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Controls', 'b-slider')} initialOpen={false}>
@@ -38,8 +34,6 @@ const VideoGeneral = ({ attributes, setAttributes, updateObject }) => {
                 checked={controls[key]}
                 onChange={val => updateControl(key, val)}
             />)}
-
-            <ProNotice features={PRO_FEATURES.videoControls} />
         </PanelBody>
     </>
 }

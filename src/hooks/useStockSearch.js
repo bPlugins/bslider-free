@@ -30,7 +30,7 @@ const fetchOpenverse = async (q, page) => {
 			thumbnail: r.thumbnail,
 			title: r.title || '',
 			creator: r.creator || '',
-			creatorUrl: r.creator_url || '',
+			creatorUrl: /^https?:\/\//i.test(r.creator_url || '') ? r.creator_url : '',
 		})),
 	};
 };

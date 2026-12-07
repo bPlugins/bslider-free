@@ -69,7 +69,7 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 - **More Layouts & Motion**: List layout; ticker, grid and 3D carousels with card and coverflow effects; flip transition and vertical slider; block slides side by side; mouse drag with a grab cursor and arrows that follow it.
 - **Advanced Layer Animation**: Exit animations, exact delay, duration, distance, scale and angle, Float, Flash, Shake and Swing loops, word by word text, Lottie layers, a highlighted word and hover colours.
 - **Dynamic Content**: Post Field blocks bound to a post or product.
-- **Video & Lightbox Extras**: Mini player, hover previews, YouTube filters, player theme, lazy loading, every Plyr button, reset on end and auto-hide; glass lightbox, button styling, custom captions, an image per device, size and loop.
+- **Video & Lightbox Extras**: Mini player, hover previews, YouTube filters, player theme, lazy loading; glass lightbox, button styling, custom captions, an image per device, size and loop.
 - **More Styling & Content**: Button styling, labels, links and h1–h6 tags, an icon library, thumbnail controls, inner gap and pagination position, title and button timing, Ken Burns zoom out, stock photo filters, and Pro templates.
 
 [See bSlider Pro](https://bplugins.com/products/b-slider/pricing/).
@@ -218,6 +218,8 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Change: The Template Library lists only the free templates.
 * Change: Removed the Black Friday menu item, the Black Friday banners on the All Sliders screen and the dashboard, and the sale link on the Plugins screen.
 * Change: The Template Library contacts templates.bplugins.com only after an administrator clicks Connect, and can be disconnected again. Its requests no longer send your site's address.
+* New: Stock Images asks an administrator to connect it first. Until then nothing is sent to Openverse, Pixabay or Unsplash. It can be disconnected again from the bottom of the tab.
+* Change: Stock Images now copies the Unsplash photo you pick into your Media Library, like Openverse and Pixabay, with the photographer's credit in its description. Your visitors' browsers no longer load it from Unsplash. Unsplash photos already in your sliders stay as they are.
 * Update: Shared bPlugins components (bpl-tools) 2.0.0. Their texts can now be translated with bSlider's translations, and arrow icons are sanitized before they reach the page. Buy buttons on the dashboard open the checkout in a new tab.
 * Change: Removed the usage-data opt-in (Freemius Lite). bSlider no longer asks to share usage data and sends none.
 * Update: Swiper 14.5.0, Immer 11.2.14 and React Router 7.18.7.
@@ -226,6 +228,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * New: If your sliders already use a Google font, a notice on the All Sliders screen lets an administrator turn Google Fonts on or keep them off. A font panel shows a short note when its Google font is not loaded.
 * Change: Plyr's icons and blank video, the sample slide photos, and the bSlider logo, banner and picture on the dashboard now load from the plugin instead of other servers. The dashboard no longer loads fonts from Google.
 * Update: Bootstrap 5.3.9 and Plyr 3.8.5. The unused LazyLoad script and Font Awesome font files are removed.
+* Change: Only the animate.css effects bSlider offers are loaded (fades, zoom, slides, bounce in, flip, pulse and bounce), so the page loads less CSS.
 * Security: Post queries accept only known post types, sort fields and orders. Escaping and input checks on admin links and notices.
 * New: Deleting the plugin removes its settings (sliders stay).
 * Fix: A slider saved with a layout this plugin doesn't have (such as List) no longer stops the page's sliders from loading; it shows as a normal slider.
@@ -391,9 +394,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder of this plugin. To build them yourself:
+The JavaScript and CSS in `build/` are compiled from a `src/` folder that is not in the plugin zip. It is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/fix/wporg-guidelines/src). To build them yourself:
 
-1. Put this plugin's source and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) side by side, so the `bpl-tools` folder sits next to the `b-slider` folder, and check out the bpl-tools version named below.
+1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (branch `fix/wporg-guidelines`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder. Check out the bpl-tools version named below.
 2. Run `npm install`, then `npm run build` (or `npm run start` while developing) in the `b-slider` folder.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack).
@@ -459,18 +462,17 @@ Loads ready-made sliders into the Template Library in the block editor. It is of
 * **Terms of Service:** https://bplugins.com/terms-of-service/ — **Privacy Policy:** https://bplugins.com/privacy-policy/
 
 = Openverse =
-Used by the Stock Images tab in the media window, only when you search there or pick a photo.
+Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
 
 * **What is sent:** your browser sends the search words and the chosen filters to Openverse. When you pick a photo, your server asks Openverse for that photo's details and downloads it into your Media Library.
 * **Endpoint:** `https://api.openverse.org/v1/images/`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
 * **Terms:** https://docs.openverse.org/terms_of_service.html — **Privacy:** https://wordpress.org/about/privacy/
 
 = Pixabay and Unsplash (through the bPlugins stock service) =
-Used by the Stock Images tab when you choose Pixabay or Unsplash, only when you search there or pick a photo.
+Used by the Stock Images tab when you choose Pixabay or Unsplash, only after an administrator has connected the tab (see Openverse above), and only when you search there or pick a photo.
 
-* **What is sent:** your server sends the search words and page number, or the ID of the photo you pick, to the bPlugins stock service, which asks Pixabay or Unsplash with bPlugins' own API keys. No key of yours and nothing about your visitors is sent; the service sees your server's IP address, which it uses only to limit how many requests one site can make. The tab's thumbnails load from Pixabay and Unsplash.
-* **Pixabay:** the photo you pick is downloaded from Pixabay into your Media Library.
-* **Unsplash:** the photo you pick is not copied to your site. Unsplash asks for its photos to be shown from its own servers, so your visitors' browsers load them from `https://images.unsplash.com`, and Unsplash is told the photo was used.
+* **What is sent:** your server sends the search words and page number, or the ID of the photo you pick, to the bPlugins stock service, which asks Pixabay or Unsplash with bPlugins' own API keys. No key of yours and nothing about your visitors is sent; the service sees your server's IP address, which it uses only to limit how many requests one site can make. The tab's thumbnails load in your browser from Pixabay and Unsplash.
+* **The photo you pick** is downloaded into your Media Library, so your visitors' browsers load it from your site, not from Pixabay or Unsplash. For an Unsplash photo, Unsplash is also told the photo was downloaded, as its API asks.
 * **Endpoints:** `https://api.bplugins.com/wp-json/bpl-stock/v1/`, `https://pixabay.com`, `https://cdn.pixabay.com` and `https://images.unsplash.com`
 * **Terms:** https://bplugins.com/terms-of-service/, https://pixabay.com/service/terms/ and https://unsplash.com/terms — **Privacy:** https://bplugins.com/privacy-policy/, https://pixabay.com/service/privacy/ and https://unsplash.com/privacy
 
@@ -482,7 +484,7 @@ This plugin bundles the following libraries.
 * **Plyr 3.8.5** (MIT): the video player for video slides. Its icon sprite and blank video are in `assets/plyr/`, so nothing loads from cdn.plyr.io. https://github.com/sampotts/plyr
 * **Peekbox 1.0.0** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
-* **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. https://github.com/animate-css/animate.css
+* **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included, in `src/animate-effects.css`. https://github.com/animate-css/animate.css
 * **Immer 11.2.14** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
 * **React Router 7.18.7** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls. It may contact bPlugins, WordPress.org and Freemius for product data and checkout; details at https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
