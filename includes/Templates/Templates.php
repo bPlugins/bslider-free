@@ -77,7 +77,7 @@ class Templates {
 		return 'pages' === $type ? 'pages' : 'patterns';
 	}
 
-	// Templates built with bSlider Pro need that plugin, so this one lists only the free ones.
+	// Templates built with bSlider Pro need that plugin; they are listed after the free ones.
 	private static function isProTemplate( $item ) {
 		return isset( $item->category ) && is_array( $item->category ) && in_array( 'pro', $item->category, true );
 	}
@@ -125,7 +125,7 @@ class Templates {
 		$categories = [];
 
 		foreach ( $body->patterns as $pattern ) {
-			if ( isset( $pattern->category ) && is_array( $pattern->category ) && ! self::isProTemplate( $pattern ) ) {
+			if ( isset( $pattern->category ) && is_array( $pattern->category ) ) {
 				$categories = array_merge( $categories, $pattern->category );
 			}
 		}
@@ -164,33 +164,36 @@ class Templates {
 			wp_send_json_error( $response->get_error_message() );
 		}
 
-		wp_send_json_success( self::freeOnly( json_decode( wp_remote_retrieve_body( $response ) ), $pageNumber, $perPage ) );
+		wp_send_json_success( self::freeFirst( json_decode( wp_remote_retrieve_body( $response ) ), $pageNumber, $perPage ) );
 	}
 
 	/**
-	 * Every match is fetched and paged here, after the Pro templates are taken out.
+	 * Every match is fetched and paged here, free templates first: the modal's Free filter works on each page, so mixed pages came out half empty.
 	 * Titles arrive HTML-encoded ("&amp;"); the modal prints them as text.
+	 * A Pro template is listed with its thumbnail only. Its markup is not sent, so it cannot be imported here (see templateImport()).
 	 */
-	private static function freeOnly( $body, $pageNumber, $perPage ) {
+	private static function freeFirst( $body, $pageNumber, $perPage ) {
 		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
 			return $body;
 		}
 
 		$free = [];
+		$pro  = [];
 		foreach ( $body->patterns as $item ) {
-			if ( self::isProTemplate( $item ) ) {
-				continue;
-			}
-
 			if ( isset( $item->title ) ) {
 				$item->title = html_entity_decode( $item->title, ENT_QUOTES, 'UTF-8' );
 			}
 
-			$free[] = $item;
+			if ( self::isProTemplate( $item ) ) {
+				$item->original_content = '';
+				$pro[] = $item;
+			} else {
+				$free[] = $item;
+			}
 		}
 
-		$body->count    = count( $free );
-		$body->patterns = array_slice( $free, ( $pageNumber - 1 ) * $perPage, $perPage );
+		$body->count    = count( $body->patterns );
+		$body->patterns = array_slice( array_merge( $free, $pro ), ( $pageNumber - 1 ) * $perPage, $perPage );
 
 		return $body;
 	}
@@ -200,8 +203,13 @@ class Templates {
 		self::requireConsent();
 
 		try {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks above.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup, sent back to the editor and not saved here. Saving the post runs it through kses for users without unfiltered_html, as core does for any block content. Gated by the nonce, capability and consent checks above.
 			$content = wp_unslash( $_POST['original_content'] ?? '' );
+
+			// Pro templates reach the modal without their markup (see freeFirst()), so importing one sends nothing.
+			if ( '' === trim( $content ) ) {
+				wp_send_json_error( __( 'This template is made with bSlider Pro, a separate plugin, and cannot be imported here.', 'b-slider' ) );
+			}
 
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
 
@@ -244,14 +252,11 @@ class Templates {
 			];
 
 			foreach ( $body->patterns as $template ) {
-				if ( self::isProTemplate( $template ) ) {
-					continue;
-				}
-
-				$cats = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
+				$cats  = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
+				$isPro = self::isProTemplate( $template );
 
 				$counts['all']++;
-				$counts['free']++;
+				$counts[ $isPro ? 'pro' : 'free' ]++;
 
 				foreach ( $cats as $cat ) {
 					if ( 'free' === $cat || 'pro' === $cat ) {
@@ -263,7 +268,7 @@ class Templates {
 					}
 
 					$counts['categories'][ $cat ]['total']++;
-					$counts['categories'][ $cat ]['free']++;
+					$counts['categories'][ $cat ][ $isPro ? 'pro' : 'free' ]++;
 				}
 			}
 

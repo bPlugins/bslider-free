@@ -74,7 +74,7 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
 
                         <div className={'content-area'}>
                             <div className={`captionContent`}>
-                                {postTitle && createElement("h5", {
+                                {showTitle && postTitle && createElement("h5", {
                                     className: `bsbTitle`, dangerouslySetInnerHTML: { __html: postTitle }
                                 }, null)}
 

@@ -13,10 +13,6 @@ export const breakpointsOf = (attributes) => {
 /** Set on the slider: it then gets the stylesheet's device rules in its own CSS, at its own widths. */
 export const hasOwnBreakpoints = (attributes) => Boolean(attributes?.breakpoints && Object.keys(attributes.breakpoints).length);
 
-export const tabletQuery = (bp = BREAKPOINTS) => `(max-width: ${bp.tablet}px)`;
-
-export const mobileQuery = (bp = BREAKPOINTS) => `(max-width: ${bp.mobile}px)`;
-
 /** Media queries written at 1024/640 (bpl-tools) or at the plugin's widths, moved onto the slider's. */
 export const toPluginBreakpoints = (css, bp = BREAKPOINTS) => {
 	const to = { 1024: bp.tablet, 640: bp.mobile, 768: bp.tablet, 769: bp.tablet + 1, 576: bp.mobile, 577: bp.mobile + 1 };

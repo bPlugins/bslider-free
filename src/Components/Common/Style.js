@@ -323,11 +323,11 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	const acfFieldSettings = postsQuery?.acfFieldSettings || {};
 	const badgeSettings = postsQuery?.badgeSettings || {};
 
-	// Create a unique set of all possible active ACF field names
-	const activeFieldNames = new Set([
-		...selectedAcfFields,
-		...Object.keys(acfFieldSettings)
-	]);
+	// The active ACF field names. They go into selectors, so only names made of letters, digits, - and _ are used.
+	const activeFieldNames = new Set(
+		[...selectedAcfFields, ...Object.keys(acfFieldSettings)]
+			.filter(name => 'string' === typeof name && '' !== name && cssSafeId(name) === name)
+	);
 
 	let hasAlwaysVisibleAcf = false;
 	const hoverAcfSelectors = [];

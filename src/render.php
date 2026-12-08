@@ -3,20 +3,56 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 call_user_func( function( $attributes, $content ) {
 
-    // Style.js writes these settings into a <style> tag, and any contributor can save them by hand, so nothing may
-    // close the rule it sits in or start a CSS comment. Real colours, sizes, gradients, fonts and url(...) never
-    // contain these characters. The slides and the post query are cleaned further down.
-    $css_safe = function( $value ) use ( &$css_safe ) {
+    // Style.js writes these settings into a <style> tag, and any contributor can save them by hand. Curly brackets,
+    // backslashes and comment marks are dropped, so nothing can close the rule it sits in. A value that still holds
+    // ; < > @ or a CSS function not listed here (url(), image-set() …) is not a colour, size, gradient or font,
+    // so it is dropped whole and the slider's default is used, as is a setting whose name holds anything but letters,
+    // digits, - and _. The button's label (`button.text`) is not CSS and keeps its wording.
+    // The slides and the post query are cleaned further down. Keep in step with cssSafe() in utils/functions.js.
+    $css_functions = [ 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity' ];
+
+    $css_safe = function( $value, $is_label = false ) use ( &$css_safe, $css_functions ) {
         if ( is_array( $value ) ) {
-            return array_map( $css_safe, $value );
+            $clean = [];
+
+            foreach ( $value as $sub_key => $item ) {
+                if ( is_int( $sub_key ) || preg_match( '/^[A-Za-z0-9_-]+$/', $sub_key ) ) {
+                    $clean[ $sub_key ] = $css_safe( $item, $is_label && 'text' === $sub_key );
+                }
+            }
+
+            return $clean;
         }
 
-        return is_string( $value ) ? str_replace( [ '{', '}', '\\', '/*', '*/' ], '', $value ) : $value;
+        if ( ! is_string( $value ) ) {
+            return $value;
+        }
+
+        $value = str_replace( [ '{', '}', '\\', '/*', '*/' ], '', $value );
+
+        if ( $is_label ) {
+            return $value;
+        }
+
+        // Comment marks are checked again: removing them once can join `//**` into a new `/*`.
+        if ( preg_match( '~[;<>@]|/\*|\*/~', $value ) ) {
+            return '';
+        }
+
+        preg_match_all( '/(-?[a-z][a-z0-9-]*)?\s*\(/i', $value, $calls );
+
+        foreach ( $calls[1] as $name ) {
+            if ( '' !== $name && ! in_array( strtolower( $name ), $css_functions, true ) ) {
+                return '';
+            }
+        }
+
+        return $value;
     };
 
     foreach ( $attributes as $key => $value ) {
         if ( ! in_array( $key, [ 'sliders', 'postsQuery' ], true ) ) {
-            $attributes[ $key ] = $css_safe( $value );
+            $attributes[ $key ] = 'button' === $key && is_array( $value ) ? array_merge( $css_safe( $value ), isset( $value['text'] ) ? [ 'text' => $css_safe( $value['text'], true ) ] : [] ) : $css_safe( $value );
         }
     }
 

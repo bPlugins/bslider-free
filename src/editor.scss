@@ -67,48 +67,8 @@ svg#bsbSlider {
         flex-direction: column;
     }
 
-    .bsbToggle {
-        .components-base-control__field {
-            flex-direction: row !important;
-            margin-top: 15px;
-            justify-content: space-between !important;
-        }
-    }
-
     label {
         display: block;
-    }
-
-    .bsbButtonArea {
-        display: flex;
-        align-items: center;
-        column-gap: 10px;
-    }
-
-    .bsbImageUpload {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 5px;
-        padding: 8px 16px;
-        border: none;
-        border-radius: var(--bsb-radius-sm);
-        background: var(--bsb-primary);
-        color: var(--bsb-surface);
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s var(--bsb-ease), box-shadow 0.2s var(--bsb-ease);
-
-        &:hover {
-            background: var(--bsb-primary-dark);
-            box-shadow: var(--bsb-shadow-primary);
-        }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: var(--bsb-ring);
-        }
     }
 
     .components-button-group {
@@ -143,52 +103,6 @@ svg#bsbSlider {
 }
 
 .wp-block-bsb-slider {
-    .bsb_content_type {
-        padding: 16px;
-        border: 1px solid var(--bsb-line);
-        border-radius: var(--bsb-radius-lg);
-        background: var(--bsb-surface);
-        box-shadow: var(--bsb-shadow-sm);
-
-        h2 {
-            margin: 0 0 12px;
-            padding: 0;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--bsb-ink);
-            letter-spacing: -0.2px;
-        }
-
-        .content_type_area {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-
-            button {
-                padding: 8px 16px;
-                border: 1px solid var(--bsb-line-strong);
-                border-radius: var(--bsb-radius-sm);
-                background: var(--bsb-surface);
-                font-size: 13px;
-                font-weight: 600;
-                color: var(--bsb-text);
-                cursor: pointer;
-                transition: all 0.2s var(--bsb-ease);
-
-                &:hover {
-                    border-color: var(--bsb-primary);
-                    background: var(--bsb-primary-soft);
-                    color: var(--bsb-primary);
-                }
-
-                &:focus-visible {
-                    outline: none;
-                    box-shadow: var(--bsb-ring);
-                }
-            }
-        }
-    }
-
     .bsbCarousel {
         .block-editor__container {
             img {
@@ -251,15 +165,6 @@ svg#bsbSlider {
         &:hover {
             background: var(--bsb-primary-dark) !important;
         }
-    }
-
-    .bsbWHControl {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        column-gap: 10px;
-        margin-top: -15px;
-        margin-bottom: 10px;
     }
 
     .marginLeft {
@@ -1419,118 +1324,6 @@ svg#bsbSlider {
             box-shadow: 0 2px 6px rgba(255, 122, 0, 0.22);
         }
     }
-
-    /* ────────────────────────────────────────────────────────────
-       Editor variant — premium promo shown inside the block canvas
-       ──────────────────────────────────────────────────────────── */
-    &.is_editor {
-        position: relative;
-        overflow: hidden;
-        margin: 24px 0 8px;
-        padding: 0;
-        border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4c1d95 100%);
-        box-shadow:
-            0 4px 24px rgba(30, 27, 75, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.06);
-
-        /* Ambient glow */
-        .bsb_pro_promo_editor_glow {
-            position: absolute;
-            top: -60px;
-            right: -40px;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(167, 139, 250, 0.35) 0%, transparent 70%);
-            pointer-events: none;
-            animation: bsb_promo_pulse 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes bsb_promo_pulse {
-            0%   { opacity: 0.6; transform: scale(1); }
-            100% { opacity: 1;   transform: scale(1.15); }
-        }
-
-        .bsb_pro_promo_editor_inner {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 22px 26px;
-        }
-
-        .bsb_pro_promo_editor_left {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        .bsb_pro_promo_editor_icon_ring {
-            flex: 0 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(6px);
-
-            svg {
-                fill: #c4b5fd;
-            }
-        }
-
-        .bsb_pro_promo_editor_copy {
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        /* Badge override for dark bg */
-        .bsb_pro_promo_badge {
-            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
-            color: #1e1b4b;
-            font-size: 9px;
-            font-weight: 800;
-            box-shadow: 0 2px 8px rgba(167, 139, 250, 0.35);
-        }
-
-        .bsb_pro_promo_title {
-            color: #f5f3ff;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-        }
-
-        .bsb_pro_promo_text {
-            color: rgba(221, 214, 254, 0.75);
-            font-size: 12.5px;
-            line-height: 1.55;
-        }
-
-        .bsb_pro_promo_perks {
-            margin-top: 10px;
-
-            li {
-                color: #e0def4;
-                font-size: 11.5px;
-                font-weight: 600;
-
-                &::before {
-                    content: '✓';
-                    margin-right: 5px;
-                    font-weight: 800;
-                    color: #a78bfa;
-                }
-            }
-        }
-
-    }
 }
 
 
@@ -2253,8 +2046,7 @@ svg#bsbSlider {
 .carousel.blocks {
 
     .carousel-item:not(.carousel-item *),
-    .bsb-layer,
-    .bsb-layer .bsb-word {
+    .bsb-layer {
         animation: none !important;
         transition: none !important;
     }
@@ -2963,27 +2755,6 @@ svg#bsbSlider {
         border-radius: 20px;
     }
 
-    .bsb_ai_style_step_examples {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 10px;
-
-        button {
-            padding: 5px 10px;
-            font-size: 12px;
-            color: var(--bsb-text-soft);
-            background: var(--bsb-surface);
-            border: 1px solid var(--bsb-line-strong);
-            border-radius: var(--bsb-radius-pill);
-            cursor: pointer;
-
-            &:hover {
-                color: var(--bsb-primary);
-                border-color: var(--bsb-primary);
-            }
-        }
-    }
 }
 
 

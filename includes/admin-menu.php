@@ -6,13 +6,16 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
 
     class AdminMenu {
 
+        // The Help & Demos page's hook name, from add_submenu_page(): its assets load on that page only.
+        private $hook = '';
+
         public function __construct() {
             add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
             add_action( 'admin_menu', [$this, 'adminMenu'] );
         }
 
         public function adminEnqueueScripts($hook) {
-            if( strpos( $hook, 'b-slider' ) ){
+            if( $this->hook && $hook === $this->hook ){
                 wp_enqueue_style( 'bsb-admin-dashboard', B_SLIDER_DIR . 'build/admin-dashboard.css', [], B_SLIDER_PLUGIN_VERSION );
                 wp_enqueue_script( 'bsb-admin-dashboard', B_SLIDER_DIR . 'build/admin-dashboard.js', [ 'react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n" ], B_SLIDER_PLUGIN_VERSION, true );
                 wp_set_script_translations( 'bsb-admin-dashboard', 'b-slider', B_SLIDER_DIR_PATH . 'languages' ); 
@@ -23,7 +26,7 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
 
         public function adminMenu(){
              
-            add_submenu_page(
+            $this->hook = add_submenu_page(
                 'edit.php?post_type=bsb',
                 __('Help & Demos', 'b-slider'),
                 __('Help & Demos', 'b-slider'),

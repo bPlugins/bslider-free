@@ -2,13 +2,15 @@
 import { produce } from 'immer';
 
 
-export const adminUrl = () => {
-    return window.location.origin + '/wp-admin/edit.php?post_type=bsb&page=b-slider#/pricing';
-}
+/** A wp-admin page, from admin_url() (b-slider.php adds `bsbAdminUrl` to the editor scripts). */
+export const adminPage = (path = '') => {
+    const base = window.bsbAdminUrl || String(window.ajaxurl || '').replace(/admin-ajax\.php$/, '');
 
+    return `${base}${path}`;
+};
 
-/** Where every `Premium` card sends people to see the feature working. */
-export const DEMO_URL = 'https://bplugins.com/products/b-slider/#demos';
+export const adminUrl = () => adminPage('edit.php?post_type=bsb&page=b-slider#/pricing');
+
 
 export const getBoxValue = object => Object.values(object).join(" ");
 
@@ -54,7 +56,6 @@ export const updateArrayItem = (list, index, type, val, childType = false) => pr
 });
 
 
-export const strToIntArr = str => str?.trim().split(',').map(id => id ? parseInt(id) : id);
 export const filterSelected = (taxonomy, selected) => taxonomy?.map(tax => tax.id)?.filter(tax => (selected || []).indexOf(tax) !== -1);
 
 /** Post Types text placement: 'overlay', 'below' or 'beside'; Default and Carousel only. */
@@ -93,27 +94,6 @@ export const checkDirection = (val) => {
         return { moveFromEdge: "50%" }
     }
 }
-
-export const tabController = () => {
-    setTimeout(() => {
-        const panelBodies = document.querySelectorAll('.components-panel__body-title button');
-        panelBodies.forEach(item => {
-            item.addEventListener('click', clickEveryItem);
-        });
-
-        function clickEveryItem() {
-            this.removeEventListener('click', clickEveryItem);
-            panelBodies.forEach(item => {
-                if (item.getAttribute('aria-expanded') === 'true' && !item.isEqualNode(this)) {
-                    item.click();
-                }
-            });
-            setTimeout(() => {
-                this.addEventListener('click', clickEveryItem);
-            }, 500);
-        }
-    }, 500);
-};
 
 /** Wheel changes slides and keeps the page still; at the first or last slide the page scrolls on. Returns the unbind. */
 export const bindSlideWheel = (root, { step, rtl = false, lockMs = 800 }) => {
@@ -155,25 +135,6 @@ export const bindSlideWheel = (root, { step, rtl = false, lockMs = 800 }) => {
     return () => root.removeEventListener('wheel', onWheel);
 };
 
-// Mouse Drag slide 
-var oldx = 0;
-export function slideStart(event) {
-    oldx = event.pageX;
-}
-
-export function slideEnd(event) {
-    // Right to left: dragging right brings the next slide.
-    const forward = this.closest?.('.bsb-rtl') ? event.pageX > oldx : event.pageX < oldx;
-
-    if (event.pageX === oldx) {
-        return;
-    }
-    jQuery(this).carousel(forward ? 'next' : 'prev');
-}
-
-
-
-export const filterNaN = array => array?.filter(id => id && !isNaN(id));
 export const filterObject = (obj, callback) => Object.fromEntries(Object.entries(obj).filter(([key, val]) => callback(key, val)));
 export const wordCount = content => content ? (content?.replace(/(<([^>]+)>)/gi, '').split(/\s+/) || [])?.length : 0;
 
@@ -192,11 +153,6 @@ export const filterPassword = (posts = [], has_password) => {
 }
 
 
-export const wp_post_truncateText = (text, wordLimit = 20) => {
-    let words = text.split(" ");
-    return words?.length > wordLimit ? words.slice(0, wordLimit).join(" ") + "..." : text;
-}
-
 export const truncate = (str, nu_words) => {
     if (!str) return '';
 
@@ -207,28 +163,6 @@ export const truncate = (str, nu_words) => {
 
 export const strLength = (str) => str ? str.split(' ')?.length : 0;
 
-
-export const getEmbedUrl = (video) => {
-    if (!video?.url) return null;
-
-    const url = video.url;
-
-    // Check for YouTube URL
-    if (url.includes("youtube.com") || url.includes("youtu.be")) {
-        const videoId = url.includes("youtu.be")
-            ? url.split("/").pop()
-            : new URLSearchParams(new URL(url).search).get("v");
-        return `https://www.youtube.com/embed/${videoId}`;
-    }
-
-    // Check for Vimeo URL
-    if (url.includes("vimeo.com")) {
-        const videoId = url.split("/").pop();
-        return `https://player.vimeo.com/video/${videoId}`;
-    }
-
-    return null;
-};
 
 /**
  * Ensures exactly one `.carousel-item` under `rootEl` carries `.active`.
@@ -327,29 +261,56 @@ export const withLocalPlaceholders = (attributes) => {
 };
 
 // Slider settings that end up in a <style> tag (Style.js, the lightbox). Any contributor can save the block's
-// settings by hand, so nothing in them may close the rule it sits in or start or end a CSS comment: curly
-// brackets, backslashes and comment marks are dropped. Real colours, sizes, gradients, fonts and url(...) never
-// contain them. The slides and the post query are cleaned on their own. render.php does the same on the front end.
+// settings by hand, so curly brackets, backslashes and comment marks are dropped and nothing can close the rule it
+// sits in. A value that still holds ; < > @ or a CSS function not listed here (url(), image-set() …) is not a colour,
+// size, gradient or font, so it is dropped whole and the default is used, as is a setting whose name holds anything but
+// letters, digits, - and _. The button's label (`button.text`) is not CSS and keeps its wording. The slides and the post
+// query are cleaned on their own. render.php does the same on the front end.
 const CSS_BREAKOUT = /[{}\\]|\/\*|\*\//g;
 
-const cssSafe = (value) => {
+const CSS_FUNCTIONS = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity'];
+
+const CSS_KEY = /^[A-Za-z0-9_-]+$/;
+
+const cssSafe = (value, isLabel = false) => {
     if ('string' === typeof value) {
-        return value.replace(CSS_BREAKOUT, '');
+        const cleaned = value.replace(CSS_BREAKOUT, '');
+
+        if (isLabel) {
+            return cleaned;
+        }
+
+        // Comment marks are checked again: removing them once can join `//**` into a new `/*`.
+        if (/[;<>@]|\/\*|\*\//.test(cleaned)) {
+            return '';
+        }
+
+        const calls = [...cleaned.matchAll(/(-?[a-z][a-z0-9-]*)?\s*\(/gi)].map(match => (match[1] || '').toLowerCase());
+
+        return calls.every(name => '' === name || CSS_FUNCTIONS.includes(name)) ? cleaned : '';
     }
 
     if (Array.isArray(value)) {
-        return value.map(cssSafe);
+        return value.map(item => cssSafe(item));
     }
 
     if (value && 'object' === typeof value) {
-        return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cssSafe(item)]));
+        return Object.fromEntries(Object.entries(value).filter(([itemKey]) => CSS_KEY.test(itemKey)).map(([itemKey, item]) => [itemKey, cssSafe(item)]));
     }
 
     return value;
 };
 
 export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
-    Object.entries(attributes || {}).map(([key, value]) => [key, ['sliders', 'postsQuery'].includes(key) ? value : cssSafe(value)])
+    Object.entries(attributes || {}).map(([key, value]) => {
+        if (['sliders', 'postsQuery'].includes(key)) {
+            return [key, value];
+        }
+
+        const clean = cssSafe(value);
+
+        return [key, 'button' === key && clean && 'object' === typeof clean && 'text' in (value || {}) ? { ...clean, text: cssSafe(value.text, true) } : clean];
+    })
 );
 
 /** The slider id goes into CSS selectors: letters, digits, `-` and `_` only. */

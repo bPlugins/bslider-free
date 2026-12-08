@@ -13,9 +13,6 @@ class Image {
 
 	private static $instance = null;
 
-	public function __construct() {
-	}
-
 	public function maybe_import_images( $content ) {
 		preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
 
@@ -177,4 +174,3 @@ class Image {
 		return (bool) preg_match( '/\.(jpe?g|png|gif)$/i', $path );
 	}
 }
-new Image();

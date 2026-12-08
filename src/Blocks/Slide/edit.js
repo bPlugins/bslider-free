@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { useEffect } from '@wordpress/element';
 import { useBlockProps, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
 import { SelectControl, TabPanel, BorderControl, ToggleControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
@@ -6,12 +6,8 @@ import { AccordionGroup, PanelBody } from '../../Components/Panel/AccordionPanel
 import { TipRange, TipToggle } from '../../Components/Panel/TipField';
 import Background from '../../../../bpl-tools/Components/Background/Background';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
-import PremiumBadge from '../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
-import PremiumPanel from '../../../../bpl-tools/ProControls/PremiumPanel';
-import { adminUrl, DEMO_URL } from '../../utils/functions';
-import { proFeatureSentence, PRO_FEATURES } from '../../utils/pro-features';
+import { PRO_FEATURES } from '../../utils/pro-features';
 import ProNotice from '../../Components/Panel/ProNotice';
-import AiProPanel from '../../Components/Panel/AiProPanel';
 import { alignBtnOpt, pxUnit, perUnit, tabs } from '../../utils/options';
 import VisualTimelinePanel from './Panels/VisualTimelinePanel';
 import { slideStyles } from './slideStyles';
@@ -45,27 +41,6 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 			<TabPanel className="bPlTabPanel bsb-tab-panel" activeClass="activeTab" tabs={tabs}>
 				{(tab) => <AccordionGroup key={tab.name}>
 					{'General' === tab.name && <>
-						<AiProPanel title={__('Rewrite with AI', 'b-slider')} description={__('Rewrite the text of this slide’s headings, paragraphs and buttons in one click, for example “shorter and friendlier”. Colours, fonts, positions and animations stay.', 'b-slider')} />
-
-						{/* Ahead of the stagger control, because it decides what the slide is
-						    showing — the timing of how it arrives is the smaller question. */}
-						<PanelBody className='bPlPanelBody' title={<>{__('Dynamic Content', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
-							<PremiumPanel
-								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Dynamic Content', 'b-slider'))}
-								description={proFeatureSentence(PRO_FEATURES.dynamicContent)}
-								pricingUrl={adminUrl()}
-								demoUrl={DEMO_URL}
-							/>
-						</PanelBody>
-
-						<PanelBody className='bPlPanelBody' title={<>{__('Lottie Animation', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
-							<PremiumPanel
-								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Lottie Animation', 'b-slider'))}
-								description={proFeatureSentence(PRO_FEATURES.lottie)}
-								pricingUrl={adminUrl()}
-								demoUrl={DEMO_URL}
-							/>
-						</PanelBody>
 
 						<PanelBody className='bPlPanelBody' title={__('Slide', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>
 							{/* Lives on the slide rather than on each block inside it, because it
@@ -124,17 +99,6 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							</small>}
 
 							<ProNotice className='mt10' features={PRO_FEATURES.slideBackground} />
-						</PanelBody>
-
-						{/* After Background, because a shape is drawn over whatever the background
-						    is — and before Border, which is the frame around the whole thing. */}
-						<PanelBody className='bPlPanelBody' title={<>{__('Decorations', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
-							<PremiumPanel
-								title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Decorations', 'b-slider'))}
-								description={proFeatureSentence(PRO_FEATURES.decorations)}
-								pricingUrl={adminUrl()}
-								demoUrl={DEMO_URL}
-							/>
 						</PanelBody>
 
 						<PanelBody className='bPlPanelBody' title={__('Border', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>

@@ -78,10 +78,6 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                         'required' => true,
                         'pattern'  => '^[A-Za-z0-9_-]{1,40}$',
                     ],
-                    'photo'  => [
-                        'type'    => 'object',
-                        'default' => [],
-                    ],
                 ],
             ] );
 
@@ -252,7 +248,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             } elseif ( 'unsplash' === $source ) {
                 $photo = self::unsplash_photo( $id );
             } else {
-                $photo = self::openverse_photo( $id, (array) $request->get_param( 'photo' ) );
+                $photo = self::openverse_photo( $id );
             }
 
             if ( is_wp_error( $photo ) ) {
@@ -282,15 +278,9 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             return $found ? (int) $found[0] : 0;
         }
 
-        private static function openverse_photo( $id, $given = [] ) {
-            $image   = self::remote( 'GET', self::OPENVERSE . rawurlencode( $id ) . '/' );
-            $trusted = true;
-
-            // Details sent by the browser are used for this import only, never shared with later imports of the same photo.
-            if ( is_wp_error( $image ) && 'bsb_stock_unreachable' === $image->get_error_code() && strtolower( (string) ( $given['id'] ?? '' ) ) === $id ) {
-                $image   = array_filter( $given, 'is_scalar' );
-                $trusted = false;
-            }
+        // The photo's address always comes from Openverse itself, never from the browser.
+        private static function openverse_photo( $id ) {
+            $image = self::remote( 'GET', self::OPENVERSE . rawurlencode( $id ) . '/' );
 
             if ( is_wp_error( $image ) ) {
                 return $image;
@@ -310,7 +300,6 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 'url'         => $image['url'],
                 'title'       => $title,
                 'description' => self::openverse_credit( $image, $title ),
-                'trusted'     => $trusted,
             ];
         }
 
@@ -434,9 +423,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 return new \WP_Error( 'bsb_stock_save', __( 'The photo could not be added to the Media Library.', 'b-slider' ), [ 'status' => 500 ] );
             }
 
-            if ( $photo['trusted'] ?? true ) {
-                update_post_meta( $attachment, self::META[ $source ], $id );
-            }
+            update_post_meta( $attachment, self::META[ $source ], $id );
 
             if ( $title ) {
                 update_post_meta( $attachment, '_wp_attachment_image_alt', $title );

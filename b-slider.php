@@ -50,6 +50,7 @@
             add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
             add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
             add_action('enqueue_block_editor_assets', [$this, 'enqueueTemplateLibrary']);
+            add_action('enqueue_block_editor_assets', [$this, 'editorAdminUrl']);
             add_action('init', [$this, 'onInit']);
             add_filter( 'plugin_action_links', [$this, 'plugin_action_links'], 10, 2 );
             add_filter('plugin_row_meta', array($this, 'insert_plugin_row_meta'), 10, 2);
@@ -91,7 +92,7 @@
 
             $demosLine = admin_url( 'edit.php?post_type=bsb&page=b-slider#/demos' );
 
-            if ($file == 'b-slider/b-slider.php') {
+            if ( plugin_basename( __FILE__ ) === $file ) {
                 $links[] = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( 'https://bplugins.com/docs/b-slider/' ), esc_html__( 'Docs & FAQs', 'b-slider' ) );
 
                 $links[] = sprintf( '<a href="%s">%s</a>', esc_url( $demosLine ), esc_html__( 'Demos', 'b-slider' ) );
@@ -112,6 +113,18 @@
             ] ) . '; window.bsbAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
  
              
+        }
+
+        // The editor builds its admin links (Pricing, Settings → Connectors) from admin_url(), so they also work when
+        // WordPress is in a subfolder or wp-admin is moved.
+        public function editorAdminUrl() {
+            foreach ( [ 'bsb/slider', 'bsb/slide' ] as $block ) {
+                $handle = generate_block_asset_handle( $block, 'editorScript' );
+
+                if ( wp_script_is( $handle, 'registered' ) ) {
+                    wp_add_inline_script( $handle, 'window.bsbAdminUrl = ' . wp_json_encode( admin_url() ) . ';', 'before' );
+                }
+            }
         }
 
         public function enqueueTemplateLibrary() {

@@ -576,19 +576,6 @@
         position: relative;
     }
 
-    .apbLoading {
-        color: #8344c5 !important;
-        font-size: 21px !important;
-        font-weight: bold !important;
-        display: flex;
-        align-items: center;
-
-        .components-spinner {
-            margin-top: 0;
-            color: #8344c5;
-        }
-    }
-
     .bsbCarousel {
 
         .indicatorsWrapper {
@@ -819,11 +806,6 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-
-                .fas {
-                    font-style: normal;
-                    font-variant: unicase;
-                }
             }
         }
 
@@ -1763,8 +1745,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
  * The layer has to end up where it belongs, which is why this is not simply `animation: none` —
  * an entry animation is armed by adding `bsb-anim-pending` (opacity 0) and only taken off when
  * the animation plays, so cancelling the animation alone would leave the layer invisible. The
- * opacity is put back here instead, and the animation dropped on both the element and the words
- * inside it, since a word-staggered heading animates its `.bsb-word` children rather than itself.
+ * opacity is put back here instead.
  *
  * Hover is left alone. It is a transition rather than a keyframe, and it only fires behind the
  * `(hover: hover) and (pointer: fine)` guard in the rules above — so on the touch screens this
@@ -1773,8 +1754,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
  */
 @media (min-width: 769px) {
 
-    .bsb-layer.bsb-still-desktop#{$bsb-std-bp},
-    .bsb-layer.bsb-still-desktop .bsb-word#{$bsb-std-bp} {
+    .bsb-layer.bsb-still-desktop#{$bsb-std-bp} {
         animation: none !important;
         opacity: 1 !important;
     }
@@ -1782,8 +1762,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (min-width: 577px) and (max-width: 768px) {
 
-    .bsb-layer.bsb-still-tablet#{$bsb-std-bp},
-    .bsb-layer.bsb-still-tablet .bsb-word#{$bsb-std-bp} {
+    .bsb-layer.bsb-still-tablet#{$bsb-std-bp} {
         animation: none !important;
         opacity: 1 !important;
     }
@@ -1791,8 +1770,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (max-width: 576px) {
 
-    .bsb-layer.bsb-still-mobile#{$bsb-std-bp},
-    .bsb-layer.bsb-still-mobile .bsb-word#{$bsb-std-bp} {
+    .bsb-layer.bsb-still-mobile#{$bsb-std-bp} {
         animation: none !important;
         opacity: 1 !important;
     }
@@ -2220,13 +2198,6 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     margin-inline-start: auto;
 }
 
-/* Animated words are their own layers, so each takes the clip itself. */
-.bsb-text-gradient .bsb-word {
-    background-image: inherit;
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-
 .bsb-text-shadow {
     text-shadow: var(--bsb-ts-x, 0) var(--bsb-ts-y, 2px) var(--bsb-ts-blur, 8px) var(--bsb-ts-color, #00000080);
 }
@@ -2352,21 +2323,11 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 }
 
 /* Recolour an Image layer's picture (transparent SVG/PNG): its own shape as a mask over a flat colour. */
-.bsb-recolor img,
-.bsb-hover--recolor:hover img {
+.bsb-recolor img {
     -webkit-mask: var(--bsb-mask) center / 100% 100% no-repeat;
     mask: var(--bsb-mask) center / 100% 100% no-repeat;
     object-position: -99999px 0;
-}
-
-.bsb-recolor img {
     background-color: var(--bsb-recolor);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .bsb-hover--recolor:hover img {
-        background-color: var(--bsb-hover-color);
-    }
 }
 
 /* Right to left (isRtl): slides move the other way, next arrow on the left; positions set by the author stay put. */

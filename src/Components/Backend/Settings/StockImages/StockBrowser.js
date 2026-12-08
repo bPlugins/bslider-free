@@ -2,7 +2,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { Button, ExternalLink, Notice, SearchControl, Spinner } from '@wordpress/components';
-import useStockSearch, { fetchOpenversePhoto } from '../../../../hooks/useStockSearch';
+import useStockSearch from '../../../../hooks/useStockSearch';
 import StockConnect, { setStockConsent } from './StockConnect';
 import './style.scss';
 
@@ -21,22 +21,7 @@ const SOURCES = [
 	{ value: 'pixabay', label: 'Pixabay' },
 ];
 
-const importPhoto = async (id, source) => {
-	const request = photo => apiFetch({ path: '/bsb/v1/stock/import', method: 'POST', data: { id, source, ...(photo ? { photo } : {}) } });
-
-	try {
-		return await request();
-	} catch (e) {
-		if ('openverse' !== source || 'bsb_stock_unreachable' !== e?.code) {
-			throw e;
-		}
-		const photo = await fetchOpenversePhoto(id).catch(() => null);
-		if (!photo) {
-			throw e;
-		}
-		return request(photo);
-	}
-};
+const importPhoto = (id, source) => apiFetch({ path: '/bsb/v1/stock/import', method: 'POST', data: { id, source } });
 
 const StockSearch = ({ onImported, multiple = false, canConnect, onDisconnected }) => {
 	const [query, setQuery] = useState('');

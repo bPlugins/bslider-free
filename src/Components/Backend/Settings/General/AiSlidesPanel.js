@@ -7,6 +7,7 @@ import HelpTip from '../../../Panel/HelpTip';
 import useAiStatus from '../../../../hooks/useAiStatus';
 import useAiSlides from '../../../../hooks/useAiSlides';
 import { MAX_SLIDES } from '../../../../utils/aiSlides';
+import { adminPage } from '../../../../utils/functions';
 
 const Title = __('Slides with AI', 'b-slider');
 
@@ -20,7 +21,7 @@ const SetupNote = ({ supported }) => {
 				? __('To use this, set up an AI service under Settings → Connectors.', 'b-slider')
 				: __('This uses the AI built into WordPress 7.0 and newer. Update WordPress, then set up an AI service under Settings → Connectors.', 'b-slider')}
 		</small>
-		{supported && canManage && <Button className='mt10' variant='secondary' href={`${window.location.origin}/wp-admin/options-connectors.php`} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</Button>}
+		{supported && canManage && <Button className='mt10' variant='secondary' href={adminPage('options-connectors.php')} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</Button>}
 	</>;
 };
 

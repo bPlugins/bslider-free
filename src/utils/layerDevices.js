@@ -52,12 +52,3 @@ export const placeWith = (position = {}, device, next) => {
 	return result;
 };
 
-/** Without Tablet and Mobile places, for changes whose X/Y those can no longer follow. */
-export const withoutDevicePlaces = (position = {}) => {
-	const rest = { ...position };
-
-	delete rest.tablet;
-	delete rest.mobile;
-
-	return rest;
-};

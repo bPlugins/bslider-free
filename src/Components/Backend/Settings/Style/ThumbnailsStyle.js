@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody } from '../../../Panel/AccordionPanel';
 import { ColorControl } from '../../../../../../bpl-tools/Components/ColorControl/ColorControl';
 import ProNotice from '../../../Panel/ProNotice';
-import ProPanel from '../../../Panel/ProPanel';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
 
 const ThumbnailsStyle = ({ attributes, multipleAttrChange }) => {
@@ -17,7 +16,6 @@ const ThumbnailsStyle = ({ attributes, multipleAttrChange }) => {
             <ProNotice features={PRO_FEATURES.thumbnailsStyle} />
         </PanelBody>
 
-        <ProPanel title={__('Thumbnails Active', 'b-slider')} proTitle={__('Premium Thumbnails Active', 'b-slider')} features={PRO_FEATURES.thumbnailsActive} />
     </>
 }
 export default ThumbnailsStyle;

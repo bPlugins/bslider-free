@@ -4,6 +4,7 @@ import { useSelect } from '@wordpress/data';
 import useAiStatus from '../../../hooks/useAiStatus';
 import useAiSlides from '../../../hooks/useAiSlides';
 import { MAX_SLIDES } from '../../../utils/aiSlides';
+import { adminPage } from '../../../utils/functions';
 
 const Title = () => <h3>{__('Create with AI', 'b-slider')}</h3>;
 
@@ -20,7 +21,7 @@ const SetupCard = ({ supported }) => {
 				? __('To use this, set up an AI service under Settings → Connectors.', 'b-slider')
 				: __('This uses the AI built into WordPress 7.0 and newer. Update WordPress, then set up an AI service under Settings → Connectors.', 'b-slider')}
 		</div>
-		{supported && canManage && <a className='bsb_ai_create_btn' href={`${window.location.origin}/wp-admin/options-connectors.php`} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</a>}
+		{supported && canManage && <a className='bsb_ai_create_btn' href={adminPage('options-connectors.php')} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</a>}
 	</div>;
 };
 

@@ -15,7 +15,7 @@ Responsive sliders from images, posts, WooCommerce, videos or blocks — or star
 
 **Create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks — or start from more than 70 ready-made templates — with multiple layouts, animations, and styling controls, right in the block editor.**
 
-[Documentation](https://bplugins.com/docs/bslider) | [Demo](https://bplugins.com/products/b-slider/#demos) | [Pricing](https://bplugins.com/products/b-slider/pricing/) | [Support](https://bplugins.com/support/)
+[Documentation](https://bplugins.com/docs/bslider) | [Demo](https://bplugins.com/products/b-slider/#demos) | [Support](https://bplugins.com/support/)
 
 https://www.youtube.com/watch?v=DOvUG5ArWHE
 
@@ -26,10 +26,6 @@ Use it for product showcases, portfolios, testimonials or hero sections. It work
 Start from a ready-made design. The Template Library, opened from the block editor toolbar, has more than 70 free sliders for agencies, shops, restaurants, real estate, portfolios and video. Pick one, click Import, and change anything you like:
 
 https://www.youtube.com/watch?v=y7jrdRujlpY
-
-In [bSlider Pro](https://bplugins.com/products/b-slider/pricing/), describe the look you want in one sentence and Style with AI sets the slider's colours, type, buttons and arrows. It also writes each slide's title, description, button label and alt text from its picture, using your own Google Gemini key:
-
-https://www.youtube.com/watch?v=wF-Jh-O3dig
 
 Show your Advanced Custom Fields on a slide choosing which fields appear, picking a display preset, and using a field for the slide image, title, description or button:
 
@@ -61,24 +57,13 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 - **Stock Images**: Search free photos from Openverse, Pixabay and Unsplash inside the media window and add one to your slide in a click.
 
 === bSlider Pro ===
-[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) is a separate plugin, sold on bplugins.com. It replaces this plugin and adds the features below. Their code is only in bSlider Pro; everything in this plugin works without it.
-
-==What bSlider Pro Adds==
-
-- **More Sources & Queries**: YouTube channel, Instagram, RSS and JSON feeds with a profile header; any custom post type, include or exclude items, skip the current post, and sort or filter by ACF fields.
-- **More Layouts & Motion**: List layout; ticker, grid and 3D carousels with card and coverflow effects; flip transition and vertical slider; block slides side by side; mouse drag with a grab cursor and arrows that follow it.
-- **Advanced Layer Animation**: Exit animations, exact delay, duration, distance, scale and angle, Float, Flash, Shake and Swing loops, word by word text, Lottie layers, a highlighted word and hover colours.
-- **Dynamic Content**: Post Field blocks bound to a post or product.
-- **Video & Lightbox Extras**: Mini player, hover previews, YouTube filters, player theme, lazy loading; glass lightbox, button styling, custom captions, an image per device, size and loop.
-- **More Styling & Content**: Button styling, labels, links and h1–h6 tags, an icon library, thumbnail controls, inner gap and pagination position, title and button timing, Ken Burns zoom out, stock photo filters, and Pro templates.
-
-[See bSlider Pro](https://bplugins.com/products/b-slider/pricing/).
+[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) is a separate plugin, sold on bplugins.com, with more sources, layouts and animation options. Its code is not in this plugin, and everything in this plugin works without it.
 
 === Getting Started ===
 
 Add the **bSlider** block, choose a source and layout, then publish — or paste the generated shortcode anywhere.
 
-[Live Demo](https://bplugins.com/products/b-slider/#demos) | [Try Pro](https://bplugins.com/products/b-slider/pricing/) | [Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
+[Live Demo](https://bplugins.com/products/b-slider/#demos) | [Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
 
 
 == Installation ==
@@ -97,12 +82,6 @@ Add the **bSlider** block, choose a source and layout, then publish — or paste
 ### Manually:
 1. Download and upload the **b-Slider Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
-
-### Watch: your first slider in 2 minutes
-
-Recorded with bSlider Pro, so a few options in it, such as the AI features, are Pro only.
-
-https://www.youtube.com/watch?v=bZo16kmZiXE
 
 
 == Frequently Asked Questions ==
@@ -131,44 +110,14 @@ No. ACF is optional. Install and activate [Advanced Custom Fields](https://wordp
 
 As many as you like — there is no limit on how many fields a slide can show. Fields you assign to the slide image, title, description, or button under **Use ACF For** are a separate setting and are shown on top of the ones you pick.
 
-= How do I get a YouTube API key or an Instagram access token? =
-
-These are only needed for the Social & External Feeds source, which is a
-[Pro](https://bplugins.com/products/b-slider/pricing/) feature. Both credentials are made outside
-WordPress, so there is a video for each.
-
-* [Creating a YouTube Data API key](https://www.youtube.com/watch?v=yFby1EJNUR4&list=PLaYpMGTB1oSs&index=4)
-* [Getting an Instagram Access Token](https://www.youtube.com/watch?v=C3lNbKLdHM8&list=PLaYpMGTB1oSs&index=7)
-* [Getting YouTube OAuth access, for private and unlisted videos](https://www.youtube.com/watch?v=EqZXgw5PyKs&list=PLaYpMGTB1oSs&index=3)
-
-In Pro each of these is also linked inside the plugin, beside the field that asks for it.
-
 = Are there video tutorials? =
 
-Short walkthroughs of what the plugin can do. The first group covers this free version and is linked
-from inside the plugin, at the point each one is about. The rest cover the Social & External Feeds
-source, which is a [Pro](https://bplugins.com/products/b-slider/pricing/) feature — they are here so
-you can see how it works before deciding.
+Short walkthroughs of what this plugin can do, also linked from inside the plugin at the point each one is about:
 
-**Works in this free version**
-
-* [Getting started: your first slider in 2 minutes](https://www.youtube.com/watch?v=bZo16kmZiXE) (shown with bSlider Pro)
 * [Building slides out of Gutenberg blocks](https://www.youtube.com/watch?v=7KWplscyNhk&list=PLaYpMGTB1oSs&index=1)
 * [Slide content, post badges and WooCommerce badges](https://www.youtube.com/watch?v=ublq1N-Bc3o&list=PLaYpMGTB1oSs&index=2)
 * [Setting up the lightbox](https://www.youtube.com/watch?v=elkAkihgH70&list=PLaYpMGTB1oSs&index=1)
 * [Importing a ready-made slider from the Template Library](https://www.youtube.com/watch?v=_69AgIdXM_U&list=PLaYpMGTB1oSs)
-
-**Pro only — [Social & External Feeds](https://bplugins.com/products/b-slider/pricing/)**
-
-* [Getting YouTube access for private and unlisted videos](https://www.youtube.com/watch?v=EqZXgw5PyKs&list=PLaYpMGTB1oSs&index=3)
-* [Creating a YouTube Data API key](https://www.youtube.com/watch?v=yFby1EJNUR4&list=PLaYpMGTB1oSs&index=4)
-* [Social feeds from start to finish](https://www.youtube.com/watch?v=AzpHDAbiHZI&list=PLaYpMGTB1oSs&index=5)
-* [Mapping a JSON feed onto slides](https://www.youtube.com/watch?v=6NngvNWhTSE&list=PLaYpMGTB1oSs&index=6)
-* [Getting an Instagram Access Token](https://www.youtube.com/watch?v=C3lNbKLdHM8&list=PLaYpMGTB1oSs&index=7)
-
-**Pro only — [Style with AI](https://bplugins.com/products/b-slider/pricing/)**
-
-* [Styling a slider and writing slide text with AI](https://www.youtube.com/watch?v=-Q-yWZ3pbEo&list=PLaYpMGTB1oSs)
 
 [Watch the whole playlist](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
 
@@ -192,24 +141,19 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 1. Choose Source Type
 2. Select Layout Type
-3. Style with AI (Pro) — describe the look in one sentence and the slider restyles itself
-4. Template Library — pick a ready-made slider and import it in one click
-5. Demo-1: Movie Showcase Slider — Counters, Gallery & Trailer Lightbox
-6. Demo-2: Luxury Real Estate Lightbox Slider
-7. Demo-3: Business Intro to Contact
-8. Demo-4: Full Page Portfolio
-9. Demo-5 (Pro): Shoppable Instagram Feed & Product Wall
-10. Demo-6 (Pro): Shoppable Instagram Reels Wall
-11. Demo-7: Live Outfit Video Showcase
-12. Demo-8: Vogue Fashion Runway & Cinema Lounge
-13. Demo-9 (Pro): Tech Reviews Channel Hub & Subscribe Booster
-14. Demo-10: freeCodeCamp Developer Learning Portal
-15. Demo-11: Dynamic E-Commerce & Product Showcase Grid
-16. Demo-12: Featured Article & Multi-Column Magazine Layout
-17. Demo-13 (Pro): Automated RSS News Digest & Magazine Grid
-18. Demo-14: Agency Portfolio — Full-Screen Cover Slides
-19. Demo-15: What Our Customers Say
-20. Demo-16: WooCommerce Products — Live Product Carousel
+3. Template Library — pick a ready-made slider and import it in one click
+4. Movie Showcase Slider — Counters, Gallery & Trailer Lightbox
+5. Luxury Real Estate Lightbox Slider
+6. Business Intro to Contact
+7. Full Page Portfolio
+8. Live Outfit Video Showcase
+9. Vogue Fashion Runway & Cinema Lounge
+10. freeCodeCamp Developer Learning Portal
+11. Dynamic E-Commerce & Product Showcase Grid
+12. Featured Article & Multi-Column Magazine Layout
+13. Agency Portfolio — Full-Screen Cover Slides
+14. What Our Customers Say
+15. WooCommerce Products — Live Product Carousel
 
 == Changelog ==
 

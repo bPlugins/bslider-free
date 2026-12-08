@@ -1,5 +1,4 @@
 import { createElement, useEffect } from 'react';
-import { useState } from 'react';
 
 import Pagination from '../Common/Layouts/grid/Pagination/Pagination';
 import Excerpt from '../Common/Layouts/grid/Excerpt';
@@ -11,9 +10,7 @@ import { lightboxCaption } from '../../utils/functions';
 
 const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commonDeProps = {} }) => {
 
-    const [posts, setPosts] = useState(firstPosts);
-    const [pageNumber, setPageNumber] = useState(1);
-    const { columns, button, title, desc, postsQuery, grid, image, lightbox } = attributes;
+    const { columns, button, title, desc, postsQuery, image, lightbox } = attributes;
     // What tells every link on a slide that the first click belongs to the editor — see useEditorLink.
     const { clientId, isSelected = false } = commonDeProps;
 
@@ -22,8 +19,6 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
     const isLightboxOn = 'lightbox' === image?.link;
     const captionMode = 'custom' === lightbox?.caption ? 'title' : lightbox?.caption;
     const { per_page } = postsQuery;
-    const [loadMore, setLoadMore] = useState(firstPosts);
-    const { paginationType } = grid;
 
     // Older blocks have no `isVisible` key, so only an explicit `false` hides any of the three.
     const btnLabel = button?.isVisible !== false ? button?.text : '';
@@ -31,14 +26,7 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
     const showDesc = desc?.isVisible !== false;
 
     const { desktop, tablet, mobile } = columns;
-    const dpPosts = (Array.isArray(posts) && posts?.length) ? posts : [];
-    const shownPosts = pageNumber > 1 ? dpPosts : firstPosts;
-
-    useEffect(() => {
-        if (paginationType === 'loadMore') {
-            setLoadMore({ ...loadMore, shownPosts });
-        }
-    }, [postsQuery, shownPosts]);
+    const shownPosts = firstPosts;
 
     /* The other four layouts bind the lightbox from their own effect; this renderer replaces `Grid`
        for a post source, so without this its triggers are markup nothing is listening for. */

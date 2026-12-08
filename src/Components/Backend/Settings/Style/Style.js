@@ -1,21 +1,15 @@
-import { __ } from '@wordpress/i18n';
 import DefaultStyle from './DefaultStyle';
 import GridStyle from './GridStyle';
 import ThumbnailsStyle from './ThumbnailsStyle';
 import BadgeStyle from './BadgeStyle';
 import GoogleFontsPanel from './GoogleFontsPanel';
-import ProPanel from '../../../Panel/ProPanel';
-import { PRO_FEATURES } from '../../../../utils/pro-features';
-import { TUTORIAL_VIDEOS } from '../../../../utils/videos';
 
 const Style = ({ attributes, setAttributes, updateObject, multipleAttrChange }) => {
-    const { layoutType, sourceType } = attributes;
+    const { layoutType } = attributes;
 
     const defaultStyleProps = { attributes, setAttributes, updateObject, multipleAttrChange };
 
     return <div className='bsbGeneralMainArea'>
-        {/* First, where Pro has the real panel; `blocks` sliders too, for arrows, dots and height. */}
-        <ProPanel title={__('Style with AI', 'b-slider')} proTitle={__('Style with AI', 'b-slider')} features={'blocks' === sourceType ? PRO_FEATURES.styleBlocksWithAi : PRO_FEATURES.styleWithAi} demoUrl={TUTORIAL_VIDEOS.styleWithAi} />
         <DefaultStyle {...defaultStyleProps} />
         {layoutType === "grid" && <GridStyle {...defaultStyleProps} />}
         {layoutType === "thumbnails" && <ThumbnailsStyle {...defaultStyleProps} />}

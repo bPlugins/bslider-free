@@ -12,7 +12,6 @@ import { arrowAnimOnOpt, arrowAnimOpt, emUnit, perUnit, pxUnit, styles, vhUnit }
 import HelpTip from '../../../Panel/HelpTip';
 import GoogleFontHint from '../../../Panel/GoogleFontHint';
 import ProNotice from '../../../Panel/ProNotice';
-import ProPanel from '../../../Panel/ProPanel';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
 
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
@@ -74,12 +73,6 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
         </>}
 
 
-
-        {/* Same reasoning as Title and Description above: the button these style rules target
-            is the one a slide's own content emits, which a `blocks` slider never has. Any
-            button in it is a Gutenberg block carrying its own styling. */}
-        {'blocks' !== sourceType &&
-            <ProPanel title={__('Button', 'b-slider')} proTitle={__('Premium Button', 'b-slider')} features={PRO_FEATURES.buttonStyle} />}
 
 
         {(layoutType !== "grid") && <>

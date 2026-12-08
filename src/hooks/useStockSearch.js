@@ -35,19 +35,6 @@ const fetchOpenverse = async (q, page) => {
 	};
 };
 
-const PHOTO_FIELDS = ['id', 'url', 'title', 'creator', 'creator_url', 'license', 'license_version', 'license_url', 'foreign_landing_url', 'mature'];
-
-// For servers Openverse does not answer: the browser looks the photo up, the server still checks it.
-export const fetchOpenversePhoto = async id => {
-	const res = await window.fetch(`${OPENVERSE}${encodeURIComponent(id)}/`);
-	if (!res.ok) {
-		throw new Error(String(res.status));
-	}
-	const json = await res.json();
-
-	return Object.fromEntries(PHOTO_FIELDS.filter(key => key in json).map(key => [key, json[key]]));
-};
-
 const fetchProxied = (source, q, page) => apiFetch({ path: addQueryArgs('/bsb/v1/stock/search', { source, q, page }) });
 
 const useStockSearch = () => {

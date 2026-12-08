@@ -10,7 +10,7 @@ const columns = (scope, device, count) => (Number.isInteger(Number(count)) && Nu
 
 const hidden = (scope, device) => `
 	${scope} .bsb-layer.bsb-hide-${device}:not(.block-editor-block-list__block) { display: none !important; }
-	${scope} .bsb-layer.bsb-still-${device}, ${scope} .bsb-layer.bsb-still-${device} .bsb-word { animation: none !important; opacity: 1 !important; }`;
+	${scope} .bsb-layer.bsb-still-${device} { animation: none !important; opacity: 1 !important; }`;
 
 const fontSize = (scope, device) => `
 	${scope} .bsb-layer-typo[style*="--bsb-font-size-${device}"] { font-size: var(--bsb-font-size-${device}) !important; }

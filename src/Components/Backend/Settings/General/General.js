@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { SelectControl, TextControl, ToggleControl } from "@wordpress/components";
-import { PanelBody, AccordionGroup } from '../../../Panel/AccordionPanel';
+import { PanelBody } from '../../../Panel/AccordionPanel';
 import HelpTip from '../../../Panel/HelpTip';
 
 import { withSelect } from '@wordpress/data';
@@ -24,11 +24,10 @@ import LayerScalePanel from './LayerScalePanel';
 import BreakpointsPanel from './BreakpointsPanel';
 import PartPlacement from './PartPlacement';
 import PartScale from './PartScale';
-import ProPanel from '../../../Panel/ProPanel';
 import AiSlidesPanel from './AiSlidesPanel';
 import ImageLinksPanel from './ImageLinksPanel';
-import { PRO_FEATURES } from '../../../../utils/pro-features';
-import { VideoHelpLink, videoLabels, TUTORIAL_VIDEOS } from '../../../../utils/videos';
+import ProFeaturesPanel from '../../../Panel/ProFeaturesPanel';
+import { VideoHelpLink, videoLabels } from '../../../../utils/videos';
 
 const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIndex, updateObject, multipleAttrChange, getTaxonomy, postTypes, queriedPosts, hasSlideBlocks }) => {
 
@@ -174,18 +173,8 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
 
         {(sourceType !== "posts" && sourceType !== "woo" && sourceType !== "blocks") &&
             <PanelBody className='bPlPanelBody' title={__('Slides', 'b-slider')} initialOpen={false}>
-                {/* Above the slides: many pictures in at once (Image source), then the Pro AI text writer. */}
+                {/* Above the slides: many pictures in at once (Image source). */}
                 <ImageLinksPanel attributes={attributes} setAttributes={setAttributes} />
-
-                {/* Its own group, or opening it closes Slides. */}
-                <AccordionGroup>
-                    <ProPanel
-                        title={__('Slide text with AI', 'b-slider')}
-                        proTitle={__('Slide text with AI', 'b-slider')}
-                        features={PRO_FEATURES.slidesAiText}
-                        demoUrl={TUTORIAL_VIDEOS.styleWithAi}
-                    />
-                </AccordionGroup>
 
                 <MainItem itemsProps={itemsProps} />
             </PanelBody>}
@@ -218,7 +207,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
             />
 
             {/* Image, Posts and Woo: one part out of the caption box, by X/Y. */}
-            {'social' !== sourceType && title?.isVisible !== false && <PartPlacement part='title' name={__('Title', 'b-slider')} place={title?.place} onChange={val => updateObject('title', 'place', val)} />}
+            {title?.isVisible !== false && <PartPlacement part='title' name={__('Title', 'b-slider')} place={title?.place} onChange={val => updateObject('title', 'place', val)} />}
 
             <ToggleControl
                 className={gap}
@@ -227,7 +216,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
                 onChange={val => updateObject('desc', 'isVisible', val)}
             />
 
-            {'social' !== sourceType && desc?.isVisible !== false && <PartPlacement part='desc' name={__('Description', 'b-slider')} place={desc?.place} onChange={val => updateObject('desc', 'place', val)} />}
+            {desc?.isVisible !== false && <PartPlacement part='desc' name={__('Description', 'b-slider')} place={desc?.place} onChange={val => updateObject('desc', 'place', val)} />}
 
             {/* An image slider's buttons are typed per slide, under Slides — there is no one button
                 here to show or hide, so the switch and its label belong to a query source only. */}
@@ -240,7 +229,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
                     <TextControl className={gap} label={__('Text', 'b-slider')} value={button?.text} onChange={val => updateObject('button', 'text', val)} />}
             </>}
 
-            {'social' !== sourceType && [title, desc, isPostSource && button].some(part => part && part.isVisible !== false && part.place?.absolute) && <PartScale layerScale={attributes.layerScale} setAttributes={setAttributes} clientId={clientId} />}
+            {[title, desc, isPostSource && button].some(part => part && part.isVisible !== false && part.place?.absolute) && <PartScale layerScale={attributes.layerScale} setAttributes={setAttributes} clientId={clientId} />}
 
             {/**
               * The picture is the link on a post or product slider, and there is nothing to decide.
@@ -367,7 +356,6 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
             over the slide and a field landing where the caption already is is a thing you can only
             judge once you know what is under it. */}
         {isPostSource && <AcfConfigure {...commonProps} queriedPosts={queriedPosts} />}
-        {isPostSource && <ProPanel title={__('ACF Query', 'b-slider')} proTitle={__('Premium ACF Query', 'b-slider')} features={PRO_FEATURES.acfQuery} />}
 
         {/* The date and the author, drawn over the slide as badges. Both are on an arranged post
             already — see `badgesFrom` in AcfFields, which renders them onto the same layer the ACF
@@ -381,6 +369,9 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
 
         {/* Last: where every Tablet and Mobile setting above takes over. */}
         <BreakpointsPanel attributes={attributes} setAttributes={setAttributes} />
+
+        {/* The only mention of bSlider Pro in the inspector. */}
+        <ProFeaturesPanel />
     </>
 }
 

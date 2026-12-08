@@ -1,15 +1,11 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { InspectorControls } from '@wordpress/block-editor';
 import { AccordionGroup, PanelBody } from '../../../Components/Panel/AccordionPanel';
-import PremiumBadge from '../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
-import PremiumPanel from '../../../../../bpl-tools/ProControls/PremiumPanel';
-import { adminUrl, DEMO_URL } from '../../../utils/functions';
-import { proFeatureSentence, PRO_FEATURES } from '../../../utils/pro-features';
-import { canCarryCounter, canCarryLayer, canCarryImageFilter, canClip, canCarryTypography, WORD_STAGGER_BLOCKS } from './allowedLayerBlocks';
+import { canCarryLayer, canCarryImageFilter, canClip, canCarryTypography } from './allowedLayerBlocks';
 import EntryExitPanel from '../Panels/EntryExitPanel';
 import LoopPanel from '../Panels/LoopPanel';
 import InteractivityPanel from '../Panels/InteractivityPanel';
@@ -175,29 +171,6 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 			<PanelBody className='bPlPanelBody' title={__('Loop Animation', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>
 				<LoopPanel {...panelProps} />
 			</PanelBody>
-
-			{/* Only on the two text blocks whose own content can be split into words — a Word by
-			    Word panel on an Image or a Button would be a control with nothing to act on. */}
-			{WORD_STAGGER_BLOCKS.includes(name) && <PanelBody className='bPlPanelBody' title={<>{__('Word / Line by Line', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
-				<PremiumPanel
-					title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Word / Line by Line', 'b-slider'))}
-					description={proFeatureSentence(PRO_FEATURES.wordStagger)}
-					pricingUrl={adminUrl()}
-					demoUrl={DEMO_URL}
-				/>
-			</PanelBody>}
-
-			{/* Premium throughout, like Word by Word above, so it is shown the same way: the panel
-			    is here and named, with the upsell inside it rather than a row of dead controls.
-			    Only on the blocks whose text is a figure — see `COUNTER_BLOCKS`. */}
-			{canCarryCounter(name) && <PanelBody className='bPlPanelBody' title={<>{__('Number Counter', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
-				<PremiumPanel
-					title={sprintf(/* translators: %s: feature name */ __('Premium %s', 'b-slider'), __('Number Counter', 'b-slider'))}
-					description={proFeatureSentence(PRO_FEATURES.numberCounter)}
-					pricingUrl={adminUrl()}
-					demoUrl={DEMO_URL}
-				/>
-			</PanelBody>}
 
 			<PanelBody className='bPlPanelBody' title={__('Hover & Click', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>
 				<InteractivityPanel {...panelProps} />

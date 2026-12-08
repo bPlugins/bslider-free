@@ -79,7 +79,8 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
         public function upgradeNotice() {
             $screen = get_current_screen();
 
-            if ( ! $screen || ! in_array( $screen->id, [ 'edit-bsb', 'bsb_page_b-slider' ], true ) || ! current_user_can( 'manage_options' ) ) {
+            // All Sliders only: the dashboard pages' stylesheet hides every .notice.
+            if ( ! $screen || 'edit-bsb' !== $screen->id || ! current_user_can( 'manage_options' ) ) {
                 return;
             }
 
