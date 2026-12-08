@@ -6,7 +6,7 @@ Requires at least: 6.6
 Tested up to: 7.1
 Stable tag: 2.4.1
 Requires PHP: 7.4
-License: GPLv2 or later 
+License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Responsive sliders from images, posts, WooCommerce, videos or blocks — or start from 70+ ready-made templates. Block editor & shortcode.
@@ -57,7 +57,16 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 - **Stock Images**: Search free photos from Openverse, Pixabay and Unsplash inside the media window and add one to your slide in a click.
 
 === bSlider Pro ===
-[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) is a separate plugin, sold on bplugins.com, with more sources, layouts and animation options. Its code is not in this plugin, and everything in this plugin works without it.
+[bSlider Pro](https://bplugins.com/products/b-slider/pricing/) is a separate plugin, sold on bplugins.com, with more sources, layouts and animation options. Its code is not in this plugin, and everything in this plugin works without it. bSlider Pro adds:
+
+- **Social & External Feeds**: Slides from YouTube, Instagram, RSS and JSON feeds, with a list layout for YouTube.
+- **More Carousel Styles**: Ticker, grid and 3D carousels, Cards and Coverflow effects, and a carousel layout for block slides.
+- **More Layer Motion**: Exit animations, word-by-word and line-by-line text, number counters, Float, Flash, Shake and Swing loops, and fine-tuned delay, duration and easing.
+- **Parallax & Tilt**: Mouse, scroll and background parallax, phone tilt and 3D tilt.
+- **Layer Tools**: Rulers and guides, grouped layers, and layers that follow another layer.
+- **AI Styling**: Style a whole slider with AI, and rewrite a slide's title, text and alt text.
+- **Lottie Animations**: A Lottie block for animated layers.
+- **More Options**: Per-slide buttons and lightbox settings, lightbox glass effect, include and exclude posts, an icon library for badges and ACF fields, Ken Burns zoom out, thumbnails on any side, and orientation and colour filters for stock images.
 
 === Getting Started ===
 
@@ -139,21 +148,18 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Screenshots ==
 
-1. Choose Source Type
-2. Select Layout Type
-3. Template Library — pick a ready-made slider and import it in one click
-4. Movie Showcase Slider — Counters, Gallery & Trailer Lightbox
-5. Luxury Real Estate Lightbox Slider
-6. Business Intro to Contact
-7. Full Page Portfolio
-8. Live Outfit Video Showcase
-9. Vogue Fashion Runway & Cinema Lounge
-10. freeCodeCamp Developer Learning Portal
-11. Dynamic E-Commerce & Product Showcase Grid
-12. Featured Article & Multi-Column Magazine Layout
-13. Agency Portfolio — Full-Screen Cover Slides
-14. What Our Customers Say
-15. WooCommerce Products — Live Product Carousel
+1. Build beautiful sliders right in the block editor, from images, posts, WooCommerce products, videos or blocks.
+2. Your first slider in a few clicks: choose where the slides come from, then pick a layout.
+3. Four layouts: Default, Carousel, Grid and Thumbnails.
+4. Template Library: start from a ready-made template and change anything you like.
+5. Build slides from Gutenberg blocks and give each block an entry animation.
+6. Stock Images: search free photos from Openverse, Unsplash and Pixabay in the media window.
+7. Effect, speed, autoplay, pause on hover, arrows and dots, all in the sidebar.
+8. Style the arrows, dots, titles and descriptions.
+9. WooCommerce products in a carousel.
+10. Looks right on desktop, tablet and mobile.
+11. Free templates for agencies, shops, fashion, real estate and more.
+12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
 
