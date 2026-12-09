@@ -237,7 +237,7 @@ call_user_func( function( $attributes, $content ) {
     <div
         <?php echo wp_kses_post( get_block_wrapper_attributes( $wrapper_extra ) ); ?>
         id='bsbCarousel-<?php echo esc_attr( isset( $attributes['cId'] ) ? $attributes['cId'] : '' ); ?>'
-        data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( \B_SLIDER\PostsAjax::NONCE_ACTION ), BSB_JSON_IN_HTML ) ); ?>'
+        data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( \B_SLIDER\PostsAjax::NONCE_ACTION ), B_SLIDER_JSON_IN_HTML ) ); ?>'
         data-totalposts='<?php echo esc_attr( $total_posts ); ?>'
     >
         <script type="text/plain" class="bsb-slider-data"><?php echo esc_html( base64_encode( wp_json_encode( $attributes ) ) ); ?></script>
