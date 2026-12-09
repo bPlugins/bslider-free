@@ -15,6 +15,15 @@
 
     if (!defined('ABSPATH')) {exit;}
 
+    // bSlider Pro is a separate plugin that loads before this one and has everything this one has.
+    // While Pro is loaded, this plugin stays active but stands aside, so the two never clash.
+    if ( function_exists( 'b_slider_fs' ) ) {
+        return;
+    }
+
+    // Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
+    define( 'B_SLIDER_YIELDS_TO_PRO', true );
+
     define('B_SLIDER_PLUGIN_VERSION', '2.4.1');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
@@ -22,8 +31,7 @@
 
     define( 'BSB_JSON_IN_HTML', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 
-    // bSlider Pro looks for this function to tell that the free plugin is loaded, and switches the free
-    // plugin off when Pro is activated. It does nothing else.
+    // bSlider Pro looks for this function to tell that the free plugin is loaded. It does nothing else.
     if ( ! function_exists( 'b_slider_fs' ) ) {
         function b_slider_fs() {
             return null;

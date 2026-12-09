@@ -8,7 +8,7 @@ const slug = 'b-slider';
 const imagesUrl = ('undefined' !== typeof window && window.bsbImagesUrl) || '';
 
 export const dashboardInfo = (info) => {
-    const { version, adminUrl, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+    const { version, adminUrl } = info;
 
     return {
         name: 'B Slider Block',
@@ -35,8 +35,6 @@ export const dashboardInfo = (info) => {
             plan_id: 32001
         },
         adminUrl,
-        deleteDataOnUninstall,
-        uninstallNonce,
         startButton: {          // ← new — drives the primary CTA button in the hero card
             label: 'Start Now',
             url: `${adminUrl}post-new.php?post_type=bsb`
@@ -859,8 +857,3 @@ export const welcomeInfo = (adminUrl) => ({
         'Icon Library: Font Awesome, Bootstrap or Lucide icons for badges and fields.',
     ],
 });
-
-export const settingsInfo = {
-    ajaxAction: 'bsbSaveUninstallOption',
-    cleanupItems: []
-};
