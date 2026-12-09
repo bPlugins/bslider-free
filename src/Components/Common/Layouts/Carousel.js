@@ -250,7 +250,7 @@ const Carousel = (props) => {
                         case 'video':
                             return sliders?.map((slide, index) => <SwiperSlide className={carouselStyle} key={index}>
                                 {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem ${index === 0 ? 'active' : ''}`} >
-                                    <video controls poster={slide?.img.url} className="bsbvid" id="player">
+                                    <video controls poster={slide?.img.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
                                     <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`lightboxArea videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } : undefined}>

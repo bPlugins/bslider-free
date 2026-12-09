@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, btechnologies, farazi1
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -136,7 +136,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = Where do I report security bugs found in this plugin? =
 
-Please report security bugs found in the source code of the bSlider plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc26-c6d5-4897-9a0e-866ad3861bd5). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the bSlider plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/wordpress/plugin/b-slider/vulnerabilities). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
 == Our Other Plugins ==
@@ -165,7 +165,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 = 2.4.1 - 4 December, 2026 =
 * Change: This plugin no longer contains bSlider Pro code. Pro options are no longer shown as locked controls; bSlider Pro is mentioned only as a separate plugin. Sliders saved with Pro settings keep working and use the free defaults for them.
-* Change: The Template Library lists only the free templates.
+* Change: The Template Library shows the free templates first. Templates made with bSlider Pro are shown with a "Get Pro" link and cannot be imported in this plugin.
 * Change: Removed the Black Friday menu item, the Black Friday banners on the All Sliders screen and the dashboard, and the sale link on the Plugins screen.
 * Change: The Template Library contacts templates.bplugins.com only after an administrator clicks Connect, and can be disconnected again. Its requests no longer send your site's address.
 * New: Stock Images asks an administrator to connect it first. Until then nothing is sent to Openverse, Pixabay or Unsplash. It can be disconnected again from the bottom of the tab.
@@ -328,7 +328,7 @@ Google Fonts are now off by default. Sliders that use one show your theme's font
 Security fix, please update. Adds Create with AI, a pause button and better keyboard and screen reader support. Clear your page cache after updating. Existing sliders are untouched.
 
 = 2.2.6 =
-Upgrade to 2.2.6 for Black Friday promotions and latest UI improvements.
+Small improvements to the editor and the dashboard.
 
 = 2.2.5 =
 Adds absolute positioning for slide layers and slider captions, set per device. Bold Google Fonts in layers now show bold. Existing sliders are untouched.
@@ -366,7 +366,7 @@ The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scr
 This plugin contacts services outside your site only while you use the feature that needs them.
 
 = AI service you set up in WordPress (Create with AI) =
-Used only when you click Create in the "Create with AI" box of the slider's setup screen. The plugin does not hold an AI key and contacts no AI company itself: it hands the request to the AI built into WordPress 7.0 and newer, which sends it to the AI service you chose under Settings → Connectors.
+Used only when you click Create in the "Create with AI" box of the slider's setup screen. The plugin does not hold an AI key and contacts no AI company itself: it hands the request to the AI built into WordPress 7.0 and newer, which sends it to the AI service you chose under Settings → Connectors. When a Google connector is set up, the plugin asks for Google Gemini first.
 
 * **What is sent:** the sentence you type about the slider, how many slides you asked for, and the plugin's instructions for writing them. Nothing about your posts, your users or your visitors is sent.
 * **When:** only when you click Create. Nothing is sent while the box is unused, and without a connector set up nothing is sent at all.
@@ -393,14 +393,14 @@ Used only when you add a YouTube or Vimeo link to a video slide.
 Used only if you give a slide's lightbox a Google Maps link. The lightbox then shows the map.
 
 * **What is sent:** when a visitor opens that map, their browser loads it from Google Maps, which tells Google the visitor's IP address and browser. Pictures and videos in the lightbox do not use Google Maps.
-* **Endpoint:** `https://maps.google.com`
+* **Endpoints:** `https://maps.google.com` and `https://www.google.com/maps/embed`
 * **Terms:** https://maps.google.com/help/terms_maps/ — **Privacy:** https://policies.google.com/privacy
 
 = bPlugins and WordPress.org (bSlider dashboard pages) =
 Used only on the bSlider dashboard pages under the bSlider admin menu, while an administrator has one open. Nothing is loaded on your site's front end.
 
 * **Pricing and Compare pages:** as soon as you open the Pricing page or the Compare page, your browser asks `https://api.bplugins.com/wp-json/bpl/v1/products/19318` for the current bSlider Pro plans, prices and sale. This happens on every visit to those two pages, before you click anything. No other dashboard page contacts bPlugins, and nothing is sent from your site's front end.
-* **What is sent:** the request above carries no data from your site, only what any web request does. Your browser also asks `https://api.wordpress.org` for the list of other bPlugins plugins, whose icons load from `https://ps.w.org` as WordPress.org lists them. bSlider's own logo, banner and pictures ship with the plugin. The Demos page only links to the demo pages on `https://b-slider.bplugins.com`, which open in a new tab when you click one. The tutorial video on the Welcome page shows a picture that ships with the plugin; nothing loads from YouTube until you click it, and then the video opens on youtube.com in a new tab. Like any web request, this tells those sites your IP address and browser. Nothing about your posts, your users or your visitors is sent.
+* **What is sent:** the request above carries no data from your site, only what any web request does. bSlider's own logo, banner and pictures ship with the plugin. The Demos page only links to the demo pages on `https://b-slider.bplugins.com`, which open in a new tab when you click one. The tutorial video on the Welcome page shows a picture that ships with the plugin; nothing loads from YouTube until you click it, and then the video opens on youtube.com in a new tab. Like any web request, this tells those sites your IP address and browser. Nothing about your posts, your users or your visitors is sent.
 * **Checkout:** nothing loads until you click a Buy button. Each Buy button is a plain link that opens the Freemius checkout at `https://checkout.freemius.com` in a new browser tab; the link carries only the plan, the number of sites and the billing cycle. That page is run by Freemius: it loads Stripe (`js.stripe.com`) and PayPal (`www.paypal.com`) for the payment, and Google Tag Manager (`www.googletagmanager.com`) for Freemius's own statistics. What you type there goes to Freemius and to the payment provider you choose.
 * **Terms:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ — **Privacy:** https://bplugins.com/privacy-policy/, https://wordpress.org/about/privacy/, https://freemius.com/privacy/, https://stripe.com/privacy, https://www.paypal.com/webapps/mpp/ua/privacy-full and https://policies.google.com/privacy
 
@@ -408,7 +408,7 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. Importing downloads the template's images from `https://templates.bplugins.com` into your Media Library.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. Importing downloads the template's images from `https://templates.bplugins.com` and `https://b-slider.bplugins.com` into your Media Library.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
 * **Terms of Service:** https://bplugins.com/terms-of-service/ — **Privacy Policy:** https://bplugins.com/privacy-policy/
 
@@ -433,9 +433,9 @@ This plugin bundles the following libraries.
 
 * **Bootstrap 5.3.9** (MIT): `assets/js/bootstrap.min.js` runs the Default slider; `assets/css/bootstrap.min.css` holds only its carousel styles. https://github.com/twbs/bootstrap
 * **Plyr 3.8.5** (MIT): the video player for video slides. Its icon sprite and blank video are in `assets/plyr/`, so nothing loads from cdn.plyr.io. https://github.com/sampotts/plyr
-* **Peekbox 1.1.0** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
+* **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
-* **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included, in `src/animate-effects.css`. https://github.com/animate-css/animate.css
+* **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
 * **Immer 11.2.14** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
 * **React Router 7.18.7** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls. It may contact bPlugins, WordPress.org and Freemius for product data and checkout; details at https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made

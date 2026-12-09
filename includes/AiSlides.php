@@ -20,6 +20,7 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
         }
 
         public function register() {
+            // Legacy REST namespace, kept so existing editor code and sliders keep working.
             register_rest_route( 'bsb/v1', '/ai/status', [
                 'methods'             => 'GET',
                 'callback'            => [ $this, 'status' ],

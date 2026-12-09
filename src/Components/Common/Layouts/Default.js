@@ -67,7 +67,7 @@ const Default = ({ attributes, firstPosts, products, commonDeProps }) => {
 
                                     return <div ref={(el) => (hiddenVideoRefs.current[index] = el)} key={index} className={`carousel-items ${index === 0 ? 'active' : ''}`} >
 
-                                        <video controls poster={posterImage} className="bsbvid" id="player">
+                                        <video controls poster={posterImage} className="bsbvid">
                                             <source src={video?.url} type="video/mp4" />
                                         </video>
                                     </div>

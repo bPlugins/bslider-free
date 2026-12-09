@@ -228,12 +228,17 @@ call_user_func( function( $attributes, $content ) {
 
     $posts = \B_SLIDER\Posts::arrangedPosts( get_posts( $query ), $post_type, $fimg_size, $meta_date_format, $is_excerpt_from_content, $excerpt_length, $selected_acf_fields );
 
+    // How many posts match in all, for the pagination: one ID is fetched and the database counts the rest.
+    $count_args = array_merge( $query, [ 'posts_per_page' => 1, 'fields' => 'ids', 'no_found_rows' => false, 'ignore_sticky_posts' => true ] );
+    unset( $count_args['offset'], $count_args['nopaging'] );
+    $total_posts = ( new \WP_Query( $count_args ) )->found_posts;
+
     ?>
     <div
         <?php echo wp_kses_post( get_block_wrapper_attributes( $wrapper_extra ) ); ?>
         id='bsbCarousel-<?php echo esc_attr( isset( $attributes['cId'] ) ? $attributes['cId'] : '' ); ?>'
         data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( \B_SLIDER\PostsAjax::NONCE_ACTION ), BSB_JSON_IN_HTML ) ); ?>'
-        data-totalposts='<?php echo esc_attr( count( get_posts( array_merge( $query, [ 'posts_per_page' => -1, 'fields' => 'ids' ] ) ) ) ); ?>'
+        data-totalposts='<?php echo esc_attr( $total_posts ); ?>'
     >
         <script type="text/plain" class="bsb-slider-data"><?php echo esc_html( base64_encode( wp_json_encode( $attributes ) ) ); ?></script>
         <script type="text/plain" class="bsb-slider-posts"><?php echo esc_html( base64_encode( wp_json_encode( $posts ) ) ); ?></script>

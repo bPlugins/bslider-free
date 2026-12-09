@@ -47,9 +47,6 @@ export const TUTORIAL_VIDEOS = {
 
     /* Template Library, under "Browse Templates" in the source picker. */
     templateLibrary: watch('_69AgIdXM_U'),
-
-    /* Style with AI, the demo link on its Premium panel in the Style tab. */
-    styleWithAi: watch('wF-Jh-O3dig'),
 };
 
 /**
@@ -107,7 +104,6 @@ export const videoLabels = {
     lightbox: () => __('Watch: set up the lightbox', 'b-slider'),
     gettingStarted: () => __('Watch: your first slider in 2 minutes (shown with bSlider Pro)', 'b-slider'),
     templateLibrary: () => __('Watch: import a ready-made slider', 'b-slider'),
-    styleWithAi: () => __('Watch: what AI can do for your slider', 'b-slider'),
 };
 
 export default VideoHelpLink;

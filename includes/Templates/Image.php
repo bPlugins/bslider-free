@@ -167,7 +167,8 @@ class Image {
 		$host = strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) );
 		$path = (string) wp_parse_url( $link, PHP_URL_PATH );
 
-		if ( 'bplugins.com' !== $host && '.bplugins.com' !== substr( $host, -13 ) ) {
+		// Template images are hosted on these two bPlugins sites only (see the readme's Template Library entry).
+		if ( ! in_array( $host, [ 'templates.bplugins.com', 'b-slider.bplugins.com' ], true ) ) {
 			return false;
 		}
 

@@ -45,7 +45,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
             const { img, video } = slider || {};
             const posterImage = safeMediaUrl(img?.url);
 
-            const player = <video controls poster={posterImage} className="bsbvid" id="player">
+            const player = <video controls poster={posterImage} className="bsbvid">
                 <source src={video?.url} type="video/mp4" /></video>;
             const caption = <VideoCaption slider={slider} attributes={attributes} classNames={classNames} />;
             const captioned = Boolean((attributes?.title?.isVisible !== false && slider?.title) || (attributes?.desc?.isVisible !== false && slider?.desc));

@@ -18,14 +18,14 @@
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"find-ds": "find . -name '.DS_Store' -delete",
-		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f b-slider.zip && cd .. && zip -r b-slider/b-slider.zip b-slider/b-slider.php b-slider/index.php b-slider/uninstall.php b-slider/includes b-slider/assets b-slider/build b-slider/languages b-slider/readme.txt -x '*/.DS_Store' '*.map' '*-js.pot'"
+		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f b-slider.zip && cd .. && zip -r b-slider/b-slider.zip b-slider/b-slider.php b-slider/index.php b-slider/uninstall.php b-slider/includes b-slider/assets b-slider/build b-slider/languages b-slider/readme.txt -x '*/.DS_Store' '*.map' '*-js.pot' 'b-slider/build/Blocks/Slide/index.css'"
 	},
 	"dependencies": {
 		"@svgr/webpack": "^8.1.0",
 		"@wordpress/components": "^29.0.0",
 		"animate.css": "^4.1.1",
 		"immer": "^11.2.14",
-		"peekbox": "github:bPlugins/peekbox#v1.1.0",
+		"peekbox": "github:bPlugins/peekbox#v1.1.1",
 		"react-dom": "^19.1.1",
 		"react-router-dom": "^7.18.7",
 		"swiper": "^14.5.0",

@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
- * Plugin URI: http://bplugins.com
+ * Plugin URI: https://bplugins.com/products/b-slider/
  * Description: Simple slider with bootstrap.
  * Version: 2.4.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: http://bplugins.com
+ * Author URI: https://bplugins.com
  * License: GPLv2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: b-slider
@@ -162,7 +162,7 @@
             wp_set_script_translations( 'bsb-template-library', 'b-slider', B_SLIDER_DIR_PATH . 'languages' );
 
             // The AJAX nonce, and whether an administrator has connected the library (nothing is
-            // requested from templates.bplugins.com before that). It lists only free templates (see Templates::freeOnly()).
+            // requested from templates.bplugins.com before that). Pro templates are listed but cannot be imported (see Templates::templateImport()).
             wp_add_inline_script(
                 'bsb-template-library',
                 'window.bsbTemplateLibrary = ' . wp_json_encode( [
@@ -183,6 +183,7 @@
             if ('edit.php' === $hook && $screen && 'edit-bsb' === $screen->id) {
                 wp_enqueue_style('b-slider-admin', B_SLIDER_ASSETS_DIR . 'css/admin.css', [], B_SLIDER_PLUGIN_VERSION);
                 wp_enqueue_script('b-slider-admin', B_SLIDER_ASSETS_DIR . 'js/admin.js', ['wp-i18n'], B_SLIDER_PLUGIN_VERSION, true);
+                wp_set_script_translations( 'b-slider-admin', 'b-slider', B_SLIDER_DIR_PATH . 'languages' );
             }
         }
 

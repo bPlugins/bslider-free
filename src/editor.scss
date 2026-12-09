@@ -2572,9 +2572,8 @@ svg#bsbSlider {
     &.is-w { left: 0; top: 50%; cursor: ew-resize; }
 }
 
-/* Create with AI card in the wizard and the style step above the new slides. */
-.bsb_ai_create,
-.bsb_ai_style_step {
+/* Create with AI card in the wizard. */
+.bsb_ai_create {
     position: relative;
     padding: 20px;
     background: var(--bsb-primary-soft);
@@ -2730,57 +2729,6 @@ svg#bsbSlider {
     text-transform: uppercase;
     letter-spacing: 0.6px;
     color: var(--bsb-muted);
-}
-
-.bsb_ai_style_step {
-    margin: 0 0 14px;
-
-    .bsb_ai_style_step_head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .bsb_step_badge {
-        flex-shrink: 0;
-        padding: 4px 12px;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: var(--bsb-primary);
-        background: var(--bsb-surface);
-        border: 1px solid var(--bsb-primary-line);
-        border-radius: 20px;
-    }
-
-}
-
-
-/* The style step as a Pro note after Create with AI. */
-.bsb_ai_style_step.is-promo {
-    .bsb_step_badge.is-pro {
-        color: var(--bsb-surface);
-        background: var(--bsb-accent);
-        border-color: var(--bsb-accent);
-    }
-
-    .bsbNoticeVideo {
-        display: inline-flex;
-        margin-top: 10px;
-        font-size: 13px;
-    }
-
-    .bsb_ai_create_btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-
-        svg {
-            fill: currentColor;
-        }
-    }
 }
 
 /* Block order preview on the Tablet / Mobile canvas (layerProps sets `order` and .bsb-order-live); unnumbered blocks follow the numbered ones. */

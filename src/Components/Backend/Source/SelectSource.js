@@ -90,7 +90,7 @@ const TemplateLibraryPrompt = () => {
 };
 
 const SelectSource = (props) => {
-    const { attributes, setAttributes, updateObject, clientId, onAiCreated } = props;
+    const { attributes, setAttributes, updateObject, clientId } = props;
     const { sourceType } = attributes;
 
     const [isPostTypesView, setIsPostTypesView] = useState(false);
@@ -210,10 +210,7 @@ const SelectSource = (props) => {
                         <VideoHelpLink video='gettingStarted' label={videoLabels.gettingStarted()} />
                     </div>
 
-                    <AiCreateCard clientId={clientId} onCreated={() => {
-                        setAttributes({ sourceType: 'blocks', layoutType: 'default' });
-                        onAiCreated?.();
-                    }} />
+                    <AiCreateCard clientId={clientId} onCreated={() => setAttributes({ sourceType: 'blocks', layoutType: 'default' })} />
 
                     <div className="bsb_parent_area source_grid">
                         {sourceItem?.map((item, index) => (

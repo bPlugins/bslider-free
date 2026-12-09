@@ -10,7 +10,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
 
         const PROXY = 'https://api.bplugins.com/wp-json/bpl-stock/v1';
 
-        // bSlider's settings array; the Stock Images connection is its `stock_consent` key.
+        // bSlider's settings array; the Stock Images connection is its `stock_consent` key. Legacy name, kept so existing settings carry over.
         const OPTIONS_KEY = 'bsb_options';
 
         const META = [
@@ -51,6 +51,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
         }
 
         public function register_routes() {
+            // Legacy REST namespace, kept so existing editor code and sliders keep working.
             register_rest_route( 'bsb/v1', '/stock/consent', [
                 'methods'             => 'POST',
                 'callback'            => [ $this, 'consent' ],

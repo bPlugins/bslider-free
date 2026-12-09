@@ -4,6 +4,7 @@ namespace B_SLIDER;
 if (!defined('ABSPATH')) {exit;}
  
 class CustomPost{
+	// Legacy name, kept so existing sliders keep working. The shortcode name below is kept for the same reason.
 	public $post_type = 'bsb';
 
 	public function __construct(){

@@ -11,6 +11,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
      * Off, a slider keeps its font-family and the browser uses the font if it has it, or the theme's.
      */
     class GoogleFonts {
+        // Legacy option names, kept so existing settings carry over.
         const OPTION    = 'bsb_google_fonts';
         const NOTICE    = 'bsb_google_fonts_notice';
         const DISMISSED = 'bsb_google_fonts_notice_dismissed';
@@ -79,7 +80,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
         public function upgradeNotice() {
             $screen = get_current_screen();
 
-            // All Sliders only: the dashboard pages' stylesheet hides every .notice.
+            // All Sliders only, and only for administrators.
             if ( ! $screen || 'edit-bsb' !== $screen->id || ! current_user_can( 'manage_options' ) ) {
                 return;
             }

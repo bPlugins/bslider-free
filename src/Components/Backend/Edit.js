@@ -15,7 +15,6 @@ import PostsGridBack from './PostsGridBack';
 import { filterObject, filterPassword, filterSelected, isRtlSlider, postTypeTaxonomies, samplePictureName, updateArrayItem, withLocalPlaceholders, wordCount } from '../../utils/functions';
 import { allowedAcfFields, FIELD_ROLES } from '../Common/single-item/AcfFields';
 import SelectSource from './Source/SelectSource';
-import AiStyleStepPromo from './Source/AiStyleStepPromo';
 import Default from '../Common/Layouts/Default';
 import ClipBoard from './ClipBoard';
 import { hasOwnBreakpoints } from '../../utils/breakpoints';
@@ -51,7 +50,6 @@ const Edit = (props) => {
 	}, [attributes.grid.paginationType]);
 
 	const [carousel, setCarousel] = useState(null);
-	const [aiStyleStep, setAiStyleStep] = useState(false);
 	const [acfValuesMap, setAcfValuesMap] = useState({});
 	const { sliders, layoutType, postsQuery, sourceType, arrowAnim = '', arrowAnimOn = 'view' } = attributes;
 
@@ -190,13 +188,11 @@ const Edit = (props) => {
 						<Default {...{ attributes, firstPosts: formattedPosts, commonDeProps, products: formattedPosts, device }} />
 					</> : <>
 						{!layoutType ?
-							<SelectSource {...{ attributes, setAttributes, updateObject, clientId }} onAiCreated={() => setAiStyleStep(true)} /> : <>
+							<SelectSource {...{ attributes, setAttributes, updateObject, clientId }} /> : <>
 								<Settings {...settingsProps} />
 								<Style {...{ attributes, clientId, postsCount: formattedPosts?.length, products: formattedPosts, device }} />
 								{sourceType === 'blocks' ? (
 									<>
-										{aiStyleStep && <AiStyleStepPromo onDone={() => setAiStyleStep(false)} />}
-
 										<SlideTabs {...{ clientId, activeSlide, setActiveSlide }} />
 
 										{/* The number rides on the element as a data attribute so

@@ -16,3 +16,11 @@ delete_option( 'b-slider-redirect' );
 // Left by the Black Friday banner that earlier versions had.
 delete_metadata( 'user', 0, 'bsb_bfcm_2026_dismissed', '', true );
 delete_metadata( 'user', 0, 'bsb_google_fonts_notice_dismissed', '', true );
+
+// The Template Library's favorites: each user's own, and the shared list earlier versions kept.
+delete_option( 'bsbFavoritesTemplates' );
+delete_metadata( 'user', 0, 'bsb_favorite_templates', '', true );
+
+// Create with AI's per-user rate limit (each one expires after ten minutes anyway).
+global $wpdb;
+$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_bsb_ai_rate_' ) . '%', $wpdb->esc_like( '_transient_timeout_bsb_ai_rate_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time cleanup on uninstall; transient names carry the user ID, so there is no API to list them.

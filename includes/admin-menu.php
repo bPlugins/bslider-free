@@ -17,7 +17,9 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
         public function adminEnqueueScripts($hook) {
             if( $this->hook && $hook === $this->hook ){
                 wp_enqueue_style( 'bsb-admin-dashboard', B_SLIDER_DIR . 'build/admin-dashboard.css', [], B_SLIDER_PLUGIN_VERSION );
-                wp_enqueue_script( 'bsb-admin-dashboard', B_SLIDER_DIR . 'build/admin-dashboard.js', [ 'react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n" ], B_SLIDER_PLUGIN_VERSION, true );
+                // Dependencies and version come from the build; wp-util is added because the bundle calls the wp.ajax global.
+                $asset = require B_SLIDER_DIR_PATH . 'build/admin-dashboard.asset.php';
+                wp_enqueue_script( 'bsb-admin-dashboard', B_SLIDER_DIR . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), $asset['version'], true );
                 wp_set_script_translations( 'bsb-admin-dashboard', 'b-slider', B_SLIDER_DIR_PATH . 'languages' ); 
                 // The dashboard's own logo, banner and picture ship with the plugin.
                 wp_add_inline_script( 'bsb-admin-dashboard', 'window.bsbImagesUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR . 'images/' ) . ';', 'before' );

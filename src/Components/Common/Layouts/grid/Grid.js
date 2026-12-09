@@ -95,7 +95,7 @@ const Grid = ({ attributes, commonDeProps }) => {
                             }} />);
                         case 'video':
                             return paginatedItems()?.map((slide, index) => !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem ${index === 0 ? 'active' : ''}`} >
-                                <video controls poster={slide?.img.url} className="bsbvid" id="player">
+                                <video controls poster={slide?.img.url} className="bsbvid">
                                     <source src={slide?.video?.url} type="video/mp4" /></video>
                             </div> :
                                 <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`lightboxArea videoItem ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bsb_open_video_popup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>

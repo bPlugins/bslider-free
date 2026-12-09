@@ -971,7 +971,6 @@
 		"jquery",
 		"bsb-bootstrap",
 		"b-slider-plyr-script",
-		"wp-util",
-		"wp-api"
+		"wp-util"
 	]
 }

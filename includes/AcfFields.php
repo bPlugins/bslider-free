@@ -13,6 +13,7 @@ class AcfFields {
     }
 
     public function register_routes() {
+        // Legacy REST namespace, kept so existing editor code and sliders keep working.
         register_rest_route( 'bsb/v1', '/post-types', [
             'methods'  => 'GET',
             'callback' => [ $this, 'get_all_post_types' ],

@@ -16,7 +16,7 @@ export const dashboardInfo = (info) => {
         description: 'bSlider is a WordPress slider plugin that lets you create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks, using the block or a shortcode.',
         slug,
         version,
-        displayOurPlugins: true,
+        displayOurPlugins: false,
         media: {
             logo: `${imagesUrl}dashboard-icon.png`,
             banner: `${imagesUrl}dashboard-banner.png`,

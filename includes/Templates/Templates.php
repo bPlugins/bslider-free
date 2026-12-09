@@ -77,6 +77,46 @@ class Templates {
 		return 'pages' === $type ? 'pages' : 'patterns';
 	}
 
+	// The one message editors see when the template server fails; the server's own error text stays out of the editor.
+	private static function unreachable() {
+		return __( 'Something went wrong in the Template Library. Please try again.', 'b-slider' );
+	}
+
+	// One template of this plugin, read from the template server by its ID. The server has no single-template route, so the list is searched.
+	private static function findTemplate( $type, $id ) {
+		$url = add_query_arg(
+			[
+				'type'   => $type,
+				'start'  => 0,
+				'end'    => 10000,
+				'limit'  => 10000,
+				'plugin' => self::PLUGIN_SLUG,
+				'fields' => 'ID,category,original_content',
+			],
+			self::API . '/blocks'
+		);
+
+		$response = self::remoteGet( $url );
+
+		if ( is_wp_error( $response ) ) {
+			return null;
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ) );
+
+		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
+			return null;
+		}
+
+		foreach ( $body->patterns as $item ) {
+			if ( isset( $item->ID ) && absint( $item->ID ) === $id ) {
+				return $item;
+			}
+		}
+
+		return null;
+	}
+
 	// Templates built with bSlider Pro need that plugin; they are listed after the free ones.
 	private static function isProTemplate( $item ) {
 		return isset( $item->category ) && is_array( $item->category ) && in_array( 'pro', $item->category, true );
@@ -92,7 +132,7 @@ class Templates {
 		$response = self::remoteGet( self::API . "/taxonomy/taxonomies/plugin,type,{$typeFilter}" );
 
 		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( $response->get_error_message() );
+			wp_send_json_error( self::unreachable() );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ) );
@@ -161,7 +201,7 @@ class Templates {
 		$response = self::remoteGet( $url );
 
 		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( $response->get_error_message() );
+			wp_send_json_error( self::unreachable() );
 		}
 
 		wp_send_json_success( self::freeFirst( json_decode( wp_remote_retrieve_body( $response ) ), $pageNumber, $perPage ) );
@@ -170,7 +210,7 @@ class Templates {
 	/**
 	 * Every match is fetched and paged here, free templates first: the modal's Free filter works on each page, so mixed pages came out half empty.
 	 * Titles arrive HTML-encoded ("&amp;"); the modal prints them as text.
-	 * A Pro template is listed with its thumbnail only. Its markup is not sent, so it cannot be imported here (see templateImport()).
+	 * A Pro template is listed with its thumbnail only. Its markup is not sent, and templateImport() refuses it.
 	 */
 	private static function freeFirst( $body, $pageNumber, $perPage ) {
 		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
@@ -202,20 +242,32 @@ class Templates {
 		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
 		self::requireConsent();
 
+		// Only the template's ID is taken from the request; its markup is read from the template server here, never from the browser.
+		$id   = absint( wp_unslash( $_POST['id'] ?? 0 ) );
+		$type = self::type( sanitize_text_field( wp_unslash( $_POST['type'] ?? 'patterns' ) ) );
+
+		$template = $id ? self::findTemplate( $type, $id ) : null;
+
+		if ( ! $template ) {
+			wp_send_json_error( self::unreachable() );
+		}
+
+		if ( self::isProTemplate( $template ) ) {
+			wp_send_json_error( __( 'This template is made with bSlider Pro, a separate plugin, and cannot be imported here.', 'b-slider' ) );
+		}
+
+		$content = isset( $template->original_content ) && is_string( $template->original_content ) ? $template->original_content : '';
+
+		if ( '' === trim( $content ) ) {
+			wp_send_json_error( self::unreachable() );
+		}
+
 		try {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup, sent back to the editor and not saved here. Saving the post runs it through kses for users without unfiltered_html, as core does for any block content. Gated by the nonce, capability and consent checks above.
-			$content = wp_unslash( $_POST['original_content'] ?? '' );
-
-			// Pro templates reach the modal without their markup (see freeFirst()), so importing one sends nothing.
-			if ( '' === trim( $content ) ) {
-				wp_send_json_error( __( 'This template is made with bSlider Pro, a separate plugin, and cannot be imported here.', 'b-slider' ) );
-			}
-
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
 
 			wp_send_json_success( $data );
 		} catch ( \Throwable $th ) {
-			wp_send_json_error( $th->getMessage() );
+			wp_send_json_error( self::unreachable() );
 		}
 	}
 
@@ -230,7 +282,7 @@ class Templates {
 			$response = self::remoteGet( self::API . "/blocks?type={$type}&plugin={$plugin}&fields=ID,category&limit=10000&start=0&end=10000" );
 
 			if ( is_wp_error( $response ) ) {
-				wp_send_json_error( 'Failed to fetch templates' );
+				wp_send_json_error( self::unreachable() );
 			}
 
 			$body = json_decode( wp_remote_retrieve_body( $response ) );
@@ -274,15 +326,16 @@ class Templates {
 
 			wp_send_json_success( $counts );
 		} catch ( \Throwable $th ) {
-			wp_send_json_error( $th->getMessage() );
+			wp_send_json_error( self::unreachable() );
 		}
 	}
 
+	// Each user's own favorites, in their user meta, so one editor cannot change another's.
 	public function templateFavorites() {
 		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
 
-		// Fixed, so a request cannot make the handler create or write some other `…FavoritesTemplates` option.
-		$optionKey = 'bsbFavoritesTemplates';
+		$userId  = get_current_user_id();
+		$metaKey = 'bsb_favorite_templates';
 
 		if ( isset( $_POST['favorites'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
@@ -293,10 +346,17 @@ class Templates {
 				'pages'    => array_values( array_unique( array_map( 'absint', (array) ( $raw['pages'] ?? [] ) ) ) ),
 			];
 
-			update_option( $optionKey, $favorites, false );
+			update_user_meta( $userId, $metaKey, $favorites );
 		}
 
-		wp_send_json_success( get_option( $optionKey, [ 'patterns' => [], 'pages' => [] ] ) );
+		$favorites = get_user_meta( $userId, $metaKey, true );
+
+		// Until a user saves their own, they see the shared list that earlier versions kept in an option.
+		if ( ! is_array( $favorites ) ) {
+			$favorites = get_option( 'bsbFavoritesTemplates', [ 'patterns' => [], 'pages' => [] ] );
+		}
+
+		wp_send_json_success( $favorites );
 	}
 }
 
