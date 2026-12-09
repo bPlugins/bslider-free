@@ -163,27 +163,13 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.4.1 - 4 December, 2026 =
-* Change: This plugin no longer contains bSlider Pro code. Pro options are no longer shown as locked controls; bSlider Pro is mentioned only as a separate plugin. Sliders saved with Pro settings keep working and use the free defaults for them.
-* Change: The Template Library shows the free templates first. Templates made with bSlider Pro are shown with a "Get Pro" link and cannot be imported in this plugin.
-* Change: Removed the Black Friday menu item, the Black Friday banners on the All Sliders screen and the dashboard, and the sale link on the Plugins screen.
-* Change: The Template Library contacts templates.bplugins.com only after an administrator clicks Connect, and can be disconnected again. Its requests no longer send your site's address.
-* New: Stock Images asks an administrator to connect it first. Until then nothing is sent to Openverse, Pixabay or Unsplash. It can be disconnected again from the bottom of the tab.
-* Change: Stock Images now copies the Unsplash photo you pick into your Media Library, like Openverse and Pixabay, with the photographer's credit in its description. Your visitors' browsers no longer load it from Unsplash. Unsplash photos already in your sliders stay as they are.
-* Update: Shared bPlugins components (bpl-tools) 2.0.0. Their texts can now be translated with bSlider's translations, and arrow icons are sanitized before they reach the page. Buy buttons on the dashboard open the checkout in a new tab.
-* Change: Removed the usage-data opt-in (Freemius Lite). bSlider no longer asks to share usage data and sends none.
-* Update: Swiper 14.5.0, Immer 11.2.14 and React Router 7.18.7.
-* Change: The lightbox now uses Peekbox (MIT) instead of Fancybox. Your lightbox settings carry over.
-* New: Load Google Fonts setting (Style tab), off by default. While it is off, no fonts are loaded from Google.
-* New: If your sliders already use a Google font, a notice on the All Sliders screen lets an administrator turn Google Fonts on or keep them off. A font panel shows a short note when its Google font is not loaded.
-* Change: Plyr's icons and blank video, the sample slide photos, and the bSlider logo, banner and picture on the dashboard now load from the plugin instead of other servers. The dashboard no longer loads fonts from Google.
-* Update: Bootstrap 5.3.9 and Plyr 3.8.5. The unused LazyLoad script and Font Awesome font files are removed.
-* Change: Only the animate.css effects bSlider offers are loaded (fades, zoom, slides, bounce in, flip, pulse and bounce), so the page loads less CSS.
-* Security: Post queries accept only known post types, sort fields and orders. Escaping and input checks on admin links and notices.
-* New: Deleting the plugin removes its settings (sliders stay).
-* Fix: A slider saved with a layout this plugin doesn't have (such as List) no longer stops the page's sliders from loading; it shows as a normal slider.
-* Change: The slider editor (bSlider → Add New) is no longer locked to the slider block. You can add other blocks around it, and the `[bsb-slider]` shortcode shows them too.
-* Readme: External Services lists every outside service the plugin can contact, and how to build the plugin from source.
+= 2.4.1 - 9 December, 2026 =
+* Security: Stricter checks on template import, style values, Stock Images and template favorites.
+* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
+* Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
+* Change: New lightbox (Peekbox); your settings carry over. The Black Friday banners and the Our Plugins page are removed.
+* Improvement: Faster posts sliders and a lighter front end.
+* Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
 
 = 2.4.0 - 2 December, 2026 =
 * New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
@@ -322,7 +308,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 == Upgrade Notice ==
 
 = 2.4.1 =
-Google Fonts are now off by default. Sliders that use one show your theme's font until an administrator turns on Load Google Fonts (a slider's Style tab, or the notice on All Sliders). Pro code and the usage-data opt-in are removed from the free plugin. Existing sliders keep working.
+Security and privacy update. Google Fonts are now off by default: if a slider uses one, turn on Load Google Fonts in its Style tab or in the notice on All Sliders. New lightbox; your settings carry over. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.3.0 =
 Security fix, please update. Adds Create with AI, a pause button and better keyboard and screen reader support. Clear your page cache after updating. Existing sliders are untouched.
