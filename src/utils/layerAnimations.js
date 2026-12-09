@@ -295,8 +295,8 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 			 * Only for a picture found as an `img`. A background image belongs to the slide rather
 			 * than to a figure, so it carries none of these and none is invented for it.
 			 *
-			 * Through `lightboxCaption` like every other source, so `None` means no attribute at
-			 * all and the text is stripped of markup before Peekbox assigns it with `innerHTML`.
+			 * Through `lightboxCaption` like every other source, so `None` means no caption and
+			 * the text is stripped of markup before it reaches the viewer.
 			 */
 			const figure = pictureEl?.closest('figure');
 			const caption = lightboxCaption(sliderAttrs?.lightbox?.caption, {
@@ -306,16 +306,13 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 					|| ''
 			});
 
-			// `type` is fixed because Peekbox would otherwise guess it from the extension, and a guessed
-			// `html5video` pastes the URL into its player markup as a string.
+			// `type` is fixed: a picture URL without an extension would otherwise be guessed from its address.
 			const src = safeMediaUrl(imgUrl);
 
-			if (src) {
-				// Spread, so the key is absent rather than empty: Peekbox renders its caption
-				// element for an empty string too, which changes the layout of every lightbox.
-				Peekbox.show(
+			if (src && !Peekbox.current()) {
+				Peekbox.open(
 					[caption ? { src, type: 'image', caption } : { src, type: 'image' }],
-					bsb_lightbox_options(sliderAttrs)
+					{ ...bsb_lightbox_options(sliderAttrs), trigger: el }
 				);
 			}
 		}

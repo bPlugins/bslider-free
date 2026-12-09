@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import useEditorLink from '../../../hooks/useEditorLink';
-import { bsb_open_popup, galleryOf } from '../../../utils/config';
+import { bsb_open_popup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
 import { safeMediaUrl } from '../../../utils/functions';
 
 /**
@@ -26,9 +26,9 @@ import { safeMediaUrl } from '../../../utils/functions';
  *
  * **`lightbox` sends the click to the lightbox instead, and it is the one thing here that changes what
  * a click means.** The anchor is still an anchor and still points at the picture, so a visitor with no
- * JavaScript — and any crawler — follows it to the image the way they always did. Only `data-peekbox`
- * is added, which is the whole of how Peekbox finds a trigger: `bsb_lightbox_config` binds by that
- * attribute, so a slide without it is invisible to the lightbox. That is why the off state needs no
+ * JavaScript — and any crawler — follows it to the image the way they always did. Only the gallery
+ * attribute (`GALLERY_ATTR`) is added, which is the whole of how Peekbox finds a trigger: `bsb_lightbox_config`
+ * binds by that attribute, so a slide without it is invisible to the lightbox. That is why the off state needs no
  * `false` of its own — the absence of the attribute *is* the off state.
  *
  * `href` is the picture's own file rather than the post's permalink in that mode, because the lightbox
@@ -48,15 +48,8 @@ const LinkedPicture = ({ href, linkTarget, label = '', lightbox = false, caption
     /**
      * Opening the lightbox in the editor, where Peekbox's own listener cannot be relied on.
      *
-     * The reasoning is written out in full at `ImageItem`'s `LightboxPicture` and applies here
-     * unchanged: a click on a slide in the canvas is also how the block gets selected, so something has
-     * usually called `preventDefault` before Peekbox's delegated listener sees it, and it gives up.
-     * `bsb_open_popup` does what that handler would have done.
-     *
-     * Native listeners rather than the React props `useEditorLink` returns, because React dispatches
-     * from the canvas root — above the slide area — so a React handler runs *after* Peekbox's
-     * delegated one, too late to prevent it. `useEditorLink` is left out of this mode entirely for the
-     * same reason its job does not apply: nothing here navigates.
+     * The reasoning is written out at `ImageItem`'s `LightboxPicture` and applies here unchanged.
+     * `useEditorLink` is left out of this mode, because nothing here navigates.
      */
     useEffect(() => {
         const trigger = anchor.current;
@@ -103,13 +96,11 @@ const LinkedPicture = ({ href, linkTarget, label = '', lightbox = false, caption
         return <a
             ref={anchor}
             className='bsbLightboxImage'
-            data-peekbox={galleryOf(clientId)}
+            {...{ [GALLERY_ATTR]: galleryOf(clientId) }}
             href={safeMediaUrl(href)}
-            /* Peekbox fills its thumbnail and video poster templates from this, unescaped, instead of the inner img. */
-            data-thumb-src={safeMediaUrl(href)}
-            /* Left off entirely where there is no caption, rather than set empty: Peekbox reads this
-               off the dataset and an empty string is still a caption to it — it renders the caption
-               element and every existing lightbox gets a taller pane. Absence is the off state. */
+            /* The thumbnail in the lightbox's strip. */
+            data-thumb={safeMediaUrl(href)}
+            /* Left off where there is no caption: absence is the off state. */
             {...(caption ? { 'data-caption': caption } : {})}
             {...(label ? { 'aria-label': label } : {})}
         >

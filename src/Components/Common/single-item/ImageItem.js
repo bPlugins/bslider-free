@@ -1,5 +1,5 @@
 import { createElement, useEffect, useRef } from 'react';
-import { bsb_open_popup, galleryOf } from '../../../utils/config';
+import { bsb_open_popup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
 import { lightboxCaption, safeMediaUrl } from '../../../utils/functions';
 import FreeParts, { isPlaced } from './FreeParts';
 
@@ -9,28 +9,20 @@ import FreeParts, { isPlaced } from './FreeParts';
  * **Off means no anchor at all**, which is the whole of the off state: the markup is exactly what it
  * was before the setting existed, so a slider saved without it renders byte for byte as it did.
  *
- * No `data-type`: Peekbox's `defaultType` is `image`, and that is what this is. Videos carry
- * `html5video` on their own triggers — the two share one `data-peekbox` value so that a slider
- * holding both opens as a single gallery, and `data-type` is what keeps them told apart inside it.
+ * No `data-type`: Peekbox's `defaultType` is `image`. Videos carry `data-type="video"`, and both share
+ * one gallery name so that a slider holding both opens as a single gallery.
  */
 const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, isBackEnd = false, isSelected = false, children }) => {
     const anchor = useRef(null);
     const wasSelected = useRef(false);
 
     /**
-     * Opening the lightbox in the editor, where Peekbox's own listener cannot be relied on.
-     *
-     * A click on a slide in the canvas is also how the block gets selected, so something has usually
-     * called `preventDefault` before Peekbox's delegated listener sees it, and it gives up.
-     * `bsb_open_popup` does what that handler would have done.
+     * Opening the lightbox in the editor, where Peekbox's own listener never sees the click: it listens
+     * on the editor's document, and the slide is in the canvas iframe. `bsb_open_popup` opens it instead.
      *
      * The first click on an unselected slider is not the lightbox's to take: it is how the editor
-     * selects the block. Declining has to `preventDefault` rather than simply return, because
-     * `Peekbox.bind` is listening on an ancestor and would otherwise open the lightbox on the very
-     * click this one passed on. Native listeners rather than React props, because React dispatches
-     * from the canvas root — above the slide area — so a React handler runs after the delegated one,
-     * too late to prevent anything. And `wasSelected` is recorded on mousedown because selecting a
-     * block is over before a click event exists.
+     * selects the block, so it only has its default prevented (the anchor must not navigate).
+     * `wasSelected` is recorded on mousedown because selecting a block is over before a click event exists.
      *
      * A hook cannot be skipped on some renders and not others, so this is called before the early
      * return below. It costs one ref on a slide that has no lightbox.
@@ -74,13 +66,11 @@ const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, is
     return <a
         ref={anchor}
         className='bsbLightboxImage'
-        data-peekbox={galleryOf(clientId)}
+        {...{ [GALLERY_ATTR]: galleryOf(clientId) }}
         href={href}
-        /* Peekbox fills its thumbnail and video poster templates from this, unescaped, instead of the inner img. */
-        data-thumb-src={href}
-        /* Left off entirely where there is no caption, rather than set empty: Peekbox reads this off
-           the dataset and an empty string is still a caption to it — it renders the caption element
-           and every existing lightbox gets a taller pane. Absence is the off state. */
+        /* The thumbnail in the lightbox's strip. */
+        data-thumb={href}
+        /* Left off where there is no caption: absence is the off state. */
         {...(caption ? { 'data-caption': caption } : {})}
     >
         {children}

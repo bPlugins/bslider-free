@@ -434,9 +434,8 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 			}
 
 			// A URL rather than a JSON item like the gallery above: there is only ever one, and
-			// the runtime is the place that knows how to describe it to Peekbox — an MP4 needs
-			// `type: 'html5video'` while a YouTube link must be left untyped for Peekbox to
-			// recognise it. Deciding that here would bake today's answer into saved markup.
+			// the runtime is the place that knows how to describe it to Peekbox (a video file,
+			// or a YouTube link). Deciding that here would bake today's answer into saved markup.
 			if ('video' === click.lightboxSource && click.lightboxVideo) {
 				// `sanitizeHref` answers '#' for anything it will not allow through, and '#' is
 				// not a video — writing it would give the runtime a URL to try and fail on.

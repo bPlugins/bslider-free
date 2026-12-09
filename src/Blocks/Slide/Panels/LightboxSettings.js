@@ -89,9 +89,8 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 	{/**
 	  * The line under the picture, and where it comes from.
 	  *
-	  * `none` by default, so no existing lightbox gains a caption on update — and the off state is
-	  * the `data-caption` attribute being absent rather than empty, since Peekbox renders the
-	  * caption element for an empty one too.
+	  * `none` by default, so no existing lightbox gains a caption on update. The off state is the
+	  * `data-caption` attribute being absent.
 	  *
 	  * Named for what the slide actually is: a post slide's title is the post's, a product slide's
 	  * is the product's. Same `title` value either way — only the wording changes.
@@ -143,8 +142,8 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		  * decoration, line height and letter spacing.
 		  *
 		  * It does not go through `Style.js`: that scopes everything to `#bsbCarousel-<id>` and the
-		  * lightbox overlay is appended to a `body`, out of its reach. The rules are written into a
-		  * stylesheet of the overlay's own instead — see `paintCaptionTypo`.
+		  * lightbox viewer is placed in `body`, out of its reach. The rules are written into a
+		  * stylesheet of the viewer's own instead — see `paintCaptionTypo`.
 		  *
 		  * No `defaults`, deliberately. An empty value is what leaves Peekbox's own caption sizing
 		  * alone, and naming a default size here would set one on every slider that never opened

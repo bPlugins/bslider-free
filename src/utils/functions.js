@@ -317,12 +317,8 @@ export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
 export const cssSafeId = (id) => String(id ?? '').replace(/[^A-Za-z0-9_-]/g, '');
 
 /**
- * A slide's video or picture URL, safe to hand to Peekbox.
- *
- * Peekbox builds its video player by pasting the URL into `<source src="{{src}}">` as a string, so a
- * quote in the URL would end the attribute and let the rest add its own. `URL` percent-encodes quotes
- * in the path and query, but not in the host, so whatever still holds one after parsing is refused.
- * Anything that is not http(s), or not a URL at all, gives `undefined`.
+ * A slide's video or picture URL, safe to hand to the lightbox: http(s) only, and nothing that could
+ * break out of an attribute (quotes, angle brackets, spaces). Anything else gives `undefined`.
  */
 export const safeMediaUrl = (url) => {
     const raw = String(url || '').trim();
@@ -344,10 +340,7 @@ export const safeMediaUrl = (url) => {
  * the two grid renderers each draw a lightbox trigger, and a caption that meant something different
  * in one of them would be a second description of the same setting.
  *
- * **Off is the absence of the attribute, not an empty one.** Peekbox reads `data-caption` off the
- * trigger's dataset, and an empty string still counts as a caption — it renders the caption element,
- * which changes the layout of every existing lightbox. So this answers `''` and the callers leave the
- * attribute off altogether, which is what `none` has to mean for a setting that ships off.
+ * Off answers `''`, and the callers then leave `data-caption` off altogether.
  *
  * The Premium build adds a `custom` mode, where each slide carries its own caption text. Here the
  * three sources are the ones a slide already has, so an unknown mode simply resolves to nothing.
@@ -370,7 +363,7 @@ export const lightboxCaption = (mode, sources = {}) => {
 /**
  * Caption text with its markup taken out.
  *
- * Peekbox assigns a caption through `innerHTML`, so whatever reaches it is parsed as markup — and the
+ * Peekbox shows a caption as HTML, so whatever reaches it is parsed as markup — and the
  * strings here are not all ours to trust: an image caption is typed into the media library and a post
  * title can hold whatever an editor put there. `<img onerror>` in either would run.
  *

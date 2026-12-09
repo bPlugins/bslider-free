@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import Peekbox from 'peekbox';
 import 'peekbox/style.css';
 import { getTypoCSS } from '../../../bpl-tools/utils/getCSS';
@@ -120,119 +121,126 @@ export const manageVideo = (player) => {
     }
 }
 
-/* Exported so a layer's "Open Lightbox" action can open with the same settings the slider's own
-   gallery uses — see `layerAnimations`. One options builder, so the two cannot drift apart. */
-export const bsb_lightbox_options = (attributes) => ({
-    on: {
-        done: (peekbox) => {
-            paintLightbox(peekbox, attributes);
+/** Our own class and trigger attribute, so another plugin's Peekbox never restyles or captures this lightbox. */
+export const LIGHTBOX_CLASS = 'bsb-lightbox';
+export const GALLERY_ATTR = 'data-bsb-gallery';
 
-            // The lightbox opens slides as pictures or as plain video files, so only those get a Plyr player.
-            const videoElement = document.querySelectorAll('.peekbox__html5video');
-
-            const videoPlayers = Plyr.setup(videoElement, plyrConfig(attributes), {
-                fullscreen: { enabled: true, fallback: true, iosNative: true, container: null }
-            });
-
-            videoPlayers?.forEach(player => manageVideo(player));
-        }
-    },
-    autoFocus: false,
-    backdropClick: "close",
-    closeButton: "auto",
-    commonCaption: false,
-    contentClick: "toggleZoom",
-    contentDblClick: "toggleCover",
-    defaultDisplay: "flex",
-
-    /**
-     * The toolbar, built from the switches rather than left to the lightbox's own list.
-     *
-     * **Every one of these is on unless it is switched off, and that is deliberate.** The lightbox
-     * has always shown `infobar` on the left and `iterateZoom`, `slideshow`, `fullscreen`, `thumbs`
-     * and `close` on the right, so all of it is already what a visitor sees in the video lightbox.
-     * Defaulting the switches to `false` would not be adding a feature, it would
-     * be taking one away from every site that already has it, which is why `block.json` defaults them
-     * all to `true`. Read with `!== false` on top of that, so a slider saved before the keys existed
-     * keeps the toolbar it was showing.
-     *
-     * `close` is not offered as a switch. A lightbox that cannot be closed by its own button is a trap
-     * on any device without a keyboard, and Esc and the backdrop are not discoverable enough to be the
-     * only ways out.
-     *
-     * `infobar` is the counter — the "3 / 9" in the top left; the name is the lightbox's rather than ours.
-     */
-    Toolbar: {
-        display: {
-            left: [...(attributes?.lightbox?.counter !== false ? ['infobar'] : [])],
-            middle: [],
-            right: [
-                ...(attributes?.lightbox?.zoom !== false ? ['iterateZoom'] : []),
-                /* Rotate, flip and reset read as one tool: turning a picture and putting it back.
-                   Off by default unlike the rest — the others were already showing before they were
-                   switches, so defaulting them off would take something away; these have never
-                   shown, so defaulting them on would add five buttons to every existing lightbox. */
-                ...(attributes?.lightbox?.rotate ? ['rotateCCW', 'rotateCW', 'flipX', 'flipY', 'reset'] : []),
-                ...(attributes?.lightbox?.slideshow !== false ? ['slideshow'] : []),
-                ...(attributes?.lightbox?.fullscreen !== false ? ['fullscreen'] : []),
-                ...(attributes?.lightbox?.thumbs !== false ? ['thumbs'] : []),
-                ...(attributes?.lightbox?.download ? ['download'] : []),
-                'close'
-            ]
-        }
-    },
-
-    Thumbs: {
-        type: 'classic',
-        /* The strip itself, which is a separate question from the button that toggles it: with the
-           button gone the strip would still open on start and there would be no way to put it away.
-           Both come off the one switch. */
-        showOnStart: attributes?.lightbox?.thumbs !== false,
-    },
+/* Every word the viewer shows or reads out, in the site's language. {current}, {total} and {n} are filled in by Peekbox. */
+const lightboxLabels = () => ({
+    dialog: __('Gallery', 'b-slider'),
+    hint: __('Use the arrow keys to move between items. Press Escape to close.', 'b-slider'),
+    // translators: keep {current} and {total}; they become the item number and the item count.
+    position: __('Item {current} of {total}', 'b-slider'),
+    // translators: keep {current} and {total}; they become the item number and the item count.
+    counter: __('{current} / {total}', 'b-slider'),
+    close: __('Close', 'b-slider'),
+    prev: __('Previous', 'b-slider'),
+    next: __('Next', 'b-slider'),
+    zoomIn: __('Zoom in', 'b-slider'),
+    zoomOut: __('Zoom out', 'b-slider'),
+    zoom: __('Zoom', 'b-slider'),
+    reset: __('Reset', 'b-slider'),
+    actualSize: __('Actual size', 'b-slider'),
+    rotateLeft: __('Rotate left', 'b-slider'),
+    rotateRight: __('Rotate right', 'b-slider'),
+    flipH: __('Flip horizontally', 'b-slider'),
+    flipV: __('Flip vertically', 'b-slider'),
+    fullscreen: __('Full screen', 'b-slider'),
+    exitFullscreen: __('Exit full screen', 'b-slider'),
+    download: __('Download', 'b-slider'),
+    play: __('Play slideshow', 'b-slider'),
+    pause: __('Pause slideshow', 'b-slider'),
+    thumbnails: __('Thumbnails', 'b-slider'),
+    // translators: keep {n}; it becomes the item number.
+    goTo: __('Show item {n}', 'b-slider'),
+    loading: __('Loading', 'b-slider'),
+    video: __('Video', 'b-slider'),
+    page: __('Embedded page', 'b-slider'),
+    imageError: __('This image could not be loaded.', 'b-slider'),
+    contentError: __('This item could not be shown.', 'b-slider'),
+    elementMissing: __('The content for this item was not found on the page.', 'b-slider'),
+    frameBlocked: __('This page cannot be shown here.', 'b-slider'),
+    openInTab: __('Open in a new tab', 'b-slider'),
 });
 
-/**
- * What one slider's lightbox triggers are named.
- *
- * The name still says `video` for the sake of what is already on the page: it was `-video-gallery`
- * before images could open at all, and a slide rendered by an older cached script has that value
- * baked into its markup. Renaming it now would leave those slides in a gallery of their own.
- *
- * One name for both kinds, so a slider holding images and videos opens as a single gallery —
- * Peekbox groups by the attribute's value, and two names would split it in half, stopping the
- * arrows at the first boundary. What tells the two apart inside is `data-type`: videos carry
- * `html5video`, images carry nothing and take Peekbox's own `image` default.
- */
-/**
- * A `BoxControl` value as a CSS shorthand, read by side name.
- *
- * **Why not `getBoxValue`.** That one is `Object.values(...).join(' ')`, so it takes the sides in
- * whatever order the keys were inserted — and `BoxControl` builds its value with `{...values}` plus
- * the one side just edited, so the order is the order the user happened to touch the fields in.
- * Filling in only `bottom` gave `margin: 30px`, which CSS reads as all four sides; filling in
- * `bottom` then `left` gave `margin: 30px 10px`, which lands on the wrong pair entirely.
- *
- * Naming the four sides is what makes the result independent of that. A blank side becomes `0`
- * rather than being left out, because a shorthand with a hole in it is a different shorthand.
- *
- * @return {string} `top right bottom left`, or `''` where no side was filled in at all — the caller
- *                  writes nothing in that case rather than `0 0 0 0` over what Peekbox had.
- */
-/**
- * The `align-self` that puts the caption box where the `Caption Alignment` control asks.
- *
- * The panel stores `text-align` words, and those are not the words the flex property takes: a slide
- * is a flex column, so moving a child left and right across it is `align-self`, which reads
- * `flex-start`/`flex-end`. Mapping here rather than storing flex words in the attribute keeps the
- * saved value the one that describes the *setting* — and `text-align` is written from it too, for the
- * lines inside a caption that wraps.
- */
+/* A video item gets the slider's Plyr player (controls, mute, loop), as the video slides do. */
+const setupLightboxVideo = (item, attributes) => {
+    const video = 'video' === item?.type && !item.bsbPlyr ? item.media?.querySelector('video') : null;
+
+    if (!video || 'function' !== typeof window.Plyr) {
+        return;
+    }
+
+    item.bsbPlyr = new window.Plyr(video, {
+        ...plyrConfig(attributes),
+        fullscreen: { enabled: true, fallback: true, iosNative: true, container: null }
+    });
+    manageVideo(item.bsbPlyr);
+
+    // Dragging on the player's own controls must not swipe to the next item or close the viewer.
+    item.bsbPlyr.elements?.container?.setAttribute('data-peekbox-no-drag', '');
+};
+
+/* After the viewer is gone: the players and the caption font stylesheet go with it. */
+const cleanupLightbox = viewer => {
+    viewer?.items?.forEach(item => {
+        item.bsbPlyr?.destroy();
+        item.bsbPlyr = null;
+    });
+
+    if (viewer?.id) {
+        document.getElementById(`bsbLightboxTypo-${viewer.id}`)?.remove();
+    }
+};
+
+/* Exported so a layer's "Open Lightbox" action opens with the same settings as the slider's own gallery. */
+export const bsb_lightbox_options = (attributes) => {
+    const conf = attributes?.lightbox || {};
+    // Read with `!== false`, so a slider saved before these switches existed keeps the full toolbar.
+    const thumbs = conf.thumbs !== false;
+
+    return {
+        className: LIGHTBOX_CLASS,
+        groupAttr: GALLERY_ATTR,
+        imageClick: 'zoom',
+        backdropClick: 'close',
+        toolbar: {
+            start: conf.counter !== false ? ['counter'] : [],
+            center: [],
+            end: [
+                ...(conf.zoom !== false ? ['zoom'] : []),
+                // Off by default: rotate, flip and reset were never shown before they became a switch.
+                ...(conf.rotate ? ['rotateLeft', 'rotateRight', 'flipH', 'flipV', 'reset'] : []),
+                ...(conf.slideshow !== false ? ['slideshow'] : []),
+                ...(conf.fullscreen !== false ? ['fullscreen'] : []),
+                ...(thumbs ? ['thumbnails'] : []),
+                ...(conf.download ? ['download'] : []),
+                // Always there: a lightbox without its own close button traps touch users.
+                'close'
+            ]
+        },
+        // One switch for the strip and its button, so a hidden button never leaves an open strip behind.
+        thumbnails: thumbs ? { style: 'strip', open: true, minItems: 2 } : false,
+        labels: lightboxLabels(),
+        on: {
+            open: viewer => paintLightbox(viewer, attributes),
+            load: (viewer, item) => setupLightboxVideo(item, attributes),
+            destroy: cleanupLightbox
+        }
+    };
+};
+
+/* The `Caption Alignment` words as `align-self` values: the item is a flex column, so a box moves across it with `align-self`. */
 const CAPTION_SELF = {
     left: 'flex-start',
     center: 'center',
     right: 'flex-end'
 };
 
+/**
+ * A `BoxControl` value as `top right bottom left`, named side by side, since the key order is the order the user typed in.
+ * A blank side becomes `0`; no side at all gives `''`, so nothing is written over Peekbox's own margin.
+ */
 const boxShorthand = box => {
     if (!box || 'object' !== typeof box) {
         return '';
@@ -247,8 +255,7 @@ const boxShorthand = box => {
 
         const text = String(value).trim();
 
-        // A bare number is what `BoxControl` stores when its unit is px — see the same rule in Pro's
-        // `getBoxValue`. Anything already carrying a unit is passed through untouched.
+        // A bare number is px, as `BoxControl` stores it.
         return /^-?\d+(\.\d+)?$/.test(text) ? `${text}px` : text;
     });
 
@@ -256,22 +263,14 @@ const boxShorthand = box => {
 };
 
 /**
- * The caption's colours and the backdrop, painted on the overlay itself.
- *
- * Peekbox appends its overlay to a `body`, so nothing `Style.js` writes under `#bsbCarousel-<id>`
- * can reach it. Setting variables on the container works because our own rules in `style.scss` read
- * them from there.
- *
- * **Our own variables for the caption and the backdrop's opacity.** `--bsb-lb-*` is read only by
- * rules that name one element each, so dimming the backdrop leaves the arrows and toolbar alone.
- * The backdrop colour is Peekbox's own `--peekbox-backdrop-bg`, which paints the backdrop only.
- *
- * Only what was actually set is written, so a slider that set nothing renders exactly as before.
+ * The Lightbox panel's backdrop and caption settings, written as variables on the viewer's `<dialog>`.
+ * The viewer sits in `body`, out of reach of `Style.js`; the `.bsb-lightbox` rules in style.scss read these.
+ * Only what was set is written, so a slider with no settings looks like Peekbox's own lightbox.
  */
-const paintLightbox = (peekbox, savedAttributes) => {
-    // These settings end up in the overlay's own <style> tag (paintCaptionTypo), so they are cleaned first.
+const paintLightbox = (viewer, savedAttributes) => {
+    // Some of these end up in a <style> tag (paintCaptionTypo), so they are cleaned first.
     const attributes = cssSafeAttributes(savedAttributes);
-    const el = peekbox?.container;
+    const el = viewer?.root;
     const conf = attributes?.lightbox || {};
 
     if (!el) {
@@ -281,12 +280,12 @@ const paintLightbox = (peekbox, savedAttributes) => {
     const set = (prop, value) => el.style.setProperty(prop, value);
 
     if (conf.backdrop) {
-        set('--peekbox-backdrop-bg', conf.backdrop);
+        set('--peekbox-backdrop', conf.backdrop);
     }
 
     const opacity = Number(conf.backdropOpacity);
 
-    // Our own, so the backdrop dims alone — see the note above.
+    // Our own variable, so only the backdrop dims and the arrows and toolbar stay as they are.
     if (Number.isFinite(opacity) && opacity >= 0 && opacity < 100) {
         set('--bsb-lb-backdrop-opacity', String(opacity / 100));
     }
@@ -303,29 +302,17 @@ const paintLightbox = (peekbox, savedAttributes) => {
         set('--bsb-lb-caption-align', conf.captionAlign);
     }
 
-    /* Whether the caption box hugs its text or spans the picture, and where it sits when it hugs.
-
-       Written unconditionally, because the two halves answer each other: a full-width box has
-       nowhere to be placed, so `align-self` becomes `stretch` and the alignment above is left to
-       line up the text inside it instead. Fit-to-content is the default — `!== false` — so a
-       slider saved before this switch existed keeps the hugging box it already had.
-
-       The box hugs its text, so `text-align` alone moves nothing — see the rule this feeds in
-       `style.scss`. The slide is a flex *column*, so what moves a child left and right across it
-       is `align-self`, and that takes `flex-start`/`flex-end` rather than the `left`/`right` the
-       panel stores. */
+    // Fit to Content is the default (`!== false`); Full width spans the item and leaves the alignment to the text inside.
     if (false === conf.captionFitContent) {
         set('--bsb-lb-caption-width', '100%');
+        set('--bsb-lb-caption-max', 'none');
         set('--bsb-lb-caption-self', 'stretch');
     } else {
-        set('--bsb-lb-caption-width', 'fit-content');
         set('--bsb-lb-caption-self', CAPTION_SELF[conf.captionAlign] || 'center');
     }
 
     const margin = boxShorthand(conf.captionMargin);
 
-    /* Only where a side was actually filled in — four blanks would write `margin: 0 0 0 0` over
-       whatever Peekbox had. */
     if (margin) {
         set('--bsb-lb-caption-margin', margin);
     }
@@ -334,77 +321,51 @@ const paintLightbox = (peekbox, savedAttributes) => {
 };
 
 /**
- * The caption's own font, written as a stylesheet rather than as variables.
- *
- * Everything else here is a single value and fits in a custom property. Typography is not: it is a
- * family that may need a Google Fonts link, a weight, a size per device behind media queries, plus
- * style, transform, decoration, line height and letter spacing — which is a block of rules, and
- * `getTypoCSS` already builds exactly that block for the rest of the plugin.
- *
- * Scoped to this overlay rather than to the slider. Peekbox appends its container to `body`, out
- * of reach of anything `Style.js` writes under `#bsbCarousel-<id>`, so the container is given a
- * one-off id and the rules are written against it. Two sliders open one at a time, and the element
- * is destroyed on close, so the id need only be unique while it exists.
- *
- * Nothing set takes the stylesheet back out, rather than leaving stale rules behind for the next
- * lightbox to inherit.
+ * The caption's typography, as a stylesheet scoped to this viewer's id (family, weight, sizes per device and so on
+ * do not fit in variables). `cleanupLightbox` removes it when the viewer is gone.
  */
 const paintCaptionTypo = (el, typo, attributes) => {
-    const styleId = `bsbLightboxTypo-${el.id || (el.id = `bsbLb-${Math.random().toString(36).slice(2, 9)}`)}`;
-    const existing = document.getElementById(styleId);
-
-    if (!typo || !Object.keys(typo).length) {
-        existing?.remove();
-
+    if (!el.id || !typo || !Object.keys(typo).length) {
         return;
     }
 
-    const { styles = '' } = getTypoCSS(`#${el.id} .peekbox__caption`, typo) || {};
-    const googleFontLink = fontLinkCSS(typo, attributes);
+    const { styles = '' } = getTypoCSS(`#${el.id} .peekbox-caption`, typo) || {};
+    const style = document.createElement('style');
 
-    const style = existing || document.createElement('style');
-
-    style.id = styleId;
-    style.textContent = `${googleFontLink}\n${styles}`;
-
-    if (!existing) {
-        document.head.appendChild(style);
-    }
+    style.id = `bsbLightboxTypo-${el.id}`;
+    style.textContent = `${fontLinkCSS(typo, attributes)}\n${styles}`;
+    document.head.appendChild(style);
 };
 
+/**
+ * One slider's gallery name. Images and videos share it, so a slider holding both opens as one gallery;
+ * `data-type` tells them apart. It still says `video` because it was named before images could open.
+ */
 export const galleryOf = id => `${id}-video-gallery`;
 
 /** The selector matching every trigger of one slider's gallery. */
-const gallerySelector = id => `[data-peekbox='${galleryOf(id)}']`;
+const gallerySelector = id => `[${GALLERY_ATTR}='${galleryOf(id)}']`;
+
+/* One binding per slider: binding again (new settings, a re-render) replaces the last one instead of stacking up. */
+const bindings = new Map();
 
 export const bsb_lightbox_config = (id, attributes) => {
-    // A blocks slide carries no trigger of its own, so any `data-peekbox` in its saved HTML was written by hand; its lightbox opens through layerAnimations.
+    // A blocks slide has no triggers of its own; its lightbox opens through layerAnimations.
     if ('blocks' === attributes?.sourceType) {
         return;
     }
 
-    Peekbox.bind(gallerySelector(id), bsb_lightbox_options(attributes));
-}
+    bindings.get(id)?.();
+    bindings.set(id, Peekbox.bind(gallerySelector(id), bsb_lightbox_options(attributes)));
+};
 
 /**
- * The same lightbox, opened without waiting for Peekbox to notice the click.
- *
- * **Why the editor needs this.** Peekbox opens from a delegated click handler, and the first thing
- * that handler does is give up if anything has already called `preventDefault` on the event. Inside
- * the editor canvas a click on a slide is not just a click — it is also how a block is selected —
- * and by the time it reaches the slider the default is long gone. So the popup simply never opened
- * there, while the same markup worked on the front end.
- *
- * `fromNodes` rather than `show`, so the editor gets the gallery the visitor gets: every trigger in
- * the slider, opened at the one that was clicked, each slide read off its own attributes exactly as
- * the delegated path reads them. Building a slide list here by hand would be a second description of
- * what a slide is, and the two would drift.
+ * The same gallery, opened by hand. Used in the editor, where a click on a slide also selects the block and
+ * never reaches Peekbox's listener (that listens on the editor's document, not the canvas iframe).
+ * Every trigger of the slider, opened at the one clicked, read off the same attributes as on the front end.
  */
 export const bsb_open_popup = (id, attributes, trigger, container = null) => {
-    /* Nothing to do if a lightbox is already up: Peekbox's delegated listener sits on the slider
-       itself, so on a click it runs first, and where it succeeds this would open a second lightbox
-       on top of the one already showing. */
-    if (Peekbox.getInstance()) {
+    if (Peekbox.current()) {
         return;
     }
 
@@ -415,21 +376,19 @@ export const bsb_open_popup = (id, attributes, trigger, container = null) => {
         return;
     }
 
-    Peekbox.fromNodes(triggers, {
+    Peekbox.open(triggers, {
         ...bsb_lightbox_options(attributes),
-        /* `indexOf` can only miss if the trigger sits outside the container it was given, which would
-           be a wiring mistake rather than a state to handle — opening at the first slide is a better
-           answer to it than opening nothing. */
-        startIndex: Math.max(0, triggers.indexOf(trigger)),
-        triggerEl: trigger
+        start: Math.max(0, triggers.indexOf(trigger)),
+        trigger
     });
 };
 
 export const bsb_open_video_popup = (sliders, index, attributes) => {
-    const items = sliders.map(slide => ({
-        src: safeMediaUrl(slide?.video?.url),
-        type: 'html5video',
-        caption: ''
-    }));
-    Peekbox.show(items, { ...bsb_lightbox_options(attributes), startIndex: index });
-}
+    if (Peekbox.current()) {
+        return;
+    }
+
+    const items = sliders.map(slide => ({ src: safeMediaUrl(slide?.video?.url), type: 'video' }));
+
+    Peekbox.open(items, { ...bsb_lightbox_options(attributes), start: index });
+};

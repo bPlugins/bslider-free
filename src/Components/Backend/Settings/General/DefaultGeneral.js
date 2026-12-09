@@ -183,7 +183,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
           * `close` is deliberately not a switch — a lightbox with no close button is a trap on a touch
           * device, where Esc does not exist and the backdrop is a guess.
           *
-          * **Not for `blocks`.** A slide built from blocks carries no `data-peekbox` of its own: its
+          * **Not for `blocks`.** A slide built from blocks carries no lightbox trigger of its own: its
           * lightbox exists only where an author set some layer to "On click → Open Lightbox" in
           * Hover & Click, so the settings live in that panel now, beside the dropdown that brings the
           * lightbox into being — see `InteractivityPanel`. They still write the attribute below;
@@ -217,7 +217,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
               *
               * An image, post or product slider opens one only when the picture is set to — so with
               * `Lightbox on click` off there is no lightbox and nothing for these to configure. A
-              * video slider is the other case: its slides carry `data-peekbox` outright, so it never
+              * video slider is the other case: its slides are lightbox triggers outright, so it never
               * asks that switch and its toolbar has to stay reachable.
               *
               * A free build has no per-slide override, so the slider's own switch is the whole answer

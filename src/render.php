@@ -197,7 +197,7 @@ call_user_func( function( $attributes, $content ) {
             }
         }
 
-        // Peekbox pastes the video URL into its player markup as a string, so it has to be a clean URL.
+        // The lightbox and the video player load this URL, so it has to be a clean URL.
         if ( isset( $slider['video']['url'] ) && is_string( $slider['video']['url'] ) ) {
             $slider['video']['url'] = $clean_url( $slider['video']['url'] );
         }

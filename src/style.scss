@@ -1892,78 +1892,39 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 }
 
 /**
- * The lightbox's backdrop and caption — the Lightbox panel's colour fields.
- *
- * The backdrop colour is Peekbox's own `--peekbox-backdrop-bg` (written by `paintLightbox`); the rest
- * are our `--bsb-lb-*` variables, read only here by rules that name one element each, so dimming the
- * backdrop leaves the arrows and toolbar alone.
- *
- * **Every selector is two classes deep.** Peekbox's own `.peekbox__caption { … }` is a single class,
- * and `config.js` imports `peekbox.css`, which webpack emits *after* this file, so a rule of ours
- * written the same way would lose the tie. `.peekbox` is the element these variables are written onto,
- * and an ancestor of both, so naming it wins.
- *
- * Top level and not nested under `#bsbCarousel-<id>`, because the overlay is appended to a `body`.
- * Every value falls back to what the lightbox did before, so a slider that set none of them renders
- * as it did.
+ * The lightbox's backdrop and caption: the Lightbox panel's settings, written as variables on the viewer
+ * by `paintLightbox` (config.js). Top level, because Peekbox puts the viewer in `body`. Scoped to our own
+ * `.bsb-lightbox` class, so another plugin's Peekbox is never restyled. Every fallback is Peekbox's own value.
  */
-.peekbox .peekbox__backdrop {
-    /* Peekbox fades the backdrop while it is dragged to close (`--peekbox-drag-opacity`), so the two are multiplied. */
-    opacity: calc(var(--bsb-lb-backdrop-opacity, 1) * var(--peekbox-drag-opacity, 1));
-}
+.peekbox.bsb-lightbox {
 
-.peekbox .peekbox__caption {
-    color: var(--bsb-lb-caption-color, var(--peekbox-caption-color, currentColor));
-    text-align: var(--bsb-lb-caption-align, center);
+    /* Peekbox fades the backdrop while it is pulled to close (`--peekbox-fade`), so the two are multiplied. */
+    &::before {
+        opacity: calc(var(--bsb-lb-backdrop-opacity, 1) * var(--peekbox-fade, 1));
+    }
 
-    /* No padding until there is a background to pad — an unset background with padding would move the
-       caption for no visible reason. */
-    background: var(--bsb-lb-caption-bg, transparent);
-    padding: var(--bsb-lb-caption-pad, 14px 0 4px 0);
+    /* The item is a flex column: `align-self` places the caption box, `text-align` lines up a caption that wraps. */
+    .peekbox-caption {
+        align-self: var(--bsb-lb-caption-self, center);
+        width: var(--bsb-lb-caption-width, fit-content);
+        max-width: var(--bsb-lb-caption-max, 72ch);
+        margin: var(--bsb-lb-caption-margin, 12px 0 0);
+        color: var(--bsb-lb-caption-color, var(--peekbox-muted));
+        text-align: var(--bsb-lb-caption-align, center);
+        background: var(--bsb-lb-caption-bg, transparent);
+    }
 
-    /* Peekbox sets `margin: 0` on its caption, so this needs to be here to be overridable at all. */
-    margin: var(--bsb-lb-caption-margin, 0);
-}
+    /* Padding only with a background, so an unset background moves nothing. */
+    &[style*="--bsb-lb-caption-bg"] .peekbox-caption {
+        padding: 10px 16px;
+        border-radius: 4px;
+    }
 
-/* The footer variant (a caption under the strip) is two classes on Peekbox's side, so this needs three. */
-.peekbox .peekbox__footer .peekbox__caption {
-    padding: var(--bsb-lb-caption-pad, 24px);
-    text-align: var(--bsb-lb-caption-align, center);
-    margin: var(--bsb-lb-caption-margin, 0);
-}
-
-/**
- * What the alignment control moves: the caption box itself, not the text inside a full-width bar.
- *
- * `.peekbox__slide` is a flex column with `align-items: center`, so the caption box is only as wide
- * as its own text and `text-align` inside it has nothing to move. `align-self` places the box instead
- * (the slide is a column, so `align-self` is what moves a child across it), and `text-align` still
- * lines up the lines of a caption long enough to wrap.
- *
- * Stretching the box instead would make it as wide as the slide — wider than the picture — so with a
- * background colour set it became a band across the screen.
- */
-.peekbox[style*="--bsb-lb-caption-align"] .peekbox__caption,
-.peekbox[style*="--bsb-lb-caption-width"] .peekbox__caption {
-    align-self: var(--bsb-lb-caption-self, center);
-
-    /* `Fit to Content` writes `fit-content` here and `Full width` writes `100%`, so one property
-       carries both answers. The fallback is what a slider saved before the switch existed gets —
-       the hugging box it already had. */
-    width: var(--bsb-lb-caption-width, fit-content);
-}
-
-/* The footer caption is a full-width bar by design, so only its text moves. */
-.peekbox .peekbox__footer .peekbox__caption {
-    align-self: stretch;
-}
-
-/* The padding a background needs, applied only when one was set. `:not()` on a custom property is not
-   possible, so this leans on the variable being present in the container's inline style. */
-.peekbox[style*="--bsb-lb-caption-bg"] .peekbox__caption,
-.peekbox[style*="--bsb-lb-caption-bg"] .peekbox__footer .peekbox__caption {
-    padding: 10px 16px;
-    border-radius: 4px;
+    /* Plyr wraps the lightbox's video; it keeps the video's size inside the viewer. */
+    .peekbox-media--video .plyr {
+        max-width: 100%;
+        max-height: 100%;
+    }
 }
 
 /* Arrow entrance (arrowReveal.js); `translate`/`scale` leave the arrows' own transform alone; a keyboard-focused arrow stays shown. */
