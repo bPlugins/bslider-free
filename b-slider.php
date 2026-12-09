@@ -3,7 +3,7 @@
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: https://bplugins.com/products/b-slider/
  * Description: Simple slider with bootstrap.
- * Version: 2.4.1
+ * Version: 2.5.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -24,7 +24,7 @@
     // Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
     define( 'B_SLIDER_YIELDS_TO_PRO', true );
 
-    define('B_SLIDER_PLUGIN_VERSION', '2.4.1');
+    define('B_SLIDER_PLUGIN_VERSION', '2.5.0');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
     define('B_SLIDER_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');

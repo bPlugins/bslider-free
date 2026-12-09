@@ -32,36 +32,36 @@ extra_source() {
 	guard includes/PostsAjax.php 'if \( \$per_page < 1 \|\| \$per_page > self::MAX_PER_PAGE \)' "bsbPosts lost its per_page cap (2.2.4)"
 	guard includes/PostsAjax.php "hash_equals\( Posts::querySignature\( \\\$postsQuery \), \\\$sig \)" "bsbPosts no longer checks the signed ACF fields and excerpt length (2.2.4)"
 	guard includes/Posts.php "'has_password'\s*=> false,\s*'post_status'\s*=> 'publish'" "post queries no longer limit to published posts without a password"
-	guard includes/Posts.php "return in_array\( \\\$post_type, self::POST_TYPES, true \) && post_type_exists\( \\\$post_type \);" "post types are no longer limited to the allow-list (2.4.1)"
+	guard includes/Posts.php "return in_array\( \\\$post_type, self::POST_TYPES, true \) && post_type_exists\( \\\$post_type \);" "post types are no longer limited to the allow-list (2.5.0)"
 	# Password-protected and private posts through the ACF REST route (closure audit item 26).
 	guard includes/AcfFields.php "if \( ! current_user_can\( 'read_post', \\\$id \) \)" "post-acf-values lost its read_post check"
-	guard includes/AcfFields.php "if \( post_password_required\( \\\$id \) && ! current_user_can\( 'edit_post', \\\$id \) \)" "post-acf-values exposes password-protected posts again (2.4.1)"
+	guard includes/AcfFields.php "if \( post_password_required\( \\\$id \) && ! current_user_can\( 'edit_post', \\\$id \) \)" "post-acf-values exposes password-protected posts again (2.5.0)"
 	guard includes/AcfFields.php "is_protected_meta\( \\\$field_name, 'post' \)" "ACF lookups no longer skip protected meta"
 	# Shortcode shows drafts, private and password-protected sliders only to those allowed.
 	guard includes/custom-post.php "if \( post_password_required\( \\\$post \) \) \{\s*return get_the_password_form\( \\\$post \);" "the slider shortcode no longer checks the post password"
 	guard includes/custom-post.php "case 'private':\s*if \( current_user_can\( 'read_post', \\\$post_id \) \)" "the slider shortcode shows private sliders to anyone again"
-	# Template Library: nonce + edit_posts, fixed favourites option key, image host allow-list, consent (2.2.4, 2.4.1).
+	# Template Library: nonce + edit_posts, fixed favourites option key, image host allow-list, consent (2.2.4, 2.5.0).
 	guard includes/Templates/Templates.php "if \( ! current_user_can\( 'edit_posts' \) \) \{\s*wp_send_json_error\( 'Insufficient Permissions' \);" "Template Library handlers lost their edit_posts check"
 	guard includes/Templates/Templates.php "\\\$optionKey = 'bsbFavoritesTemplates';" "the favourites option key can be chosen by the request again (2.2.4)"
 	guard includes/Templates/Image.php "if \( 'bplugins\.com' !== \\\$host && '\.bplugins\.com' !== substr\( \\\$host, -13 \) \)" "template image import no longer limits hosts to bplugins.com (2.2.4)"
 	guard includes/Templates/Image.php '\$tmp = download_url\( \$attachment\[.url.\], 30 \);' "template image import no longer goes through download_url + media_handle_sideload (2.2.4)"
-	guard includes/Templates/Templates.php "check_ajax_referer\( 'bsb_template', '_wpnonce' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Template Library connect step lost its nonce or manage_options check (2.4.1)"
-	guard includes/Templates/Templates.php "private static function requireConsent\(\) \{\s*if \( ! self::has_consent\(\) \)" "the Template Library calls templates.bplugins.com before consent again (2.4.1)"
-	guard includes/Templates/Templates.php "'user-agent' => 'bSlider/' \. B_SLIDER_PLUGIN_VERSION," "template requests send WordPress's User-Agent (the site address) again (2.4.1)"
-	guard includes/Templates/Templates.php "&& ! self::isProTemplate\( \\\$pattern \)" "the Template Library lists Pro templates in the free plugin again (trialware, 2.4.1)"
-	# Google Fonts only after the site owner turns them on (closure: G7/G8, 2.4.1).
-	guard includes/GoogleFonts.php "return \(bool\) get_option\( self::OPTION, false \);" "Google Fonts are no longer off by default (2.4.1)"
-	guard src/render.php "foreach \( \( \\\$attributes\['_googleFonts'\] \? \\\$font_weights : \[\] \)" "render.php enqueues Google Fonts without the setting again (2.4.1)"
-	guard includes/GoogleFonts.php "public function turnOn\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "Turn on Google Fonts lost its nonce or capability check (2.4.1)"
-	guard includes/GoogleFonts.php "public function dismissNotice\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Google Fonts notice dismiss lost its nonce or capability check (2.4.1)"
-	# Plyr's sprite and blank video come from the plugin, not cdn.plyr.io (closure audit item 19, 2.4.1).
-	guard b-slider.php "wp_add_inline_script\( 'b-slider-plyr-script', 'window\.bsbPlyrAssets = '" "Plyr's local sprite and blank video are no longer passed in (2.4.1)"
-	guard src/utils/config.js '\.\.\.\(iconUrl \? \{ iconUrl \} : \{ loadSprite: false \}\),' "Plyr falls back to cdn.plyr.io for its sprite again (2.4.1)"
+	guard includes/Templates/Templates.php "check_ajax_referer\( 'bsb_template', '_wpnonce' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Template Library connect step lost its nonce or manage_options check (2.5.0)"
+	guard includes/Templates/Templates.php "private static function requireConsent\(\) \{\s*if \( ! self::has_consent\(\) \)" "the Template Library calls templates.bplugins.com before consent again (2.5.0)"
+	guard includes/Templates/Templates.php "'user-agent' => 'bSlider/' \. B_SLIDER_PLUGIN_VERSION," "template requests send WordPress's User-Agent (the site address) again (2.5.0)"
+	guard includes/Templates/Templates.php "&& ! self::isProTemplate\( \\\$pattern \)" "the Template Library lists Pro templates in the free plugin again (trialware, 2.5.0)"
+	# Google Fonts only after the site owner turns them on (closure: G7/G8, 2.5.0).
+	guard includes/GoogleFonts.php "return \(bool\) get_option\( self::OPTION, false \);" "Google Fonts are no longer off by default (2.5.0)"
+	guard src/render.php "foreach \( \( \\\$attributes\['_googleFonts'\] \? \\\$font_weights : \[\] \)" "render.php enqueues Google Fonts without the setting again (2.5.0)"
+	guard includes/GoogleFonts.php "public function turnOn\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "Turn on Google Fonts lost its nonce or capability check (2.5.0)"
+	guard includes/GoogleFonts.php "public function dismissNotice\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Google Fonts notice dismiss lost its nonce or capability check (2.5.0)"
+	# Plyr's sprite and blank video come from the plugin, not cdn.plyr.io (closure audit item 19, 2.5.0).
+	guard b-slider.php "wp_add_inline_script\( 'b-slider-plyr-script', 'window\.bsbPlyrAssets = '" "Plyr's local sprite and blank video are no longer passed in (2.5.0)"
+	guard src/utils/config.js '\.\.\.\(iconUrl \? \{ iconUrl \} : \{ loadSprite: false \}\),' "Plyr falls back to cdn.plyr.io for its sprite again (2.5.0)"
 	# Escaped plugin action links (closure audit item 23), fixed version constant (never time()).
-	guard b-slider.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.4.1)"
+	guard b-slider.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.5.0)"
 	guard b-slider.php "define\('B_SLIDER_PLUGIN_VERSION', '[0-9.]+'\);" "B_SLIDER_PLUGIN_VERSION is no longer a fixed string"
-	# Pro's free-plugin detection needs the stub after freemius-lite's removal (2.4.1).
-	guard b-slider.php "function b_slider_fs\(\) \{\s*return null;" "the b_slider_fs() stub is gone: activating Pro would fatal (2.4.1)"
+	# Pro's free-plugin detection needs the stub after freemius-lite's removal (2.5.0).
+	guard b-slider.php "function b_slider_fs\(\) \{\s*return null;" "the b_slider_fs() stub is gone: activating Pro would fatal (2.5.0)"
 }
 
 # Checks on the built plugin.

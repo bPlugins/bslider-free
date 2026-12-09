@@ -233,7 +233,7 @@ export const sanitizeHref = (url) => {
 
 /**
  * The new-slider sample pictures ship with the plugin. Blocks store them as `bsb-sample:n-39.jpg`;
- * blocks saved before 2.4.1 store the old bPlugins address. Both show the local copy, and nothing is
+ * blocks saved before 2.5.0 store the old bPlugins address. Both show the local copy, and nothing is
  * loaded from bPlugins (render.php does the same for the front end).
  */
 const SAMPLE_PICTURE = /^(?:bsb-sample:|https:\/\/templates\.bplugins\.com\/wp-content\/uploads\/2025\/02\/)(n-3[789]\.jpg)$/;

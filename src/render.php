@@ -188,7 +188,7 @@ call_user_func( function( $attributes, $content ) {
             }
 
             if ( isset( $slider['img']['url'] ) && is_string( $slider['img']['url'] ) ) {
-                // The new-slider pictures ship with the plugin: `bsb-sample:n-39.jpg`, or the old bPlugins address in blocks saved before 2.4.1.
+                // The new-slider pictures ship with the plugin: `bsb-sample:n-39.jpg`, or the old bPlugins address in blocks saved before 2.5.0.
                 if ( preg_match( '~^(?:bsb-sample:|https://templates\.bplugins\.com/wp-content/uploads/2025/02/)(n-3[789]\.jpg)$~', $slider['img']['url'], $placeholder ) ) {
                     $slider['img']['url'] = B_SLIDER_ASSETS_DIR . 'images/' . $placeholder[1];
                 }

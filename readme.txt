@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -163,7 +163,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.4.1 - 9 December, 2026 =
+= 2.5.0 - 9 December, 2026 =
 * Security: Stricter checks on template import, style values, Stock Images and template favorites.
 * Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
 * Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
@@ -307,7 +307,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
-= 2.4.1 =
+= 2.5.0 =
 Security and privacy update. Google Fonts are now off by default: if a slider uses one, turn on Load Google Fonts in its Style tab or in the notice on All Sliders. New lightbox; your settings carry over. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.3.0 =
@@ -330,9 +330,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from a `src/` folder that is not in the plugin zip. It is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.4.1/src). To build them yourself:
+The JavaScript and CSS in `build/` are compiled from a `src/` folder that is not in the plugin zip. It is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.0/src). To build them yourself:
 
-1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.4.1`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder. Check out the bpl-tools version named below.
+1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.0`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder. Check out the bpl-tools version named below.
 2. Run `npm install`, then `npm run build` (or `npm run start` while developing) in the `b-slider` folder.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack).
