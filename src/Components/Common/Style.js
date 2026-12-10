@@ -1127,7 +1127,7 @@ ${layerMotionCSS}
 	}
 
 	#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .swiper {
-		${arrow?.visibility ? `width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));` : ''}
+		width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));
 	}
 
 	#bsbCarousel-${clientId} .grid-wrapper .pagination button, #bsbCarousel-${clientId} .grid-wrapper .load-more button{

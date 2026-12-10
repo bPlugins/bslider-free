@@ -104,7 +104,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 position instead. */}
             {'blocks' !== sourceType && <SelectControl label={__('Content Position:', 'b-slider')} labelPosition='left' value={position} options={contentPosition} onChange={(val) => { setAttributes({ position: val }) }} />}
 
-            {arrow?.visibility && 'grid' !== layoutType && <div className='mt20'>
+            {(arrow?.visibility || 'thumbnails' === layoutType) && 'grid' !== layoutType && <div className='mt20'>
                 <ButtonGroupController label={__('Arrow Style:', 'b-slider')} value={arrowStyle} onChange={(arrowStyle) => setAttributes({ arrowStyle })} options={arrowStyles} />
             </div>}
 

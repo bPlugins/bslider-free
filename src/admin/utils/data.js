@@ -615,23 +615,6 @@ export const demoInfo = {
     ]
 }
 
-export const pricingInfo = {
-    pluginId: 19318,
-    planId: 32001,
-    licenses: [
-        1,
-        3,
-        null
-    ],
-    button: {
-        label: 'Buy Now ➜'
-    },
-    featured: {
-        selected: 3, // choose from licenses item
-    }
-}
-
-
 export const welcomeInfo = (adminUrl) => ({
     keywords: ['Image', 'Post', 'WooCommerce', 'Video'],
     keywordsLabel: 'Select Source Type',
@@ -847,11 +830,10 @@ export const welcomeInfo = (adminUrl) => ({
         'Lightbox Styling: Glass effect, button styling, per-slide captions and images, size and loop controls.',
         'Carousel Styles: Ticker, grid and 3D carousels, with card and coverflow effects.',
         'Flip Transition & Vertical Slider: Flip between slides, or move them up and down.',
-        'Mouse Controls: Slide by dragging with a grab cursor, and arrows that follow the mouse.',
+        'Mouse Controls: Drag the standard slider with the mouse, and arrows that follow the mouse.',
         'Slide Buttons & Title Tags: A button label and link on each image slide, and h1–h6 tags for titles.',
         'Content Styling: Button typography, colours, borders and radius, and timing for title, description and button animations.',
-        'More Video Buttons: Volume, PIP, AirPlay, settings, download and fullscreen buttons, reset on end and auto-hide.',
-        'Thumbnail Controls: Position, size, direction, arrows, grab cursor and active styling.',
+        'Thumbnail Controls: Position, height and direction of the thumbnails, a toggle to hide the arrows, and active styling.',
         'Ken Burns Zoom Out & Timing: Zoom a slide background out, at the speed you set.',
         'Stock Image Filters: Find portrait, landscape or square photos in the colour you need.',
         'Icon Library: Font Awesome, Bootstrap or Lucide icons for badges and fields.',

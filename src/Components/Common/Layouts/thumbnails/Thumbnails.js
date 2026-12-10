@@ -61,12 +61,11 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         mousewheel: mousewheel ? { releaseOnEdges: true } : false,
         autoplay: isAutoPlay ? { delay: autoPlayDelay } : false,
         className: "bsb-main-slider",
-        // navigation: arrow?.visibility,
-
-        navigation: arrow?.visibility ? {
+        // The Thumbnails layout always shows its arrows in the free plugin.
+        navigation: {
             nextEl: '.bsbArrowButtonNext',
             prevEl: '.bsbArrowButtonPrev'
-        } : false,
+        },
 
     }
 
@@ -91,19 +90,15 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
 
         <div className="bsb-carousel-wrapper carousel-wrapper">
 
-            {arrow?.visibility && (
-                <div className="bsbArrowWrapper bsbButtonDesign">
-                    <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
-                    <button ref={nextRef} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
-                </div>
-            )}
+            <div className="bsbArrowWrapper bsbButtonDesign">
+                <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
+                <button ref={nextRef} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
+            </div>
 
             <Swiper {...mainSlider} key={rtl ? 'rtl' : 'ltr'}
                 onBeforeInit={(swiper) => {
-                    if (arrow?.visibility) {
-                        swiper.params.navigation.prevEl = prevRef.current;
-                        swiper.params.navigation.nextEl = nextRef.current;
-                    }
+                    swiper.params.navigation.prevEl = prevRef.current;
+                    swiper.params.navigation.nextEl = nextRef.current;
                 }}
                 onSwiper={(swiper) => { swiperRef.current = swiper; }}
                 onInit={() => {

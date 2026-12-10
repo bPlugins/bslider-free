@@ -165,9 +165,10 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 = 2.5.0 - 9 December, 2026 =
 * Security: Stricter checks on template import, style values, Stock Images and template favorites.
-* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
+* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The dashboard pages send no requests. The usage-data opt-in is removed.
 * Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
 * Change: New lightbox (Peekbox); your settings carry over. The Black Friday banners and the Our Plugins page are removed.
+* Change: The Thumbnails layout always shows its arrows.
 * Improvement: Faster posts sliders and a lighter front end.
 * Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
 
@@ -382,13 +383,13 @@ Used only if you give a slide's lightbox a Google Maps link. The lightbox then s
 * **Endpoints:** `https://maps.google.com` and `https://www.google.com/maps/embed`
 * **Terms:** https://maps.google.com/help/terms_maps/ — **Privacy:** https://policies.google.com/privacy
 
-= bPlugins and WordPress.org (bSlider dashboard pages) =
+= bPlugins, YouTube and Freemius links (bSlider dashboard pages) =
 Used only on the bSlider dashboard pages under the bSlider admin menu, while an administrator has one open. Nothing is loaded on your site's front end.
 
-* **Pricing and Compare pages:** as soon as you open the Pricing page or the Compare page, your browser asks `https://api.bplugins.com/wp-json/bpl/v1/products/19318` for the current bSlider Pro plans, prices and sale. This happens on every visit to those two pages, before you click anything. No other dashboard page contacts bPlugins, and nothing is sent from your site's front end.
-* **What is sent:** the request above carries no data from your site, only what any web request does. bSlider's own logo, banner and pictures ship with the plugin. The Demos page only links to the demo pages on `https://b-slider.bplugins.com`, which open in a new tab when you click one. The tutorial video on the Welcome page shows a picture that ships with the plugin; nothing loads from YouTube until you click it, and then the video opens on youtube.com in a new tab. Like any web request, this tells those sites your IP address and browser. Nothing about your posts, your users or your visitors is sent.
+* **Pricing and Compare pages:** the plans, prices and features they show ship with the plugin, so these pages contact no server. No dashboard page sends a request on its own; bSlider's logo, banner and pictures ship with the plugin too.
+* **Links:** a site is contacted only when you click a link to it. The Demos page links to the demo pages on `https://b-slider.bplugins.com`, which open in a new tab. The tutorial video on the Welcome page shows a picture that ships with the plugin; clicking it opens the video on youtube.com in a new tab. Like any web request, this tells the site you open your IP address and browser. Nothing about your posts, your users or your visitors is sent.
 * **Checkout:** nothing loads until you click a Buy button. Each Buy button is a plain link that opens the Freemius checkout at `https://checkout.freemius.com` in a new browser tab; the link carries only the plan, the number of sites and the billing cycle. That page is run by Freemius: it loads Stripe (`js.stripe.com`) and PayPal (`www.paypal.com`) for the payment, and Google Tag Manager (`www.googletagmanager.com`) for Freemius's own statistics. What you type there goes to Freemius and to the payment provider you choose.
-* **Terms:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ — **Privacy:** https://bplugins.com/privacy-policy/, https://wordpress.org/about/privacy/, https://freemius.com/privacy/, https://stripe.com/privacy, https://www.paypal.com/webapps/mpp/ua/privacy-full and https://policies.google.com/privacy
+* **Terms:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ — **Privacy:** https://bplugins.com/privacy-policy/, https://freemius.com/privacy/, https://stripe.com/privacy, https://www.paypal.com/webapps/mpp/ua/privacy-full and https://policies.google.com/privacy (YouTube and Google Tag Manager)
 
 = bPlugins Template Library =
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
@@ -424,7 +425,7 @@ This plugin bundles the following libraries.
 * **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
 * **Immer 11.2.14** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
 * **React Router 7.18.7** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
-* **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls. It may contact bPlugins, WordPress.org and Freemius for product data and checkout; details at https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools
 
 = Placeholder Images =
 The three sample photos a new Custom Images slider starts with (`assets/images/n-37.jpg`, `n-38.jpg` and `n-39.jpg`) are bPlugins' own photos, licensed with the plugin under GPLv2 or later. They are bundled and load from your own site. Replace them with your own pictures at any time.

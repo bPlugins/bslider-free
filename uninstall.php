@@ -18,7 +18,10 @@ delete_metadata( 'user', 0, 'bsb_bfcm_2026_dismissed', '', true );
 delete_metadata( 'user', 0, 'bsb_google_fonts_notice_dismissed', '', true );
 
 // The Template Library's favorites: each user's own, and the shared list earlier versions kept.
-delete_option( 'bsbFavoritesTemplates' );
+// bSlider Pro still uses that shared list, so it stays while Pro is installed.
+if ( ! file_exists( WP_PLUGIN_DIR . '/b-slider-pro/b-slider.php' ) ) {
+	delete_option( 'bsbFavoritesTemplates' );
+}
 delete_metadata( 'user', 0, 'bsb_favorite_templates', '', true );
 
 // Create with AI's per-user rate limit (each one expires after ten minutes anyway).

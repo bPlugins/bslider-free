@@ -5,15 +5,11 @@
  * from them, so a feature crossing between free and Premium is one edit here rather than a
  * hand-written sentence tracked down at the call site.
  *
- * Names are held as separate strings rather than whole sentences for the panels that used to carry
- * two notices: a merged list can drop what both halves named — `Mouse Wheel` and `Grab Cursor` were
- * printed twice in the carousel `Controls` panel — and still say everything either one said.
+ * Names are held as separate strings rather than whole sentences, so a merged list can drop what
+ * two notices both named and still say everything either one said.
  */
 
 import { __, _n, sprintf } from '@wordpress/i18n';
-
-/** Shared between panels, so the merged lists stay spelt the same and dedupe cleanly. */
-const GRAB_CURSOR = __('Grab Cursor', 'b-slider');
 
 export const PRO_FEATURES = {
 	/* General tab */
@@ -42,12 +38,10 @@ export const PRO_FEATURES = {
 	carouselControls: [
 		__('Carousel Style (Ticker, Grid, 3D Carousel)', 'b-slider'),
 		__('Effect (Default, Cards, Coverflow)', 'b-slider'),
-		GRAB_CURSOR,
 	],
 
-	/** Thumbnails panel — here the direction and arrow toggles really are Premium-only. */
+	/** Thumbnails panel: the free plugin always shows the arrows here; Premium adds the toggle to hide them. */
 	thumbnailsControls: [
-		GRAB_CURSOR,
 		__('Direction (Horizontal, Vertical)', 'b-slider'),
 		__('Show Arrow/Navigation', 'b-slider'),
 	],

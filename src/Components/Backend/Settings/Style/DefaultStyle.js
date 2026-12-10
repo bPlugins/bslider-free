@@ -77,7 +77,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
 
         {(layoutType !== "grid") && <>
 
-            {arrow.visibility && <PanelBody className='bPlPanelBody' title={__('Arrow', 'b-slider')} initialOpen={false}>
+            {(arrow.visibility || 'thumbnails' === layoutType) && <PanelBody className='bPlPanelBody' title={__('Arrow', 'b-slider')} initialOpen={false}>
                 <RangeControl className='mt20' label={__('Icon Size', 'b-slider')} value={arrow.size} onChange={(value) => {
                     updateObject('arrow', 'size', value)
                 }} min={1} max={100} />
