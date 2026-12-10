@@ -19,7 +19,7 @@ import { addFilter } from '@wordpress/hooks';
  */
 addFilter(
 	'blockEditor.__unstableCanInsertBlockType',
-	'bsb/no-nested-slider',
+	'b-slider/no-nested-slider',
 	(canInsert, blockType, rootClientId, { getBlock, getBlockParentsByBlockName }) => {
 		if ('bsb/slider' !== blockType.name || !rootClientId) {
 			return canInsert;

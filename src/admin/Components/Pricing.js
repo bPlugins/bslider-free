@@ -50,8 +50,11 @@ const Pricing = () => {
 							<span className='pricingAmount'>{formatPrice(price)}</span>
 						</div>
 						<p className='pricingEquiv'>{licenses
-							/* translators: %s: Price per site. */
-							? sprintf(__('≈ $%s per site', 'b-slider'), formatPrice(price / licenses))
+							? sprintf(
+								/* translators: %s: Price per site. */
+								__('≈ $%s per site', 'b-slider'),
+								formatPrice(price / licenses)
+							)
 							: __('Use on every site you build.', 'b-slider')}</p>
 						<p className='pricingEquiv'>{__('One-time payment, pay once forever.', 'b-slider')}</p>
 					</div>

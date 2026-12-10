@@ -25,5 +25,5 @@ const mount = (id, render) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    mount('bsbDashboard', info => <App {...dashboardInfo(info)} />);
+    mount('bSliderDashboard', info => <App {...dashboardInfo(info)} />);
 });

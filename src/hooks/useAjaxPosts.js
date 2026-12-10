@@ -11,7 +11,7 @@ const useAjaxPosts = (nonce, attributes, pageNumber) => {
     // having to name each of them, while the destructured defaults above still win.
     const queryAttr = { ...postsQuery, post_type, selectedTaxonomies, selectedCategories, selectedTags, per_page, orderby, order, offset, isExcerptFromContent, excerptLength };
 
-    const { data = null, refetch, isLoading } = useWPajax('bsbPosts', { _wpnonce: nonce, queryAttr, pageNumber });
+    const { data = null, refetch, isLoading } = useWPajax('b_slider_posts', { _wpnonce: nonce, queryAttr, pageNumber });
     const [posts, setPosts] = useState([]);
 
     useEffect(() => {

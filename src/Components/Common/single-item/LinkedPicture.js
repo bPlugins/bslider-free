@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import useEditorLink from '../../../hooks/useEditorLink';
-import { bsb_open_popup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
+import { bSliderOpenPopup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
 import { safeMediaUrl } from '../../../utils/functions';
 
 /**
@@ -27,7 +27,7 @@ import { safeMediaUrl } from '../../../utils/functions';
  * **`lightbox` sends the click to the lightbox instead, and it is the one thing here that changes what
  * a click means.** The anchor is still an anchor and still points at the picture, so a visitor with no
  * JavaScript — and any crawler — follows it to the image the way they always did. Only the gallery
- * attribute (`GALLERY_ATTR`) is added, which is the whole of how Peekbox finds a trigger: `bsb_lightbox_config`
+ * attribute (`GALLERY_ATTR`) is added, which is the whole of how Peekbox finds a trigger: `bSliderLightboxConfig`
  * binds by that attribute, so a slide without it is invisible to the lightbox. That is why the off state needs no
  * `false` of its own — the absence of the attribute *is* the off state.
  *
@@ -71,7 +71,7 @@ const LinkedPicture = ({ href, linkTarget, label = '', lightbox = false, caption
             event.preventDefault();
             event.stopPropagation();
 
-            bsb_open_popup(clientId, attributes, trigger);
+            bSliderOpenPopup(clientId, attributes, trigger);
         };
 
         trigger.addEventListener('mousedown', onDown);

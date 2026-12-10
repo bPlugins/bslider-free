@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -163,8 +163,12 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.5.1 - 10 December, 2026 =
+= 2.5.2 - 10 December, 2026 =
 * Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
+* Fix: Settings saved by 2.5.0 (Google Fonts, the Template Library and Stock Images connections, template favorites) carry over after the update.
+* Change: Script, style, AJAX and option names now start with the plugin's own b-slider prefix.
+* Change: Pro-only demos on the Demos page are marked (Pro).
+* Change: The block settings no longer have a bSlider Pro panel.
 * Change: The Thumbnails layout always shows its arrows.
 * Fix: The lists of what bSlider Pro adds now name only what this plugin does not have.
 * Fix: Swiper's licence notice is kept in the built files.
@@ -315,8 +319,8 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
-= 2.5.1 =
-Privacy update: the dashboard pages no longer contact any server. Existing sliders keep working.
+= 2.5.2 =
+Privacy update: the dashboard pages no longer contact any server. Your settings and existing sliders carry over.
 
 = 2.5.0 =
 Security and privacy update. Google Fonts are now off by default: if a slider uses one, turn on Load Google Fonts in its Style tab or in the notice on All Sliders. New lightbox; your settings carry over. Existing sliders keep working. Clear your page cache after updating.
@@ -341,9 +345,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.1/src). To build them yourself:
+The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.2/src). To build them yourself:
 
-1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.1`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder.
+1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.2`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder.
 2. Run `npm install`, then `npm run build` (or `npm run start` while developing) in the `b-slider` folder.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack).
@@ -360,13 +364,13 @@ The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scr
 
 == External Services ==
 
-This plugin contacts services outside your site only while you use the feature that needs them.
+bSlider can connect to the services below. Each one is contacted only after the action described for it, and never just because the plugin is active.
 
 = AI service you set up in WordPress (Create with AI) =
 Used only when you click Create in the "Create with AI" box of the slider's setup screen. The plugin does not hold an AI key and contacts no AI company itself: it hands the request to the AI built into WordPress 7.0 and newer, which sends it to the AI service you chose under Settings → Connectors. When a Google connector is set up, the plugin asks for Google Gemini first.
 
 * **What is sent:** the sentence you type about the slider, how many slides you asked for, and the plugin's instructions for writing them. Nothing about your posts, your users or your visitors is sent.
-* **When:** only when you click Create. Nothing is sent while the box is unused, and without a connector set up nothing is sent at all.
+* **When:** your text is sent only when you click Create. When the setup screen opens, the plugin asks WordPress whether a connector can write text; to answer, WordPress may fetch the connected service's list of models (no content of yours, kept for a day). Without a connector set up nothing is sent at all.
 * **Terms and privacy:** those of the AI service you connected (for example Google, OpenAI or Anthropic), shown on its connector under Settings → Connectors.
 
 = Google Fonts (only if you turn it on) =

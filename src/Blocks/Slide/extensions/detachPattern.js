@@ -53,4 +53,4 @@ const withPatternInSlide = createHigherOrderComponent((BlockEdit) => (props) => 
 	return <BlockEdit {...props} />;
 }, 'withBsbPatternInSlide');
 
-addFilter('editor.BlockEdit', 'bsb/pattern-in-slide', withPatternInSlide);
+addFilter('editor.BlockEdit', 'b-slider/pattern-in-slide', withPatternInSlide);

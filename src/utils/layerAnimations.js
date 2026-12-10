@@ -1,6 +1,6 @@
 import Peekbox from 'peekbox';
 import { lightboxCaption, ownCarouselItems, safeMediaUrl, sanitizeHref } from './functions';
-import { bsb_lightbox_options } from './config';
+import { bSliderLightboxOptions } from './config';
 import { drawCurvesIn, watchCurvesIn } from './curvedText';
 import { playCoverVideos, resetCoverVideos, setupCoverVideos } from './coverVideo';
 import { LOOP_EFFECTS } from './options';
@@ -128,7 +128,7 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 	 * the front end the slide markup arrives as a string with no React component behind it to
 	 * carry props. `Sliders.js` leaves the attributes on the slider element for exactly this.
 	 *
-	 * An empty object is a working answer — `bsb_lightbox_options` reads every key with a
+	 * An empty object is a working answer — `bSliderLightboxOptions` reads every key with a
 	 * fallback, so a lightbox with no settings saved opens with Peekbox's own.
 	 */
 	const getSliderAttributes = () => {
@@ -312,7 +312,7 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 			if (src && !Peekbox.current()) {
 				Peekbox.open(
 					[caption ? { src, type: 'image', caption } : { src, type: 'image' }],
-					{ ...bsb_lightbox_options(sliderAttrs), trigger: el }
+					{ ...bSliderLightboxOptions(sliderAttrs), trigger: el }
 				);
 			}
 		}

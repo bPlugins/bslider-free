@@ -1,7 +1,8 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+// The free variant: no plan flag in this bundle.
+import Header from '../../../../bpl-tools/Admin/Header/Free';
 
 const navigation = () => [
     { name: __('Welcome', 'b-slider'), href: '/welcome' },

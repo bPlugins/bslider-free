@@ -90,7 +90,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
                 return;
             }
 
-            if ( self::isOn() || get_user_meta( get_current_user_id(), self::DISMISSED, true ) || ! self::sliderUsesGoogleFont() ) {
+            if ( self::isOn() || Migration::userMeta( get_current_user_id(), self::DISMISSED, 'bsb_google_fonts_notice_dismissed' ) || ! self::sliderUsesGoogleFont() ) {
                 return;
             }
 

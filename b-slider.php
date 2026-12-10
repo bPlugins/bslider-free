@@ -3,7 +3,7 @@
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: https://bplugins.com/products/b-slider/
  * Description: Build image, post, WooCommerce, video and block-built sliders with a block or a shortcode.
- * Version: 2.5.1
+ * Version: 2.5.2
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -24,7 +24,7 @@
     // Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
     define( 'B_SLIDER_YIELDS_TO_PRO', true );
 
-    define('B_SLIDER_PLUGIN_VERSION', '2.5.1');
+    define('B_SLIDER_PLUGIN_VERSION', '2.5.2');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
     define('B_SLIDER_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -44,6 +44,7 @@
     require_once plugin_dir_path(__FILE__) . '/includes/AiSlides.php';
     require_once plugin_dir_path(__FILE__) . '/includes/StockImporter.php';
     require_once plugin_dir_path(__FILE__) . '/includes/GoogleFonts.php';
+    require_once plugin_dir_path(__FILE__) . '/includes/Migration.php';
 
     // The editor's Template Library modal: AJAX proxy to templates.bplugins.com.
     require_once plugin_dir_path(__FILE__) . '/includes/Templates/Templates.php';
@@ -109,16 +110,16 @@
         }
 
         public function enqueueBlockAssets(){
-            wp_register_style('bsb-bootstrap', B_SLIDER_ASSETS_DIR . 'css/bootstrap.min.css', [], B_SLIDER_PLUGIN_VERSION);
+            wp_register_style('b-slider-bootstrap', B_SLIDER_ASSETS_DIR . 'css/bootstrap.min.css', [], B_SLIDER_PLUGIN_VERSION);
             wp_register_style('b-slider-plyr-style', B_SLIDER_ASSETS_DIR . 'css/plyr.min.css', [], B_SLIDER_PLUGIN_VERSION);
 
-            wp_register_script('bsb-bootstrap', B_SLIDER_ASSETS_DIR . 'js/bootstrap.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
+            wp_register_script('b-slider-bootstrap', B_SLIDER_ASSETS_DIR . 'js/bootstrap.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
             wp_register_script('b-slider-plyr-script', B_SLIDER_ASSETS_DIR . 'js/plyr.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
             // Plyr's icons and blank video from this plugin instead of cdn.plyr.io, and the plugin's own pictures.
-            wp_add_inline_script( 'b-slider-plyr-script', 'window.bsbPlyrAssets = ' . wp_json_encode( [
+            wp_add_inline_script( 'b-slider-plyr-script', 'window.bSliderPlyrAssets = ' . wp_json_encode( [
                 'iconUrl'    => B_SLIDER_ASSETS_DIR . 'plyr/plyr.svg',
                 'blankVideo' => B_SLIDER_ASSETS_DIR . 'plyr/blank.mp4',
-            ] ) . '; window.bsbAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
+            ] ) . '; window.bSliderAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
  
              
         }

@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 import Sliders from '../Sliders';
-import { bsb_lightbox_config, plyrInt } from '../../../utils/config';
+import { bSliderLightboxConfig, plyrInt } from '../../../utils/config';
 import ImageItem from '../single-item/ImageItem';
 import PostItem from '../single-item/PostItem';
 import WooItem from '../single-item/WooItem';
@@ -28,7 +28,7 @@ const Default = ({ attributes, firstPosts, products, commonDeProps }) => {
     }, [sliders, sourceType, layoutType, videoConf]);
 
     useEffect(() => {
-        bsb_lightbox_config(clientId, attributes);
+        bSliderLightboxConfig(clientId, attributes);
     }, [clientId, videoConf]);
 
     // Slides built from blocks arrive as one pre-rendered string (see render.php's `_blocksHtml`

@@ -9,7 +9,7 @@ import "swiper/css/autoplay";
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import { bsb_lightbox_config, plyrInt, bsb_open_video_popup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
+import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
 import { isRtlSlider, isVerticalCarousel, safeMediaUrl, slideSpeedMs } from '../../../utils/functions';
 import { placeholderImg, play } from '../../../utils/icons';
 import arrows from '../../../utils/arrows';
@@ -149,7 +149,7 @@ const Carousel = (props) => {
     }
 
     useEffect(() => {
-        bsb_lightbox_config(clientId, attributes);
+        bSliderLightboxConfig(clientId, attributes);
     }, [clientId, videoConf]);
 
     const countSlides = () => ({ posts: () => firstPosts?.length, woo: () => products?.length }[sourceType]?.() ?? sliders?.length ?? 0);
@@ -253,7 +253,7 @@ const Carousel = (props) => {
                                     <video controls poster={slide?.img.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
-                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`lightboxArea videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bsb_open_video_popup(sliders, index, attributes); } : undefined}>
+                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`lightboxArea videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
                                         <div className={`contentArea popContentArea`}>
                                             <div className="img">
                                                 <img className="rounded" src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />

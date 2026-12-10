@@ -230,4 +230,4 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 	</>;
 }, 'withBsbLayerControls');
 
-addFilter('editor.BlockEdit', 'bsb/layer-controls', withLayerControls);
+addFilter('editor.BlockEdit', 'b-slider/layer-controls', withLayerControls);

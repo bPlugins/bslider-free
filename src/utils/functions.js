@@ -2,7 +2,7 @@
 import { produce } from 'immer';
 
 
-/** A wp-admin page, from admin_url() (b-slider.php adds `bsbAdminUrl` to the editor scripts). */
+/** A wp-admin page, from admin_url() (b-slider.php adds `bSliderAdminUrl` to the editor scripts). */
 export const adminPage = (path = '') => {
     const base = window.bSliderAdminUrl || String(window.ajaxurl || '').replace(/admin-ajax\.php$/, '');
 
@@ -244,7 +244,7 @@ export const samplePictureName = (url) => SAMPLE_PICTURE.exec('string' === typeo
 /** The local address of a sample picture; any other URL comes back unchanged. */
 export const localSamplePicture = (url) => {
     const name = samplePictureName(url);
-    const base = 'undefined' !== typeof window ? window.bsbAssetsUrl : '';
+    const base = 'undefined' !== typeof window ? window.bSliderAssetsUrl : '';
 
     return name && base ? `${base}images/${name}` : url;
 };

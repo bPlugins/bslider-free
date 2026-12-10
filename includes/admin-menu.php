@@ -34,14 +34,14 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
                 __('Help & Demos', 'b-slider'),
                 'manage_options',
                 'b-slider',
-                [$this, 'bsbHelpPage']
+                [$this, 'helpPage']
             );
         }
 
-        public function bsbHelpPage()
+        public function helpPage()
         {?>
             <div
-                id='bsbDashboard'
+                id='bSliderDashboard'
                 data-info='<?php echo esc_attr( wp_json_encode( [
                     'version'   => B_SLIDER_PLUGIN_VERSION,
                     'adminUrl'  => admin_url(),

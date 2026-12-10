@@ -1,6 +1,7 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+// The free variant: no plan flag and no Pro ad panel in this bundle.
+import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
 import Demos from './Demos';
 import Pricing from './Pricing';
 import FeatureCompare from './FeatureCompare';

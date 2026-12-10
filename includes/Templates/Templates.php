@@ -25,7 +25,7 @@ class Templates {
 		add_action( 'wp_ajax_b_slider_templates', [ $this, 'templates' ] );
 		add_action( 'wp_ajax_b_slider_template_import', [ $this, 'templateImport' ] );
 		add_action( 'wp_ajax_b_slider_template_counts', [ $this, 'templateCounts' ] );
-		add_action( 'wp_ajax_bsb_template_favorites', [ $this, 'templateFavorites' ] );
+		add_action( 'wp_ajax_b_slider_template_favorites', [ $this, 'templateFavorites' ] );
 	}
 
 	private static function guard( $verified ) {
@@ -349,7 +349,7 @@ class Templates {
 			update_user_meta( $userId, $metaKey, $favorites );
 		}
 
-		$favorites = get_user_meta( $userId, $metaKey, true );
+		$favorites = \B_SLIDER\Migration::userMeta( $userId, $metaKey, 'bsb_favorite_templates' );
 
 		// Until a user saves their own, they see the shared list that earlier versions kept in an option.
 		if ( ! is_array( $favorites ) ) {

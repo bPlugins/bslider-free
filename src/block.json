@@ -4,7 +4,7 @@
 	"name": "bsb/slider",
 	"title": "Slider",
 	"category": "widgets",
-	"version": "2.5.1",
+	"version": "2.5.2",
 	"description": "Display Amazing Gutenberg Responsive Image And Content Slider",
 	"keywords": [
 		"slider",
@@ -954,7 +954,7 @@
 	"editorScript": [
 		"file:./index.js",
 		"jquery",
-		"bsb-bootstrap",
+		"b-slider-bootstrap",
 		"b-slider-plyr-script",
 		"wp-api",
 		"wp-util"
@@ -962,14 +962,14 @@
 	"editorStyle": "file:./index.css",
 	"style": [
 		"file:./view.css",
-		"bsb-bootstrap",
+		"b-slider-bootstrap",
 		"b-slider-plyr-style"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
 		"jquery",
-		"bsb-bootstrap",
+		"b-slider-bootstrap",
 		"b-slider-plyr-script",
 		"wp-util"
 	]

@@ -8,7 +8,7 @@ import { useLayerPicked } from './pickedLayers';
 import { useLayerDevice } from './layerDevice';
 
 /** Must be deterministic (attributes in, props out) or block validation fails on reload. */
-addFilter('blocks.getSaveContent.extraProps', 'bsb/layer-save-props', (props, blockType, attributes) => {
+addFilter('blocks.getSaveContent.extraProps', 'b-slider/layer-save-props', (props, blockType, attributes) => {
 	if (!canCarryLayer(blockType.name) || isEmptyLayer(attributes?.bsbLayer)) {
 		return props;
 	}
@@ -24,7 +24,7 @@ addFilter('blocks.getSaveContent.extraProps', 'bsb/layer-save-props', (props, bl
 });
 
 /** Older free releases saved lightbox layers with no lightbox data; this version accepts them, and the next save adds it. */
-addFilter('blocks.registerBlockType', 'bsb/layer-legacy-lightbox', (settings, name) => {
+addFilter('blocks.registerBlockType', 'b-slider/layer-legacy-lightbox', (settings, name) => {
 	if (!canCarryLayer(name) || !settings.save) {
 		return settings;
 	}
@@ -39,7 +39,7 @@ addFilter('blocks.registerBlockType', 'bsb/layer-legacy-lightbox', (settings, na
 }, 20);
 
 /** Same buildLayerProps on the editor wrapper so the canvas matches the site. */
-addFilter('editor.BlockListBlock', 'bsb/layer-editor-props', createHigherOrderComponent((BlockListBlock) => (props) => {
+addFilter('editor.BlockListBlock', 'b-slider/layer-editor-props', createHigherOrderComponent((BlockListBlock) => (props) => {
 	// Before the early return: a hook has to run on every render.
 	const hiddenOnCanvas = useLayerHidden(props.clientId);
 	const picked = useLayerPicked(props.clientId);

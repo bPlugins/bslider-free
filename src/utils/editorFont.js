@@ -8,7 +8,7 @@ export const loadEditorFont = (family, weight) => {
 
 	// Same weight rules and link id as render.php, so the editor matches the front end.
 	const w = /^\d{3}$/.test(String(weight)) ? String(weight) : ('bold' === weight ? '700' : '400');
-	const id = `bsb-font-${family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}${'400' === w ? '' : `-${w}`}`;
+	const id = `b-slider-font-${family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}${'400' === w ? '' : `-${w}`}`;
 	const href = `https://fonts.googleapis.com/css2?family=${family.split(' ').join('+')}${'400' === w ? '' : `:wght@${w}`}&display=swap`;
 	const canvas = document.querySelector('iframe[name="editor-canvas"]')?.contentDocument;
 

@@ -11,7 +11,7 @@ class CustomPost{
 		add_action( 'init', [$this, 'onInit'], 20 );
 		add_shortcode( 'bsb-slider', [$this, 'onAddShortcode'], 20 );
 		add_filter( 'manage_bsb_posts_columns', [$this, 'manageLPBPostsColumns'], 10 );
-		add_action( 'manage_bsb_posts_custom_column', [$this, 'manageBSBPostsCustomColumns'], 10, 2 );
+		add_action( 'manage_bsb_posts_custom_column', [$this, 'manageSliderCustomColumns'], 10, 2 );
 		add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );	
 	}
 
@@ -126,11 +126,11 @@ class CustomPost{
 		return $defaults;
 	}
 
-	function manageBSBPostsCustomColumns( $column_name, $post_ID ) {
+	function manageSliderCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
 			?>
-			<div class="bsbFrontShortcode" id="bsbFrontShortcode-<?php echo esc_attr( $post_ID ); ?>">
-				<input value="[bsb-slider id=<?php echo esc_attr( $post_ID ); ?>]" onclick="bsbHandleShortcode( <?php echo intval( $post_ID ); ?> )">
+			<div class="bSliderFrontShortcode" id="bSliderFrontShortcode-<?php echo esc_attr( $post_ID ); ?>">
+				<input value="[bsb-slider id=<?php echo esc_attr( $post_ID ); ?>]" onclick="bSliderHandleShortcode( <?php echo intval( $post_ID ); ?> )">
 				<span class="tooltip"><?php echo esc_html__( 'Copy To Clipboard', 'b-slider' ); ?></span>
 			</div>
 			<?php

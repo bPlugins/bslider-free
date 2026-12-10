@@ -12,9 +12,8 @@ import { blockIcon } from '../utils/icons';
  * plugins. This file is the wiring: branding and the endpoint names. The endpoints themselves are in includes/Templates/Templates.php, which proxies
  * templates.bplugins.com.
  *
- * `prefix` drives the Favorites feature on the shared side — it builds both the option name
- * (`bsbFavoritesTemplates`) and the AJAX action (`bsb_template_favorites`) from it, so it has to
- * match what Templates.php registers.
+ * `prefix` drives the Favorites feature on the shared side — it builds the AJAX action
+ * (`b_slider_template_favorites`) from it, so it has to match what Templates.php registers.
  *
  * `window.bSliderTemplateLibrary` (nonce and connection state) is printed by `enqueueTemplateLibrary()` in b-slider.php.
  */
@@ -65,7 +64,7 @@ const Library = () => {
 	}, []);
 
 	return <div ref={ref} style={{ display: 'contents' }}><BPLTemplateLibrary
-		prefix='bsb'
+		prefix='b_slider'
 		logo={blockIcon}
 		buttonLabel={__('Template Library', 'b-slider')}
 		modalTitle={__('Templates Library', 'b-slider')}

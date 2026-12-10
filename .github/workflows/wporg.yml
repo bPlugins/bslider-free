@@ -30,7 +30,7 @@ env:
   INSTALL_COMMAND: npm ci --no-audit --no-fund --legacy-peer-deps   # @wordpress/components has an old peer conflict (as in check.yml)
   BUILD_COMMAND: npm run zip           # build + i18n (wp-cli) + b-slider.zip; must leave the release zip at ZIP_FILE
   ZIP_FILE: ''                         # relative to the plugin folder; default <slug>.zip
-  BPL_TOOLS_REF: 'd50071e4b306ee2ae7deacc85674fed62599daea'   # bpl-tools v2.0.0, as stamped in .bpl-tools-ref
+  BPL_TOOLS_REF: 'v2.3.0'   # bpl-tools v2.3.0 (needs Admin/Welcome/Free and Admin/Header/Free, from v2.1.0), as in .bpl-tools-ref
   PLUGIN_CHECK_STRICT: 'true'          # warnings fail Plugin Check too
   CHECK_LINKS: 'true'                  # readme links that return 404 fail
   PR_LINT: all                         # pull requests: lint every line (all), or only the changed lines (changed)

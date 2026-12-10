@@ -6,11 +6,17 @@ if(!class_exists( __NAMESPACE__ . '\PostsAjax' )){
     class PostsAjax{
         const MAX_PER_PAGE = 100;
 
-        const NONCE_ACTION = 'bsb_posts';
+        const NONCE_ACTION = 'b_slider_posts';
+
+        // The action and nonce names of 2.5.0 and older, for pages a cache saved before the update.
+        const LEGACY_ACTION = 'bsbPosts';
+        const LEGACY_NONCE_ACTION = 'bsb_posts';
 
         public function __construct(){
-            add_action( 'wp_ajax_bsbPosts', [$this, 'bsbPosts'] );
-            add_action( 'wp_ajax_nopriv_bsbPosts', [$this, 'bsbPosts'] );
+            foreach ( [ 'b_slider_posts', self::LEGACY_ACTION ] as $action ) {
+                add_action( 'wp_ajax_' . $action, [$this, 'posts'] );
+                add_action( 'wp_ajax_nopriv_' . $action, [$this, 'posts'] );
+            }
         }
 
         private function cappedQuery( $postsQuery ){
@@ -42,12 +48,12 @@ if(!class_exists( __NAMESPACE__ . '\PostsAjax' )){
             return $postsQuery;
         }
 
-        public function bsbPosts(){
+        public function posts(){
             $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
             // Read-only and limited to published posts. A cached page keeps its nonce past the nonce's 24-hour life,
             // so visitors who are not logged in (the ones page caches serve) are not asked for one.
-            if( is_user_logged_in() && !wp_verify_nonce( $nonce, self::NONCE_ACTION )){
+            if( is_user_logged_in() && !wp_verify_nonce( $nonce, self::NONCE_ACTION ) && !wp_verify_nonce( $nonce, self::LEGACY_NONCE_ACTION )){
                 wp_send_json_error( 'Invalid Request' );
             }
 

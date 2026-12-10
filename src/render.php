@@ -86,14 +86,14 @@ call_user_func( function( $attributes, $content ) {
 
     $wrapper_extra = empty( $attributes['breakpoints'] ) ? [] : [ 'class' => 'bsb-custom-bp' ];
 
-    $bsb_reveal = isset( $attributes['firstReveal'] ) ? $attributes['firstReveal'] : '';
-    if ( in_array( $bsb_reveal, [ 'fade', 'zoom', 'up', 'wipe' ], true ) ) {
-        $wrapper_extra['data-bsb-reveal'] = $bsb_reveal;
+    $b_slider_reveal = isset( $attributes['firstReveal'] ) ? $attributes['firstReveal'] : '';
+    if ( in_array( $b_slider_reveal, [ 'fade', 'zoom', 'up', 'wipe' ], true ) ) {
+        $wrapper_extra['data-bsb-reveal'] = $b_slider_reveal;
     }
 
-    $bsb_arrow_anim = isset( $attributes['arrowAnim'] ) ? $attributes['arrowAnim'] : '';
-    if ( in_array( $bsb_arrow_anim, [ 'fade', 'slide', 'zoom' ], true ) ) {
-        $wrapper_extra['data-bsb-arrow-anim'] = $bsb_arrow_anim;
+    $b_slider_arrow_anim = isset( $attributes['arrowAnim'] ) ? $attributes['arrowAnim'] : '';
+    if ( in_array( $b_slider_arrow_anim, [ 'fade', 'slide', 'zoom' ], true ) ) {
+        $wrapper_extra['data-bsb-arrow-anim'] = $b_slider_arrow_anim;
         $wrapper_extra['data-bsb-arrow-on']   = isset( $attributes['arrowAnimOn'] ) && 'hover' === $attributes['arrowAnimOn'] ? 'hover' : 'view';
     }
 
@@ -133,7 +133,7 @@ call_user_func( function( $attributes, $content ) {
 
         foreach ( ( $attributes['_googleFonts'] ? $font_weights : [] ) as $family => $weights ) {
             foreach ( array_keys( $weights ) as $weight ) {
-                $handle = 'bsb-font-' . sanitize_title( $family ) . ( 400 === $weight ? '' : '-' . $weight );
+                $handle = 'b-slider-font-' . sanitize_title( $family ) . ( 400 === $weight ? '' : '-' . $weight );
                 $query  = str_replace( ' ', '+', $family ) . ( 400 === $weight ? '' : ':wght@' . $weight );
 
                 if ( ! wp_style_is( $handle, 'registered' ) ) {

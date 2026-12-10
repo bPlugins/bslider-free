@@ -21,8 +21,7 @@ export const dashboardInfo = (info) => {
             logo: `${imagesUrl}dashboard-icon.png`,
             banner: `${imagesUrl}dashboard-banner.png`,
             thumbnail: `${imagesUrl}dashboard-thumbnail.png`,
-            video: 'https://www.youtube.com/watch?v=DOvUG5ArWHE&t=3s',
-            isYoutube: true
+            video: 'https://www.youtube.com/watch?v=DOvUG5ArWHE&t=3s'
         },
         pages: {
             org: `https://wordpress.org/plugins/${slug}/`,
@@ -458,7 +457,7 @@ export const demoInfo = {
         },
         {
             icon: socialFeedIcon(24, 24),
-            title: 'Social feeds',
+            title: 'Social feeds (Pro)',
             children: [
                 {
                     icon: instagramIcon(24, 24),
@@ -529,7 +528,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/animation-slider/'
                 },
                 {
-                    title: 'Vertical Slide',
+                    title: 'Vertical Slide (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/vertical-slide/'
                 },
                 {
@@ -537,11 +536,11 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/slide-on-mouse-wheel/'
                 },
                 {
-                    title: 'Arrow Follow Mouse',
+                    title: 'Arrow Follow Mouse (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/arrow-follow-mouse/'
                 },
                 {
-                    title: 'Mouse Drag Slide',
+                    title: 'Mouse Drag Slide (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/mouse-drag-slide/'
                 },
                 {
@@ -563,11 +562,11 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/posts-default-layout-fade-effect/'
                 },
                 {
-                    title: 'Carousel Layout Grid Style',
+                    title: 'Carousel Layout Grid Style (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/posts-carosel-layout-grid-style/'
                 },
                 {
-                    title: 'Carousel Layout Ticker Style',
+                    title: 'Carousel Layout Ticker Style (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/post-carousel-layout-ticker-style/'
                 }
             ]
@@ -603,11 +602,11 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/video-thumbnails-layout/'
                 },
                 {
-                    title: 'Carousel Layout 3D Style',
+                    title: 'Carousel Layout 3D Style (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/video-carousel-layout-3d-style/'
                 },
                 {
-                    title: 'Carousel Layout Ticker Style',
+                    title: 'Carousel Layout Ticker Style (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/video-carousel-layout-ticker-style/'
                 }
             ]
@@ -817,25 +816,4 @@ export const welcomeInfo = (adminUrl) => ({
     ],
     changelogsLimit: 6,
     changelogsReadMoreLabel: 'View More Changelogs',
-    proFeatures: [
-        'Social & External Feeds: Build a slider from a YouTube channel, Instagram account, RSS feed, or any JSON endpoint, auto-synced on your schedule.',
-        'Feed Presets: Ready-made feed sliders — channel grid, player grid, theater, reels, card, and hover overlay.',
-        'Profile Header & Mini Player: Show name, picture and follower count with a Follow button, and let a video dock into a corner as visitors scroll.',
-        'Dynamic Content: Bind a post or product to a block-built slide and drop in Post Field blocks.',
-        'Lottie Animation Layer: Drop a Lottie JSON into a slide and play it as the slide arrives.',
-        'Advanced Layer Animations: Exit animations, word-by-word text, exact duration and easing, and Float, Flash, Shake and Swing loops.',
-        'Block Slides Carousel: Show two or three block-built slides side by side.',
-        'ACF Query Controls: Sort and filter slides by any Advanced Custom Field.',
-        'Include & Exclude Posts: Pick or skip single posts, and skip the post being viewed.',
-        'Lightbox Styling: Glass effect, button styling, per-slide captions and images, size and loop controls.',
-        'Carousel Styles: Ticker, grid and 3D carousels, with card and coverflow effects.',
-        'Flip Transition & Vertical Slider Layout: Flip between slides, or move the Slider layout up and down. Vertical carousels are free.',
-        'Mouse Controls: Drag the standard slider with the mouse, and arrows that follow the mouse.',
-        'Slide Buttons & Title Tags: A button label and link on each image slide, and h1–h6 tags for titles.',
-        'Content Styling: Button typography, colours, borders and radius, and timing for title, description and button animations.',
-        'Thumbnail Controls: Position, height and direction of the thumbnails, a toggle to hide the arrows, and active styling.',
-        'Ken Burns Zoom Out & Timing: Zoom a slide background out, at the speed you set.',
-        'Stock Image Filters: Find portrait, landscape or square photos in the colour you need.',
-        'Icon Library: Font Awesome, Bootstrap or Lucide icons for badges and fields.',
-    ],
 });

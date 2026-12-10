@@ -20,7 +20,7 @@ const FIXED_CONTROLS = { volume: true, pip: false, airplay: false, settings: tru
 
 /* Plyr's icons and blank video from this plugin (b-slider.php), so no player ever fetches them from cdn.plyr.io. */
 const plyrAssets = () => {
-    const { iconUrl, blankVideo } = ('undefined' !== typeof window && window.bsbPlyrAssets) || {};
+    const { iconUrl, blankVideo } = ('undefined' !== typeof window && window.bSliderPlyrAssets) || {};
 
     return {
         ...(iconUrl ? { iconUrl } : { loadSprite: false }),
@@ -165,27 +165,27 @@ const lightboxLabels = () => ({
 
 /* A video item gets the slider's Plyr player (controls, mute, loop), as the video slides do. */
 const setupLightboxVideo = (item, attributes) => {
-    const video = 'video' === item?.type && !item.bsbPlyr ? item.media?.querySelector('video') : null;
+    const video = 'video' === item?.type && !item.bSliderPlyr ? item.media?.querySelector('video') : null;
 
     if (!video || 'function' !== typeof window.Plyr) {
         return;
     }
 
-    item.bsbPlyr = new window.Plyr(video, {
+    item.bSliderPlyr = new window.Plyr(video, {
         ...plyrConfig(attributes),
         fullscreen: { enabled: true, fallback: true, iosNative: true, container: null }
     });
-    manageVideo(item.bsbPlyr);
+    manageVideo(item.bSliderPlyr);
 
     // Dragging on the player's own controls must not swipe to the next item or close the viewer.
-    item.bsbPlyr.elements?.container?.setAttribute('data-peekbox-no-drag', '');
+    item.bSliderPlyr.elements?.container?.setAttribute('data-peekbox-no-drag', '');
 };
 
 /* After the viewer is gone: the players and the caption font stylesheet go with it. */
 const cleanupLightbox = viewer => {
     viewer?.items?.forEach(item => {
-        item.bsbPlyr?.destroy();
-        item.bsbPlyr = null;
+        item.bSliderPlyr?.destroy();
+        item.bSliderPlyr = null;
     });
 
     if (viewer?.id) {
@@ -194,7 +194,7 @@ const cleanupLightbox = viewer => {
 };
 
 /* Exported so a layer's "Open Lightbox" action opens with the same settings as the slider's own gallery. */
-export const bsb_lightbox_options = (attributes) => {
+export const bSliderLightboxOptions = (attributes) => {
     const conf = attributes?.lightbox || {};
     // Read with `!== false`, so a slider saved before these switches existed keeps the full toolbar.
     const thumbs = conf.thumbs !== false;
@@ -349,14 +349,14 @@ const gallerySelector = id => `[${GALLERY_ATTR}='${galleryOf(id)}']`;
 /* One binding per slider: binding again (new settings, a re-render) replaces the last one instead of stacking up. */
 const bindings = new Map();
 
-export const bsb_lightbox_config = (id, attributes) => {
+export const bSliderLightboxConfig = (id, attributes) => {
     // A blocks slide has no triggers of its own; its lightbox opens through layerAnimations.
     if ('blocks' === attributes?.sourceType) {
         return;
     }
 
     bindings.get(id)?.();
-    bindings.set(id, Peekbox.bind(gallerySelector(id), bsb_lightbox_options(attributes)));
+    bindings.set(id, Peekbox.bind(gallerySelector(id), bSliderLightboxOptions(attributes)));
 };
 
 /**
@@ -364,7 +364,7 @@ export const bsb_lightbox_config = (id, attributes) => {
  * never reaches Peekbox's listener (that listens on the editor's document, not the canvas iframe).
  * Every trigger of the slider, opened at the one clicked, read off the same attributes as on the front end.
  */
-export const bsb_open_popup = (id, attributes, trigger, container = null) => {
+export const bSliderOpenPopup = (id, attributes, trigger, container = null) => {
     if (Peekbox.current()) {
         return;
     }
@@ -377,18 +377,18 @@ export const bsb_open_popup = (id, attributes, trigger, container = null) => {
     }
 
     Peekbox.open(triggers, {
-        ...bsb_lightbox_options(attributes),
+        ...bSliderLightboxOptions(attributes),
         start: Math.max(0, triggers.indexOf(trigger)),
         trigger
     });
 };
 
-export const bsb_open_video_popup = (sliders, index, attributes) => {
+export const bSliderOpenVideoPopup = (sliders, index, attributes) => {
     if (Peekbox.current()) {
         return;
     }
 
     const items = sliders.map(slide => ({ src: safeMediaUrl(slide?.video?.url), type: 'video' }));
 
-    Peekbox.open(items, { ...bsb_lightbox_options(attributes), start: index });
+    Peekbox.open(items, { ...bSliderLightboxOptions(attributes), start: index });
 };

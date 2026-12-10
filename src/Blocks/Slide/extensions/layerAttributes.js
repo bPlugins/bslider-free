@@ -19,7 +19,7 @@ import { canCarryLayer } from './allowedLayerBlocks';
  * one included. Worth re-checking with `wp.blocks.getBlockType('core/heading').attributes` in
  * the console if the panel ever stops appearing.
  */
-addFilter('blocks.registerBlockType', 'bsb/layer-attributes', (settings, name) => {
+addFilter('blocks.registerBlockType', 'b-slider/layer-attributes', (settings, name) => {
 	if (!canCarryLayer(name)) {
 		return settings;
 	}

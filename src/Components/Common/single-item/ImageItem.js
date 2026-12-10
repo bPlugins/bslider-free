@@ -1,5 +1,5 @@
 import { createElement, useEffect, useRef } from 'react';
-import { bsb_open_popup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
+import { bSliderOpenPopup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
 import { lightboxCaption, safeMediaUrl } from '../../../utils/functions';
 import FreeParts, { isPlaced } from './FreeParts';
 
@@ -18,7 +18,7 @@ const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, is
 
     /**
      * Opening the lightbox in the editor, where Peekbox's own listener never sees the click: it listens
-     * on the editor's document, and the slide is in the canvas iframe. `bsb_open_popup` opens it instead.
+     * on the editor's document, and the slide is in the canvas iframe. `bSliderOpenPopup` opens it instead.
      *
      * The first click on an unselected slider is not the lightbox's to take: it is how the editor
      * selects the block, so it only has its default prevented (the anchor must not navigate).
@@ -47,7 +47,7 @@ const LightboxPicture = ({ enabled, clientId, href, caption = '', attributes, is
             event.preventDefault();
             event.stopPropagation();
 
-            bsb_open_popup(clientId, attributes, trigger);
+            bSliderOpenPopup(clientId, attributes, trigger);
         };
 
         trigger.addEventListener('mousedown', onDown);

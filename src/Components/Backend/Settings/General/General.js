@@ -26,7 +26,6 @@ import PartPlacement from './PartPlacement';
 import PartScale from './PartScale';
 import AiSlidesPanel from './AiSlidesPanel';
 import ImageLinksPanel from './ImageLinksPanel';
-import ProFeaturesPanel from '../../../Panel/ProFeaturesPanel';
 import { VideoHelpLink, videoLabels } from '../../../../utils/videos';
 
 const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIndex, updateObject, multipleAttrChange, getTaxonomy, postTypes, queriedPosts, hasSlideBlocks }) => {
@@ -370,8 +369,6 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
         {/* Last: where every Tablet and Mobile setting above takes over. */}
         <BreakpointsPanel attributes={attributes} setAttributes={setAttributes} />
 
-        {/* The only mention of bSlider Pro in the inspector. */}
-        <ProFeaturesPanel />
     </>
 }
 

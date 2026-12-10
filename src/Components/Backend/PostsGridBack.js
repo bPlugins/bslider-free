@@ -5,7 +5,7 @@ import Excerpt from '../Common/Layouts/grid/Excerpt';
 import AcfFields, { resolveSlideImage, resolveButtonLink, resolveButtonText, resolveTitle } from '../Common/single-item/AcfFields';
 import LinkedPicture from '../Common/single-item/LinkedPicture';
 import SlideLink from '../Common/single-item/SlideLink';
-import { bsb_lightbox_config } from '../../utils/config';
+import { bSliderLightboxConfig } from '../../utils/config';
 import { lightboxCaption } from '../../utils/functions';
 
 const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commonDeProps = {} }) => {
@@ -31,7 +31,7 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
     /* The other four layouts bind the lightbox from their own effect; this renderer replaces `Grid`
        for a post source, so without this its triggers are markup nothing is listening for. */
     useEffect(() => {
-        bsb_lightbox_config(clientId, attributes);
+        bSliderLightboxConfig(clientId, attributes);
     }, [clientId, isLightboxOn]);
 
     return <div className="grid-wrapper">
