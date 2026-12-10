@@ -1,12 +1,43 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// Runs when bSlider is deleted from the Plugins screen. Sliders (the `bsb` posts) are the site's content and stay.
+// Runs when bSlider is deleted from the Plugins screen.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+
+// Nothing is deleted unless an administrator turned on "Delete data on uninstall" (Help & Demos → Settings).
+$b_slider_options = get_option( 'b_slider_options', [] );
+if ( ! is_array( $b_slider_options ) || empty( $b_slider_options['delete_data_on_uninstall'] ) ) {
+	return;
+}
+
+// bSlider Pro uses the same sliders and settings. While it is installed, active or not, everything stays.
+// Pro shares this plugin's text domain, so a renamed Pro folder is found too.
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+foreach ( get_plugins() as $b_slider_file => $b_slider_data ) {
+	if ( WP_UNINSTALL_PLUGIN !== $b_slider_file && 'b-slider' === ( $b_slider_data['TextDomain'] ?? '' ) ) {
+		return;
+	}
+}
+
+// The sliders (the `bsb` post type), in every status, with their meta and revisions.
+$b_slider_ids = get_posts( [
+	'post_type'      => 'bsb',
+	'posts_per_page' => -1,
+	'fields'         => 'ids',
+	'post_status'    => array_keys( get_post_stati() ),
+] );
+foreach ( $b_slider_ids as $b_slider_id ) {
+	wp_delete_post( $b_slider_id, true );
+}
+
+// The mark on pictures the Template Library imported; the pictures stay in the Media Library.
+delete_post_meta_by_key( '_bsb_templates_image_hash' );
 
 delete_option( 'b_slider_google_fonts' );
 delete_option( 'b_slider_google_fonts_notice' );
-// The Template Library's and Stock Images' connections.
+// The Template Library's and Stock Images' connections, and this setting.
 delete_option( 'b_slider_options' );
 delete_option( 'b_slider_db_version' );
 // The same settings under the names 2.5.0 used.
@@ -24,14 +55,11 @@ delete_metadata( 'user', 0, 'b_slider_google_fonts_notice_dismissed', '', true )
 delete_metadata( 'user', 0, 'bsb_google_fonts_notice_dismissed', '', true );
 
 // The Template Library's favorites: each user's own, and the shared list earlier versions kept.
-// bSlider Pro still uses that shared list, so it stays while Pro is installed.
-if ( ! file_exists( WP_PLUGIN_DIR . '/b-slider-pro/b-slider.php' ) ) {
-	delete_option( 'bsbFavoritesTemplates' );
-}
+delete_option( 'bsbFavoritesTemplates' );
 delete_metadata( 'user', 0, 'b_slider_favorite_templates', '', true );
 delete_metadata( 'user', 0, 'bsb_favorite_templates', '', true );
 
-// Create with AI's per-user rate limit (each one expires after ten minutes anyway), under its current name and the one 2.4.0 used.
+// Create with AI's per-user rate limit (each one expires after ten minutes anyway), under its current name and the one 2.5.0 used.
 global $wpdb;
 foreach ( [ 'b_slider_ai_rate_', 'bsb_ai_rate_' ] as $b_slider_rate_prefix ) {
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_' . $b_slider_rate_prefix ) . '%', $wpdb->esc_like( '_transient_timeout_' . $b_slider_rate_prefix ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-time cleanup on uninstall; transient names carry the user ID, so there is no API to list them.

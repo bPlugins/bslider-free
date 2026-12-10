@@ -4,6 +4,7 @@ import 'peekbox/style.css';
 import { getTypoCSS } from '../../../bpl-tools/utils/getCSS';
 import { fontLinkCSS } from './fontLink';
 import { cssSafeAttributes, safeMediaUrl } from './functions';
+import { assetsUrl } from './assetsUrl';
 
 export const controlsHandler = (controls) => {
     const newControls = [];
@@ -18,14 +19,14 @@ export const controlsHandler = (controls) => {
 /* Buttons the player always shows (volume, settings, fullscreen) or never shows (PIP, AirPlay, download). */
 const FIXED_CONTROLS = { volume: true, pip: false, airplay: false, settings: true, download: false, fullscreen: true };
 
-/* Plyr's icons and blank video from this plugin (b-slider.php), so no player ever fetches them from cdn.plyr.io. */
+/* Plyr's icons and blank video from this plugin, so no player ever fetches them from cdn.plyr.io. */
 const plyrAssets = () => {
-    const { iconUrl, blankVideo } = ('undefined' !== typeof window && window.bSliderPlyrAssets) || {};
+    const base = assetsUrl();
 
-    return {
-        ...(iconUrl ? { iconUrl } : { loadSprite: false }),
-        ...(blankVideo ? { blankVideo } : {}),
-    };
+    // Without the folder: no icon sprite, and an empty blank video, which the browser does not fetch.
+    return base
+        ? { iconUrl: `${base}plyr/plyr.svg`, blankVideo: `${base}plyr/blank.mp4` }
+        : { loadSprite: false, blankVideo: '' };
 };
 
 export const plyrConfig = (attributes) => {

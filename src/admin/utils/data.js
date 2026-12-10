@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { image as imageIcon, postDoc as postIcon, woo as wooIcon, video as videoIcon, socialFeed as socialFeedIcon, layers as layersIcon, instagramIcon, youtubeIcon, rssIcon, syncIcon } from '../../utils/icons';
 import { businessDemoIcon, fashionDemoIcon, realEstateDemoIcon, shopDemoIcon, elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
@@ -8,7 +9,7 @@ const slug = 'b-slider';
 const imagesUrl = ('undefined' !== typeof window && window.bSliderImagesUrl) || '';
 
 export const dashboardInfo = (info) => {
-    const { version, adminUrl } = info;
+    const { version, adminUrl, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
 
     return {
         name: 'B Slider Block',
@@ -34,12 +35,24 @@ export const dashboardInfo = (info) => {
             plan_id: 32001
         },
         adminUrl,
+        deleteDataOnUninstall,
+        uninstallNonce,
         startButton: {          // ← new — drives the primary CTA button in the hero card
             label: 'Start Now',
             url: `${adminUrl}post-new.php?post_type=bsb`
         }
     }
 }
+
+// The Settings page: "Delete data on uninstall" (saved by admin-menu.php, used by uninstall.php).
+export const settingsInfo = {
+    ajaxAction: 'b_slider_save_uninstall_option',
+    cleanupItems: [
+        __('All sliders saved under bSlider → All Sliders (their shortcodes stop showing anything)', 'b-slider'),
+        __('Plugin settings: Google Fonts, and the Template Library and Stock Images connections', 'b-slider'),
+        __('Template Library favorites', 'b-slider')
+    ]
+};
 
 export const demoInfo = {
     allInOneLabel: 'See All Demos',

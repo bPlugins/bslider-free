@@ -3,7 +3,7 @@
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: https://bplugins.com/products/b-slider/
  * Description: Build image, post, WooCommerce, video and block-built sliders with a block or a shortcode.
- * Version: 2.5.3
+ * Version: 2.5.4
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -24,7 +24,7 @@
     // Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
     define( 'B_SLIDER_YIELDS_TO_PRO', true );
 
-    define('B_SLIDER_PLUGIN_VERSION', '2.5.3');
+    define('B_SLIDER_PLUGIN_VERSION', '2.5.4');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
     define('B_SLIDER_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -115,11 +115,8 @@
 
             wp_register_script('b-slider-bootstrap', B_SLIDER_ASSETS_DIR . 'js/bootstrap.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
             wp_register_script('b-slider-plyr-script', B_SLIDER_ASSETS_DIR . 'js/plyr.min.js', [], B_SLIDER_PLUGIN_VERSION, true);
-            // Plyr's icons and blank video from this plugin instead of cdn.plyr.io, and the plugin's own pictures.
-            wp_add_inline_script( 'b-slider-plyr-script', 'window.bSliderPlyrAssets = ' . wp_json_encode( [
-                'iconUrl'    => B_SLIDER_ASSETS_DIR . 'plyr/plyr.svg',
-                'blankVideo' => B_SLIDER_ASSETS_DIR . 'plyr/blank.mp4',
-            ] ) . '; window.bSliderAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
+            // The plugin's assets/ folder for the scripts: Plyr's icons and blank video (not cdn.plyr.io) and the plugin's own pictures.
+            wp_add_inline_script( 'b-slider-plyr-script', 'window.bSliderAssetsUrl = ' . wp_json_encode( B_SLIDER_ASSETS_DIR ) . ';', 'before' );
  
              
         }

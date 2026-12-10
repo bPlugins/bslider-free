@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -163,7 +163,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.5.3 - 10 December, 2026 =
+= 2.5.4 - 10 December, 2026 =
+* New: Help & Demos → Settings → Delete plugin data on uninstall. Off by default, so deleting the plugin keeps your sliders and settings; nothing is deleted while bSlider Pro is installed.
+* Fix: Pages cached before this update load the video player's icons from the plugin, not from cdn.plyr.io.
 * Readme: The exact steps and versions to rebuild `build/` from source.
 * Fix: Built from bpl-tools 2.3.0, so the bundled Immer is 11.2.14 as listed.
 * Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
@@ -321,8 +323,8 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
-= 2.5.3 =
-Privacy update: the dashboard pages no longer contact any server. Your settings and existing sliders carry over.
+= 2.5.4 =
+Privacy update: the dashboard pages no longer contact any server. Your settings and existing sliders carry over. Clear your page cache after updating.
 
 = 2.5.0 =
 Security and privacy update. Google Fonts are now off by default: if a slider uses one, turn on Load Google Fonts in its Style tab or in the notice on All Sliders. New lightbox; your settings carry over. Existing sliders keep working. Clear your page cache after updating.
@@ -347,9 +349,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.3/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.4/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.3` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.4` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 

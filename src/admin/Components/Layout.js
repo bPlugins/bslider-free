@@ -8,7 +8,8 @@ const navigation = () => [
     { name: __('Welcome', 'b-slider'), href: '/welcome' },
     { name: __('Demos', 'b-slider'), href: '/demos' },
     { name: __('Pricing', 'b-slider'), href: '/pricing' },
-    { name: __('Feature Comparison', 'b-slider'), href: '/feature-comparison' }
+    { name: __('Feature Comparison', 'b-slider'), href: '/feature-comparison' },
+    { name: __('Settings', 'b-slider'), href: '/settings' }
 ];
 
 const Layout = (props) => {

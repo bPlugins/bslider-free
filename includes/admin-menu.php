@@ -9,9 +9,40 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
         // The Help & Demos page's hook name, from add_submenu_page(): its assets load on that page only.
         private $hook = '';
 
+        // Where "Delete data on uninstall" is kept, next to the Template Library's and Stock Images' connections.
+        const OPTIONS_KEY = 'b_slider_options';
+        const UNINSTALL_ACTION = 'b_slider_save_uninstall_option';
+
         public function __construct() {
             add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
             add_action( 'admin_menu', [$this, 'adminMenu'] );
+            add_action( 'wp_ajax_' . self::UNINSTALL_ACTION, [$this, 'saveUninstallOption'] );
+        }
+
+        static function deleteDataOnUninstall() {
+            return ! empty( ( (array) get_option( self::OPTIONS_KEY, [] ) )['delete_data_on_uninstall'] );
+        }
+
+        // The Settings page's "Delete data on uninstall" switch. Administrators only.
+        public function saveUninstallOption() {
+            check_ajax_referer( self::UNINSTALL_ACTION, 'nonce' );
+
+            if ( ! current_user_can( 'manage_options' ) ) {
+                wp_send_json_error( __( 'Permission denied.', 'b-slider' ) );
+            }
+
+            $enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+
+            $options = (array) get_option( self::OPTIONS_KEY, [] );
+            $options['delete_data_on_uninstall'] = $enabled;
+            update_option( self::OPTIONS_KEY, $options );
+
+            wp_send_json_success( [
+                'enabled' => $enabled,
+                'message' => $enabled
+                    ? __( 'All plugin data will be deleted when uninstalled.', 'b-slider' )
+                    : __( 'Plugin data will be preserved when uninstalled.', 'b-slider' ),
+            ] );
         }
 
         public function adminEnqueueScripts($hook) {
@@ -43,8 +74,10 @@ if(!class_exists(__NAMESPACE__ . '\AdminMenu')) {
             <div
                 id='bSliderDashboard'
                 data-info='<?php echo esc_attr( wp_json_encode( [
-                    'version'   => B_SLIDER_PLUGIN_VERSION,
-                    'adminUrl'  => admin_url(),
+                    'version'               => B_SLIDER_PLUGIN_VERSION,
+                    'adminUrl'              => admin_url(),
+                    'deleteDataOnUninstall' => self::deleteDataOnUninstall(),
+                    'uninstallNonce'        => wp_create_nonce( self::UNINSTALL_ACTION ),
                 ] ) ); ?>'
             >
             </div>

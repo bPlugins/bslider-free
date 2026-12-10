@@ -1,5 +1,6 @@
 
 import { produce } from 'immer';
+import { assetsUrl } from './assetsUrl';
 
 
 /** A wp-admin page, from admin_url() (b-slider.php adds `bSliderAdminUrl` to the editor scripts). */
@@ -244,7 +245,7 @@ export const samplePictureName = (url) => SAMPLE_PICTURE.exec('string' === typeo
 /** The local address of a sample picture; any other URL comes back unchanged. */
 export const localSamplePicture = (url) => {
     const name = samplePictureName(url);
-    const base = 'undefined' !== typeof window ? window.bSliderAssetsUrl : '';
+    const base = assetsUrl();
 
     return name && base ? `${base}images/${name}` : url;
 };
