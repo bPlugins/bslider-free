@@ -168,6 +168,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Change: The Thumbnails layout always shows its arrows.
 * Fix: The lists of what bSlider Pro adds now name only what this plugin does not have.
 * Fix: Swiper's licence notice is kept in the built files.
+* Fix: Load More and page numbers on posts sliders keep working on cached pages older than a day.
 
 = 2.5.0 - 9 December, 2026 =
 * Security: Stricter checks on template import, style values, Stock Images and template favorites.

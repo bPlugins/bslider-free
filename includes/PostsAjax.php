@@ -45,7 +45,9 @@ if(!class_exists( __NAMESPACE__ . '\PostsAjax' )){
         public function bsbPosts(){
             $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-            if( !wp_verify_nonce( $nonce, self::NONCE_ACTION )){
+            // Read-only and limited to published posts. A cached page keeps its nonce past the nonce's 24-hour life,
+            // so visitors who are not logged in (the ones page caches serve) are not asked for one.
+            if( is_user_logged_in() && !wp_verify_nonce( $nonce, self::NONCE_ACTION )){
                 wp_send_json_error( 'Invalid Request' );
             }
 
