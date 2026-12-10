@@ -10,7 +10,7 @@ export const googleFontsOn = (attributes) => {
 		return attributes._googleFonts;
 	}
 
-	return 'undefined' !== typeof window && true === window.bsbGoogleFonts;
+	return 'undefined' !== typeof window && true === window.bSliderGoogleFonts;
 };
 
 /**

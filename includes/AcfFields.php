@@ -13,20 +13,19 @@ class AcfFields {
     }
 
     public function register_routes() {
-        // Legacy REST namespace, kept so existing editor code and sliders keep working.
-        register_rest_route( 'bsb/v1', '/post-types', [
+        register_rest_route( 'b-slider/v1', '/post-types', [
             'methods'  => 'GET',
             'callback' => [ $this, 'get_all_post_types' ],
             'permission_callback' => [ __CLASS__, 'can_edit' ]
         ] );
 
-        register_rest_route( 'bsb/v1', '/acf-fields', [
+        register_rest_route( 'b-slider/v1', '/acf-fields', [
             'methods'  => 'GET',
             'callback' => [ $this, 'get_acf_fields' ],
             'permission_callback' => [ __CLASS__, 'can_edit' ]
         ] );
 
-        register_rest_route( 'bsb/v1', '/post-acf-values', [
+        register_rest_route( 'b-slider/v1', '/post-acf-values', [
             'methods'  => 'GET',
             'callback' => [ $this, 'get_post_acf_values' ],
             'permission_callback' => [ __CLASS__, 'can_edit' ]

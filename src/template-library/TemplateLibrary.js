@@ -16,7 +16,7 @@ import { blockIcon } from '../utils/icons';
  * (`bsbFavoritesTemplates`) and the AJAX action (`bsb_template_favorites`) from it, so it has to
  * match what Templates.php registers.
  *
- * `window.bsbTemplateLibrary` (nonce and connection state) is printed by `enqueueTemplateLibrary()` in b-slider.php.
+ * `window.bSliderTemplateLibrary` (nonce and connection state) is printed by `enqueueTemplateLibrary()` in b-slider.php.
  */
 
 /**
@@ -57,7 +57,7 @@ const TemplateLibrary = () => {
  * placeholder is never seen to be replaced.
  */
 const Library = () => {
-	const { nonce = '', consent = {} } = window.bsbTemplateLibrary || {};
+	const { nonce = '', consent = {} } = window.bSliderTemplateLibrary || {};
 	const ref = useRef();
 
 	useLayoutEffect(() => {
@@ -77,10 +77,10 @@ const Library = () => {
 
 		pricingUrl='https://bplugins.com/products/b-slider/pricing'
 
-		ajaxActionMain='bsb_templates_main'
-		ajaxActionTemplates='bsb_templates'
-		ajaxActionImport='bsb_template_import'
-		ajaxActionCounts='bsb_template_counts'
+		ajaxActionMain='b_slider_templates_main'
+		ajaxActionTemplates='b_slider_templates'
+		ajaxActionImport='b_slider_template_import'
+		ajaxActionCounts='b_slider_template_counts'
 
 		nonce={nonce}
 
@@ -88,7 +88,7 @@ const Library = () => {
 		consent={{
 			granted: !!consent.granted,
 			canGrant: !!consent.canGrant,
-			ajaxAction: 'bsb_template_consent',
+			ajaxAction: 'b_slider_template_consent',
 			host: 'templates.bplugins.com',
 			termsUrl: 'https://bplugins.com/terms-of-service/',
 			privacyUrl: 'https://bplugins.com/privacy-policy/'

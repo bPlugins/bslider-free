@@ -136,7 +136,8 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 tip={__('The whole slider animates in once, the first time a visitor scrolls it into view.', 'b-slider')}
             />
 
-            <ProNotice features={PRO_FEATURES.layoutSettings} />
+            {/* Vertical sliding is free in the Carousel and listed for Thumbnails in its own panel. */}
+            {isDefault && <ProNotice features={PRO_FEATURES.layoutSettings} />}
         </PanelBody>
 
         {isDefault && <>

@@ -5,7 +5,7 @@ import { businessDemoIcon, fashionDemoIcon, realEstateDemoIcon, shopDemoIcon, el
 const slug = 'b-slider';
 
 // Set by admin-menu.php: the plugin's own assets/images/ folder.
-const imagesUrl = ('undefined' !== typeof window && window.bsbImagesUrl) || '';
+const imagesUrl = ('undefined' !== typeof window && window.bSliderImagesUrl) || '';
 
 export const dashboardInfo = (info) => {
     const { version, adminUrl } = info;
@@ -629,7 +629,7 @@ export const welcomeInfo = (adminUrl) => ({
                         num: 1,
                         title: 'Add the B Slider Block',
                         body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b slider</strong> to find and insert the B Slider block.',
-                        link: { url: `${adminUrl}/post-new.php`, label: 'Open Editor' }
+                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
                     },
                     {
                         num: 2,
@@ -639,7 +639,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Select Layout Type',
-                        body: 'Choose how the slides are arranged — <strong>Slider</strong>, <strong>Carousel</strong>, <strong>Grid</strong>, or <strong>Thumbnails</strong>. Pro adds a <strong>List</strong> layout. Gutenberg Blocks slides support Slider and Carousel.'
+                        body: 'Choose how the slides are arranged — <strong>Slider</strong>, <strong>Carousel</strong>, <strong>Grid</strong>, or <strong>Thumbnails</strong>. Pro adds a <strong>List</strong> layout. Gutenberg Blocks slides use the Slider layout; bSlider Pro adds a Carousel layout for them.'
                     },
                     {
                         num: 4,
@@ -823,13 +823,13 @@ export const welcomeInfo = (adminUrl) => ({
         'Profile Header & Mini Player: Show name, picture and follower count with a Follow button, and let a video dock into a corner as visitors scroll.',
         'Dynamic Content: Bind a post or product to a block-built slide and drop in Post Field blocks.',
         'Lottie Animation Layer: Drop a Lottie JSON into a slide and play it as the slide arrives.',
-        'Advanced Layer Animations: Exit animations, word-by-word text, exact delay and duration, and Float, Flash, Shake and Swing loops.',
+        'Advanced Layer Animations: Exit animations, word-by-word text, exact duration and easing, and Float, Flash, Shake and Swing loops.',
         'Block Slides Carousel: Show two or three block-built slides side by side.',
         'ACF Query Controls: Sort and filter slides by any Advanced Custom Field.',
         'Include & Exclude Posts: Pick or skip single posts, and skip the post being viewed.',
         'Lightbox Styling: Glass effect, button styling, per-slide captions and images, size and loop controls.',
         'Carousel Styles: Ticker, grid and 3D carousels, with card and coverflow effects.',
-        'Flip Transition & Vertical Slider: Flip between slides, or move them up and down.',
+        'Flip Transition & Vertical Slider Layout: Flip between slides, or move the Slider layout up and down. Vertical carousels are free.',
         'Mouse Controls: Drag the standard slider with the mouse, and arrows that follow the mouse.',
         'Slide Buttons & Title Tags: A button label and link on each image slide, and h1–h6 tags for titles.',
         'Content Styling: Button typography, colours, borders and radius, and timing for title, description and button animations.',

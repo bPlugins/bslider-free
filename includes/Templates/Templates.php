@@ -17,14 +17,14 @@ class Templates {
 	const TIMEOUT = 8;
 
 	// bSlider's settings array; the Template Library's connection is its `template_consent` key.
-	const OPTIONS_KEY = 'bsb_options';
+	const OPTIONS_KEY = 'b_slider_options';
 
 	public function __construct() {
-		add_action( 'wp_ajax_bsb_template_consent', [ $this, 'templateConsent' ] );
-		add_action( 'wp_ajax_bsb_templates_main', [ $this, 'templatesMain' ] );
-		add_action( 'wp_ajax_bsb_templates', [ $this, 'templates' ] );
-		add_action( 'wp_ajax_bsb_template_import', [ $this, 'templateImport' ] );
-		add_action( 'wp_ajax_bsb_template_counts', [ $this, 'templateCounts' ] );
+		add_action( 'wp_ajax_b_slider_template_consent', [ $this, 'templateConsent' ] );
+		add_action( 'wp_ajax_b_slider_templates_main', [ $this, 'templatesMain' ] );
+		add_action( 'wp_ajax_b_slider_templates', [ $this, 'templates' ] );
+		add_action( 'wp_ajax_b_slider_template_import', [ $this, 'templateImport' ] );
+		add_action( 'wp_ajax_b_slider_template_counts', [ $this, 'templateCounts' ] );
 		add_action( 'wp_ajax_bsb_template_favorites', [ $this, 'templateFavorites' ] );
 	}
 
@@ -45,7 +45,7 @@ class Templates {
 
 	// Connect (allow=1) or disconnect (allow=0). Administrators only.
 	public function templateConsent() {
-		check_ajax_referer( 'bsb_template', '_wpnonce' );
+		check_ajax_referer( 'b_slider_template', '_wpnonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( __( 'Only an administrator can connect the Template Library.', 'b-slider' ) );
@@ -123,7 +123,7 @@ class Templates {
 	}
 
 	public function templatesMain() {
-		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
+		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
 
 		$type       = self::type( sanitize_text_field( wp_unslash( $_POST['type'] ?? 'patterns' ) ) );
@@ -174,7 +174,7 @@ class Templates {
 	}
 
 	public function templates() {
-		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
+		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
 
 		$type       = self::type( sanitize_text_field( wp_unslash( $_POST['type'] ?? 'patterns' ) ) );
@@ -191,8 +191,8 @@ class Templates {
 				'end'      => 10000,
 				'limit'    => 10000,
 				'plugin'   => $plugin,
-				'category' => $category,
-				'keywords' => $search,
+				'category' => rawurlencode( $category ),
+				'keywords' => rawurlencode( $search ),
 				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
 			],
 			self::API . '/blocks'
@@ -239,7 +239,7 @@ class Templates {
 	}
 
 	public function templateImport() {
-		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
+		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
 
 		// Only the template's ID is taken from the request; its markup is read from the template server here, never from the browser.
@@ -272,7 +272,7 @@ class Templates {
 	}
 
 	public function templateCounts() {
-		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
+		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
 
 		$type   = self::type( sanitize_text_field( wp_unslash( $_POST['type'] ?? 'patterns' ) ) );
@@ -332,10 +332,10 @@ class Templates {
 
 	// Each user's own favorites, in their user meta, so one editor cannot change another's.
 	public function templateFavorites() {
-		self::guard( check_ajax_referer( 'bsb_template', '_wpnonce', false ) );
+		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 
 		$userId  = get_current_user_id();
-		$metaKey = 'bsb_favorite_templates';
+		$metaKey = 'b_slider_favorite_templates';
 
 		if ( isset( $_POST['favorites'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.

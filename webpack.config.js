@@ -1,6 +1,8 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extraction-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const { BannerPlugin } = require('webpack');
+const swiperVersion = require('swiper/package.json').version;
 
 // WordPress 6.6+ ships the JSX runtime as `react-jsx-runtime`; this wp-scripts version would bundle a copy.
 const isJsxRuntime = request => 'react/jsx-runtime' === request || 'react/jsx-dev-runtime' === request;
@@ -95,7 +97,9 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin(),
 		new StripGoogleFontsImport(),
-		new AssetPhpAbspathGuard()
+		new AssetPhpAbspathGuard(),
+		// Swiper's own licence comment does not survive the build, so it is added to the two bundles that include Swiper.
+		new BannerPlugin({ banner: `Swiper ${swiperVersion} | MIT License | Copyright 2014-2026 Vladimir Kharlampidi | https://swiperjs.com`, test: /^(index|view)\.js$/ })
 	],
 	optimization: {}
 };

@@ -11,7 +11,7 @@ import { adminUrl } from '../../utils/functions';
 const ProFeaturesPanel = () => <PanelBody className='bPlPanelBody' title={<>{__('bSlider Pro', 'b-slider')}<PremiumBadge /></>} initialOpen={false}>
 	<PremiumPanel
 		title={__('bSlider Pro', 'b-slider')}
-		description={__('Social feeds, more layouts and carousels, exit and word by word animations, Style with AI, dynamic content and button styling are available in bSlider Pro, a separate plugin.', 'b-slider')}
+		description={__('Social feeds, more layouts and carousels, exit and word by word animations, Style with AI, post fields in block-built slides and button styling are available in bSlider Pro, a separate plugin.', 'b-slider')}
 		pricingUrl={adminUrl()}
 		demoUrl='https://bplugins.com/products/b-slider/#demos'
 	/>

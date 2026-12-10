@@ -42,7 +42,7 @@ const AcfConfigure = ({ attributes, setAttributes, updateObject, queriedPosts = 
     useEffect(() => {
         let stale = false;
 
-        apiFetch({ path: `/bsb/v1/acf-fields?post_type=${targetPostType}` })
+        apiFetch({ path: `/b-slider/v1/acf-fields?post_type=${targetPostType}` })
             .then(data => {
                 // A slower request for the previous post type must not overwrite the current one.
                 if (stale || !Array.isArray(data?.fields)) return;

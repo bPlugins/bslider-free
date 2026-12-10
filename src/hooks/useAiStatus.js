@@ -10,7 +10,7 @@ let asked = null;
 let known = null;
 
 const ask = () => {
-	asked = asked || apiFetch({ path: '/bsb/v1/ai/status' })
+	asked = asked || apiFetch({ path: '/b-slider/v1/ai/status' })
 		.then(res => (known = { supported: !!res?.supported, ready: !!res?.ready, allowed: !!res?.allowed }))
 		.catch(() => { asked = null; known = NONE; return NONE; });
 

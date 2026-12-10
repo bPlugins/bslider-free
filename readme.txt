@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ https://www.youtube.com/watch?v=DOvUG5ArWHE
 
 bSlider makes it easy to build engaging sliders without coding. Choose transitions like slide, fade, wipe or wave, customize titles, buttons, indicators and arrows, reorder slides by drag-and-drop, and adjust settings per device.
 
-Use it for product showcases, portfolios, testimonials or hero sections. It works with any theme add the Gutenberg block, or place a shortcode anywhere.
+Use it for product showcases, portfolios, testimonials or hero sections. It works with any theme: add the Gutenberg block, or place a shortcode anywhere.
 
 Start from a ready-made design. The Template Library, opened from the block editor toolbar, has more than 70 free sliders for agencies, shops, restaurants, real estate, portfolios and video. Pick one, click Import, and change anything you like:
 
@@ -47,7 +47,7 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 - **Layouts**: Slider, carousel (standard or centred, horizontal or vertical), grid with Load More or pages, and thumbnails.
 - **Transitions & Autoplay**: Slide, fade, wipe, wave and parallax, custom height, autoplay duration, pause on hover and slide by mouse wheel.
 - **Arrows & Indicators**: Arrow size, colour and border; indicator style, position and direction.
-- **Slide Content**: Show, hide and style the title, description and button, or reveal them only on hover.
+- **Slide Content**: Show or hide the title, description and button, style the title and description, or reveal them only on hover.
 - **Overlays & Picture Effects**: Colour overlays, zoom or grey until hover, and whole-picture links.
 - **Post & Product Sliders**: Posts, pages or WooCommerce products by category or tag, with count, order, offset and excerpt length.
 - **ACF Fields**: Any number of fields per slide in six display presets, or use a field as the slide image, title, description or button.
@@ -61,7 +61,7 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 
 - **Social & External Feeds**: Slides from YouTube, Instagram, RSS and JSON feeds, with a list layout for YouTube.
 - **More Carousel Styles**: Ticker, grid and 3D carousels, Cards and Coverflow effects, and a carousel layout for block slides.
-- **More Layer Motion**: Exit animations, word-by-word and line-by-line text, number counters, Float, Flash, Shake and Swing loops, and fine-tuned delay, duration and easing.
+- **More Layer Motion**: Exit animations, word-by-word and line-by-line text, number counters, Float, Flash, Shake and Swing loops, and fine-tuned duration and easing.
 - **Parallax & Tilt**: Mouse, scroll and background parallax, phone tilt and 3D tilt.
 - **Layer Tools**: Rulers and guides, grouped layers, and layers that follow another layer.
 - **AI Styling**: Style a whole slider with AI, and rewrite a slide's title, text and alt text.
@@ -163,12 +163,18 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
+= 2.5.1 - 10 December, 2026 =
+* Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
+* Change: The Thumbnails layout always shows its arrows.
+* Fix: The lists of what bSlider Pro adds now name only what this plugin does not have.
+* Fix: Swiper's licence notice is kept in the built files.
+
 = 2.5.0 - 9 December, 2026 =
 * Security: Stricter checks on template import, style values, Stock Images and template favorites.
-* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The dashboard pages send no requests. The usage-data opt-in is removed.
+* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
 * Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
 * Change: New lightbox (Peekbox); your settings carry over. The Black Friday banners and the Our Plugins page are removed.
-* Change: The Thumbnails layout always shows its arrows.
+* Change: A photo you pick from Unsplash is now downloaded into your Media Library, like the other stock photos.
 * Improvement: Faster posts sliders and a lighter front end.
 * Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
 
@@ -217,7 +223,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: The Post Query panel no longer breaks on sliders with no categories selected.
 * Fix: An animating layer could show above a layer placed over it.
 * Fix: Google Fonts on layers did not show in the editor, and only the 400 weight loaded.
-* Fix: Layers made with Pro settings (lightbox, entry distance, hover colours) showed "Attempt Block Recovery" without an active Pro licence.
+* Fix: Layers made with Pro settings (lightbox, entry distance, hover colours) showed "Attempt Block Recovery" when bSlider Pro was not active.
 
 = 2.2.6 - 17 November, 2026 =
 * New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
@@ -308,6 +314,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
+= 2.5.1 =
+Privacy update: the dashboard pages no longer contact any server. Existing sliders keep working.
+
 = 2.5.0 =
 Security and privacy update. Google Fonts are now off by default: if a slider uses one, turn on Load Google Fonts in its Style tab or in the notice on All Sliders. New lightbox; your settings carry over. Existing sliders keep working. Clear your page cache after updating.
 
@@ -331,14 +340,14 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from a `src/` folder that is not in the plugin zip. It is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.0/src). To build them yourself:
+The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.1/src). To build them yourself:
 
-1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.0`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder. Check out the bpl-tools version named below.
+1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.1`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder.
 2. Run `npm install`, then `npm run build` (or `npm run start` while developing) in the `b-slider` folder.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack).
 
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
 
 == 💙 Love bSlider? ==
 
@@ -364,14 +373,14 @@ Off by default. Used only after a site administrator turns on **Load Google Font
 
 * **What is sent:** your visitors' browsers (and yours in the editor) ask Google for the font files. Like any web request, this tells Google the visitor's IP address and browser.
 * **When:** on pages that show a slider using a Google font, while the setting is on. While it is off, nothing is loaded from Google and the theme's font is used.
-* **Endpoints:** `https://fonts.googleapis.com` and `https://fonts.gstatic.com`
+* **Endpoints:** `fonts.googleapis.com` and `fonts.gstatic.com`
 * **Terms:** https://developers.google.com/terms — **Privacy:** https://policies.google.com/privacy
 
 = YouTube and Vimeo (video slides) =
 Used only when you add a YouTube or Vimeo link to a video slide.
 
 * **What is sent:** the visitor's browser loads the player and the video from YouTube or Vimeo when the slide plays it, or when the visitor opens that video in the lightbox. This tells YouTube or Vimeo the visitor's IP address and browser. Videos from your Media Library or another link are not sent anywhere.
-* **Endpoints:** `https://www.youtube.com` (video slides), `https://www.youtube-nocookie.com` (the lightbox, which uses YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `https://i.ytimg.com`.
+* **Endpoints:** `https://www.youtube.com` (video slides), `www.youtube-nocookie.com` (the lightbox, which uses YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
 * **Note:** the video player library (Plyr) also contains addresses for its own YouTube title lookup (`noembed.com`) and its advertising add-ons (`imasdk.googleapis.com`, `go.aniview.com`). bSlider never turns those parts on, so they are never contacted.
 * **YouTube:** https://www.youtube.com/t/terms — https://policies.google.com/privacy
 * **Vimeo:** https://vimeo.com/terms — https://vimeo.com/privacy
@@ -403,7 +412,7 @@ Loads ready-made sliders into the Template Library in the block editor. It is of
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
 
 * **What is sent:** your browser sends the search words and the chosen filters to Openverse. When you pick a photo, your server asks Openverse for that photo's details and downloads it into your Media Library.
-* **Endpoint:** `https://api.openverse.org/v1/images/`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
+* **Endpoint:** `api.openverse.org`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
 * **Terms:** https://docs.openverse.org/terms_of_service.html — **Privacy:** https://wordpress.org/about/privacy/
 
 = Pixabay and Unsplash (through the bPlugins stock service) =
@@ -425,6 +434,7 @@ This plugin bundles the following libraries.
 * **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
 * **Immer 11.2.14** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
 * **React Router 7.18.7** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
+* **@dnd-kit** (MIT): drag-and-drop reordering in the block editor's list panels, compiled into `build/index.js` through bpl-tools. https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools
 
 = Placeholder Images =

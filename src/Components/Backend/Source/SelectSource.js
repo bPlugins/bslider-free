@@ -97,7 +97,7 @@ const SelectSource = (props) => {
     const [fetchedPostTypes, setFetchedPostTypes] = useState([]);
 
     useEffect(() => {
-        apiFetch({ path: '/bsb/v1/post-types' })
+        apiFetch({ path: '/b-slider/v1/post-types' })
             .then(res => {
                 if (Array.isArray(res)) {
                     setFetchedPostTypes(res);

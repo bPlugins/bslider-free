@@ -6,7 +6,7 @@ import { PanelBody } from '../../../Panel/AccordionPanel';
 import { syncGoogleFonts } from '../../../../utils/fontLink';
 
 /**
- * The site-wide "Load Google Fonts" setting (option `bsb_google_fonts`, off by default).
+ * The site-wide "Load Google Fonts" setting (option `b_slider_google_fonts`, off by default).
  *
  * Off, a font picked from the Google Fonts list keeps its name in the CSS and the browser uses it
  * only if it already has it. On, it is loaded from fonts.googleapis.com, which sends each
@@ -15,19 +15,19 @@ import { syncGoogleFonts } from '../../../../utils/fontLink';
 const GoogleFontsPanel = () => {
 	const canManage = useSelect(select => select('core').canUser('update', 'settings'), []);
 	const { saveEntityRecord } = useDispatch('core');
-	const [on, setOn] = useState(() => true === window.bsbGoogleFonts);
+	const [on, setOn] = useState(() => true === window.bSliderGoogleFonts);
 	const [busy, setBusy] = useState(false);
 
 	const toggle = val => {
 		setBusy(true);
 		setOn(val);
-		window.bsbGoogleFonts = val;
+		window.bSliderGoogleFonts = val;
 		syncGoogleFonts();
 
-		saveEntityRecord('root', 'site', { bsb_google_fonts: val })
+		saveEntityRecord('root', 'site', { b_slider_google_fonts: val })
 			.catch(() => {
 				setOn(!val);
-				window.bsbGoogleFonts = !val;
+				window.bSliderGoogleFonts = !val;
 				syncGoogleFonts();
 			})
 			.finally(() => setBusy(false));

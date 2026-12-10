@@ -11,18 +11,17 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
      * Off, a slider keeps its font-family and the browser uses the font if it has it, or the theme's.
      */
     class GoogleFonts {
-        // Legacy option names, kept so existing settings carry over.
-        const OPTION    = 'bsb_google_fonts';
-        const NOTICE    = 'bsb_google_fonts_notice';
-        const DISMISSED = 'bsb_google_fonts_notice_dismissed';
+        const OPTION    = 'b_slider_google_fonts';
+        const NOTICE    = 'b_slider_google_fonts_notice';
+        const DISMISSED = 'b_slider_google_fonts_notice_dismissed';
 
         public function __construct() {
             add_action( 'init', [ $this, 'registerSetting' ] );
             add_action( 'rest_api_init', [ $this, 'registerSetting' ] );
             add_action( 'enqueue_block_editor_assets', [ $this, 'editorFlag' ] );
             add_action( 'admin_notices', [ $this, 'upgradeNotice' ] );
-            add_action( 'admin_post_bsb_google_fonts_on', [ $this, 'turnOn' ] );
-            add_action( 'admin_post_bsb_google_fonts_notice_dismiss', [ $this, 'dismissNotice' ] );
+            add_action( 'admin_post_b_slider_google_fonts_on', [ $this, 'turnOn' ] );
+            add_action( 'admin_post_b_slider_google_fonts_notice_dismiss', [ $this, 'dismissNotice' ] );
             add_filter( 'removable_query_args', [ $this, 'removableQueryArgs' ] );
         }
 
@@ -31,7 +30,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
         }
 
         public function registerSetting() {
-            register_setting( 'bsb_settings', self::OPTION, [
+            register_setting( 'b_slider_settings', self::OPTION, [
                 'type'              => 'boolean',
                 'description'       => __( 'Load fonts picked in bSlider from Google Fonts.', 'b-slider' ),
                 'default'           => false,
@@ -45,7 +44,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
             $handle = generate_block_asset_handle( 'bsb/slider', 'editorScript' );
 
             if ( wp_script_is( $handle, 'registered' ) ) {
-                wp_add_inline_script( $handle, 'window.bsbGoogleFonts = ' . wp_json_encode( self::isOn() ) . ';', 'before' );
+                wp_add_inline_script( $handle, 'window.bSliderGoogleFonts = ' . wp_json_encode( self::isOn() ) . ';', 'before' );
             }
         }
 
@@ -86,7 +85,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
             }
 
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which message to show after the nonce-checked turnOn().
-            if ( isset( $_GET['bsb-google-fonts'] ) && 'on' === sanitize_key( wp_unslash( $_GET['bsb-google-fonts'] ) ) && self::isOn() ) {
+            if ( isset( $_GET['b-slider-google-fonts'] ) && 'on' === sanitize_key( wp_unslash( $_GET['b-slider-google-fonts'] ) ) && self::isOn() ) {
                 printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html__( 'Google Fonts are on. Your sliders load their fonts again.', 'b-slider' ) );
                 return;
             }
@@ -95,8 +94,8 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
                 return;
             }
 
-            $on_url      = wp_nonce_url( admin_url( 'admin-post.php?action=bsb_google_fonts_on' ), 'bsb_google_fonts_notice' );
-            $dismiss_url = wp_nonce_url( admin_url( 'admin-post.php?action=bsb_google_fonts_notice_dismiss' ), 'bsb_google_fonts_notice' );
+            $on_url      = wp_nonce_url( admin_url( 'admin-post.php?action=b_slider_google_fonts_on' ), 'b_slider_google_fonts_notice' );
+            $dismiss_url = wp_nonce_url( admin_url( 'admin-post.php?action=b_slider_google_fonts_notice_dismiss' ), 'b_slider_google_fonts_notice' );
             ?>
             <div class="notice notice-warning">
                 <p><strong><?php esc_html_e( 'bSlider: Google Fonts are now off by default', 'b-slider' ); ?></strong></p>
@@ -110,7 +109,7 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
         }
 
         public function turnOn() {
-            check_admin_referer( 'bsb_google_fonts_notice' );
+            check_admin_referer( 'b_slider_google_fonts_notice' );
 
             if ( ! current_user_can( 'manage_options' ) ) {
                 wp_die( esc_html__( 'Sorry, you are not allowed to change this setting.', 'b-slider' ), 403 );
@@ -118,12 +117,12 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
 
             update_option( self::OPTION, true );
 
-            wp_safe_redirect( add_query_arg( 'bsb-google-fonts', 'on', self::backUrl() ) );
+            wp_safe_redirect( add_query_arg( 'b-slider-google-fonts', 'on', self::backUrl() ) );
             exit;
         }
 
         public function dismissNotice() {
-            check_admin_referer( 'bsb_google_fonts_notice' );
+            check_admin_referer( 'b_slider_google_fonts_notice' );
 
             if ( ! current_user_can( 'manage_options' ) ) {
                 wp_die( esc_html__( 'Sorry, you are not allowed to change this setting.', 'b-slider' ), 403 );
@@ -136,14 +135,14 @@ if ( ! class_exists( __NAMESPACE__ . '\GoogleFonts' ) ) {
         }
 
         public function removableQueryArgs( $args ) {
-            $args[] = 'bsb-google-fonts';
+            $args[] = 'b-slider-google-fonts';
             return $args;
         }
 
         static function backUrl() {
             $back = wp_get_referer();
 
-            return $back ? remove_query_arg( 'bsb-google-fonts', $back ) : admin_url( 'edit.php?post_type=bsb' );
+            return $back ? remove_query_arg( 'b-slider-google-fonts', $back ) : admin_url( 'edit.php?post_type=bsb' );
         }
     }
     new GoogleFonts();

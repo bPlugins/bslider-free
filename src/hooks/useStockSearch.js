@@ -35,7 +35,7 @@ const fetchOpenverse = async (q, page) => {
 	};
 };
 
-const fetchProxied = (source, q, page) => apiFetch({ path: addQueryArgs('/bsb/v1/stock/search', { source, q, page }) });
+const fetchProxied = (source, q, page) => apiFetch({ path: addQueryArgs('/b-slider/v1/stock/search', { source, q, page }) });
 
 const useStockSearch = () => {
 	const [items, setItems] = useState([]);

@@ -20,14 +20,13 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
         }
 
         public function register() {
-            // Legacy REST namespace, kept so existing editor code and sliders keep working.
-            register_rest_route( 'bsb/v1', '/ai/status', [
+            register_rest_route( 'b-slider/v1', '/ai/status', [
                 'methods'             => 'GET',
                 'callback'            => [ $this, 'status' ],
                 'permission_callback' => [ __CLASS__, 'can_edit' ],
             ] );
 
-            register_rest_route( 'bsb/v1', '/ai/slides', [
+            register_rest_route( 'b-slider/v1', '/ai/slides', [
                 'methods'             => 'POST',
                 'callback'            => [ $this, 'slides' ],
                 'permission_callback' => [ __CLASS__, 'can_use' ],
@@ -63,14 +62,14 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
 
         public function slides( $request ) {
             if ( ! self::supported() ) {
-                return new \WP_Error( 'bsb_ai_unsupported', __( 'Create with AI needs WordPress 7.0 or newer.', 'b-slider' ), [ 'status' => 400 ] );
+                return new \WP_Error( 'b_slider_ai_unsupported', __( 'Create with AI needs WordPress 7.0 or newer.', 'b-slider' ), [ 'status' => 400 ] );
             }
 
-            $limit = 'bsb_ai_rate_' . get_current_user_id();
+            $limit = 'b_slider_ai_rate_' . get_current_user_id();
             $used  = (int) get_transient( $limit );
 
             if ( $used >= self::RATE_LIMIT ) {
-                return new \WP_Error( 'bsb_ai_rate', __( 'Too many AI requests. Try again in a few minutes.', 'b-slider' ), [ 'status' => 429 ] );
+                return new \WP_Error( 'b_slider_ai_rate', __( 'Too many AI requests. Try again in a few minutes.', 'b-slider' ), [ 'status' => 429 ] );
             }
 
             set_transient( $limit, $used + 1, 10 * MINUTE_IN_SECONDS );
@@ -78,7 +77,7 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
             $prompt = trim( sanitize_textarea_field( (string) $request->get_param( 'prompt' ) ) );
 
             if ( '' === $prompt ) {
-                return new \WP_Error( 'bsb_ai_empty', __( 'Describe what the slider is for first.', 'b-slider' ), [ 'status' => 400 ] );
+                return new \WP_Error( 'b_slider_ai_empty', __( 'Describe what the slider is for first.', 'b-slider' ), [ 'status' => 400 ] );
             }
 
             $prompt = mb_substr( $prompt, 0, self::MAX_PROMPT );
@@ -101,7 +100,7 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
 
                     $text = $builder->generate_text();
                 } catch ( \Throwable $e ) {
-                    $text = new \WP_Error( 'bsb_ai_failed', $e->getMessage() );
+                    $text = new \WP_Error( 'b_slider_ai_failed', $e->getMessage() );
                 }
 
                 if ( is_wp_error( $text ) ) {
@@ -119,7 +118,7 @@ if ( ! class_exists( __NAMESPACE__ . '\AiSlides' ) ) {
             }
 
             return new \WP_Error(
-                'bsb_ai_failed',
+                'b_slider_ai_failed',
                 sprintf(
                     /* translators: %s: the AI service's own message. */
                     __( 'The WordPress AI connector could not answer: %s', 'b-slider' ),

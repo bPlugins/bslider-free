@@ -4,7 +4,7 @@ import { produce } from 'immer';
 
 /** A wp-admin page, from admin_url() (b-slider.php adds `bsbAdminUrl` to the editor scripts). */
 export const adminPage = (path = '') => {
-    const base = window.bsbAdminUrl || String(window.ajaxurl || '').replace(/admin-ajax\.php$/, '');
+    const base = window.bSliderAdminUrl || String(window.ajaxurl || '').replace(/admin-ajax\.php$/, '');
 
     return `${base}${path}`;
 };
@@ -71,8 +71,8 @@ export const slideSpeedMs = ({ slideSpeed } = {}) => {
 };
 
 /** Right-to-left only where slides move sideways: Default, Thumbnails, and a horizontal Carousel. */
-// Direction applies to Standard and Ticker only; Center, Grid and 3D always ran horizontally.
-export const isVerticalCarousel = (carousel = {}) => 'vertical' === carousel?.caroDirection && ['standard', 'ticker'].includes(carousel?.carouselStyle || 'standard');
+// The Center style always runs horizontally; every other style is drawn as Standard here.
+export const isVerticalCarousel = (carousel = {}) => 'vertical' === carousel?.caroDirection && 'center' !== carousel?.carouselStyle;
 
 export const isRtlSlider = ({ isRtl, layoutType, carousel = {}, sourceType } = {}) => {
     if (!isRtl) {

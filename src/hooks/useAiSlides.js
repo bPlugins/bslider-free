@@ -52,7 +52,7 @@ const useAiSlides = ({ clientId, onPlaced }) => {
 		setPending(null);
 
 		try {
-			const res = await apiFetch({ path: '/bsb/v1/ai/slides', method: 'POST', data: { prompt: brief, count } });
+			const res = await apiFetch({ path: '/b-slider/v1/ai/slides', method: 'POST', data: { prompt: brief, count } });
 			const clean = sanitizeSlides(res?.slides, count);
 
 			if (!clean.slides.length) {

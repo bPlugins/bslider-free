@@ -10,8 +10,8 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
 
         const PROXY = 'https://api.bplugins.com/wp-json/bpl-stock/v1';
 
-        // bSlider's settings array; the Stock Images connection is its `stock_consent` key. Legacy name, kept so existing settings carry over.
-        const OPTIONS_KEY = 'bsb_options';
+        // bSlider's settings array; the Stock Images connection is its `stock_consent` key.
+        const OPTIONS_KEY = 'b_slider_options';
 
         const META = [
             'openverse' => '_b_slider_openverse_id',
@@ -43,7 +43,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             $handle = generate_block_asset_handle( 'bsb/slider', 'editorScript' );
 
             if ( wp_script_is( $handle, 'registered' ) ) {
-                wp_add_inline_script( $handle, 'window.bsbStockImages = ' . wp_json_encode( [
+                wp_add_inline_script( $handle, 'window.bSliderStockImages = ' . wp_json_encode( [
                     'connected'  => self::has_consent(),
                     'canConnect' => current_user_can( 'manage_options' ),
                 ] ) . ';', 'before' );
@@ -51,8 +51,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
         }
 
         public function register_routes() {
-            // Legacy REST namespace, kept so existing editor code and sliders keep working.
-            register_rest_route( 'bsb/v1', '/stock/consent', [
+            register_rest_route( 'b-slider/v1', '/stock/consent', [
                 'methods'             => 'POST',
                 'callback'            => [ $this, 'consent' ],
                 'permission_callback' => [ __CLASS__, 'can_connect' ],
@@ -64,7 +63,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 ],
             ] );
 
-            register_rest_route( 'bsb/v1', '/stock/import', [
+            register_rest_route( 'b-slider/v1', '/stock/import', [
                 'methods'             => 'POST',
                 'callback'            => [ $this, 'import' ],
                 'permission_callback' => [ __CLASS__, 'can_use' ],
@@ -82,7 +81,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
                 ],
             ] );
 
-            register_rest_route( 'bsb/v1', '/stock/search', [
+            register_rest_route( 'b-slider/v1', '/stock/search', [
                 'methods'             => 'GET',
                 'callback'            => [ $this, 'search' ],
                 'permission_callback' => [ __CLASS__, 'can_use' ],
@@ -118,7 +117,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             }
 
             if ( ! self::has_consent() ) {
-                return new \WP_Error( 'bsb_stock_not_connected', __( 'Stock Images is not connected. An administrator has to connect it first.', 'b-slider' ), [ 'status' => 403 ] );
+                return new \WP_Error( 'b_slider_stock_not_connected', __( 'Stock Images is not connected. An administrator has to connect it first.', 'b-slider' ), [ 'status' => 403 ] );
             }
 
             return true;
@@ -169,15 +168,15 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             $body = is_wp_error( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
 
             if ( 404 === $code && 'rest_no_route' !== ( $body['code'] ?? '' ) ) {
-                return new \WP_Error( 'bsb_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
+                return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
             }
 
             if ( 429 === $code ) {
-                return new \WP_Error( 'bsb_stock_busy', __( 'Too many requests right now. Please try again in a little while.', 'b-slider' ), [ 'status' => 429 ] );
+                return new \WP_Error( 'b_slider_stock_busy', __( 'Too many requests right now. Please try again in a little while.', 'b-slider' ), [ 'status' => 429 ] );
             }
 
             if ( 200 !== $code || ! is_array( $body ) ) {
-                return new \WP_Error( 'bsb_stock_unreachable', __( 'The photo service could not be reached. Please try again.', 'b-slider' ), [ 'status' => 503 ] );
+                return new \WP_Error( 'b_slider_stock_unreachable', __( 'The photo service could not be reached. Please try again.', 'b-slider' ), [ 'status' => 503 ] );
             }
 
             return $body;
@@ -288,11 +287,11 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             }
 
             if ( empty( $image['url'] ) || ! wp_http_validate_url( $image['url'] ) ) {
-                return new \WP_Error( 'bsb_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
+                return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
             }
 
             if ( ! in_array( $image['license'] ?? '', self::LICENSES, true ) || ! empty( $image['mature'] ) ) {
-                return new \WP_Error( 'bsb_stock_license', __( 'This photo cannot be imported.', 'b-slider' ), [ 'status' => 403 ] );
+                return new \WP_Error( 'b_slider_stock_license', __( 'This photo cannot be imported.', 'b-slider' ), [ 'status' => 403 ] );
             }
 
             $title = self::clean( $image['title'] ?? '' );
@@ -315,7 +314,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             }
 
             if ( empty( $photo['url'] ) || ! self::is_pixabay_image( $photo['url'] ) ) {
-                return new \WP_Error( 'bsb_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
+                return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
             }
 
             $creator = self::clean( $photo['creator'] ?? '' );
@@ -340,7 +339,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             }
 
             if ( empty( $photo['url'] ) || ! self::is_unsplash_image( $photo['url'] ) ) {
-                return new \WP_Error( 'bsb_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
+                return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
             }
 
             $creator = self::clean( $photo['creator'] ?? '' );
@@ -366,7 +365,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             $tmp = wp_tempnam( $url );
 
             if ( ! $tmp ) {
-                return new \WP_Error( 'bsb_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 500 ] );
+                return new \WP_Error( 'b_slider_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 500 ] );
             }
 
             $response = wp_safe_remote_get( $url, [
@@ -380,7 +379,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
                 wp_delete_file( $tmp );
 
-                return new \WP_Error( 'bsb_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 503 ] );
+                return new \WP_Error( 'b_slider_stock_download', __( 'The photo could not be downloaded. Please try another one.', 'b-slider' ), [ 'status' => 503 ] );
             }
 
             return $tmp;
@@ -404,7 +403,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             if ( ! $mime || ! isset( self::MIMES[ $mime ] ) ) {
                 wp_delete_file( $tmp );
 
-                return new \WP_Error( 'bsb_stock_type', __( 'This photo is not in a supported image format.', 'b-slider' ), [ 'status' => 415 ] );
+                return new \WP_Error( 'b_slider_stock_type', __( 'This photo is not in a supported image format.', 'b-slider' ), [ 'status' => 415 ] );
             }
 
             $title = $photo['title'];
@@ -421,7 +420,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StockImporter' ) ) {
             if ( is_wp_error( $attachment ) ) {
                 wp_delete_file( $tmp );
 
-                return new \WP_Error( 'bsb_stock_save', __( 'The photo could not be added to the Media Library.', 'b-slider' ), [ 'status' => 500 ] );
+                return new \WP_Error( 'b_slider_stock_save', __( 'The photo could not be added to the Media Library.', 'b-slider' ), [ 'status' => 500 ] );
             }
 
             update_post_meta( $attachment, self::META[ $source ], $id );

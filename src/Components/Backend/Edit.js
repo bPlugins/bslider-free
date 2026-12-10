@@ -85,7 +85,7 @@ const Edit = (props) => {
 	 */
 	useEffect(() => {
 		if (acfFieldsToFetch.length > 0 && Array.isArray(posts) && posts.length > 0) {
-			apiFetch({ path: `/bsb/v1/post-acf-values?post_ids=${posts.map(p => p.id).join(',')}&fields=${acfFieldsToFetch.join(',')}` })
+			apiFetch({ path: `/b-slider/v1/post-acf-values?post_ids=${posts.map(p => p.id).join(',')}&fields=${acfFieldsToFetch.join(',')}` })
 				.then(res => {
 					if (res && typeof res === 'object') {
 						setAcfValuesMap(res);

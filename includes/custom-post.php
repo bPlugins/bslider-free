@@ -33,7 +33,7 @@ class CustomPost{
 				'item_updated'	=> __('Update Slider', 'b-slider'),
 				'item_trashed'  => __('Slider trashed', 'b-slider'),
 				'search_items'	=> __( 'Search', 'b-slider'),
-				'not_found'		=> __( 'Sorry, we couldn\'t find the that you are looking for.', 'b-slider' )
+				'not_found'		=> __( 'Sorry, we couldn\'t find the slider you are looking for.', 'b-slider' )
 			],
 			'public'				=> false,
 			'show_ui'				=> true, 		

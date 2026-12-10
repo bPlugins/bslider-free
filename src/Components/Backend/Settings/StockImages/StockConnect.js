@@ -5,7 +5,7 @@ import { Button, Icon, Notice } from '@wordpress/components';
 import { download, image, link, search, shield } from '@wordpress/icons';
 
 // Connect (true) or disconnect (false) the tab for the whole site. Administrators only, checked again on the server.
-export const setStockConsent = allow => apiFetch({ path: '/bsb/v1/stock/consent', method: 'POST', data: { allow } });
+export const setStockConsent = allow => apiFetch({ path: '/b-slider/v1/stock/consent', method: 'POST', data: { allow } });
 
 // Shown in place of the Stock Images tab until an administrator connects it: nothing is searched before that.
 const StockConnect = ({ canConnect, onConnected }) => {

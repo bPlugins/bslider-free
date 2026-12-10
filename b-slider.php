@@ -2,8 +2,8 @@
 /**
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: https://bplugins.com/products/b-slider/
- * Description: Simple slider with bootstrap.
- * Version: 2.5.0
+ * Description: Build image, post, WooCommerce, video and block-built sliders with a block or a shortcode.
+ * Version: 2.5.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -24,7 +24,7 @@
     // Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
     define( 'B_SLIDER_YIELDS_TO_PRO', true );
 
-    define('B_SLIDER_PLUGIN_VERSION', '2.5.0');
+    define('B_SLIDER_PLUGIN_VERSION', '2.5.1');
     define('B_SLIDER_DIR', plugin_dir_url(__FILE__));
     define('B_SLIDER_DIR_PATH', plugin_dir_path(__FILE__));
     define('B_SLIDER_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -130,7 +130,7 @@
                 $handle = generate_block_asset_handle( $block, 'editorScript' );
 
                 if ( wp_script_is( $handle, 'registered' ) ) {
-                    wp_add_inline_script( $handle, 'window.bsbAdminUrl = ' . wp_json_encode( admin_url() ) . ';', 'before' );
+                    wp_add_inline_script( $handle, 'window.bSliderAdminUrl = ' . wp_json_encode( admin_url() ) . ';', 'before' );
                 }
             }
         }
@@ -153,7 +153,7 @@
             // footer-bound script enqueued from `enqueue_block_editor_assets` can miss that pass
             // entirely: WordPress goes on reporting it as enqueued while the tag is never printed.
             wp_enqueue_script(
-                'bsb-template-library',
+                'b-slider-template-library',
                 B_SLIDER_DIR . 'build/template-library.js',
                 array_merge( $asset['dependencies'], [ 'wp-util' ] ),
                 $asset['version'],
@@ -161,20 +161,20 @@
             );
 
             wp_enqueue_style(
-                'bsb-template-library',
+                'b-slider-template-library',
                 B_SLIDER_DIR . 'build/template-library.css',
                 [],
                 $asset['version']
             );
 
-            wp_set_script_translations( 'bsb-template-library', 'b-slider', B_SLIDER_DIR_PATH . 'languages' );
+            wp_set_script_translations( 'b-slider-template-library', 'b-slider', B_SLIDER_DIR_PATH . 'languages' );
 
             // The AJAX nonce, and whether an administrator has connected the library (nothing is
             // requested from templates.bplugins.com before that). Pro templates are listed but cannot be imported (see Templates::templateImport()).
             wp_add_inline_script(
-                'bsb-template-library',
-                'window.bsbTemplateLibrary = ' . wp_json_encode( [
-                    'nonce'   => wp_create_nonce( 'bsb_template' ),
+                'b-slider-template-library',
+                'window.bSliderTemplateLibrary = ' . wp_json_encode( [
+                    'nonce'   => wp_create_nonce( 'b_slider_template' ),
                     'consent' => [
                         'granted'  => \B_SLIDER\Templates\Templates::has_consent(),
                         'canGrant' => current_user_can( 'manage_options' ),

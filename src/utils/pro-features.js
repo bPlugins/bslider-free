@@ -83,7 +83,7 @@ export const PRO_FEATURES = {
 	thumbnailsStyle: [__('Position (Bottom, Top, Right, Left)', 'b-slider'), __('Height', 'b-slider')],
 
 	/* Layer-Based Builder (Gutenberg Blocks source) */
-	layerTiming: [__('Exit Animation', 'b-slider'), __('Fine-tuned Delay, Duration & Easing', 'b-slider'), __('Start While the Slide Moves In', 'b-slider'), __('Play Only Once', 'b-slider'), __('Start Scale, Angle & Pivot Point', 'b-slider')],
+	layerTiming: [__('Exit Animation', 'b-slider'), __('Fine-tuned Duration & Easing', 'b-slider'), __('Start While the Slide Moves In', 'b-slider'), __('Play Only Once', 'b-slider'), __('Start Scale, Angle & Pivot Point', 'b-slider')],
 	loopAnimation: [__('Float, Flash, Shake & Swing Loop Effects', 'b-slider')],
 
 

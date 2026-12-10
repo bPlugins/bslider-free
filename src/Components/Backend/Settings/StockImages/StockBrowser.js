@@ -21,7 +21,7 @@ const SOURCES = [
 	{ value: 'pixabay', label: 'Pixabay' },
 ];
 
-const importPhoto = (id, source) => apiFetch({ path: '/bsb/v1/stock/import', method: 'POST', data: { id, source } });
+const importPhoto = (id, source) => apiFetch({ path: '/b-slider/v1/stock/import', method: 'POST', data: { id, source } });
 
 const StockSearch = ({ onImported, multiple = false, canConnect, onDisconnected }) => {
 	const [query, setQuery] = useState('');
@@ -165,14 +165,14 @@ const StockSearch = ({ onImported, multiple = false, canConnect, onDisconnected 
 
 // The search only appears once an administrator has connected the tab; until then the Connect screen does.
 const StockBrowser = props => {
-	const settings = window.bsbStockImages || {};
+	const settings = window.bSliderStockImages || {};
 	const canConnect = !!settings.canConnect;
 	const [connected, setConnected] = useState(!!settings.connected);
 
 	// Kept on the page's settings too, so the next media window opens in the same state.
 	const change = value => {
-		if (window.bsbStockImages) {
-			window.bsbStockImages.connected = value;
+		if (window.bSliderStockImages) {
+			window.bSliderStockImages.connected = value;
 		}
 		setConnected(value);
 	};
