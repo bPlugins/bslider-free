@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -163,7 +163,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.5.2 - 10 December, 2026 =
+= 2.5.3 - 10 December, 2026 =
+* Readme: The exact steps and versions to rebuild `build/` from source.
+* Fix: Built from bpl-tools 2.3.0, so the bundled Immer is 11.2.14 as listed.
 * Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
 * Fix: Settings saved by 2.5.0 (Google Fonts, the Template Library and Stock Images connections, template favorites) carry over after the update.
 * Change: Script, style, AJAX and option names now start with the plugin's own b-slider prefix.
@@ -319,7 +321,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
-= 2.5.2 =
+= 2.5.3 =
 Privacy update: the dashboard pages no longer contact any server. Your settings and existing sliders carry over.
 
 = 2.5.0 =
@@ -345,14 +347,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.2/src). To build them yourself:
+The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.3/src). To build them yourself (Node.js 22 or newer):
 
-1. Clone [bslider-free](https://github.com/bPlugins/bslider-free) (tag `v2.5.2`) into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools) next to it, so the `bpl-tools` folder sits next to the `b-slider` folder.
-2. Run `npm install`, then `npm run build` (or `npm run start` while developing) in the `b-slider` folder.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.3` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
+3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
-The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack).
+The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
 
 == 💙 Love bSlider? ==
 
