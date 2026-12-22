@@ -27,8 +27,8 @@ extra_source() {
 	guard src/utils/config.js 'src: safeMediaUrl\(slide\?\.video\?\.url\)' "the video lightbox no longer passes URLs through safeMediaUrl (2.2.4)"
 	guard includes/AcfFields.php "\\\$out\['value'\] = wp_kses_post\( trim\(" "ACF values are no longer run through wp_kses_post (2.2.4)"
 	guard includes/AcfFields.php "\\\$out\['url'\]   = esc_url_raw\( trim\(" "ACF URLs are no longer run through esc_url_raw (2.2.4)"
-	# Posts AJAX: nonce, per_page cap, signed ACF fields (2.2.4), published posts only without a password (1b70262).
-	guard includes/PostsAjax.php 'if\( !wp_verify_nonce\( \$nonce, self::NONCE_ACTION \)\)\{\s*wp_send_json_error' "bsbPosts lost its nonce check"
+	# Posts AJAX: nonce (logged-in users; cached pages keep working), per_page cap, signed ACF fields (2.2.4), published posts only without a password (1b70262).
+	guard includes/PostsAjax.php 'if\( is_user_logged_in\(\) && !wp_verify_nonce\( \$nonce, self::NONCE_ACTION \) && !wp_verify_nonce\( \$nonce, self::LEGACY_NONCE_ACTION \)\)\{\s*wp_send_json_error' "b_slider_posts lost its nonce check for logged-in users (2.5.4)"
 	guard includes/PostsAjax.php 'if \( \$per_page < 1 \|\| \$per_page > self::MAX_PER_PAGE \)' "bsbPosts lost its per_page cap (2.2.4)"
 	guard includes/PostsAjax.php "hash_equals\( Posts::querySignature\( \\\$postsQuery \), \\\$sig \)" "bsbPosts no longer checks the signed ACF fields and excerpt length (2.2.4)"
 	guard includes/Posts.php "'has_password'\s*=> false,\s*'post_status'\s*=> 'publish'" "post queries no longer limit to published posts without a password"
@@ -42,26 +42,33 @@ extra_source() {
 	guard includes/custom-post.php "case 'private':\s*if \( current_user_can\( 'read_post', \\\$post_id \) \)" "the slider shortcode shows private sliders to anyone again"
 	# Template Library: nonce + edit_posts, fixed favourites option key, image host allow-list, consent (2.2.4, 2.5.0).
 	guard includes/Templates/Templates.php "if \( ! current_user_can\( 'edit_posts' \) \) \{\s*wp_send_json_error\( 'Insufficient Permissions' \);" "Template Library handlers lost their edit_posts check"
-	guard includes/Templates/Templates.php "\\\$optionKey = 'bsbFavoritesTemplates';" "the favourites option key can be chosen by the request again (2.2.4)"
-	guard includes/Templates/Image.php "if \( 'bplugins\.com' !== \\\$host && '\.bplugins\.com' !== substr\( \\\$host, -13 \) \)" "template image import no longer limits hosts to bplugins.com (2.2.4)"
+	guard includes/Templates/Templates.php '\$metaKey = .b_slider_favorite_templates.;' "the favourites meta key can be chosen by the request again (2.2.4)"
+	guard includes/Templates/Templates.php "json_decode\( sanitize_text_field\( wp_unslash\( \\\$_POST\['favorites'\] \) \), true \)" "Template Library favorites are decoded before they are sanitized again (2.5.4)"
+	guard includes/Templates/Image.php "if \( ! in_array\( \\\$host, \[ 'templates\.bplugins\.com', 'b-slider\.bplugins\.com' \], true \) \)" "template image import no longer limits hosts to the two bPlugins sites (2.2.4)"
 	guard includes/Templates/Image.php '\$tmp = download_url\( \$attachment\[.url.\], 30 \);' "template image import no longer goes through download_url + media_handle_sideload (2.2.4)"
-	guard includes/Templates/Templates.php "check_ajax_referer\( 'bsb_template', '_wpnonce' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Template Library connect step lost its nonce or manage_options check (2.5.0)"
+	guard includes/Templates/Templates.php "check_ajax_referer\( 'b_slider_template', '_wpnonce' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Template Library connect step lost its nonce or manage_options check (2.5.0)"
 	guard includes/Templates/Templates.php "private static function requireConsent\(\) \{\s*if \( ! self::has_consent\(\) \)" "the Template Library calls templates.bplugins.com before consent again (2.5.0)"
 	guard includes/Templates/Templates.php "'user-agent' => 'bSlider/' \. B_SLIDER_PLUGIN_VERSION," "template requests send WordPress's User-Agent (the site address) again (2.5.0)"
-	guard includes/Templates/Templates.php "&& ! self::isProTemplate\( \\\$pattern \)" "the Template Library lists Pro templates in the free plugin again (trialware, 2.5.0)"
+	guard includes/Templates/Templates.php "if \( self::isProTemplate\( \\\$item \) \) \{\s*\\\$item->original_content = '';" "the Template Library sends Pro templates' markup to the free plugin again (trialware, 2.5.0)"
+	guard includes/Templates/Templates.php "if \( self::isProTemplate\( \\\$template \) \) \{\s*wp_send_json_error" "the free plugin can import Pro templates again (trialware, 2.5.0)"
+	guard includes/Templates/Templates.php "\\\$content = self::cleanMarkup\( \\\$template->original_content \?\? '' \);" "imported template markup is no longer filtered (core/html, kses) (2.5.4)"
 	# Google Fonts only after the site owner turns them on (closure: G7/G8, 2.5.0).
 	guard includes/GoogleFonts.php "return \(bool\) get_option\( self::OPTION, false \);" "Google Fonts are no longer off by default (2.5.0)"
 	guard src/render.php "foreach \( \( \\\$attributes\['_googleFonts'\] \? \\\$font_weights : \[\] \)" "render.php enqueues Google Fonts without the setting again (2.5.0)"
-	guard includes/GoogleFonts.php "public function turnOn\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "Turn on Google Fonts lost its nonce or capability check (2.5.0)"
-	guard includes/GoogleFonts.php "public function dismissNotice\(\) \{\s*check_admin_referer\( 'bsb_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Google Fonts notice dismiss lost its nonce or capability check (2.5.0)"
+	guard includes/GoogleFonts.php "public function turnOn\(\) \{\s*check_admin_referer\( 'b_slider_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "Turn on Google Fonts lost its nonce or capability check (2.5.0)"
+	guard includes/GoogleFonts.php "public function dismissNotice\(\) \{\s*check_admin_referer\( 'b_slider_google_fonts_notice' \);\s*if \( ! current_user_can\( 'manage_options' \) \)" "the Google Fonts notice dismiss lost its nonce or capability check (2.5.0)"
 	# Plyr's sprite and blank video come from the plugin, not cdn.plyr.io (closure audit item 19, 2.5.0).
-	guard b-slider.php "wp_add_inline_script\( 'b-slider-plyr-script', 'window\.bsbPlyrAssets = '" "Plyr's local sprite and blank video are no longer passed in (2.5.0)"
-	guard src/utils/config.js '\.\.\.\(iconUrl \? \{ iconUrl \} : \{ loadSprite: false \}\),' "Plyr falls back to cdn.plyr.io for its sprite again (2.5.0)"
+	guard includes/Plugin.php "wp_add_inline_script\( 'b-slider-plyr-script', 'window\.bSliderAssetsUrl = '" "Plyr's local sprite and blank video are no longer passed in (2.5.0)"
+	guard src/utils/config.js '\? \{ iconUrl: `\$\{base\}plyr/plyr\.svg`, blankVideo: `\$\{base\}plyr/blank\.mp4` \}\s*: \{ loadSprite: false, blankVideo: .. \};' "Plyr falls back to cdn.plyr.io for its sprite again (2.5.0)"
 	# Escaped plugin action links (closure audit item 23), fixed version constant (never time()).
-	guard b-slider.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.5.0)"
+	guard includes/Plugin.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.5.0)"
 	guard b-slider.php "define\('B_SLIDER_PLUGIN_VERSION', '[0-9.]+'\);" "B_SLIDER_PLUGIN_VERSION is no longer a fixed string"
 	# Pro's free-plugin detection needs the stub after freemius-lite's removal (2.5.0).
 	guard b-slider.php "function b_slider_fs\(\) \{\s*return null;" "the b_slider_fs() stub is gone: activating Pro would fatal (2.5.0)"
+	# Free and Pro both active with OPcache: the main class must not be declared in b-slider.php (2.5.4).
+	guard b-slider.php "require_once plugin_dir_path\(__FILE__\) \. '/includes/Plugin\.php';" "B_Slider is declared in b-slider.php again: free + Pro with OPcache would fatal (2.5.4)"
+	# Posts: a contributor or a logged-out request cannot crash the page with array settings (2.5.4).
+	guard includes/Posts.php "\\\$metaDateFormat       = is_string\( \\\$metaDateFormat \) \? sanitize_text_field\( \\\$metaDateFormat \) : 'M j, Y';" "arrangedPosts() no longer checks metaDateFormat is a string (2.5.4)"
 }
 
 # Checks on the built plugin.

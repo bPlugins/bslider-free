@@ -1168,7 +1168,8 @@
     }
 }
 
-.swiper-wrapper {
+/* Only bSlider's own Swiper: a theme's or another plugin's Swiper keeps its easing. */
+.wp-block-bsb-slider .swiper-wrapper {
     transition-timing-function: linear !important;
 }
 
@@ -1176,8 +1177,9 @@
 *
 *column set
 */
+/* Inside bSlider only, so WooCommerce's ul.products.columns-4 and the Gallery's columns-3 are left alone. */
 @for $i from 1 through 12 {
-    .columns-#{$i} {
+    .wp-block-bsb-slider .columns-#{$i} {
         grid-template-columns: repeat(#{$i}, 1fr);
         columns: $i;
     }
@@ -1188,7 +1190,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (max-width: 768px) {
     @for $i from 1 through 12 {
-        .columns-tablet-#{$i}#{$bsb-std-bp} {
+        .wp-block-bsb-slider .columns-tablet-#{$i}#{$bsb-std-bp} {
             grid-template-columns: repeat(#{$i}, 1fr);
             columns: $i;
         }
@@ -1197,7 +1199,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (max-width: 576px) {
     @for $i from 1 through 12 {
-        .columns-mobile-#{$i}#{$bsb-std-bp} {
+        .wp-block-bsb-slider .columns-mobile-#{$i}#{$bsb-std-bp} {
             grid-template-columns: repeat(#{$i}, 1fr);
             columns: $i;
         }
@@ -1280,7 +1282,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 }
 
 /* Reveals: a clip-path wipe from one edge, and a mask the layer rises out of (clip and move cancel, so its box stays put). */
-@keyframes bsbWipeInLeft {
+@keyframes bSliderWipeInLeft {
     from {
         clip-path: inset(0 100% 0 0);
     }
@@ -1290,7 +1292,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbWipeInRight {
+@keyframes bSliderWipeInRight {
     from {
         clip-path: inset(0 0 0 100%);
     }
@@ -1300,7 +1302,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbWipeInUp {
+@keyframes bSliderWipeInUp {
     from {
         clip-path: inset(100% 0 0 0);
     }
@@ -1310,7 +1312,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbWipeInDown {
+@keyframes bSliderWipeInDown {
     from {
         clip-path: inset(0 0 100% 0);
     }
@@ -1320,7 +1322,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbMaskInUp {
+@keyframes bSliderMaskInUp {
     from {
         transform: translateY(100%);
         clip-path: inset(0 0 100% 0);
@@ -1340,28 +1342,28 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 }
 
 .animate__bsbWipeInLeft {
-    animation-name: bsbWipeInLeft;
+    animation-name: bSliderWipeInLeft;
 }
 
 .animate__bsbWipeInRight {
-    animation-name: bsbWipeInRight;
+    animation-name: bSliderWipeInRight;
 }
 
 .animate__bsbWipeInUp {
-    animation-name: bsbWipeInUp;
+    animation-name: bSliderWipeInUp;
 }
 
 .animate__bsbWipeInDown {
-    animation-name: bsbWipeInDown;
+    animation-name: bSliderWipeInDown;
 }
 
 .animate__bsbMaskInUp {
-    animation-name: bsbMaskInUp;
+    animation-name: bSliderMaskInUp;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Scale, Rotate, Tilt (3D), Skew and Custom start from these fixed values. */
-@keyframes bsbScaleIn {
+@keyframes bSliderScaleIn {
     from {
         opacity: 0;
         transform: scale(1.2);
@@ -1373,7 +1375,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbRotateIn {
+@keyframes bSliderRotateIn {
     from {
         opacity: 0;
         transform: rotate(-15deg);
@@ -1385,7 +1387,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbTiltIn {
+@keyframes bSliderTiltIn {
     from {
         opacity: 0;
         transform: perspective(1000px) rotateX(60deg);
@@ -1397,7 +1399,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbSkewIn {
+@keyframes bSliderSkewIn {
     from {
         opacity: 0;
         transform: skewX(-20deg);
@@ -1409,7 +1411,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbCustomIn {
+@keyframes bSliderCustomIn {
     from {
         opacity: 0;
         transform: translate3d(0px, 60px, 0) scale(0.8) rotate(-10deg);
@@ -1422,24 +1424,24 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 }
 
 .animate__bsbScaleIn {
-    animation-name: bsbScaleIn;
+    animation-name: bSliderScaleIn;
 }
 
 .animate__bsbRotateIn {
-    animation-name: bsbRotateIn;
+    animation-name: bSliderRotateIn;
 }
 
 .animate__bsbTiltIn {
-    animation-name: bsbTiltIn;
+    animation-name: bSliderTiltIn;
     backface-visibility: hidden;
 }
 
 .animate__bsbSkewIn {
-    animation-name: bsbSkewIn;
+    animation-name: bSliderSkewIn;
 }
 
 .animate__bsbCustomIn {
-    animation-name: bsbCustomIn;
+    animation-name: bSliderCustomIn;
 }
 
 .animate__bsbScaleIn,
@@ -1451,7 +1453,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 }
 
 /* Diagonal entries: both axes travel the layer's own width and height. */
-@keyframes bsbFadeInTopLeft {
+@keyframes bSliderFadeInTopLeft {
     from {
         opacity: 0;
         transform: translate3d(-100%, -100%, 0);
@@ -1463,7 +1465,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbFadeInTopRight {
+@keyframes bSliderFadeInTopRight {
     from {
         opacity: 0;
         transform: translate3d(100%, -100%, 0);
@@ -1475,7 +1477,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbFadeInBottomLeft {
+@keyframes bSliderFadeInBottomLeft {
     from {
         opacity: 0;
         transform: translate3d(-100%, 100%, 0);
@@ -1487,7 +1489,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     }
 }
 
-@keyframes bsbFadeInBottomRight {
+@keyframes bSliderFadeInBottomRight {
     from {
         opacity: 0;
         transform: translate3d(100%, 100%, 0);
@@ -1500,19 +1502,19 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 }
 
 .animate__bsbFadeInTopLeft {
-    animation-name: bsbFadeInTopLeft;
+    animation-name: bSliderFadeInTopLeft;
 }
 
 .animate__bsbFadeInTopRight {
-    animation-name: bsbFadeInTopRight;
+    animation-name: bSliderFadeInTopRight;
 }
 
 .animate__bsbFadeInBottomLeft {
-    animation-name: bsbFadeInBottomLeft;
+    animation-name: bSliderFadeInBottomLeft;
 }
 
 .animate__bsbFadeInBottomRight {
-    animation-name: bsbFadeInBottomRight;
+    animation-name: bSliderFadeInBottomRight;
 }
 
 .animate__zoomIn,
@@ -2061,10 +2063,10 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 
 .carousel-inner > .carousel-item.active .bsb-slide-bg.bsb-ken-burns,
 .bsbCarousel .carousel-item.active .bsb-slide-bg.bsb-ken-burns {
-    animation: bsbKenBurnsIn 8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    animation: bSliderKenBurnsIn 8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
-@keyframes bsbKenBurnsIn {
+@keyframes bSliderKenBurnsIn {
     0% {
         transform: scale(1);
     }
@@ -2074,33 +2076,33 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 }
 
 /* First-view reveal (firstReveal.js): hidden until in view; a 3s failsafe shows it if the script never runs. */
-@keyframes bsbRevealFailsafe {
+@keyframes bSliderRevealFailsafe {
     to {
         opacity: 1;
     }
 }
 
-@keyframes bsbRevealFade {
+@keyframes bSliderRevealFade {
     from {
         opacity: 0;
     }
 }
 
-@keyframes bsbRevealZoom {
+@keyframes bSliderRevealZoom {
     from {
         opacity: 0;
         transform: scale(0.94);
     }
 }
 
-@keyframes bsbRevealUp {
+@keyframes bSliderRevealUp {
     from {
         opacity: 0;
         transform: translateY(40px);
     }
 }
 
-@keyframes bsbRevealWipe {
+@keyframes bSliderRevealWipe {
     from {
         clip-path: inset(0 100% 0 0);
     }
@@ -2108,7 +2110,7 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 
 .wp-block-bsb-slider[data-bsb-reveal]:not(.bsb-revealed) {
     opacity: 0;
-    animation: bsbRevealFailsafe 0.01s 3s forwards;
+    animation: bSliderRevealFailsafe 0.01s 3s forwards;
 }
 
 .wp-block-bsb-slider[data-bsb-reveal].bsb-reveal-armed:not(.bsb-revealed) {
@@ -2117,19 +2119,19 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
 
 /* `backwards`, so no transform stays on the slider afterwards to trap its fixed-position parts. */
 .wp-block-bsb-slider.bsb-revealed[data-bsb-reveal="fade"] {
-    animation: bsbRevealFade 0.9s ease-out backwards;
+    animation: bSliderRevealFade 0.9s ease-out backwards;
 }
 
 .wp-block-bsb-slider.bsb-revealed[data-bsb-reveal="zoom"] {
-    animation: bsbRevealZoom 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation: bSliderRevealZoom 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 
 .wp-block-bsb-slider.bsb-revealed[data-bsb-reveal="up"] {
-    animation: bsbRevealUp 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation: bSliderRevealUp 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 
 .wp-block-bsb-slider.bsb-revealed[data-bsb-reveal="wipe"] {
-    animation: bsbRevealWipe 1.1s cubic-bezier(0.77, 0, 0.175, 1) backwards;
+    animation: bSliderRevealWipe 1.1s cubic-bezier(0.77, 0, 0.175, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2625,4 +2627,23 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
     > * {
         pointer-events: auto;
     }
+}
+
+// The loading spinner (Components/Common/Loading.js).
+.b-slider-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 8px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: middle;
+	animation: bSliderSpin 0.8s linear infinite;
+}
+
+@keyframes bSliderSpin {
+	to {
+		transform: rotate(360deg);
+	}
 }

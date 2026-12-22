@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { adminUrl } from '../../utils/functions';
-import { crown } from '../../utils/icons';
+import { infoIcon, arrowUpRight } from '../../utils/icons';
 
 /**
  * An advert for a layout of bSlider Pro, a separate plugin, next to the layouts this one offers:
@@ -15,7 +15,7 @@ const ProListLayoutPromo = ({ variant = 'full', sourceType }) => {
 
     const proBtn = (
         <a className="bsb_pro_promo_btn" href={adminUrl()} target="_blank" rel="noreferrer">
-            {crown(14, 14)}
+            {arrowUpRight(14, 14)}
             <span>{__('Get bSlider Pro', 'b-slider')}</span>
         </a>
     );
@@ -23,7 +23,7 @@ const ProListLayoutPromo = ({ variant = 'full', sourceType }) => {
     if ('compact' === variant) {
         return (
             <div className="bsb_pro_promo is_compact" style={{ marginTop: '8px' }}>
-                <div className="bsb_pro_promo_icon">{crown(16, 16)}</div>
+                <div className="bsb_pro_promo_icon">{infoIcon(16, 16)}</div>
 
                 <div className="bsb_pro_promo_body">
                     <p className="bsb_pro_promo_text">{compactText}</p>
@@ -36,7 +36,7 @@ const ProListLayoutPromo = ({ variant = 'full', sourceType }) => {
 
     return (
         <div className="bsb_pro_promo" style={{ marginTop: '30px' }}>
-            <div className="bsb_pro_promo_icon">{crown(20, 20)}</div>
+            <div className="bsb_pro_promo_icon">{infoIcon(20, 20)}</div>
             <div className="bsb_pro_promo_body">
                 <span className="bsb_pro_promo_badge">{__('bSlider Pro', 'b-slider')}</span>
                 <h4 className="bsb_pro_promo_title">{isBlocks

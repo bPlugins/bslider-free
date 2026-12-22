@@ -20,3 +20,10 @@ CLAUDE.md
 
 # Duplicate plugin copy at repo root
 /b-slider/
+# Internal notes and research, kept local only (not for the public repo)
+/competitor-demos.tsv
+/depicter-map.md
+/depicter-map.tsv
+/bslider-demos.csv
+/todo.txt
+/readme.md

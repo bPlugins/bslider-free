@@ -176,7 +176,7 @@ export const entryEffectOpt = [
     { label: __('Rotate In', 'b-slider'), value: 'bsbRotateIn' },
     { label: __('Tilt In (3D)', 'b-slider'), value: 'bsbTiltIn' },
     { label: __('Skew In', 'b-slider'), value: 'bsbSkewIn' },
-    { label: __('Custom (move, scale, rotate)', 'b-slider'), value: 'bsbCustomIn' },
+    { label: __('Move, scale & rotate in', 'b-slider'), value: 'bsbCustomIn' },
 ];
 
 /** The preset delays a free layer can start after — enough to put one layer after another. */

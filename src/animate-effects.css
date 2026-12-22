@@ -150,7 +150,7 @@
     transform: translate3d(0, -4px, 0) scaleY(1.02);
   }
 }
-@keyframes bounce {
+@keyframes bSliderBounce {
   from,
   20%,
   53%,
@@ -189,8 +189,8 @@
   }
 }
 .animate__bounce {
-  -webkit-animation-name: bounce;
-  animation-name: bounce;
+  -webkit-animation-name: bSliderBounce;
+  animation-name: bSliderBounce;
   -webkit-transform-origin: center bottom;
   transform-origin: center bottom;
 }
@@ -211,7 +211,7 @@
     transform: scale3d(1, 1, 1);
   }
 }
-@keyframes pulse {
+@keyframes bSliderPulse {
   from {
     -webkit-transform: scale3d(1, 1, 1);
     transform: scale3d(1, 1, 1);
@@ -228,8 +228,8 @@
   }
 }
 .animate__pulse {
-  -webkit-animation-name: pulse;
-  animation-name: pulse;
+  -webkit-animation-name: bSliderPulse;
+  animation-name: bSliderPulse;
   -webkit-animation-timing-function: ease-in-out;
   animation-timing-function: ease-in-out;
 }
@@ -281,7 +281,7 @@
     transform: scale3d(1, 1, 1);
   }
 }
-@keyframes bounceIn {
+@keyframes bSliderBounceIn {
   from,
   20%,
   40%,
@@ -330,8 +330,8 @@
   animation-duration: calc(1s * 0.75);
   -webkit-animation-duration: calc(var(--animate-duration) * 0.75);
   animation-duration: calc(var(--animate-duration) * 0.75);
-  -webkit-animation-name: bounceIn;
-  animation-name: bounceIn;
+  -webkit-animation-name: bSliderBounceIn;
+  animation-name: bSliderBounceIn;
 }
 /* Bouncing exits  */
 /* Fading entrances  */
@@ -344,7 +344,7 @@
     opacity: 1;
   }
 }
-@keyframes fadeIn {
+@keyframes bSliderFadeIn {
   from {
     opacity: 0;
   }
@@ -354,8 +354,8 @@
   }
 }
 .animate__fadeIn {
-  -webkit-animation-name: fadeIn;
-  animation-name: fadeIn;
+  -webkit-animation-name: bSliderFadeIn;
+  animation-name: bSliderFadeIn;
 }
 @-webkit-keyframes fadeInDown {
   from {
@@ -370,7 +370,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes fadeInDown {
+@keyframes bSliderFadeInDown {
   from {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
@@ -384,8 +384,8 @@
   }
 }
 .animate__fadeInDown {
-  -webkit-animation-name: fadeInDown;
-  animation-name: fadeInDown;
+  -webkit-animation-name: bSliderFadeInDown;
+  animation-name: bSliderFadeInDown;
 }
 @-webkit-keyframes fadeInLeft {
   from {
@@ -400,7 +400,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes fadeInLeft {
+@keyframes bSliderFadeInLeft {
   from {
     opacity: 0;
     -webkit-transform: translate3d(-100%, 0, 0);
@@ -414,8 +414,8 @@
   }
 }
 .animate__fadeInLeft {
-  -webkit-animation-name: fadeInLeft;
-  animation-name: fadeInLeft;
+  -webkit-animation-name: bSliderFadeInLeft;
+  animation-name: bSliderFadeInLeft;
 }
 @-webkit-keyframes fadeInRight {
   from {
@@ -430,7 +430,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes fadeInRight {
+@keyframes bSliderFadeInRight {
   from {
     opacity: 0;
     -webkit-transform: translate3d(100%, 0, 0);
@@ -444,8 +444,8 @@
   }
 }
 .animate__fadeInRight {
-  -webkit-animation-name: fadeInRight;
-  animation-name: fadeInRight;
+  -webkit-animation-name: bSliderFadeInRight;
+  animation-name: bSliderFadeInRight;
 }
 @-webkit-keyframes fadeInUp {
   from {
@@ -460,7 +460,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes fadeInUp {
+@keyframes bSliderFadeInUp {
   from {
     opacity: 0;
     -webkit-transform: translate3d(0, 100%, 0);
@@ -474,8 +474,8 @@
   }
 }
 .animate__fadeInUp {
-  -webkit-animation-name: fadeInUp;
-  animation-name: fadeInUp;
+  -webkit-animation-name: bSliderFadeInUp;
+  animation-name: bSliderFadeInUp;
 }
 /* Fading exits */
 /* Flippers */
@@ -511,7 +511,7 @@
     transform: perspective(400px);
   }
 }
-@keyframes flipInX {
+@keyframes bSliderFlipInX {
   from {
     -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
     transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
@@ -546,8 +546,8 @@
 .animate__flipInX {
   -webkit-backface-visibility: visible !important;
   backface-visibility: visible !important;
-  -webkit-animation-name: flipInX;
-  animation-name: flipInX;
+  -webkit-animation-name: bSliderFlipInX;
+  animation-name: bSliderFlipInX;
 }
 /* Lightspeed */
 /* Rotating entrances */
@@ -567,7 +567,7 @@
     opacity: 1;
   }
 }
-@keyframes zoomIn {
+@keyframes bSliderZoomIn {
   from {
     opacity: 0;
     -webkit-transform: scale3d(0.3, 0.3, 0.3);
@@ -579,8 +579,8 @@
   }
 }
 .animate__zoomIn {
-  -webkit-animation-name: zoomIn;
-  animation-name: zoomIn;
+  -webkit-animation-name: bSliderZoomIn;
+  animation-name: bSliderZoomIn;
 }
 /* Zooming exits */
 /* Sliding entrances */
@@ -596,7 +596,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes slideInDown {
+@keyframes bSliderSlideInDown {
   from {
     -webkit-transform: translate3d(0, -100%, 0);
     transform: translate3d(0, -100%, 0);
@@ -609,8 +609,8 @@
   }
 }
 .animate__slideInDown {
-  -webkit-animation-name: slideInDown;
-  animation-name: slideInDown;
+  -webkit-animation-name: bSliderSlideInDown;
+  animation-name: bSliderSlideInDown;
 }
 @-webkit-keyframes slideInLeft {
   from {
@@ -624,7 +624,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes slideInLeft {
+@keyframes bSliderSlideInLeft {
   from {
     -webkit-transform: translate3d(-100%, 0, 0);
     transform: translate3d(-100%, 0, 0);
@@ -637,8 +637,8 @@
   }
 }
 .animate__slideInLeft {
-  -webkit-animation-name: slideInLeft;
-  animation-name: slideInLeft;
+  -webkit-animation-name: bSliderSlideInLeft;
+  animation-name: bSliderSlideInLeft;
 }
 @-webkit-keyframes slideInRight {
   from {
@@ -652,7 +652,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes slideInRight {
+@keyframes bSliderSlideInRight {
   from {
     -webkit-transform: translate3d(100%, 0, 0);
     transform: translate3d(100%, 0, 0);
@@ -665,8 +665,8 @@
   }
 }
 .animate__slideInRight {
-  -webkit-animation-name: slideInRight;
-  animation-name: slideInRight;
+  -webkit-animation-name: bSliderSlideInRight;
+  animation-name: bSliderSlideInRight;
 }
 @-webkit-keyframes slideInUp {
   from {
@@ -680,7 +680,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes slideInUp {
+@keyframes bSliderSlideInUp {
   from {
     -webkit-transform: translate3d(0, 100%, 0);
     transform: translate3d(0, 100%, 0);
@@ -693,7 +693,7 @@
   }
 }
 .animate__slideInUp {
-  -webkit-animation-name: slideInUp;
-  animation-name: slideInUp;
+  -webkit-animation-name: bSliderSlideInUp;
+  animation-name: bSliderSlideInUp;
 }
 /* Sliding exits */

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.4
+Stable tag: 2.5.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -162,6 +162,23 @@ Please report security bugs found in the source code of the bSlider plugin throu
 12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
+
+= 2.5.5 - 22 December, 2026 =
+* Security: Template Library favorites are sanitized before they are decoded.
+* Security: Imported templates keep only bSlider and core blocks (no Custom HTML or Classic blocks), and their HTML is filtered for users who may not post unfiltered HTML.
+* Security: The date format, image size and excerpt settings of posts sliders are checked, so unexpected values can no longer break the page.
+* Security: The colour and border controls in the editor no longer show saved values that load outside images.
+* Fix: With bSlider and bSlider Pro both active, sites that use OPcache no longer show a fatal error.
+* Fix: Importing a template also brings its Unsplash photos into your Media Library.
+* Change: Carousel slides can be dragged with the mouse, as well as swiped.
+* Change: The Default layout loads only Bootstrap's Carousel, the editor no longer asks for jQuery or wp-api, and slider pages no longer load the WordPress components package.
+* Change: The grid columns and Swiper easing rules apply only inside the slider, and the animation and helper class names start with the plugin's prefix, so they no longer affect the rest of the page.
+* Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`; the old names stay for this release.
+* Change: Notices about bSlider Pro use neutral icons.
+* Fix: Corrected labels: "Posts, Pages & WooCommerce", "Move, scale & rotate in", and the Template Library notice. The source names can now be translated.
+* Readme: The Template Library entry lists Unsplash, and the source note says the source is on GitHub, not in the zip.
+* Update: Immer 11.2.16 and React Router 7.18.8, the versions listed under Third-Party Libraries.
+* Update: Screenshots 1, 5 and 7 show the current settings.
 
 = 2.5.4 - 10 December, 2026 =
 * New: Help & Demos → Settings → Delete plugin data on uninstall. Off by default, so deleting the plugin keeps your sliders and settings; nothing is deleted while bSlider Pro is installed.
@@ -323,6 +340,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
+= 2.5.5 =
+Security fixes for the Template Library and posts sliders, and a fix for sites with bSlider and bSlider Pro both active. Existing sliders keep working. Clear your page cache after updating.
+
 = 2.5.4 =
 Privacy update: the dashboard pages no longer contact any server. Your settings and existing sliders carry over. Clear your page cache after updating.
 
@@ -349,9 +369,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from the `src/` folder. It is also on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.4/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.5/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.4` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.5` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
@@ -414,9 +434,9 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. Importing downloads the template's images from `https://templates.bplugins.com` and `https://b-slider.bplugins.com` into your Media Library.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's images from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com` into your Media Library, so your visitors' browsers load them from your site.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
-* **Terms of Service:** https://bplugins.com/terms-of-service/ — **Privacy Policy:** https://bplugins.com/privacy-policy/
+* **Terms of Service:** https://bplugins.com/terms-of-service/ and https://unsplash.com/terms — **Privacy Policy:** https://bplugins.com/privacy-policy/ and https://unsplash.com/privacy
 
 = Openverse =
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
@@ -437,7 +457,7 @@ Used by the Stock Images tab when you choose Pixabay or Unsplash, only after an 
 
 This plugin bundles the following libraries.
 
-* **Bootstrap 5.3.9** (MIT): `assets/js/bootstrap.min.js` runs the Default slider; `assets/css/bootstrap.min.css` holds only its carousel styles. https://github.com/twbs/bootstrap
+* **Bootstrap 5.3.9** (MIT): `build/bootstrap-carousel.js` is Bootstrap's Carousel only, built from `src/bootstrap-carousel.js` with the steps above, and runs the Default slider; `assets/css/bootstrap.min.css` holds only its carousel styles. https://github.com/twbs/bootstrap
 * **Plyr 3.8.5** (MIT): the video player for video slides. Its icon sprite and blank video are in `assets/plyr/`, so nothing loads from cdn.plyr.io. https://github.com/sampotts/plyr
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper

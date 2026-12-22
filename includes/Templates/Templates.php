@@ -235,7 +235,94 @@ class Templates {
 		$body->count    = count( $body->patterns );
 		$body->patterns = array_slice( array_merge( $free, $pro ), ( $pageNumber - 1 ) * $perPage, $perPage );
 
+		foreach ( $body->patterns as $item ) {
+			if ( isset( $item->original_content ) ) {
+				$item->original_content = self::cleanMarkup( $item->original_content );
+			}
+		}
+
 		return $body;
+	}
+
+	/**
+	 * Template markup comes from another server, and the modal previews and inserts it.
+	 * Only bSlider and core blocks are kept (not Custom HTML or Classic), and a user who may not post unfiltered HTML gets it filtered as WordPress filters their own posts.
+	 */
+	private static function cleanMarkup( $content ) {
+		if ( ! is_string( $content ) || '' === trim( $content ) ) {
+			return '';
+		}
+
+		$content = self::allowedBlocks( $content );
+
+		return current_user_can( 'unfiltered_html' ) ? $content : wp_kses_post( $content );
+	}
+
+	/**
+	 * Cuts the blocks that are not allowed out of the markup and leaves every other byte as it was
+	 * (parse_blocks() and serialize_blocks() would turn an empty {} attribute into []).
+	 * The pattern is WP_Block_Parser's block delimiter.
+	 */
+	private static function allowedBlocks( $content ) {
+		preg_match_all( '/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*\/)?([a-z][a-z0-9_-]*)\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?}\s+)?(\/)?-->/s', $content, $tokens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+
+		$kept  = '';
+		$from  = 0;
+		$open  = [];
+		$depth = null; // While a block is being cut out: how many blocks were open around it.
+
+		foreach ( $tokens as $token ) {
+			$start  = $token[0][1];
+			$end    = $start + strlen( $token[0][0] );
+			$closer = isset( $token[1] ) && '/' === $token[1][0];
+			$void   = isset( $token[5] ) && '/' === $token[5][0];
+			$name   = ( isset( $token[2] ) && '' !== $token[2][0] ? $token[2][0] : 'core/' ) . $token[3][0];
+
+			if ( null === $depth ) {
+				$kept .= self::keptText( substr( $content, $from, $start - $from ), $open );
+				$from  = $start;
+			}
+
+			if ( $closer ) {
+				array_pop( $open );
+
+				if ( null === $depth ) {
+					$kept .= $token[0][0];
+				} elseif ( count( $open ) === $depth ) {
+					$depth = null;
+				}
+
+				if ( null === $depth ) {
+					$from = $end;
+				}
+				continue;
+			}
+
+			$allowed = ! in_array( $name, [ 'core/html', 'core/freeform' ], true ) && preg_match( '#^(bsb|core)/#', $name );
+
+			if ( null === $depth && ! $allowed && ! $void ) {
+				$depth = count( $open );
+			} elseif ( null === $depth ) {
+				$kept .= $allowed ? $token[0][0] : '';
+				$from  = $end;
+			}
+
+			if ( ! $void ) {
+				$open[] = $name;
+			}
+		}
+
+		// A block left open at the end is cut to the end.
+		if ( null === $depth ) {
+			$kept .= self::keptText( substr( $content, $from ), $open );
+		}
+
+		return $kept;
+	}
+
+	// Text outside every block is Classic content: only whitespace is kept. Inside a block it is that block's HTML.
+	private static function keptText( $text, $open ) {
+		return ( $open || '' === trim( $text ) ) ? $text : '';
 	}
 
 	public function templateImport() {
@@ -256,7 +343,7 @@ class Templates {
 			wp_send_json_error( __( 'This template is made with bSlider Pro, a separate plugin, and cannot be imported here.', 'b-slider' ) );
 		}
 
-		$content = isset( $template->original_content ) && is_string( $template->original_content ) ? $template->original_content : '';
+		$content = self::cleanMarkup( $template->original_content ?? '' );
 
 		if ( '' === trim( $content ) ) {
 			wp_send_json_error( self::unreachable() );

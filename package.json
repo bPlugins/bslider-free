@@ -1,6 +1,6 @@
 {
 	"name": "slider-block",
-	"version": "2.5.4",
+	"version": "2.5.5",
 	"description": "Bootstrap Slider Plugin",
 	"main": "build/index.js",
 	"scripts": {
@@ -34,6 +34,7 @@
 	"devDependencies": {
 		"@wordpress/babel-plugin-makepot": "^7.3.0",
 		"@wordpress/scripts": "^27.9.0",
+		"bootstrap": "5.3.9",
 		"eslint-webpack-plugin": "^4.2.0",
 		"string-replace-loader": "^3.3.0"
 	}

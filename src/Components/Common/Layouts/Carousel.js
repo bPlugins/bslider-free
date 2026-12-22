@@ -131,9 +131,8 @@ const Carousel = (props) => {
         centeredSlides,
         breakpoints,
         navigation: arrow?.visibility ? { prevEl: prevRef.current, nextEl: nextRef.current } : false,
-        // Slides change by touch swipe; the mouse does not drag them.
+        // Slides change by touch swipe and, as Swiper does by default, by dragging with the mouse.
         allowTouchMove: true,
-        simulateTouch: false,
         // Only a slider saved as Standard (or Ticker, drawn as Standard) may run vertically, as before.
         direction: isVerticalCarousel(carousel) ? 'vertical' : 'horizontal',
         pagination: pagination ? {

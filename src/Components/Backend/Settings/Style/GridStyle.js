@@ -5,6 +5,7 @@ import ColorsControl from '../../../../../../bpl-tools/Components/ColorsControl/
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import { emUnit, pxUnit } from '../../../../utils/options';
 import GoogleFontHint from '../../../Panel/GoogleFontHint';
+import { cssSafe } from '../../../../utils/functions';
 
 
 const GridStyle = ({ attributes, multipleAttrChange }) => {
@@ -17,13 +18,13 @@ const GridStyle = ({ attributes, multipleAttrChange }) => {
             <Typography className="mt20" label={__('Typography:', 'b-slider')} value={typo} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'typo', val)} defaults={{ fontSize: 14 }} />
             <GoogleFontHint typo={typo} />
 
-            <ColorsControl className='' label={__('Colors', 'b-slider')} value={colors} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'colors', val)} defaults={{ color: '#fff', bg: '#ff3b5c' }} />
+            <ColorsControl className='' label={__('Colors', 'b-slider')} value={cssSafe(colors)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'colors', val)} defaults={{ color: '#fff', bg: '#ff3b5c' }} />
 
-            <ColorsControl className='' label={__('Hover Colors', 'b-slider')} value={hovColors} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'hovColors', val)} defaults={{ color: '#000', bg: '#fff' }} />
+            <ColorsControl className='' label={__('Hover Colors', 'b-slider')} value={cssSafe(hovColors)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'hovColors', val)} defaults={{ color: '#000', bg: '#fff' }} />
 
             <BoxControl label={__('Padding', 'b-slider')} values={padding} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'padding', val)} resetValues={{ top: '0px', left: '0px', right: '0px', bottom: '0px' }} />
 
-            <BorderControl className='mt10' label={__('Border', 'b-slider')} value={border} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'border', val)} />
+            <BorderControl className='mt10' label={__('Border', 'b-slider')} value={cssSafe(border)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'border', val)} />
 
             <BoxControl className='mt20' label={__('Border Radius', 'b-slider')} values={radius} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'radius', val)} resetValues={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} units={[pxUnit(3), emUnit(2)]} />
         </PanelBody>

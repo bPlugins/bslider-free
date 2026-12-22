@@ -19,7 +19,8 @@ const ProNotice = ({ features = [], className }) => {
 		return null;
 	}
 
-	return <Notice className={className} status='premium' isIcon={true}>{message}</Notice>;
+	// No icon: the shared notice's premium icon is a crown.
+	return <Notice className={className} status='premium' isIcon={false}>{message}</Notice>;
 };
 
 export default ProNotice;

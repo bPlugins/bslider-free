@@ -3,6 +3,7 @@ const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extract
 const ESLintPlugin = require('eslint-webpack-plugin');
 const { BannerPlugin } = require('webpack');
 const swiperVersion = require('swiper/package.json').version;
+const bootstrapVersion = require('bootstrap/package.json').version;
 
 // WordPress 6.6+ ships the JSX runtime as `react-jsx-runtime`; this wp-scripts version would bundle a copy.
 const isJsxRuntime = request => 'react/jsx-runtime' === request || 'react/jsx-dev-runtime' === request;
@@ -76,6 +77,7 @@ module.exports = {
 		...defaultConfig.entry(),
 		'admin-dashboard': './src/admin/dashboard.js',
 		'template-library': './src/template-library/index.js',
+		'bootstrap-carousel': './src/bootstrap-carousel.js',
 	},
 	module: {
 		...defaultConfig.module,
@@ -99,7 +101,8 @@ module.exports = {
 		new StripGoogleFontsImport(),
 		new AssetPhpAbspathGuard(),
 		// Swiper's own licence comment does not survive the build, so it is added to the two bundles that include Swiper.
-		new BannerPlugin({ banner: `Swiper ${swiperVersion} | MIT License | Copyright 2014-2026 Vladimir Kharlampidi | https://swiperjs.com`, test: /^(index|view)\.js$/ })
+		new BannerPlugin({ banner: `Swiper ${swiperVersion} | MIT License | Copyright 2014-2026 Vladimir Kharlampidi | https://swiperjs.com`, test: /^(index|view)\.js$/ }),
+		new BannerPlugin({ banner: `Bootstrap ${bootstrapVersion} (Carousel only) | MIT License | Copyright 2011-2026 The Bootstrap Authors | https://getbootstrap.com`, test: /^bootstrap-carousel\.js$/ })
 	],
 	optimization: {}
 };

@@ -31,26 +31,15 @@ class AcfFields {
             'permission_callback' => [ __CLASS__, 'can_edit' ]
         ] );
 
-        register_rest_field( 'product', 'price', [
-            'get_callback' => function( $object ) {
-                return self::product_price_sale_for( $object['id'] )['price'];
-            },
-            'schema' => null,
-        ] );
+        // Prefixed fields for the block editor. The unprefixed price, sale and sale_percent stay for one more release, for anything that still reads them.
+        foreach ( [ 'price', 'sale', 'sale_percent' ] as $key ) {
+            $get = function( $object ) use ( $key ) {
+                return self::product_price_sale_for( $object['id'] )[ $key ];
+            };
 
-        register_rest_field( 'product', 'sale', [
-            'get_callback' => function( $object ) {
-                return self::product_price_sale_for( $object['id'] )['sale'];
-            },
-            'schema' => null,
-        ] );
-
-        register_rest_field( 'product', 'sale_percent', [
-            'get_callback' => function( $object ) {
-                return self::product_price_sale_for( $object['id'] )['sale_percent'];
-            },
-            'schema' => null,
-        ] );
+            register_rest_field( 'product', 'b_slider_' . $key, [ 'get_callback' => $get, 'schema' => null ] );
+            register_rest_field( 'product', $key, [ 'get_callback' => $get, 'schema' => null ] );
+        }
     }
 
     public static function product_price_sale_for( $post_id ) {

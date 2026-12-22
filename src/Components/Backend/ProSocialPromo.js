@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { adminUrl } from '../../utils/functions';
-import { crown, youtubeIcon, instagramIcon, rssIcon, syncIcon } from '../../utils/icons';
+import { infoIcon, arrowUpRight, youtubeIcon, instagramIcon, rssIcon, syncIcon } from '../../utils/icons';
 
 /**
  * An advert for the social and external feed sources of bSlider Pro, a separate plugin.
@@ -9,7 +9,7 @@ import { crown, youtubeIcon, instagramIcon, rssIcon, syncIcon } from '../../util
 const ProSocialPromo = ({ variant = 'full' }) => {
     const proBtn = (
         <a className="bsb_pro_promo_btn" href={adminUrl()} target="_blank" rel="noreferrer">
-            {crown(14, 14)}
+            {arrowUpRight(14, 14)}
             <span>{__('Get bSlider Pro', 'b-slider')}</span>
         </a>
     );
@@ -17,7 +17,7 @@ const ProSocialPromo = ({ variant = 'full' }) => {
     if ('compact' === variant) {
         return (
             <div className="bsb_pro_promo is_compact">
-                <div className="bsb_pro_promo_icon">{crown(16, 16)}</div>
+                <div className="bsb_pro_promo_icon">{infoIcon(16, 16)}</div>
 
                 <div className="bsb_pro_promo_body">
                     <p className="bsb_pro_promo_text">
@@ -32,7 +32,7 @@ const ProSocialPromo = ({ variant = 'full' }) => {
 
     return (
         <div className="bsb_pro_promo">
-            <div className="bsb_pro_promo_icon">{crown(20, 20)}</div>
+            <div className="bsb_pro_promo_icon">{infoIcon(20, 20)}</div>
 
             <div className="bsb_pro_promo_body">
                 <span className="bsb_pro_promo_badge">{__('bSlider Pro', 'b-slider')}</span>

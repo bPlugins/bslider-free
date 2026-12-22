@@ -10,6 +10,7 @@ import Label from '../../../../../../bpl-tools/Components/Label/Label';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import { arrowAnimOnOpt, arrowAnimOpt, emUnit, perUnit, pxUnit, styles, vhUnit } from '../../../../utils/options';
 import HelpTip from '../../../Panel/HelpTip';
+import { cssSafe } from '../../../../utils/functions';
 import GoogleFontHint from '../../../Panel/GoogleFontHint';
 import ProNotice from '../../../Panel/ProNotice';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
@@ -36,7 +37,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
 
             <BoxControl className='mt20' label={__('Border Radius', 'b-slider')} values={borderRadius} onChange={val => setAttributes({ borderRadius: val })} resetValues={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} units={[pxUnit(3), emUnit(2)]} />
 
-            <BorderControl className='mt20' label={__('Border', 'b-slider')} value={attributes.sliderBorder} onChange={val => setAttributes({ sliderBorder: val || {} })} />
+            <BorderControl className='mt20' label={__('Border', 'b-slider')} value={cssSafe(attributes.sliderBorder)} onChange={val => setAttributes({ sliderBorder: val || {} })} />
             <ProNotice features={PRO_FEATURES.sliderStyle} />
 
         </PanelBody>
@@ -100,17 +101,17 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
                 <UnitControl className='' value={deviceArrowHeight[DArrowHeight] || arrowHeight} onChange={val => { setAttributes({ deviceArrowHeight: { ...deviceArrowHeight, [DArrowHeight]: val } }) }} units={[pxUnit(400), vhUnit(30)]} isResetValueOnUnitChange={true} beforeIcon='grid-view' />
                 <small className="bsb_field_hint">{__('Set per device. Tablet falls back to desktop, and mobile to tablet, wherever a size is left unset.', 'b-slider')}</small>
 
-                <ColorsControl className='mt10' label={__('Background', 'b-slider')} value={arrow}
+                <ColorsControl className='mt10' label={__('Background', 'b-slider')} value={cssSafe(arrow)}
                     onChange={val => setAttributes({ arrow: { ...arrow, ...val } })} defaults={{ bg: 'transparent' }} isColor={false} />
 
                 {/* Empty = the next arrow uses Background. */}
-                <ColorsControl className='mt10' label={__('Next Arrow Background', 'b-slider')} value={arrowNext}
+                <ColorsControl className='mt10' label={__('Next Arrow Background', 'b-slider')} value={cssSafe(arrowNext)}
                     onChange={val => setAttributes({ arrowNext: { ...arrowNext, ...val } })} defaults={{ bg: '' }} isColor={false} />
 
-                <ColorsControl className='mt10' label={__('Hover Colors', 'b-slider')} value={arrowHov}
+                <ColorsControl className='mt10' label={__('Hover Colors', 'b-slider')} value={cssSafe(arrowHov)}
                     onChange={val => setAttributes({ arrowHov: val })} defaults={{ color: '', bg: '' }} />
 
-                <BorderControl className='mt10' label={__("Border", "b-slider")} value={arrowBorder} onChange={val => setAttributes({ arrowBorder: val })} />
+                <BorderControl className='mt10' label={__("Border", "b-slider")} value={cssSafe(arrowBorder)} onChange={val => setAttributes({ arrowBorder: val })} />
 
                 <BoxControl className='mt10' label={__("Border Radius", 'b-slider')} values={arrowRadius} onChange={val => setAttributes({ arrowRadius: val })} resetValues={{ top: '0px', left: '0px', right: '0px', bottom: '0px' }} />
 
@@ -192,7 +193,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
                 <UnitControl className='mt20' label={__('Radius:', 'b-slider')} labelPosition='left' value={indicator.radius}
                     onChange={val => updateObject('indicator', 'radius', val)} units={[pxUnit(10), perUnit(100)]} isResetValueOnUnitChange={true} />
 
-                <BorderControl className='mt20' label={__('Active Border', 'b-slider')} value={indicator?.activeBorder} onChange={(val) => updateObject('indicator', 'activeBorder', val)} />
+                <BorderControl className='mt20' label={__('Active Border', 'b-slider')} value={cssSafe(indicator?.activeBorder)} onChange={(val) => updateObject('indicator', 'activeBorder', val)} />
             </PanelBody>
         </>}
     </>

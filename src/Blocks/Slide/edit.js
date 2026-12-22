@@ -10,6 +10,7 @@ import { PRO_FEATURES } from '../../utils/pro-features';
 import ProNotice from '../../Components/Panel/ProNotice';
 import { alignBtnOpt, pxUnit, perUnit, tabs } from '../../utils/options';
 import VisualTimelinePanel from './Panels/VisualTimelinePanel';
+import { cssSafe } from '../../utils/functions';
 import { slideStyles } from './slideStyles';
 import { slideContentClass } from './slideContentClass';
 import SlideOverlay from './SlideOverlay';
@@ -104,7 +105,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 						<PanelBody className='bPlPanelBody' title={__('Border', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>
 							<BorderControl
 								label={__('Border', 'b-slider')}
-								value={border}
+								value={cssSafe(border)}
 								onChange={val => setAttributes({ border: val })}
 								withSlider
 							/>

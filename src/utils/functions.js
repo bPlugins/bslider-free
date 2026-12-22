@@ -273,7 +273,8 @@ const CSS_FUNCTIONS = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab
 
 const CSS_KEY = /^[A-Za-z0-9_-]+$/;
 
-const cssSafe = (value, isLabel = false) => {
+// Also used by the Style panels, so a colour control never shows a saved value the front end would drop.
+export const cssSafe = (value, isLabel = false) => {
     if ('string' === typeof value) {
         const cleaned = value.replace(CSS_BREAKOUT, '');
 

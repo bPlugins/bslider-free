@@ -3,6 +3,7 @@ import { PanelBody } from '../../../Panel/AccordionPanel';
 import ColorsControl from '../../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import GoogleFontHint from '../../../Panel/GoogleFontHint';
+import { cssSafe } from '../../../../utils/functions';
 /**
  * How everything on the slide's overlay looks — one set of values, not one per chip.
  *
@@ -41,7 +42,7 @@ const BadgeStyle = ({ attributes, setAttributes }) => {
             <ColorsControl
                 className='mt20'
                 label={__('Colors', 'b-slider')}
-                value={badgeStyle?.colors}
+                value={cssSafe(badgeStyle?.colors)}
                 onChange={val => set('colors', val)}
                 defaults={{ color: '#ffffff', bg: 'rgba(0,0,0,0.65)' }}
             />

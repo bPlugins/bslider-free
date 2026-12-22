@@ -9,7 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Image {
 	const MAX_IMAGES = 30;
 
-	private $already_imported_ids = array();
+	// Marks a picture imported from a template, so importing it again reuses it.
+	const HASH_KEY        = '_b_slider_template_image_hash';
+	const LEGACY_HASH_KEY = '_bsb_templates_image_hash';
+
+	// Image types a template picture may be saved as, by the type read from the downloaded file.
+	const MIMES = [
+		'image/jpeg' => 'jpg',
+		'image/png'  => 'png',
+		'image/gif'  => 'gif',
+		'image/webp' => 'webp',
+	];
 
 	private static $instance = null;
 
@@ -24,7 +34,6 @@ class Image {
 
 		$link_mapping	= array();
 		$image_links	= array();
-		$other_links	= array();
 
 		foreach ( $all_links as $key => $link ) {
 			if ( $this->is_valid_image( $link ) ) {
@@ -36,15 +45,13 @@ class Image {
 				) {
 					$image_links[] = $link;
 				}
-			} else {
-				$other_links[] = $link;
 			}
 		}
 
 		if ( ! empty( $image_links ) ) {
 			foreach ( array_slice( $image_links, 0, self::MAX_IMAGES ) as $key => $image_url ) {
 				$image = array(
-					'url'	=> $image_url,
+					'url'	=> $this->source_url( $image_url ),
 					'id'	=> 0,
 				);
 				$downloaded_image = $this->import( $image );
@@ -68,8 +75,9 @@ class Image {
 
 		global $wpdb;
 
+		// New imports are marked with the prefixed key; pictures that earlier versions imported still carry the old one.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once per image on import; no core API finds an attachment by this meta.
-		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` = \'_bsb_templates_image_hash\' AND `meta_value` = %s;', $this->get_hash_image( $attachment['url'] ) ) );
+		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` IN ( %s, %s ) AND `meta_value` = %s LIMIT 1;', self::HASH_KEY, self::LEGACY_HASH_KEY, $this->get_hash_image( $attachment['url'] ) ) );
 
 		if ( empty( $post_id ) ) {
 			$filename = basename( (string) wp_parse_url( $attachment['url'], PHP_URL_PATH ) );
@@ -82,7 +90,6 @@ class Image {
 				'id'	=> $post_id,
 				'url'	=> wp_get_attachment_url( $post_id ),
 			);
-			$this->already_imported_ids[] = $post_id;
 
 			return array(
 				'status'		=> true,
@@ -127,6 +134,18 @@ class Image {
 			return $attachment;
 		}
 
+		// Unsplash URLs have no file extension: name the file by the image type read from its content, and keep the URL if it is not an image.
+		if ( ! preg_match( '/\.(jpe?g|png|gif|webp)$/i', $filename ) ) {
+			$ext = self::MIMES[ (string) wp_get_image_mime( $tmp ) ] ?? '';
+
+			if ( ! $ext ) {
+				wp_delete_file( $tmp );
+				return $attachment;
+			}
+
+			$filename .= '.' . $ext;
+		}
+
 		$post_id = media_handle_sideload(
 			array(
 				'name'     => $filename,
@@ -140,16 +159,19 @@ class Image {
 			return $attachment;
 		}
 
-		update_post_meta( $post_id, '_bsb_templates_image_hash', $this->get_hash_image( $attachment['url'] ) );
+		update_post_meta( $post_id, self::HASH_KEY, $this->get_hash_image( $attachment['url'] ) );
 
 		$new_attachment = array(
 			'id'	=> $post_id,
 			'url'	=> wp_get_attachment_url( $post_id ),
 		);
 
-		$this->already_imported_ids[] = $post_id;
-
 		return $new_attachment;
+	}
+
+	// The same picture is written with &amp; in HTML and \u0026 in block attributes; both download one URL.
+	private function source_url( $link ) {
+		return str_replace( [ '&amp;', '\u0026' ], '&', $link );
 	}
 
 	public function get_hash_image( $attachment_url ) {
@@ -167,7 +189,12 @@ class Image {
 		$host = strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) );
 		$path = (string) wp_parse_url( $link, PHP_URL_PATH );
 
-		// Template images are hosted on these two bPlugins sites only (see the readme's Template Library entry).
+		// Unsplash photos used in templates are imported too, so visitors never load them from Unsplash.
+		if ( 'images.unsplash.com' === $host ) {
+			return 'https' === wp_parse_url( $link, PHP_URL_SCHEME ) && (bool) preg_match( '#^/photo-[\w-]+$#', $path );
+		}
+
+		// The other template images are hosted on these two bPlugins sites (see the readme's Template Library entry).
 		if ( ! in_array( $host, [ 'templates.bplugins.com', 'b-slider.bplugins.com' ], true ) ) {
 			return false;
 		}
