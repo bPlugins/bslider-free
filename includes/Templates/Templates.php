@@ -338,8 +338,7 @@ class Templates {
 		$metaKey = 'b_slider_favorite_templates';
 
 		if ( isset( $_POST['favorites'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
-			$raw = json_decode( wp_unslash( $_POST['favorites'] ), true );
+			$raw = json_decode( sanitize_text_field( wp_unslash( $_POST['favorites'] ) ), true );
 
 			$favorites = [
 				'patterns' => array_values( array_unique( array_map( 'absint', (array) ( $raw['patterns'] ?? [] ) ) ) ),

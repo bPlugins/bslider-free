@@ -442,8 +442,8 @@ This plugin bundles the following libraries.
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
 * **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
-* **Immer 11.2.14** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
-* **React Router 7.18.7** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
+* **Immer 11.2.16** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
+* **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **@dnd-kit** (MIT): drag-and-drop reordering in the block editor's list panels, compiled into `build/index.js` through bpl-tools. https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools
 
