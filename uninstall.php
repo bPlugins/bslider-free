@@ -1,8 +1,12 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 // Runs when bSlider is deleted from the Plugins screen.
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	exit;
+}
 
 // Nothing is deleted unless an administrator turned on "Delete data on uninstall" (Help & Demos → Settings).
 $b_slider_options = get_option( 'b_slider_options', [] );
@@ -22,12 +26,14 @@ foreach ( get_plugins() as $b_slider_file => $b_slider_data ) {
 }
 
 // The sliders (the `bsb` post type), in every status, with their meta and revisions.
-$b_slider_ids = get_posts( [
-	'post_type'      => 'bsb',
-	'posts_per_page' => -1,
-	'fields'         => 'ids',
-	'post_status'    => array_keys( get_post_stati() ),
-] );
+$b_slider_ids = get_posts(
+	[
+		'post_type'      => 'bsb',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'post_status'    => array_keys( get_post_stati() ),
+	]
+);
 foreach ( $b_slider_ids as $b_slider_id ) {
 	wp_delete_post( $b_slider_id, true );
 }

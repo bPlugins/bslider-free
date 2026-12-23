@@ -49,8 +49,8 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	};
 	/** Post Types text below or beside the picture, on a panel; the slide keeps the slider's height. */
 	const contentLayout = postContentLayout(attributes);
-	const panelItem = `#bsbCarousel-${clientId} .item`;
-	const panelCaption = `${panelItem} > .carousel-caption, ${panelItem} > .content-area`;
+	const panelItem = `#bsbCarousel-${clientId} .b-slider-item`;
+	const panelCaption = `${panelItem} > .carousel-caption, ${panelItem} > .b-slider-content-area`;
 	// Carousel columns are narrow: the card grows with its text and the picture keeps Item Ratio.
 	const belowRules = 'carousel' === layoutType ? `
 		#bsbCarousel-${clientId} .carousel .swiper, #bsbCarousel-${clientId} .swiper-slide { height: auto !important; }
@@ -187,24 +187,24 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	 * Everything laid over a slide's picture.
 	 *
 	 * Three selectors and not one, because the caption's container is named by the layout: the
-	 * default layout calls it `.carousel-caption` and every other layout `.content-area` — see the
+	 * default layout calls it `.carousel-caption` and every other layout `.b-slider-content-area` — see the
 	 * `classNames` each one passes to `PostItem`. The third is the badge layer, which holds the date
 	 * and the author and is a sibling of the caption rather than part of it. Hiding the caption and
 	 * leaving the date floating over the picture on its own looks like a bug, so they move together.
 	 */
 	const overlaid = [
-		`#bsbCarousel-${clientId} .item .content-area`,
-		`#bsbCarousel-${clientId} .item .carousel-caption`,
-		`#bsbCarousel-${clientId} .item .bsb-acf-layer`,
-		`#bsbCarousel-${clientId} .item .bsb-free-parts`,
+		`#bsbCarousel-${clientId} .b-slider-item .b-slider-content-area`,
+		`#bsbCarousel-${clientId} .b-slider-item .carousel-caption`,
+		`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-layer`,
+		`#bsbCarousel-${clientId} .b-slider-item .bsb-free-parts`,
 	];
 
 	/** The same, at the moment a slide is pointed at — or reached with a keyboard. */
 	const overlaidShown = overlaid.flatMap(selector => [
-		selector.replace(' .item ', ' .item:hover '),
+		selector.replace(' .b-slider-item ', ' .b-slider-item:hover '),
 		// A caption at `opacity: 0` still holds a focusable button. Without this, tabbing through a
 		// slider moves focus into something nobody can see, and the page scrolls to nothing.
-		selector.replace(' .item ', ' .item:focus-within '),
+		selector.replace(' .b-slider-item ', ' .b-slider-item:focus-within '),
 	]);
 
 	/**
@@ -255,14 +255,14 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	}
 
 	const hoverMotionCSS = captionParts.map(([selector, resting, delay]) => `		/* At rest, and the way back: no delay, so the caption leaves as soon as the pointer does. */
-		#bsbCarousel-${clientId} .item ${selector} {
+		#bsbCarousel-${clientId} .b-slider-item ${selector} {
 			animation: none;
 			${resting}
 			transition: opacity 0.7s ease, translate 0.7s ease, scale 0.7s ease;
 		}
 
-		#bsbCarousel-${clientId} .item:hover ${selector},
-		#bsbCarousel-${clientId} .item:focus-within ${selector} {
+		#bsbCarousel-${clientId} .b-slider-item:hover ${selector},
+		#bsbCarousel-${clientId} .b-slider-item:focus-within ${selector} {
 			opacity: 1;
 			translate: none;
 			scale: none;
@@ -335,7 +335,7 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	activeFieldNames.forEach(fieldName => {
 		const fieldCfg = acfFieldSettings[fieldName] || {};
 		if (fieldCfg.hoverOnly !== false) {
-			hoverAcfSelectors.push(`#bsbCarousel-${clientId} .item .bsb-acf-field-${fieldName}`);
+			hoverAcfSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-${fieldName}`);
 		} else {
 			hasAlwaysVisibleAcf = true;
 		}
@@ -353,16 +353,16 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	const badgeOn = name => !!postsQuery?.selectedBadges?.includes(name);
 
 	if (sourceType === 'posts' && badgeOn('date') && badgeSettings?.date?.hoverOnly !== false) {
-		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .item .bsb-acf-field-date`);
+		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-date`);
 	}
 	if (sourceType === 'posts' && badgeOn('author') && badgeSettings?.author?.hoverOnly !== false) {
-		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .item .bsb-acf-field-author`);
+		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-author`);
 	}
 	if (sourceType === 'woo' && badgeOn('price') && badgeSettings?.price?.hoverOnly !== false) {
-		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .item .bsb-acf-field-price`);
+		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-price`);
 	}
 	if (sourceType === 'woo' && badgeOn('sale') && badgeSettings?.sale?.hoverOnly !== false) {
-		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .item .bsb-acf-field-sale`);
+		hoverAcfSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-sale`);
 	}
 
 	const hasAlwaysVisibleField = 
@@ -382,8 +382,8 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 			transition: opacity ${badgeDuration}s ease, translate ${badgeDuration}s ease, scale ${badgeDuration}s ease;
 		}
 
-		${hoverAcfSelectors.map(sel => sel.replace(' .item ', ' .item:hover ')).join(',\n\t\t')},
-		${hoverAcfSelectors.map(sel => sel.replace(' .item ', ' .item:focus-within ')).join(',\n\t\t')} {
+		${hoverAcfSelectors.map(sel => sel.replace(' .b-slider-item ', ' .b-slider-item:hover ')).join(',\n\t\t')},
+		${hoverAcfSelectors.map(sel => sel.replace(' .b-slider-item ', ' .b-slider-item:focus-within ')).join(',\n\t\t')} {
 			opacity: 1;
 			translate: none;
 			scale: none;
@@ -392,17 +392,17 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 
 	const hoverIndividualSelectors = [];
 	if (caption?.hoverTitle !== false) {
-		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .item .bsbTitle`);
+		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .bsbTitle`);
 	}
 	if (caption?.hoverDesc !== false) {
 		hoverIndividualSelectors.push(
-			`#bsbCarousel-${clientId} .item .content-area p`,
-			`#bsbCarousel-${clientId} .item .carousel-caption p`,
-			`#bsbCarousel-${clientId} .item .bsb-free-parts p`
+			`#bsbCarousel-${clientId} .b-slider-item .b-slider-content-area p`,
+			`#bsbCarousel-${clientId} .b-slider-item .carousel-caption p`,
+			`#bsbCarousel-${clientId} .b-slider-item .bsb-free-parts p`
 		);
 	}
 	if (caption?.hoverBtn !== false) {
-		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .item .carousel-button`);
+		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .carousel-button`);
 	}
 
 	const parentHidingCSS = hasAlwaysVisibleField ? '' : `
@@ -417,13 +417,13 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 
 		/* The tint goes with the words. It is there to make them readable, so leaving it dimming a
 		   picture that currently has no text over it is dimming for nothing. */
-		#bsbCarousel-${clientId} .item::after {
+		#bsbCarousel-${clientId} .b-slider-item::after {
 			opacity: 0;
 			transition: opacity .35s ease;
 		}
 
-		#bsbCarousel-${clientId} .item:hover::after,
-		#bsbCarousel-${clientId} .item:focus-within::after {
+		#bsbCarousel-${clientId} .b-slider-item:hover::after,
+		#bsbCarousel-${clientId} .b-slider-item:focus-within::after {
 			opacity: 1;
 		}`;
 
@@ -434,15 +434,15 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 			transition: opacity .35s ease;
 		}
 
-		${hoverIndividualSelectors.map(sel => sel.replace(' .item ', ' .item:hover ')).join(',\n\t\t')},
-		${hoverIndividualSelectors.map(sel => sel.replace(' .item ', ' .item:focus-within ')).join(',\n\t\t')} {
+		${hoverIndividualSelectors.map(sel => sel.replace(' .b-slider-item ', ' .b-slider-item:hover ')).join(',\n\t\t')},
+		${hoverIndividualSelectors.map(sel => sel.replace(' .b-slider-item ', ' .b-slider-item:focus-within ')).join(',\n\t\t')} {
 			opacity: 1;
 		}`;
 
 	const reducedSelectors = [
 		...overlaid,
-		...captionParts.map(([selector]) => `#bsbCarousel-${clientId} .item ${selector}`),
-		`#bsbCarousel-${clientId} .item .bsb-acf-item`
+		...captionParts.map(([selector]) => `#bsbCarousel-${clientId} .b-slider-item ${selector}`),
+		`#bsbCarousel-${clientId} .b-slider-item .bsb-acf-item`
 	];
 
 	/**
@@ -549,18 +549,18 @@ ${layerMotionCSS}
 	}[image?.hover];
 
 	const imageCSS = (!imageEffect || !hasCaption) ? '' : `@media (hover: hover) and (pointer: fine) {
-		#bsbCarousel-${clientId} .item > .img {
+		#bsbCarousel-${clientId} .b-slider-item > .img {
 			overflow: hidden;
 		}
 
-		#bsbCarousel-${clientId} .item > .img img {
+		#bsbCarousel-${clientId} .b-slider-item > .img img {
 			transform: ${imageEffect.rest};
 			${imageEffect.filter ? `filter: ${imageEffect.filter};` : ''}
 			transition: transform .6s ease, filter .6s ease;
 		}
 
-		#bsbCarousel-${clientId} .item:hover > .img img,
-		#bsbCarousel-${clientId} .item:focus-within > .img img {
+		#bsbCarousel-${clientId} .b-slider-item:hover > .img img,
+		#bsbCarousel-${clientId} .b-slider-item:focus-within > .img img {
 			transform: ${imageEffect.hover};
 			${imageEffect.filter ? 'filter: none;' : ''}
 		}
@@ -568,9 +568,9 @@ ${layerMotionCSS}
 
 	/* The colour change is not movement, so it stays; the scaling goes. */
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-		#bsbCarousel-${clientId} .item > .img img,
-		#bsbCarousel-${clientId} .item:hover > .img img,
-		#bsbCarousel-${clientId} .item:focus-within > .img img {
+		#bsbCarousel-${clientId} .b-slider-item > .img img,
+		#bsbCarousel-${clientId} .b-slider-item:hover > .img img,
+		#bsbCarousel-${clientId} .b-slider-item:focus-within > .img img {
 			transform: none;
 		}
 	}`;
@@ -627,7 +627,7 @@ ${layerMotionCSS}
 		${badgeStyle?.colors?.bg ? `background: ${badgeStyle.colors.bg};` : ''}
 	}
 
-	#bsbCarousel-${clientId} .item .bsb-acf-field-price del {
+	#bsbCarousel-${clientId} .b-slider-item .bsb-acf-field-price del {
 		${postsQuery?.badgeSettings?.price?.showSaleOnly === true ? 'display: none !important;' : ''}
 	}`;
 
@@ -680,7 +680,7 @@ ${layerMotionCSS}
 			return '';
 		}
 
-		const rule = (on) => `#bsbCarousel-${clientId} .item .bsb-free-${part} { ${placeRules(placeFor(place, on))}; }`;
+		const rule = (on) => `#bsbCarousel-${clientId} .b-slider-item .bsb-free-${part} { ${placeRules(placeFor(place, on))}; }`;
 
 		if (device) {
 			return rule(device);
@@ -703,7 +703,7 @@ ${layerMotionCSS}
 	${fontLinkCSS(titleTypo, attributes)}
 	${fontLinkCSS(descTypo, attributes)}
 	 
-	${getTypoCSS(`#bsbCarousel-${clientId} .grid-wrapper .load-more button`, loadMoreBtn?.typo)?.styles}
+	${getTypoCSS(`#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-load-more button`, loadMoreBtn?.typo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} .bsbTitle`, titleTypo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} p`, descTypo)?.styles}
 	${badgeCSS}
@@ -744,7 +744,7 @@ ${layerMotionCSS}
 		transition:0.3s;
 	}
 
-	#bsbCarousel-${clientId} .item,
+	#bsbCarousel-${clientId} .b-slider-item,
 	#bsbCarousel-${clientId} .videoItem{
 		position:relative;
 		height: ${sliderHeight?.desktop || height};
@@ -755,7 +755,7 @@ ${layerMotionCSS}
 	}
 
 	${'blocks' === sourceType ? `
-	/* Every other source wraps its slide in an .item and hangs the height off that. A slide
+	/* Every other source wraps its slide in an .b-slider-item and hangs the height off that. A slide
 	   built from blocks has no such wrapper - the blocks are the slide - so the height has to
 	   land on the carousel item itself.
 
@@ -791,11 +791,11 @@ ${layerMotionCSS}
 		background: ${overly?.color};
 	}
 
-	#bsbCarousel-${clientId} .swiper .swiper-wrapper .swiper-slide .item {
+	#bsbCarousel-${clientId} .swiper .swiper-wrapper .swiper-slide .b-slider-item {
 		height:100%;
 	}
 
-	#bsbCarousel-${clientId} .swiper .swiper-wrapper .swiper-slide .item img{
+	#bsbCarousel-${clientId} .swiper .swiper-wrapper .swiper-slide .b-slider-item img{
 		width:100%;
 		height:100%;
 		object-fit:cover;
@@ -809,7 +809,7 @@ ${layerMotionCSS}
 	 * a height is what makes the slider a consistent shape. A slide built from blocks is
 	 * whatever the author stacked in it, and a height it never asked for would crop that.
 	 */
-	#bsbCarousel-${clientId} .item, 
+	#bsbCarousel-${clientId} .b-slider-item, 
 	#bsbCarousel-${clientId} .videoItem,
 	${swiperHeightSelector}
 	#bsbCarousel-${clientId} .thumbnails .bsb-main-carousel-wrapper .bsb-main-slider{
@@ -970,7 +970,7 @@ ${layerMotionCSS}
 		}`}` : ''}`;
 	})() : ''}
 
-	#bsbCarousel-${clientId} .item:after{
+	#bsbCarousel-${clientId} .b-slider-item:after{
 		content: '';
 		width: 100%;
 		height: 100%;
@@ -994,7 +994,7 @@ ${layerMotionCSS}
 
 	${imageCSS}
 
-	#bsbCarousel-${clientId} .mainLayout .lightboxArea .contentArea .img .play{
+	#bsbCarousel-${clientId} .mainLayout .b-slider-lightbox-area .contentArea .img .b-slider-play{
 		background:${SliderOverly};
 	}
 
@@ -1013,7 +1013,7 @@ ${layerMotionCSS}
 		opacity: 0;
 	}
 
-	#bsbCarousel-${clientId} .video .item:after {
+	#bsbCarousel-${clientId} .video .b-slider-item:after {
 		content: '';
 		width: 0;
 		height: 0;
@@ -1087,7 +1087,7 @@ ${layerMotionCSS}
 	}
 
 	@media (max-width: 768px) {
-		#bsbCarousel-${clientId} .item, #bsbCarousel-${clientId} .videoItem {
+		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .videoItem {
 			height: ${sliderHeight?.tablet || sliderHeight?.desktop || height};
 		}
 
@@ -1099,7 +1099,7 @@ ${layerMotionCSS}
 	}
 
 	@media (max-width: 576px) {
-		#bsbCarousel-${clientId} .item, #bsbCarousel-${clientId} .videoItem {
+		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .videoItem {
 			height: ${sliderHeight?.mobile || sliderHeight?.tablet || sliderHeight?.desktop || height};
 		}
 
@@ -1110,18 +1110,18 @@ ${layerMotionCSS}
 		${swiperViewport} { height: ${sliderHeight?.mobile || sliderHeight?.tablet || sliderHeight?.desktop}; }` : ''}
 	}
 
-	#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+	#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
 		width:calc(100% - 180px);
 	}
 
 	@media (max-width: 768px) { 
-		#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
 			width:calc(100% - 140px);
 		}
 	}
 
 	@media (max-width: 576px) { 
-		#bsbCarousel-${clientId} .item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
 			width:calc(100% - 100px);
 		}
 	}
@@ -1130,18 +1130,18 @@ ${layerMotionCSS}
 		width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));
 	}
 
-	#bsbCarousel-${clientId} .grid-wrapper .pagination button, #bsbCarousel-${clientId} .grid-wrapper .load-more button{
+	#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-pagination button, #bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-load-more button{
  		${getColorsCSS(loadMoreBtn?.colors)};
 		padding: ${getBoxValue(loadMoreBtn?.padding || {})};
 		border: ${getBoxValue(loadMoreBtn?.border || {})};
 		border-radius:${getBoxValue(loadMoreBtn?.radius)};
 	}
 
-	#bsbCarousel-${clientId} .grid-wrapper .pagination button:hover, #bsbCarousel-${clientId} .grid-wrapper .load-more button:hover{
+	#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-pagination button:hover, #bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-load-more button:hover{
 		${getColorsCSS(loadMoreBtn?.hovColors)};
 	}
 
-	#bsbCarousel-${clientId} .grid-wrapper .pagination button.active {
+	#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-pagination button.active {
 		${getColorsCSS(loadMoreBtn?.hovColors)};
 	}
 

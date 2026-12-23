@@ -71,7 +71,7 @@ const PostItem = (props) => {
         <SlideLink href={btnLink} linkTarget={image?.linkTarget} isBackEnd={isBackEnd} isSelected={isSelected} dangerouslySetInnerHTML={{ __html: btnLabel }} />
     </div>;
 
-    return <div className={`item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} ${classNames.item || ''}`}>
+    return <div className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} ${classNames.item || ''}`}>
         {/* Overlay anchor — only when there is a link but no image to carry it. The picture anchor
             handles the image case; this one handles the no-image case so the whole slide is still
             reachable without a visible image. Hidden from assistive technology because the button
@@ -100,11 +100,11 @@ const PostItem = (props) => {
                 isBackEnd={isBackEnd}
                 isSelected={isSelected}
             >
-                <img src={slideImg.url} className="d-block w-100" />
+                <img src={slideImg.url} />
             </LinkedPicture>}
         </div>
 
-        <div className={classNames.contentArea || 'content-area'}>
+        <div className={classNames.contentArea || 'b-slider-content-area'}>
             <div className={`captionContent ${classNames.captionContent || ''}`}>
                 {!isPlaced(attributes, 'title') && titleEl}
 

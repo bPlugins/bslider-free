@@ -12,7 +12,7 @@
      * panel, and the link itself is unconditional. See `LinkedPicture`.
      *
      * The caption is not a strip under the slide, it is a panel laid over it: `.carousel-caption` is
-     * absolutely positioned across the middle 70% and `.content-area` across the whole of it. So
+     * absolutely positioned across the middle 70% and `.b-slider-content-area` across the whole of it. So
      * without this the link would look broken in exactly the way it was meant to fix — the caption
      * covers the whole slide, so only the button would answer a click and the picture around it would
      * not, which is the complaint the link exists to answer.
@@ -23,14 +23,14 @@
      * The class is not written on a slide that has no link to protect, so a slider with none keeps its
      * caption exactly as interactive as it always was.
      */
-    .item.is-linked {
+    .b-slider-item.is-linked {
 
         /**
          * The overlay tint, which is the thing that was really in the way.
          *
-         * `Style.js` lays `.item:after` across the whole slide to paint the overlay colour. A
+         * `Style.js` lays `.b-slider-item:after` across the whole slide to paint the overlay colour. A
          * pseudo-element is not an element, so hit-testing credits it to whatever it belongs to —
-         * every click on a slide arrives with `.item` as its target, never the anchor inside it.
+         * every click on a slide arrives with `.b-slider-item` as its target, never the anchor inside it.
          *
          * Nothing is lost by making it transparent to clicks: it paints a colour and that is all.
          */
@@ -39,14 +39,14 @@
         }
 
         .carousel-caption,
-        .content-area {
+        .b-slider-content-area {
             pointer-events: none;
         }
 
         .carousel-caption a,
         .carousel-caption button,
-        .content-area a,
-        .content-area button {
+        .b-slider-content-area a,
+        .b-slider-content-area button {
             pointer-events: auto;
         }
     }
@@ -54,7 +54,7 @@
     /**
      * The anchor that wraps a slide's picture — see `LinkedPicture`.
      *
-     * It sits inside `.img` rather than around it, because the picture is sized by `.item > .img img`
+     * It sits inside `.img` rather than around it, because the picture is sized by `.b-slider-item > .img img`
      * and a wrapper outside that box takes it out of the rule's reach.
      */
     .bsbLightboxImage,
@@ -77,7 +77,7 @@
      * This overlay sits in the same stacking context as the slide, stretched across the whole item
      * with `inset: 0`. It stays below the caption (z-index lower than the caption's own context)
      * so the button and any caption links still take their own clicks back through
-     * `pointer-events: auto` — see `.item.is-linked` above.
+     * `pointer-events: auto` — see `.b-slider-item.is-linked` above.
      *
      * `aria-hidden` and `tabIndex="-1"` are set on the element in JSX: the button below already
      * names and reaches the destination, so a second keyboard stop and screen-reader announcement
@@ -161,7 +161,7 @@
     }
 
     /* Title, Description or Button with Absolute Position: a layer over the whole slide, above the caption box; X/Y come from Style.js. */
-    .item:has(> .bsb-free-parts) {
+    .b-slider-item:has(> .bsb-free-parts) {
         position: relative;
     }
 
@@ -309,7 +309,7 @@
          * reported.
          *
          * **Why it came out enormous.** Every image inside a slide is the slide's picture as far as
-         * `.bsbCarousel .item img` below is concerned: `width: 100% !important; height: 100%`. The
+         * `.bsbCarousel .b-slider-item img` below is concerned: `width: 100% !important; height: 100%`. The
          * swapped-in emoji is inside the slide, so it was stretched to fill it.
          *
          * Written with `img.emoji` alongside the bare `img` to outweigh that rule — it is one class
@@ -572,7 +572,7 @@
     }
 
     /* The containing block for the ACF layer. Grid items set this themselves further down. */
-    .item {
+    .b-slider-item {
         position: relative;
     }
 
@@ -707,7 +707,7 @@
             }
         }
 
-        .item {
+        .b-slider-item {
             position: relative;
 
             .plyr {
@@ -809,7 +809,7 @@
             }
         }
 
-        .item {
+        .b-slider-item {
             width: 100%;
             height: 100%;
 
@@ -841,7 +841,7 @@
         }
 
         @media all and (max-width: 767px) {
-            .item {
+            .b-slider-item {
                 img {
                     height: 100%;
                 }
@@ -929,7 +929,7 @@
     }
 
     .mainLayout {
-        .grid-wrapper {
+        .b-slider-grid-wrapper {
             box-sizing: border-box;
 
             .grid {
@@ -940,7 +940,7 @@
                 }
             }
 
-            .pagination {
+            .b-slider-pagination {
                 display: flex;
                 justify-content: center;
                 margin-top: 20px;
@@ -960,7 +960,7 @@
                 }
             }
 
-            .load-more {
+            .b-slider-load-more {
                 margin-top: 20px;
 
                 button {
@@ -969,7 +969,7 @@
             }
         }
 
-        .content-area {
+        .b-slider-content-area {
             position: absolute;
             top: 0;
             left: 0;
@@ -990,7 +990,7 @@
             }
         }
 
-        .item {
+        .b-slider-item {
             height: 100%;
 
             .img {
@@ -1120,7 +1120,7 @@
 
 
 
-        .lightboxArea {
+        .b-slider-lightbox-area {
 
             height: 100%;
             position: relative;
@@ -1137,7 +1137,7 @@
                         object-fit: cover;
                     }
 
-                    .play {
+                    .b-slider-play {
                         position: absolute;
                         top: 0;
                         left: 0;
@@ -1517,7 +1517,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
     animation-name: bSliderFadeInBottomRight;
 }
 
-.animate__zoomIn,
+:where(.wp-block-bsb-slider) .animate__zoomIn,
 .animate__bsbScaleIn,
 .animate__bsbRotateIn,
 .animate__bsbTiltIn,
@@ -2542,7 +2542,7 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
     position: relative;
 
     > .bsbVideoPlayer,
-    > .lightboxArea {
+    > .b-slider-lightbox-area {
         height: 100%;
     }
 

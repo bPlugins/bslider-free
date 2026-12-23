@@ -966,7 +966,6 @@
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"jquery",
 		"b-slider-bootstrap",
 		"b-slider-plyr-script",
 		"wp-util"

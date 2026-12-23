@@ -223,7 +223,7 @@ const Carousel = (props) => {
                             return sliders?.map((slide, index) => <SwiperSlide className={carouselStyle} key={index}>
                                 <ImageItem {...{
                                     attributes, slide, index, clientId, isBackEnd, isSelected, classNames: {
-                                        contentArea: 'content-area'
+                                        contentArea: 'b-slider-content-area'
                                     }
                                 }} />
                             </SwiperSlide>);
@@ -232,7 +232,7 @@ const Carousel = (props) => {
                             return firstPosts?.map((post, index) => <SwiperSlide className={carouselStyle} key={index}>
                                 <PostItem {...{
                                     attributes, post, index, clientId, isBackEnd, isSelected, classNames: {
-                                        contentArea: 'content-area'
+                                        contentArea: 'b-slider-content-area'
                                     }
                                 }} />
                             </SwiperSlide>);
@@ -241,7 +241,7 @@ const Carousel = (props) => {
                             return products?.map((product, index) => <SwiperSlide className={carouselStyle} key={index}>
                                 <WooItem {...{
                                     attributes, product, index, clientId, isBackEnd, isSelected, classNames: {
-                                        contentArea: 'content-area'
+                                        contentArea: 'b-slider-content-area'
                                     }
                                 }} />
                             </SwiperSlide>);
@@ -252,11 +252,11 @@ const Carousel = (props) => {
                                     <video controls poster={slide?.img.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
-                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`lightboxArea videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
+                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
                                         <div className={`contentArea popContentArea`}>
                                             <div className="img">
-                                                <img className="rounded" src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
-                                                {icon && <div className="play">
+                                                <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
+                                                {icon && <div className="b-slider-play">
                                                     <div className="icon">
                                                         {play}
                                                     </div>

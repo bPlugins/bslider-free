@@ -66,7 +66,7 @@ const WooItem = (props) => {
         <SlideLink href={btnLink} linkTarget={image?.linkTarget} isBackEnd={isBackEnd} isSelected={isSelected} dangerouslySetInnerHTML={{ __html: btnLabel }} />
     </div>;
 
-    return <div className={`item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} ${classNames.item || ''}`}>
+    return <div className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} ${classNames.item || ''}`}>
         {imageHref && !slideImg?.url && <SlideLink
             className='bsbSlideOverlay'
             href={imageHref}
@@ -90,11 +90,11 @@ const WooItem = (props) => {
                 isBackEnd={isBackEnd}
                 isSelected={isSelected}
             >
-                <img src={slideImg?.url} className="d-block w-100" />
+                <img src={slideImg?.url} />
             </LinkedPicture>}
         </div>
 
-        <div className={classNames.contentArea || 'content-area'}>
+        <div className={classNames.contentArea || 'b-slider-content-area'}>
             <div className={`captionContent ${classNames.captionContent || ''}`}>
                 {!isPlaced(attributes, 'title') && titleEl}
 

@@ -8,6 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once B_SLIDER_DIR_PATH . '/includes/Templates/Image.php';
 
+/**
+ * AJAX proxy for the Template Library.
+ */
 class Templates {
 
 	const PLUGIN_SLUG = 'b-slider';
@@ -19,6 +22,9 @@ class Templates {
 	// bSlider's settings array; the Template Library's connection is its `template_consent` key.
 	const OPTIONS_KEY = 'b_slider_options';
 
+	/**
+	 * Registers the AJAX actions.
+	 */
 	public function __construct() {
 		add_action( 'wp_ajax_b_slider_template_consent', [ $this, 'templateConsent' ] );
 		add_action( 'wp_ajax_b_slider_templates_main', [ $this, 'templatesMain' ] );
@@ -28,6 +34,11 @@ class Templates {
 		add_action( 'wp_ajax_b_slider_template_favorites', [ $this, 'templateFavorites' ] );
 	}
 
+	/**
+	 * Stops the request unless the nonce and capability check passed.
+	 *
+	 * @param mixed $verified Whether the nonce and capability check passed.
+	 */
 	private static function guard( $verified ) {
 		if ( ! $verified ) {
 			wp_send_json_error( 'Invalid Request' );
@@ -38,12 +49,16 @@ class Templates {
 		}
 	}
 
-	// Connected by an administrator from the library's Connect screen; a missing key means not connected.
+	/**
+	 * Connected by an administrator from the library's Connect screen; a missing key means not connected.
+	 */
 	public static function has_consent() {
 		return ! empty( ( (array) get_option( self::OPTIONS_KEY, [] ) )['template_consent'] );
 	}
 
-	// Connect (allow=1) or disconnect (allow=0). Administrators only.
+	/**
+	 * Connect (allow=1) or disconnect (allow=0). Administrators only.
+	 */
 	public function templateConsent() {
 		check_ajax_referer( 'b_slider_template', '_wpnonce' );
 
@@ -58,31 +73,52 @@ class Templates {
 		wp_send_json_success( [ 'granted' => self::has_consent() ] );
 	}
 
-	// Every request to the template server; WordPress's default User-Agent would send the site's address.
+	/**
+	 * Every request to the template server; WordPress's default User-Agent would send the site's address.
+	 *
+	 * @param mixed $url The URL.
+	 */
 	public static function remoteGet( $url ) {
-		return wp_safe_remote_get( $url, [
-			'timeout'    => self::TIMEOUT,
-			'user-agent' => 'bSlider/' . B_SLIDER_PLUGIN_VERSION,
-		] );
+		return wp_safe_remote_get(
+			$url,
+			[
+				'timeout'    => self::TIMEOUT,
+				'user-agent' => 'bSlider/' . B_SLIDER_PLUGIN_VERSION,
+			]
+		);
 	}
 
-	// Nothing reaches the template server until the library is connected.
+	/**
+	 * Nothing reaches the template server until the library is connected.
+	 */
 	private static function requireConsent() {
 		if ( ! self::has_consent() ) {
 			wp_send_json_error( __( 'The Template Library is not connected.', 'b-slider' ) );
 		}
 	}
 
+	/**
+	 * The template type, or patterns when it is unknown.
+	 *
+	 * @param mixed $type The type.
+	 */
 	private static function type( $type ) {
 		return 'pages' === $type ? 'pages' : 'patterns';
 	}
 
-	// The one message editors see when the template server fails; the server's own error text stays out of the editor.
+	/**
+	 * The one message editors see when the template server fails; the server's own error text stays out of the editor.
+	 */
 	private static function unreachable() {
 		return __( 'Something went wrong in the Template Library. Please try again.', 'b-slider' );
 	}
 
-	// One template of this plugin, read from the template server by its ID. The server has no single-template route, so the list is searched.
+	/**
+	 * One template of this plugin, read from the template server by its ID. The server has no single-template route, so the list is searched.
+	 *
+	 * @param mixed $type The type.
+	 * @param mixed $id   The photo ID.
+	 */
 	private static function findTemplate( $type, $id ) {
 		$url = add_query_arg(
 			[
@@ -117,11 +153,18 @@ class Templates {
 		return null;
 	}
 
-	// Templates built with bSlider Pro need that plugin; they are listed after the free ones.
+	/**
+	 * Templates built with bSlider Pro need that plugin; they are listed after the free ones.
+	 *
+	 * @param mixed $item The item.
+	 */
 	private static function isProTemplate( $item ) {
 		return isset( $item->category ) && is_array( $item->category ) && in_array( 'pro', $item->category, true );
 	}
 
+	/**
+	 * AJAX callback: the categories and first page of templates.
+	 */
 	public function templatesMain() {
 		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
@@ -140,14 +183,24 @@ class Templates {
 		if ( $body && isset( $body->{$typeFilter} ) ) {
 			$mine = $this->pluginCategories( $type );
 
-			$body->{$typeFilter} = array_values( array_filter( $body->{$typeFilter}, function ( $cat ) use ( $mine ) {
-				return 'pro' !== $cat->name && in_array( $cat->name, $mine, true );
-			} ) );
+			$body->{$typeFilter} = array_values(
+				array_filter(
+					$body->{$typeFilter},
+					function ( $cat ) use ( $mine ) {
+						return 'pro' !== $cat->name && in_array( $cat->name, $mine, true );
+					}
+				)
+			);
 		}
 
 		wp_send_json_success( $body );
 	}
 
+	/**
+	 * The template categories of this plugin.
+	 *
+	 * @param mixed $type The type.
+	 */
 	private function pluginCategories( $type ) {
 		$plugin   = self::PLUGIN_SLUG;
 		$response = self::remoteGet( self::API . "/blocks?type={$type}&start=0&end=1&plugin={$plugin}&fields=category&limit=1000&end=10000" );
@@ -173,6 +226,9 @@ class Templates {
 		return array_unique( $categories );
 	}
 
+	/**
+	 * AJAX callback: one page of templates.
+	 */
 	public function templates() {
 		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
@@ -211,6 +267,10 @@ class Templates {
 	 * Every match is fetched and paged here, free templates first: the modal's Free filter works on each page, so mixed pages came out half empty.
 	 * Titles arrive HTML-encoded ("&amp;"); the modal prints them as text.
 	 * A Pro template is listed with its thumbnail only. Its markup is not sent, and templateImport() refuses it.
+	 *
+	 * @param mixed $body       The response body.
+	 * @param mixed $pageNumber The page number.
+	 * @param mixed $perPage    The number of templates per page.
 	 */
 	private static function freeFirst( $body, $pageNumber, $perPage ) {
 		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
@@ -247,6 +307,8 @@ class Templates {
 	/**
 	 * Template markup comes from another server, and the modal previews and inserts it.
 	 * Only bSlider and core blocks are kept (not Custom HTML or Classic), and a user who may not post unfiltered HTML gets it filtered as WordPress filters their own posts.
+	 *
+	 * @param mixed $content The post content.
 	 */
 	private static function cleanMarkup( $content ) {
 		if ( ! is_string( $content ) || '' === trim( $content ) ) {
@@ -262,6 +324,8 @@ class Templates {
 	 * Cuts the blocks that are not allowed out of the markup and leaves every other byte as it was
 	 * (parse_blocks() and serialize_blocks() would turn an empty {} attribute into []).
 	 * The pattern is WP_Block_Parser's block delimiter.
+	 *
+	 * @param mixed $content The post content.
 	 */
 	private static function allowedBlocks( $content ) {
 		preg_match_all( '/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*\/)?([a-z][a-z0-9_-]*)\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?}\s+)?(\/)?-->/s', $content, $tokens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
@@ -320,11 +384,19 @@ class Templates {
 		return $kept;
 	}
 
-	// Text outside every block is Classic content: only whitespace is kept. Inside a block it is that block's HTML.
+	/**
+	 * Text outside every block is Classic content: only whitespace is kept. Inside a block it is that block's HTML.
+	 *
+	 * @param mixed $text The text.
+	 * @param mixed $open The opening block comment.
+	 */
 	private static function keptText( $text, $open ) {
 		return ( $open || '' === trim( $text ) ) ? $text : '';
 	}
 
+	/**
+	 * AJAX callback: the markup of one template, with its images imported.
+	 */
 	public function templateImport() {
 		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
@@ -358,6 +430,9 @@ class Templates {
 		}
 	}
 
+	/**
+	 * AJAX callback: the number of templates in each category.
+	 */
 	public function templateCounts() {
 		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 		self::requireConsent();
@@ -375,12 +450,14 @@ class Templates {
 			$body = json_decode( wp_remote_retrieve_body( $response ) );
 
 			if ( ! $body || ! isset( $body->patterns ) ) {
-				wp_send_json_success( [
-					'all'        => 0,
-					'free'       => 0,
-					'pro'        => 0,
-					'categories' => [],
-				] );
+				wp_send_json_success(
+					[
+						'all'        => 0,
+						'free'       => 0,
+						'pro'        => 0,
+						'categories' => [],
+					]
+				);
 			}
 
 			$counts = [
@@ -394,8 +471,8 @@ class Templates {
 				$cats  = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
 				$isPro = self::isProTemplate( $template );
 
-				$counts['all']++;
-				$counts[ $isPro ? 'pro' : 'free' ]++;
+				++$counts['all'];
+				++$counts[ $isPro ? 'pro' : 'free' ];
 
 				foreach ( $cats as $cat ) {
 					if ( 'free' === $cat || 'pro' === $cat ) {
@@ -403,11 +480,15 @@ class Templates {
 					}
 
 					if ( ! isset( $counts['categories'][ $cat ] ) ) {
-						$counts['categories'][ $cat ] = [ 'total' => 0, 'free' => 0, 'pro' => 0 ];
+						$counts['categories'][ $cat ] = [
+							'total' => 0,
+							'free' => 0,
+							'pro' => 0,
+						];
 					}
 
-					$counts['categories'][ $cat ]['total']++;
-					$counts['categories'][ $cat ][ $isPro ? 'pro' : 'free' ]++;
+					++$counts['categories'][ $cat ]['total'];
+					++$counts['categories'][ $cat ][ $isPro ? 'pro' : 'free' ];
 				}
 			}
 
@@ -417,7 +498,9 @@ class Templates {
 		}
 	}
 
-	// Each user's own favorites, in their user meta, so one editor cannot change another's.
+	/**
+	 * Each user's own favorites, in their user meta, so one editor cannot change another's.
+	 */
 	public function templateFavorites() {
 		self::guard( check_ajax_referer( 'b_slider_template', '_wpnonce', false ) );
 
@@ -439,7 +522,13 @@ class Templates {
 
 		// Until a user saves their own, they see the shared list that earlier versions kept in an option.
 		if ( ! is_array( $favorites ) ) {
-			$favorites = get_option( 'bsbFavoritesTemplates', [ 'patterns' => [], 'pages' => [] ] );
+			$favorites = get_option(
+				'bsbFavoritesTemplates',
+				[
+					'patterns' => [],
+					'pages' => [],
+				]
+			);
 		}
 
 		wp_send_json_success( $favorites );

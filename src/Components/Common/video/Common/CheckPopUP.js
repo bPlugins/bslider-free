@@ -52,8 +52,8 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
             const linkProps = { [GALLERY_ATTR]: galleryOf(id), href: safeMediaUrl(video?.url), 'data-type': 'video', onClick: isBackEnd ? (e) => { e.preventDefault(); if (blockActivated) { e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } else { setBlockActivated(true); } } : undefined };
             const poster = <div className={`contentArea`}>
                 <div className="img">
-                    <img className="rounded" src={posterImage || placeholderImg} alt={img?.caption || img?.alt || img?.title} />
-                    {icon && <div className="play">
+                    <img src={posterImage || placeholderImg} alt={img?.caption || img?.alt || img?.title} />
+                    {icon && <div className="b-slider-play">
                         <div className="icon">
                             {play}
                         </div>
@@ -67,7 +67,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
                     <div ref={(el) => (videoRefs.current[index] = el)} className="bsbVideoPlayer">{player}</div>
                     {caption}
                 </div> : <div key={index} className={`carousel-item videoItem hasVideoCaption ${index === 0 ? 'active' : ''}`}>
-                    <a className="lightboxArea" {...linkProps}>{poster}</a>
+                    <a className="b-slider-lightbox-area" {...linkProps}>{poster}</a>
                     {caption}
                 </div>;
             }
@@ -75,7 +75,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
             return !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem carousel-item ${index === 0 ? 'active' : ''}`} >
                 {player}
             </div> :
-                <a key={index} className={`carousel-item videoItem lightboxArea ${index === 0 ? 'active' : ''}`} {...linkProps}>
+                <a key={index} className={`carousel-item videoItem b-slider-lightbox-area ${index === 0 ? 'active' : ''}`} {...linkProps}>
                     {poster}
                 </a>
         })}

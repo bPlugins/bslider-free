@@ -34,23 +34,23 @@ const Pagination = ({ attributes, totalCount, onChange, isLoading }) => {
         setCurrentPage(pageNumber);
     }
 
-    return paginationType === 'pagination' ? <div className={`pagination button_area`}>
-        <button className={`pagination__button ${currentPage === 1 ? 'disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>Prev</button>
+    return paginationType === 'pagination' ? <div className={`b-slider-pagination button_area`}>
+        <button className={`b-slider-pagination__button ${currentPage === 1 ? 'disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>Prev</button>
 
         {paginationRange.map((pageNumber, index) => {
             if (pageNumber === DOTS) {
-                return <button className='pagination__button dots' key={index}>&#183;&#183;&#183;&#183;&#183;</button>;
+                return <button className='b-slider-pagination__button dots' key={index}>&#183;&#183;&#183;&#183;&#183;</button>;
             }
 
-            return <button key={index} className={`pagination__button ${pageNumber === currentPage ? 'active' : ''}`} onClick={() => setPageNumber(pageNumber)} > {pageNumber}</button>;
+            return <button key={index} className={`b-slider-pagination__button ${pageNumber === currentPage ? 'active' : ''}`} onClick={() => setPageNumber(pageNumber)} > {pageNumber}</button>;
         })}
 
-        <button className={`pagination__button ${currentPage === lastPage ? 'disabled' : ''}`}
+        <button className={`b-slider-pagination__button ${currentPage === lastPage ? 'disabled' : ''}`}
             onClick={() => setPageNumber(currentPage + 1)}
         >Next</button>
-    </div> : (paginationType === 'loadMore' && (currentPage * pageSize < totalCount)) ? <div className="load-more button_area">
+    </div> : (paginationType === 'loadMore' && (currentPage * pageSize < totalCount)) ? <div className="b-slider-load-more button_area">
         <button className="load_more_btn" onClick={() => setPageNumber(currentPage + 1)}>
-            {isLoading ? <span className="loader" aria-label="Loading">
+            {isLoading ? <span className="b-slider-loader" aria-label="Loading">
                 {loaderIcon}
             </span> : <>
                 Load More ({totalCount - currentPage * pageSize})

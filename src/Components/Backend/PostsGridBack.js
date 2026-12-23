@@ -34,7 +34,7 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
         bSliderLightboxConfig(clientId, attributes);
     }, [clientId, isLightboxOn]);
 
-    return <div className="grid-wrapper">
+    return <div className="b-slider-grid-wrapper">
         <div className={`grid bsbCarousel columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
             {
                 shownPosts?.map((post, index) => {
@@ -52,14 +52,14 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
                     const lbCaption = isLightbox
                         ? lightboxCaption(captionMode, { imageCaption: slideImg?.alt || '', title: plainTitle })
                         : '';
-                    return <div key={index} className={`item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} `}>
+                    return <div key={index} className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} `}>
                         <div className="img">
                             {slideImg?.url && <LinkedPicture href={imageHref} linkTarget={image?.linkTarget} label={plainTitle || imageHref} lightbox={isLightbox} caption={lbCaption} clientId={clientId} attributes={attributes} isBackEnd isSelected={isSelected}>
-                                <img src={slideImg.url} className="d-block w-100" />
+                                <img src={slideImg.url} />
                             </LinkedPicture>}
                         </div>
 
-                        <div className={'content-area'}>
+                        <div className={'b-slider-content-area'}>
                             <div className={`captionContent`}>
 
                                 {showTitle && postTitle && createElement('h5', {

@@ -99,10 +99,10 @@ const ImageItem = (props) => {
     /**
      * `is-linked` where the picture is a lightbox trigger, for the same reason a post slide carries it.
      *
-     * Without it the click never reaches the anchor: `Style.js` lays `.item:after` across the whole
+     * Without it the click never reaches the anchor: `Style.js` lays `.b-slider-item:after` across the whole
      * slide to paint the overlay tint, and a pseudo-element is credited to the element it belongs to,
-     * so hit-testing names `.item` and Peekbox's `closest()` finds no trigger. The rule that makes
-     * that layer transparent to clicks lives behind this class — see `.item.is-linked` in style.scss.
+     * so hit-testing names `.b-slider-item` and Peekbox's `closest()` finds no trigger. The rule that makes
+     * that layer transparent to clicks lives behind this class — see `.b-slider-item.is-linked` in style.scss.
      */
     const isLightbox = 'lightbox' === image?.link && !!img?.url;
 
@@ -128,14 +128,14 @@ const ImageItem = (props) => {
         {!isPlaced(attributes, 'desc') && descEl}
     </>;
 
-    return <div className={`item ${index === 0 ? 'active' : ''} ${isLightbox ? 'is-linked' : ''} ${classNames.item || ''}`}>
+    return <div className={`b-slider-item ${index === 0 ? 'active' : ''} ${isLightbox ? 'is-linked' : ''} ${classNames.item || ''}`}>
         <div className="img">
             {img?.url && <LightboxPicture enabled={isLightbox} clientId={clientId} href={safeMediaUrl(img.url)} caption={lbCaption} attributes={attributes} isBackEnd={isBackEnd} isSelected={isSelected}>
-                <img src={img.url} className="d-block w-100" alt={altText || img?.alt || img?.title || String(slideTitle || '').replace(/<[^>]*>/g, '').trim()} />
+                <img src={img.url} alt={altText || img?.alt || img?.title || String(slideTitle || '').replace(/<[^>]*>/g, '').trim()} />
             </LightboxPicture>}
         </div>
 
-        <div className={classNames.contentArea || 'content-area'}>
+        <div className={classNames.contentArea || 'b-slider-content-area'}>
             <div className={`captionContent ${classNames.captionContent || ''}`}>
                 {'box' === attributes?.caption?.background ? <div className='bsb-caption-box'>{captionParts}</div> : captionParts}
             </div>

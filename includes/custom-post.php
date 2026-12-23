@@ -1,133 +1,171 @@
 <?php
 namespace B_SLIDER;
 
-if (!defined('ABSPATH')) {exit;}
- 
-class CustomPost{
-	// Legacy name, kept so existing sliders keep working. The shortcode name below is kept for the same reason.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;}
+
+/**
+ * The bsb post type and its shortcode.
+ */
+class CustomPost {
+	/**
+	 * Legacy name, kept so existing sliders keep working. The shortcode name below is kept for the same reason.
+	 *
+	 * @var string
+	 */
 	public $post_type = 'bsb';
 
-	public function __construct(){
-		add_action( 'init', [$this, 'onInit'], 20 );
-		add_shortcode( 'bsb-slider', [$this, 'onAddShortcode'], 20 );
-		add_filter( 'manage_bsb_posts_columns', [$this, 'manageLPBPostsColumns'], 10 );
-		add_action( 'manage_bsb_posts_custom_column', [$this, 'manageSliderCustomColumns'], 10, 2 );
-		add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );	
+	/**
+	 * Registers the post type, shortcode and admin columns.
+	 */
+	public function __construct() {
+		add_action( 'init', [ $this, 'onInit' ], 20 );
+		add_shortcode( 'bsb-slider', [ $this, 'onAddShortcode' ], 20 );
+		add_filter( 'manage_bsb_posts_columns', [ $this, 'manageLPBPostsColumns' ], 10 );
+		add_action( 'manage_bsb_posts_custom_column', [ $this, 'manageSliderCustomColumns' ], 10, 2 );
+		add_action( 'use_block_editor_for_post', [ $this, 'useBlockEditorForPost' ], 999, 2 );
 	}
 
-	function onInit(){
+	/**
+	 * Registers the post type and the shortcode.
+	 */
+	public function onInit() {
 		$menuIcon = "<svg width='24px' height='24px' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M8.5 9.5L6 12L8.5 14.5' stroke='#fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M15.5 9.5L18 12L15.5 14.5' stroke='#fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M2 15V9C2 6.79086 3.79086 5 6 5H18C20.2091 5 22 6.79086 22 9V15C22 17.2091 20.2091 19 18 19H6C3.79086 19 2 17.2091 2 15Z' stroke='#fff' stroke-width='1.5'/></svg>";
 
-		register_post_type( $this->post_type, [
-			'labels'				=> [
-				'name'			=> __( 'bSlider', 'b-slider' ),
-				'singular_name'	=> __( 'bSlider', 'b-slider' ),
-				'menu_name'     => __( 'bSlider', 'b-slider' ),
-				'all_items'     => __( 'All Sliders', 'b-slider' ),
-				'add_new'		=> __( 'Add New', 'b-slider' ),
-				'add_new_item'	=> __( ' &#8627; Add New Slider', 'b-slider' ),
-				'edit_item'		=> __( 'Edit', 'b-slider' ),
-				'new_item'		=> __( 'New', 'b-slider' ),
-				'view_item'		=> __( 'View', 'b-slider' ),
-				'item_published' => __('Publish Slider', 'b-slider'),
-				'item_updated'	=> __('Update Slider', 'b-slider'),
-				'item_trashed'  => __('Slider trashed', 'b-slider'),
-				'search_items'	=> __( 'Search', 'b-slider'),
-				'not_found'		=> __( 'Sorry, we couldn\'t find the slider you are looking for.', 'b-slider' )
-			],
-			'public'				=> false,
-			'show_ui'				=> true, 		
-			'show_in_rest'			=> true,							
-			'publicly_queryable'	=> false,
-			'exclude_from_search'	=> true,
-			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
-			'has_archive'			=> false,
-			'hierarchical'			=> false,
-			'capability_type'		=> 'page',
-			'rewrite'				=> [ 'slug' => 'bsb' ],
-			'supports'				=> [ 'title', 'editor' ],
-			'template'				=> [ ['bsb/slider'] ],
-		]);
+		register_post_type(
+			$this->post_type,
+			[
+				'labels'				=> [
+					'name'			=> __( 'bSlider', 'b-slider' ),
+					'singular_name'	=> __( 'bSlider', 'b-slider' ),
+					'menu_name'     => __( 'bSlider', 'b-slider' ),
+					'all_items'     => __( 'All Sliders', 'b-slider' ),
+					'add_new'		=> __( 'Add New', 'b-slider' ),
+					'add_new_item'	=> __( ' &#8627; Add New Slider', 'b-slider' ),
+					'edit_item'		=> __( 'Edit', 'b-slider' ),
+					'new_item'		=> __( 'New', 'b-slider' ),
+					'view_item'		=> __( 'View', 'b-slider' ),
+					'item_published' => __( 'Publish Slider', 'b-slider' ),
+					'item_updated'	=> __( 'Update Slider', 'b-slider' ),
+					'item_trashed'  => __( 'Slider trashed', 'b-slider' ),
+					'search_items'	=> __( 'Search', 'b-slider' ),
+					'not_found'		=> __( 'Sorry, we couldn\'t find the slider you are looking for.', 'b-slider' ),
+				],
+				'public'				=> false,
+				'show_ui'				=> true,
+				'show_in_rest'			=> true,
+				'publicly_queryable'	=> false,
+				'exclude_from_search'	=> true,
+				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- WordPress takes a menu icon as a base64 data URI.
+				'has_archive'			=> false,
+				'hierarchical'			=> false,
+				'capability_type'		=> 'page',
+				'rewrite'				=> [ 'slug' => 'bsb' ],
+				'supports'				=> [ 'title', 'editor' ],
+				'template'				=> [ [ 'bsb/slider' ] ],
+			]
+		);
 	}
 
+	/**
+	 * Renders the slider of the shortcode.
+	 *
+	 * @param mixed $atts The shortcode attributes.
+	 */
 	public function onAddShortcode( $atts ) {
-        if ( empty( $atts['id'] ) ) {
-            return '';
-        }
-        $post_id = (int) $atts['id'];
-        $post = get_post( $post_id );
-        if ( !$post ) {
-            return '';
-        }
-        if ( $this->post_type !== $post->post_type ) {
-            return '';
-        }
-        if ( post_password_required( $post ) ) {
-            return get_the_password_form( $post );
-        }
-        switch ( $post->post_status ) {
-            case 'publish':
-                return $this->displayContent( $post );
-            case 'private':
-                if ( current_user_can( 'read_post', $post_id ) ) {
-                    return $this->displayContent( $post );
-                }
-                return '';
-            case 'draft':
-            case 'pending':
-            case 'future':
-                if ( current_user_can( 'edit_post', $post_id ) ) {
-                    return $this->displayContent( $post );
-                }
-                return '';
-            default:
-                return '';
-        }
-    }
-	
-    public function displayContent( $post ){
-        // A slider post may hold a Shortcode block that points back at itself (or at a post that
-        // points back), which would render forever. A post already being rendered shows nothing.
-        static $rendering = [];
+		if ( empty( $atts['id'] ) ) {
+			return '';
+		}
+		$post_id = (int) $atts['id'];
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			return '';
+		}
+		if ( $this->post_type !== $post->post_type ) {
+			return '';
+		}
+		if ( post_password_required( $post ) ) {
+			return get_the_password_form( $post );
+		}
+		switch ( $post->post_status ) {
+			case 'publish':
+				return $this->displayContent( $post );
+			case 'private':
+				if ( current_user_can( 'read_post', $post_id ) ) {
+					return $this->displayContent( $post );
+				}
+				return '';
+			case 'draft':
+			case 'pending':
+			case 'future':
+				if ( current_user_can( 'edit_post', $post_id ) ) {
+					return $this->displayContent( $post );
+				}
+				return '';
+			default:
+				return '';
+		}
+	}
 
-        if ( isset( $rendering[ $post->ID ] ) ) {
-            return '';
-        }
-        $rendering[ $post->ID ] = true;
+	/**
+	 * Shows the shortcode under the slider title.
+	 *
+	 * @param mixed $post The post.
+	 */
+	public function displayContent( $post ) {
+		// A slider post may hold a Shortcode block that points back at itself (or at a post that
+		// points back), which would render forever. A post already being rendered shows nothing.
+		static $rendering = [];
 
-        $blocks = parse_blocks( $post->post_content );
+		if ( isset( $rendering[ $post->ID ] ) ) {
+			return '';
+		}
+		$rendering[ $post->ID ] = true;
 
-        $output = '';
+		$blocks = parse_blocks( $post->post_content );
 
-        foreach ( $blocks as $block ) {
-            // The shortcode shows the slider post as it looks in the editor: the slider plus any
-            // blocks placed around it. parse_blocks() also returns the whitespace between blocks
-            // as entries with no blockName; those are skipped.
-            if ( empty( $block['blockName'] ) ) {
-                continue;
-            }
+		$output = '';
 
-            $output .= render_block( $block );
-        }
+		foreach ( $blocks as $block ) {
+			// The shortcode shows the slider post as it looks in the editor: the slider plus any
+			// blocks placed around it. parse_blocks() also returns the whitespace between blocks
+			// as entries with no blockName; those are skipped.
+			if ( empty( $block['blockName'] ) ) {
+				continue;
+			}
 
-        // WordPress does not run shortcodes found in another shortcode's output, so a Shortcode
-        // block in the slider post would print as plain text. Run them here, as the_content does.
-        $output = do_shortcode( $output );
+			$output .= render_block( $block );
+		}
 
-        unset( $rendering[ $post->ID ] );
+		// WordPress does not run shortcodes found in another shortcode's output, so a Shortcode
+		// block in the slider post would print as plain text. Run them here, as the_content does.
+		$output = do_shortcode( $output );
 
-        return $output;
-    }
+		unset( $rendering[ $post->ID ] );
 
-	function manageLPBPostsColumns( $defaults ) {
+		return $output;
+	}
+
+	/**
+	 * Adds the Shortcode column.
+	 *
+	 * @param mixed $defaults The columns.
+	 */
+	public function manageLPBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
 		$defaults['shortcode'] = __( 'Shortcode', 'b-slider' );
 		$defaults['date'] = __( 'Date', 'b-slider' );
 		return $defaults;
 	}
 
-	function manageSliderCustomColumns( $column_name, $post_ID ) {
-		if ( $column_name == 'shortcode' ) {
+	/**
+	 * Prints the Shortcode column.
+	 *
+	 * @param mixed $column_name The column name.
+	 * @param mixed $post_ID     The post ID.
+	 */
+	public function manageSliderCustomColumns( $column_name, $post_ID ) {
+		if ( 'shortcode' === $column_name ) {
 			?>
 			<div class="bSliderFrontShortcode" id="bSliderFrontShortcode-<?php echo esc_attr( $post_ID ); ?>">
 				<input value="[bsb-slider id=<?php echo esc_attr( $post_ID ); ?>]" onclick="bSliderHandleShortcode( <?php echo intval( $post_ID ); ?> )">
@@ -137,10 +175,16 @@ class CustomPost{
 		}
 	}
 
-	function useBlockEditorForPost($use, $post){
-		if ($this->post_type === $post->post_type) {
+	/**
+	 * Uses the block editor for sliders.
+	 *
+	 * @param bool    $useBlockEditor Whether the block editor is used.
+	 * @param WP_Post $post           The post.
+	 */
+	public function useBlockEditorForPost( $useBlockEditor, $post ) {
+		if ( $this->post_type === $post->post_type ) {
 			return true;
 		}
-		return $use;
+		return $useBlockEditor;
 	}
 }

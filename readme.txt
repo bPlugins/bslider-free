@@ -171,10 +171,11 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: With bSlider and bSlider Pro both active, sites that use OPcache no longer show a fatal error.
 * Fix: Importing a template also brings its Unsplash photos into your Media Library.
 * Change: Carousel slides can be dragged with the mouse, as well as swiped.
-* Change: The Default layout loads only Bootstrap's Carousel, the editor no longer asks for jQuery or wp-api, and slider pages no longer load the WordPress components package.
-* Change: The grid columns and Swiper easing rules apply only inside the slider, and the animation and helper class names start with the plugin's prefix, so they no longer affect the rest of the page.
+* Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for jQuery or wp-api themselves, and slider pages no longer load the WordPress components package.
+* Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider, and the keyframes and the class names the slider prints (such as `b-slider-item`, `b-slider-play` and `b-slider-pagination`, formerly `item`, `play` and `pagination`) start with the plugin's prefix, so they no longer affect the rest of the page. Custom CSS written for the old class names needs the new ones.
 * Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`; the old names stay for this release.
 * Change: Notices about bSlider Pro use neutral icons.
+* Change: The PHP code follows the WordPress coding standards (formatting and doc comments only).
 * Fix: Corrected labels: "Posts, Pages & WooCommerce", "Move, scale & rotate in", and the Template Library notice. The source names can now be translated.
 * Readme: The Template Library entry lists Unsplash, and the source note says the source is on GitHub, not in the zip.
 * Update: Immer 11.2.16 and React Router 7.18.8, the versions listed under Third-Party Libraries.

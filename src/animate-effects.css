@@ -7,13 +7,17 @@
  */
 /* bSlider ships only the effects it offers: fadeIn, fadeInUp, fadeInDown, fadeInLeft, fadeInRight,
  * zoomIn, slideInUp, slideInDown, slideInLeft, slideInRight, bounceIn, flipInX, pulse and bounce.
- * Taken unchanged from node_modules/animate.css/animate.css. */
-:root {
+ * Taken from node_modules/animate.css/animate.css with three changes, so the file touches nothing
+ * outside a slider: every rule is scoped to `.wp-block-bsb-slider` (inside `:where()`, so its
+ * specificity is still animate.css's own), the variables sit on the slider instead of `:root`, and
+ * the keyframes carry the plugin's prefix. The `animate__*` class names are unchanged, because
+ * saved slides use them. */
+.wp-block-bsb-slider {
   --animate-duration: 1s;
   --animate-delay: 1s;
   --animate-repeat: 1;
 }
-.animate__animated {
+:where(.wp-block-bsb-slider) .animate__animated {
   -webkit-animation-duration: 1s;
   animation-duration: 1s;
   -webkit-animation-duration: var(--animate-duration);
@@ -21,84 +25,84 @@
   -webkit-animation-fill-mode: both;
   animation-fill-mode: both;
 }
-.animate__animated.animate__infinite {
+:where(.wp-block-bsb-slider) .animate__animated.animate__infinite {
   -webkit-animation-iteration-count: infinite;
   animation-iteration-count: infinite;
 }
-.animate__animated.animate__repeat-1 {
+:where(.wp-block-bsb-slider) .animate__animated.animate__repeat-1 {
   -webkit-animation-iteration-count: 1;
   animation-iteration-count: 1;
   -webkit-animation-iteration-count: var(--animate-repeat);
   animation-iteration-count: var(--animate-repeat);
 }
-.animate__animated.animate__repeat-2 {
+:where(.wp-block-bsb-slider) .animate__animated.animate__repeat-2 {
   -webkit-animation-iteration-count: calc(1 * 2);
   animation-iteration-count: calc(1 * 2);
   -webkit-animation-iteration-count: calc(var(--animate-repeat) * 2);
   animation-iteration-count: calc(var(--animate-repeat) * 2);
 }
-.animate__animated.animate__repeat-3 {
+:where(.wp-block-bsb-slider) .animate__animated.animate__repeat-3 {
   -webkit-animation-iteration-count: calc(1 * 3);
   animation-iteration-count: calc(1 * 3);
   -webkit-animation-iteration-count: calc(var(--animate-repeat) * 3);
   animation-iteration-count: calc(var(--animate-repeat) * 3);
 }
-.animate__animated.animate__delay-1s {
+:where(.wp-block-bsb-slider) .animate__animated.animate__delay-1s {
   -webkit-animation-delay: 1s;
   animation-delay: 1s;
   -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
 }
-.animate__animated.animate__delay-2s {
+:where(.wp-block-bsb-slider) .animate__animated.animate__delay-2s {
   -webkit-animation-delay: calc(1s * 2);
   animation-delay: calc(1s * 2);
   -webkit-animation-delay: calc(var(--animate-delay) * 2);
   animation-delay: calc(var(--animate-delay) * 2);
 }
-.animate__animated.animate__delay-3s {
+:where(.wp-block-bsb-slider) .animate__animated.animate__delay-3s {
   -webkit-animation-delay: calc(1s * 3);
   animation-delay: calc(1s * 3);
   -webkit-animation-delay: calc(var(--animate-delay) * 3);
   animation-delay: calc(var(--animate-delay) * 3);
 }
-.animate__animated.animate__delay-4s {
+:where(.wp-block-bsb-slider) .animate__animated.animate__delay-4s {
   -webkit-animation-delay: calc(1s * 4);
   animation-delay: calc(1s * 4);
   -webkit-animation-delay: calc(var(--animate-delay) * 4);
   animation-delay: calc(var(--animate-delay) * 4);
 }
-.animate__animated.animate__delay-5s {
+:where(.wp-block-bsb-slider) .animate__animated.animate__delay-5s {
   -webkit-animation-delay: calc(1s * 5);
   animation-delay: calc(1s * 5);
   -webkit-animation-delay: calc(var(--animate-delay) * 5);
   animation-delay: calc(var(--animate-delay) * 5);
 }
-.animate__animated.animate__faster {
+:where(.wp-block-bsb-slider) .animate__animated.animate__faster {
   -webkit-animation-duration: calc(1s / 2);
   animation-duration: calc(1s / 2);
   -webkit-animation-duration: calc(var(--animate-duration) / 2);
   animation-duration: calc(var(--animate-duration) / 2);
 }
-.animate__animated.animate__fast {
+:where(.wp-block-bsb-slider) .animate__animated.animate__fast {
   -webkit-animation-duration: calc(1s * 0.8);
   animation-duration: calc(1s * 0.8);
   -webkit-animation-duration: calc(var(--animate-duration) * 0.8);
   animation-duration: calc(var(--animate-duration) * 0.8);
 }
-.animate__animated.animate__slow {
+:where(.wp-block-bsb-slider) .animate__animated.animate__slow {
   -webkit-animation-duration: calc(1s * 2);
   animation-duration: calc(1s * 2);
   -webkit-animation-duration: calc(var(--animate-duration) * 2);
   animation-duration: calc(var(--animate-duration) * 2);
 }
-.animate__animated.animate__slower {
+:where(.wp-block-bsb-slider) .animate__animated.animate__slower {
   -webkit-animation-duration: calc(1s * 3);
   animation-duration: calc(1s * 3);
   -webkit-animation-duration: calc(var(--animate-duration) * 3);
   animation-duration: calc(var(--animate-duration) * 3);
 }
 @media print, (prefers-reduced-motion: reduce) {
-  .animate__animated {
+  :where(.wp-block-bsb-slider) .animate__animated {
     -webkit-animation-duration: 1ms !important;
     animation-duration: 1ms !important;
     -webkit-transition-duration: 1ms !important;
@@ -107,12 +111,12 @@
     animation-iteration-count: 1 !important;
   }
 
-  .animate__animated[class*='Out'] {
+  :where(.wp-block-bsb-slider) .animate__animated[class*='Out'] {
     opacity: 0;
   }
 }
 /* Attention seekers  */
-@-webkit-keyframes bounce {
+@-webkit-keyframes bSliderBounce {
   from,
   20%,
   53%,
@@ -188,14 +192,14 @@
     transform: translate3d(0, -4px, 0) scaleY(1.02);
   }
 }
-.animate__bounce {
+:where(.wp-block-bsb-slider) .animate__bounce {
   -webkit-animation-name: bSliderBounce;
   animation-name: bSliderBounce;
   -webkit-transform-origin: center bottom;
   transform-origin: center bottom;
 }
 /* originally authored by Nick Pettit - https://github.com/nickpettit/glide */
-@-webkit-keyframes pulse {
+@-webkit-keyframes bSliderPulse {
   from {
     -webkit-transform: scale3d(1, 1, 1);
     transform: scale3d(1, 1, 1);
@@ -227,7 +231,7 @@
     transform: scale3d(1, 1, 1);
   }
 }
-.animate__pulse {
+:where(.wp-block-bsb-slider) .animate__pulse {
   -webkit-animation-name: bSliderPulse;
   animation-name: bSliderPulse;
   -webkit-animation-timing-function: ease-in-out;
@@ -237,7 +241,7 @@
 /* Back entrances */
 /* Back exits */
 /* Bouncing entrances  */
-@-webkit-keyframes bounceIn {
+@-webkit-keyframes bSliderBounceIn {
   from,
   20%,
   40%,
@@ -325,7 +329,7 @@
     transform: scale3d(1, 1, 1);
   }
 }
-.animate__bounceIn {
+:where(.wp-block-bsb-slider) .animate__bounceIn {
   -webkit-animation-duration: calc(1s * 0.75);
   animation-duration: calc(1s * 0.75);
   -webkit-animation-duration: calc(var(--animate-duration) * 0.75);
@@ -335,7 +339,7 @@
 }
 /* Bouncing exits  */
 /* Fading entrances  */
-@-webkit-keyframes fadeIn {
+@-webkit-keyframes bSliderFadeIn {
   from {
     opacity: 0;
   }
@@ -353,11 +357,11 @@
     opacity: 1;
   }
 }
-.animate__fadeIn {
+:where(.wp-block-bsb-slider) .animate__fadeIn {
   -webkit-animation-name: bSliderFadeIn;
   animation-name: bSliderFadeIn;
 }
-@-webkit-keyframes fadeInDown {
+@-webkit-keyframes bSliderFadeInDown {
   from {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
@@ -383,11 +387,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__fadeInDown {
+:where(.wp-block-bsb-slider) .animate__fadeInDown {
   -webkit-animation-name: bSliderFadeInDown;
   animation-name: bSliderFadeInDown;
 }
-@-webkit-keyframes fadeInLeft {
+@-webkit-keyframes bSliderFadeInLeft {
   from {
     opacity: 0;
     -webkit-transform: translate3d(-100%, 0, 0);
@@ -413,11 +417,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__fadeInLeft {
+:where(.wp-block-bsb-slider) .animate__fadeInLeft {
   -webkit-animation-name: bSliderFadeInLeft;
   animation-name: bSliderFadeInLeft;
 }
-@-webkit-keyframes fadeInRight {
+@-webkit-keyframes bSliderFadeInRight {
   from {
     opacity: 0;
     -webkit-transform: translate3d(100%, 0, 0);
@@ -443,11 +447,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__fadeInRight {
+:where(.wp-block-bsb-slider) .animate__fadeInRight {
   -webkit-animation-name: bSliderFadeInRight;
   animation-name: bSliderFadeInRight;
 }
-@-webkit-keyframes fadeInUp {
+@-webkit-keyframes bSliderFadeInUp {
   from {
     opacity: 0;
     -webkit-transform: translate3d(0, 100%, 0);
@@ -473,13 +477,13 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__fadeInUp {
+:where(.wp-block-bsb-slider) .animate__fadeInUp {
   -webkit-animation-name: bSliderFadeInUp;
   animation-name: bSliderFadeInUp;
 }
 /* Fading exits */
 /* Flippers */
-@-webkit-keyframes flipInX {
+@-webkit-keyframes bSliderFlipInX {
   from {
     -webkit-transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
     transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
@@ -543,7 +547,7 @@
     transform: perspective(400px);
   }
 }
-.animate__flipInX {
+:where(.wp-block-bsb-slider) .animate__flipInX {
   -webkit-backface-visibility: visible !important;
   backface-visibility: visible !important;
   -webkit-animation-name: bSliderFlipInX;
@@ -556,7 +560,7 @@
 /* originally authored by Nick Pettit - https://github.com/nickpettit/glide */
 /* originally authored by Nick Pettit - https://github.com/nickpettit/glide */
 /* Zooming entrances */
-@-webkit-keyframes zoomIn {
+@-webkit-keyframes bSliderZoomIn {
   from {
     opacity: 0;
     -webkit-transform: scale3d(0.3, 0.3, 0.3);
@@ -578,13 +582,13 @@
     opacity: 1;
   }
 }
-.animate__zoomIn {
+:where(.wp-block-bsb-slider) .animate__zoomIn {
   -webkit-animation-name: bSliderZoomIn;
   animation-name: bSliderZoomIn;
 }
 /* Zooming exits */
 /* Sliding entrances */
-@-webkit-keyframes slideInDown {
+@-webkit-keyframes bSliderSlideInDown {
   from {
     -webkit-transform: translate3d(0, -100%, 0);
     transform: translate3d(0, -100%, 0);
@@ -608,11 +612,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__slideInDown {
+:where(.wp-block-bsb-slider) .animate__slideInDown {
   -webkit-animation-name: bSliderSlideInDown;
   animation-name: bSliderSlideInDown;
 }
-@-webkit-keyframes slideInLeft {
+@-webkit-keyframes bSliderSlideInLeft {
   from {
     -webkit-transform: translate3d(-100%, 0, 0);
     transform: translate3d(-100%, 0, 0);
@@ -636,11 +640,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__slideInLeft {
+:where(.wp-block-bsb-slider) .animate__slideInLeft {
   -webkit-animation-name: bSliderSlideInLeft;
   animation-name: bSliderSlideInLeft;
 }
-@-webkit-keyframes slideInRight {
+@-webkit-keyframes bSliderSlideInRight {
   from {
     -webkit-transform: translate3d(100%, 0, 0);
     transform: translate3d(100%, 0, 0);
@@ -664,11 +668,11 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__slideInRight {
+:where(.wp-block-bsb-slider) .animate__slideInRight {
   -webkit-animation-name: bSliderSlideInRight;
   animation-name: bSliderSlideInRight;
 }
-@-webkit-keyframes slideInUp {
+@-webkit-keyframes bSliderSlideInUp {
   from {
     -webkit-transform: translate3d(0, 100%, 0);
     transform: translate3d(0, 100%, 0);
@@ -692,7 +696,7 @@
     transform: translate3d(0, 0, 0);
   }
 }
-.animate__slideInUp {
+:where(.wp-block-bsb-slider) .animate__slideInUp {
   -webkit-animation-name: bSliderSlideInUp;
   animation-name: bSliderSlideInUp;
 }

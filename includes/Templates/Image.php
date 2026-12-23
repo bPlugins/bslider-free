@@ -6,6 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Imports the images of a template into the Media Library.
+ */
 class Image {
 	const MAX_IMAGES = 30;
 
@@ -21,8 +24,18 @@ class Image {
 		'image/webp' => 'webp',
 	];
 
+	/**
+	 * The shared instance.
+	 *
+	 * @var Image|null
+	 */
 	private static $instance = null;
 
+	/**
+	 * Imports the template images found in the markup and points the markup to them.
+	 *
+	 * @param mixed $content The post content.
+	 */
 	public function maybe_import_images( $content ) {
 		preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
 
@@ -71,6 +84,11 @@ class Image {
 		return $content;
 	}
 
+	/**
+	 * An attachment imported earlier from the same image.
+	 *
+	 * @param mixed $attachment The image URL and ID.
+	 */
 	private function get_saved_image( $attachment ) {
 
 		global $wpdb;
@@ -103,6 +121,11 @@ class Image {
 		);
 	}
 
+	/**
+	 * Imports one image to the Media Library.
+	 *
+	 * @param mixed $attachment The image URL and ID.
+	 */
 	public function import( $attachment ) {
 
 		$saved_image = $this->get_saved_image( $attachment );
@@ -169,15 +192,27 @@ class Image {
 		return $new_attachment;
 	}
 
-	// The same picture is written with &amp; in HTML and \u0026 in block attributes; both download one URL.
+	/**
+	 * The same picture is written with &amp; in HTML and \u0026 in block attributes; both download one URL.
+	 *
+	 * @param mixed $link The URL.
+	 */
 	private function source_url( $link ) {
 		return str_replace( [ '&amp;', '\u0026' ], '&', $link );
 	}
 
+	/**
+	 * The hash that identifies an image URL.
+	 *
+	 * @param mixed $attachment_url The image URL.
+	 */
 	public function get_hash_image( $attachment_url ) {
 		return sha1( $attachment_url );
 	}
 
+	/**
+	 * The shared instance.
+	 */
 	public static function instance() {
 		if ( null === self::$instance ) {
 			self::$instance = new self();
@@ -185,6 +220,11 @@ class Image {
 		return self::$instance;
 	}
 
+	/**
+	 * Whether a URL is an image that may be imported.
+	 *
+	 * @param string $link The URL.
+	 */
 	public function is_valid_image( $link = '' ) {
 		$host = strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) );
 		$path = (string) wp_parse_url( $link, PHP_URL_PATH );

@@ -70,27 +70,27 @@ const Grid = ({ attributes, commonDeProps }) => {
     const remainingCount = items?.length - visibleCount;
 
     return (
-        <div className="grid-wrapper">
+        <div className="b-slider-grid-wrapper">
             <div className={`grid bsbCarousel columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
                 {(() => {
                     switch (sourceType) {
                         case 'image':
                             return paginatedItems()?.map((slide, index) => <ImageItem key={index} {...{
                                 attributes, slide, index, clientId, isBackEnd, isSelected, classNames: {
-                                    contentArea: 'content-area'
+                                    contentArea: 'b-slider-content-area'
                                 }
                             }} />);
                         case 'posts':
                             return paginatedItems()?.map((post, index) => <PostItem key={index} {...{
                                 attributes, post, index, clientId, isBackEnd, isSelected, classNames: {
-                                    contentArea: 'content-area'
+                                    contentArea: 'b-slider-content-area'
                                 }
                             }} />);
 
                         case 'woo':
                             return paginatedItems()?.map((product, index) => <WooItem key={index} {...{
                                 attributes, product, index, clientId, isBackEnd, isSelected, classNames: {
-                                    contentArea: 'content-area'
+                                    contentArea: 'b-slider-content-area'
                                 }
                             }} />);
                         case 'video':
@@ -98,11 +98,11 @@ const Grid = ({ attributes, commonDeProps }) => {
                                 <video controls poster={slide?.img.url} className="bsbvid">
                                     <source src={slide?.video?.url} type="video/mp4" /></video>
                             </div> :
-                                <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`lightboxArea videoItem ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bSliderOpenVideoPopup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>
+                                <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`b-slider-lightbox-area videoItem ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bSliderOpenVideoPopup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>
                                     <div className={`contentArea popContentArea`}>
                                         <div className="img">
-                                            <img className="rounded" src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
-                                            {icon && <div className="play">
+                                            <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
+                                            {icon && <div className="b-slider-play">
                                                 <div className="icon">
                                                     {play}
                                                 </div>
@@ -118,26 +118,26 @@ const Grid = ({ attributes, commonDeProps }) => {
             </div>
 
             {(paginationType === 'pagination' && perPage < items?.length) && (
-                <div className="pagination button_area">
+                <div className="b-slider-pagination button_area">
                     {/* Prev Button */}
-                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`pagination__button prev ${currentPage === 1 ? 'disabled' : ''}`} >Prev</button>
+                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button prev ${currentPage === 1 ? 'disabled' : ''}`} >Prev</button>
 
                     {/* Numbered Pagination */}
                     {Array.from({ length: totalPages }, (_, i) => (
-                        <button key={i} onClick={() => handlePageChange(i + 1)} className={`pagination__button ${currentPage === i + 1 ? "active" : ""}`} > {i + 1} </button>
+                        <button key={i} onClick={() => handlePageChange(i + 1)} className={`b-slider-pagination__button ${currentPage === i + 1 ? "active" : ""}`} > {i + 1} </button>
                     ))}
 
                     {/* Next Button */}
-                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`pagination__button next ${currentPage === totalPages ? 'disabled' : ''}`} > Next </button>
+                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`b-slider-pagination__button next ${currentPage === totalPages ? 'disabled' : ''}`} > Next </button>
                 </div>
             )}
 
 
             {paginationType === 'loadMore' && visibleCount < items?.length && (
-                <div className="load-more button_area">
+                <div className="b-slider-load-more button_area">
                     <button className="load-more__button" onClick={handleLoadMore} disabled={loading}>
                         {loading ? (
-                            <span className="loader" aria-label="Loading">
+                            <span className="b-slider-loader" aria-label="Loading">
                                 {loaderIcon}
                             </span>
                         ) : (

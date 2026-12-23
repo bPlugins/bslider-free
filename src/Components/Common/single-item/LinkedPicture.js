@@ -13,7 +13,7 @@ import { safeMediaUrl } from '../../../utils/functions';
  * was a grid. One component is what stops the next change reintroducing that.
  *
  * **The anchor belongs inside `.img`, so this wraps the picture and not the slide.** The picture is
- * sized by `.item > .img img`; a wrapper outside that box takes it out of the rule's reach and the
+ * sized by `.b-slider-item > .img img`; a wrapper outside that box takes it out of the rule's reach and the
  * picture stops filling the slide. `.bsbSlideLink` gives the anchor the real height it needs — see
  * the rule it shares with `.bsbFeedPlay` in style.scss.
  *
