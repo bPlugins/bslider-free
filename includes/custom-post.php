@@ -168,7 +168,7 @@ class CustomPost {
 		if ( 'shortcode' === $column_name ) {
 			?>
 			<div class="bSliderFrontShortcode" id="bSliderFrontShortcode-<?php echo esc_attr( $post_ID ); ?>">
-				<input value="[bsb-slider id=<?php echo esc_attr( $post_ID ); ?>]" onclick="bSliderHandleShortcode( <?php echo intval( $post_ID ); ?> )">
+				<input value="<?php echo esc_attr( '[bsb-slider id=' . $post_ID . ']' ); ?>" onclick="bSliderHandleShortcode( <?php echo intval( $post_ID ); ?> )">
 				<span class="b-slider-tooltip"><?php echo esc_html__( 'Copy To Clipboard', 'b-slider' ); ?></span>
 			</div>
 			<?php

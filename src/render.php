@@ -157,17 +157,18 @@ call_user_func(
 					$query  = str_replace( ' ', '+', $family ) . ( 400 === $weight ? '' : ':wght@' . $weight );
 
 					if ( ! wp_style_is( $handle, 'registered' ) ) {
-                        // phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
+						// phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
 						wp_register_style(
 							$handle,
+							// wporg-ci-ignore cdn: A Google font the user picked, loaded only when an admin has turned Google Fonts on.
 							'https://fonts.googleapis.com/css2?family=' . $query . '&display=swap',
 							[],
 							null
 						);
-                        // phpcs:enable WordPress.WP.EnqueuedResourceParameters.MissingVersion
+						// phpcs:enable WordPress.WP.EnqueuedResourceParameters.MissingVersion
 					}
 
-						wp_enqueue_style( $handle );
+					wp_enqueue_style( $handle );
 				}
 			}
 			?>

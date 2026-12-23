@@ -28,7 +28,7 @@ extra_source() {
 	guard includes/AcfFields.php "\\\$out\['value'\] = wp_kses_post\( trim\(" "ACF values are no longer run through wp_kses_post (2.2.4)"
 	guard includes/AcfFields.php "\\\$out\['url'\]   = esc_url_raw\( trim\(" "ACF URLs are no longer run through esc_url_raw (2.2.4)"
 	# Posts AJAX: nonce (logged-in users; cached pages keep working), per_page cap, signed ACF fields (2.2.4), published posts only without a password (1b70262).
-	guard includes/PostsAjax.php 'if\( is_user_logged_in\(\) && !wp_verify_nonce\( \$nonce, self::NONCE_ACTION \) && !wp_verify_nonce\( \$nonce, self::LEGACY_NONCE_ACTION \)\)\{\s*wp_send_json_error' "b_slider_posts lost its nonce check for logged-in users (2.5.4)"
+	guard includes/PostsAjax.php 'if\s*\(\s*is_user_logged_in\(\)\s*&&\s*!\s*wp_verify_nonce\(\s*\$nonce,\s*self::NONCE_ACTION\s*\)\s*&&\s*!\s*wp_verify_nonce\(\s*\$nonce,\s*self::LEGACY_NONCE_ACTION\s*\)\s*\)\s*\{\s*wp_send_json_error' "b_slider_posts lost its nonce check for logged-in users (2.5.4)"
 	guard includes/PostsAjax.php 'if \( \$per_page < 1 \|\| \$per_page > self::MAX_PER_PAGE \)' "bsbPosts lost its per_page cap (2.2.4)"
 	guard includes/PostsAjax.php "hash_equals\( Posts::querySignature\( \\\$postsQuery \), \\\$sig \)" "bsbPosts no longer checks the signed ACF fields and excerpt length (2.2.4)"
 	guard includes/Posts.php "'has_password'\s*=> false,\s*'post_status'\s*=> 'publish'" "post queries no longer limit to published posts without a password"
@@ -62,11 +62,11 @@ extra_source() {
 	guard src/utils/config.js '\? \{ iconUrl: `\$\{base\}plyr/plyr\.svg`, blankVideo: `\$\{base\}plyr/blank\.mp4` \}\s*: \{ loadSprite: false, blankVideo: .. \};' "Plyr falls back to cdn.plyr.io for its sprite again (2.5.0)"
 	# Escaped plugin action links (closure audit item 23), fixed version constant (never time()).
 	guard includes/Plugin.php "esc_url\( \\\$dashboardLink \)" "the Dashboard action link is no longer escaped (2.5.0)"
-	guard b-slider.php "define\('B_SLIDER_PLUGIN_VERSION', '[0-9.]+'\);" "B_SLIDER_PLUGIN_VERSION is no longer a fixed string"
+	guard b-slider.php "define\(\s*'B_SLIDER_PLUGIN_VERSION',\s*'[0-9.]+'\s*\);" "B_SLIDER_PLUGIN_VERSION is no longer a fixed string"
 	# Pro's free-plugin detection needs the stub after freemius-lite's removal (2.5.0).
 	guard b-slider.php "function b_slider_fs\(\) \{\s*return null;" "the b_slider_fs() stub is gone: activating Pro would fatal (2.5.0)"
 	# Free and Pro both active with OPcache: the main class must not be declared in b-slider.php (2.5.4).
-	guard b-slider.php "require_once plugin_dir_path\(__FILE__\) \. '/includes/Plugin\.php';" "B_Slider is declared in b-slider.php again: free + Pro with OPcache would fatal (2.5.4)"
+	guard b-slider.php "require_once plugin_dir_path\(\s*__FILE__\s*\) \. '/includes/Plugin\.php';" "B_Slider is declared in b-slider.php again: free + Pro with OPcache would fatal (2.5.4)"
 	# Posts: a contributor or a logged-out request cannot crash the page with array settings (2.5.4).
 	guard includes/Posts.php "\\\$metaDateFormat       = is_string\( \\\$metaDateFormat \) \? sanitize_text_field\( \\\$metaDateFormat \) : 'M j, Y';" "arrangedPosts() no longer checks metaDateFormat is a string (2.5.4)"
 }

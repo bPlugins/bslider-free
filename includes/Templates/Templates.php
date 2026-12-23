@@ -468,11 +468,11 @@ class Templates {
 			];
 
 			foreach ( $body->patterns as $template ) {
-				$cats  = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
-				$isPro = self::isProTemplate( $template );
+				$cats        = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
+				$proTemplate = self::isProTemplate( $template );
 
 				++$counts['all'];
-				++$counts[ $isPro ? 'pro' : 'free' ];
+				++$counts[ $proTemplate ? 'pro' : 'free' ];
 
 				foreach ( $cats as $cat ) {
 					if ( 'free' === $cat || 'pro' === $cat ) {
@@ -488,7 +488,7 @@ class Templates {
 					}
 
 					++$counts['categories'][ $cat ]['total'];
-					++$counts['categories'][ $cat ][ $isPro ? 'pro' : 'free' ];
+					++$counts['categories'][ $cat ][ $proTemplate ? 'pro' : 'free' ];
 				}
 			}
 

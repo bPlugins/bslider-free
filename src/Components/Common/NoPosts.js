@@ -15,7 +15,7 @@ const NoPosts = ({ attributes, isEditor = false }) => {
     const { sourceType } = attributes;
     const isProduct = 'woo' === sourceType;
 
-    /* Was one interpolated string, which `__()` cannot extract — a template literal is built at
+    /* Was one interpolated string, which gettext cannot extract — a template literal is built at
        runtime, so nothing reaches the .pot file for a translator to work from. */
     const title = isProduct
         ? __('No products to show', 'b-slider')
