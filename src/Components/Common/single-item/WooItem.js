@@ -77,7 +77,7 @@ const WooItem = (props) => {
             aria-hidden='true'
             tabIndex='-1'
         />}
-        <div className="img">
+        <div className="b-slider-img">
             {slideImg?.url && <LinkedPicture
                 href={imageHref}
                 linkTarget={image?.linkTarget}
@@ -95,7 +95,7 @@ const WooItem = (props) => {
         </div>
 
         <div className={classNames.contentArea || 'b-slider-content-area'}>
-            <div className={`captionContent ${classNames.captionContent || ''}`}>
+            <div className={`b-slider-caption-content ${classNames.captionContent || ''}`}>
                 {!isPlaced(attributes, 'title') && titleEl}
 
                 {!isPlaced(attributes, 'desc') && descEl}

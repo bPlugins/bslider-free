@@ -71,7 +71,7 @@ const Grid = ({ attributes, commonDeProps }) => {
 
     return (
         <div className="b-slider-grid-wrapper">
-            <div className={`grid bsbCarousel columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+            <div className={`b-slider-grid bsbCarousel b-slider-columns-${desktop} b-slider-columns-tablet-${tablet} b-slider-columns-mobile-${mobile}`}>
                 {(() => {
                     switch (sourceType) {
                         case 'image':
@@ -94,16 +94,16 @@ const Grid = ({ attributes, commonDeProps }) => {
                                 }
                             }} />);
                         case 'video':
-                            return paginatedItems()?.map((slide, index) => !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem ${index === 0 ? 'active' : ''}`} >
+                            return paginatedItems()?.map((slide, index) => !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
                                 <video controls poster={slide?.img.url} className="bsbvid">
                                     <source src={slide?.video?.url} type="video/mp4" /></video>
                             </div> :
-                                <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`b-slider-lightbox-area videoItem ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bSliderOpenVideoPopup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>
-                                    <div className={`contentArea popContentArea`}>
-                                        <div className="img">
+                                <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`b-slider-lightbox-area b-slider-video-item ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bSliderOpenVideoPopup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>
+                                    <div className="b-slider-media-area b-slider-pop-content-area">
+                                        <div className="b-slider-img">
                                             <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
                                             {icon && <div className="b-slider-play">
-                                                <div className="icon">
+                                                <div className="b-slider-play-icon">
                                                     {play}
                                                 </div>
                                             </div>}
@@ -118,7 +118,7 @@ const Grid = ({ attributes, commonDeProps }) => {
             </div>
 
             {(paginationType === 'pagination' && perPage < items?.length) && (
-                <div className="b-slider-pagination button_area">
+                <div className="b-slider-pagination b-slider-button-area">
                     {/* Prev Button */}
                     <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button prev ${currentPage === 1 ? 'disabled' : ''}`} >Prev</button>
 
@@ -134,7 +134,7 @@ const Grid = ({ attributes, commonDeProps }) => {
 
 
             {paginationType === 'loadMore' && visibleCount < items?.length && (
-                <div className="b-slider-load-more button_area">
+                <div className="b-slider-load-more b-slider-button-area">
                     <button className="load-more__button" onClick={handleLoadMore} disabled={loading}>
                         {loading ? (
                             <span className="b-slider-loader" aria-label="Loading">

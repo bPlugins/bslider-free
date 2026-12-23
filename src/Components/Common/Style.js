@@ -53,15 +53,15 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	const panelCaption = `${panelItem} > .carousel-caption, ${panelItem} > .b-slider-content-area`;
 	// Carousel columns are narrow: the card grows with its text and the picture keeps Item Ratio.
 	const belowRules = 'carousel' === layoutType ? `
-		#bsbCarousel-${clientId} .carousel .swiper, #bsbCarousel-${clientId} .swiper-slide { height: auto !important; }
+		#bsbCarousel-${clientId} .b-slider-layout-carousel .swiper, #bsbCarousel-${clientId} .swiper-slide { height: auto !important; }
 		${panelItem} { display: flex !important; flex-direction: column !important; height: 100% !important; }
-		${panelItem} > .img { flex: none !important; height: auto !important; aspect-ratio: ${'original' === (attributes?.gridItemRatio || '4/3') ? '4/3' : (attributes?.gridItemRatio || '4/3')} !important; }
+		${panelItem} > .b-slider-img { flex: none !important; height: auto !important; aspect-ratio: ${'original' === (attributes?.gridItemRatio || '4/3') ? '4/3' : (attributes?.gridItemRatio || '4/3')} !important; }
 		${panelCaption} { flex: 1 1 auto !important; justify-content: flex-start !important; text-align: center !important; }
-		${panelItem} .captionContent { text-align: center !important; }` : `
+		${panelItem} .b-slider-caption-content { text-align: center !important; }` : `
 		${panelItem} { display: flex !important; flex-direction: column !important; }
-		${panelItem} > .img { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; }
+		${panelItem} > .b-slider-img { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; }
 		${panelCaption} { flex: none !important; text-align: center !important; }
-		${panelItem} .captionContent { text-align: center !important; }`;
+		${panelItem} .b-slider-caption-content { text-align: center !important; }`;
 	// Clear of the right-hand arrow, which sits over the text when it is beside the picture.
 	const besideArrowRoom = 'default' === layoutType && arrow?.visibility ? `padding-right: calc(${deviceArrowWidth?.desktop || arrowWidth || '50px'} + ${arrowOffset || '0px'} + 8px) !important;` : '';
 	const contentPanelCSS = 'overlay' === contentLayout ? '' : `
@@ -83,7 +83,7 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 		text-align: start !important;
 		z-index: 2;
 	}
-	${panelItem} .captionContent {
+	${panelItem} .b-slider-caption-content {
 		position: static !important;
 		inset: auto !important;
 		transform: none !important;
@@ -96,7 +96,7 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	}
 	${'below' === contentLayout ? belowRules : `
 	${panelItem} { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; }
-	${panelItem} > .img { grid-column: 1; grid-row: 1; height: 100% !important; min-height: 0 !important; }
+	${panelItem} > .b-slider-img { grid-column: 1; grid-row: 1; height: 100% !important; min-height: 0 !important; }
 	${panelCaption} { grid-column: 2; grid-row: 1; overflow: auto; ${besideArrowRoom} }
 	@media (max-width: 576px) { ${belowRules} ${panelItem} { display: flex !important; } ${panelCaption} { padding-right: 24px !important; } }`}
 
@@ -172,10 +172,10 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 	 */
 	const swiperHeightSelector = 'blocks' === sourceType
 		? ''
-		: `#bsbCarousel-${clientId} .carousel .swiper,`;
+		: `#bsbCarousel-${clientId} .b-slider-layout-carousel .swiper,`;
 
 	/** The Swiper viewport's own height, written only when the author set one. */
-	const swiperViewport = `#bsbCarousel-${clientId} .carousel .swiper`;
+	const swiperViewport = `#bsbCarousel-${clientId} .b-slider-layout-carousel .swiper`;
 	const blocksSwiperHeight = 'blocks' === sourceType && sliderHeight?.desktop
 		? `${swiperViewport} { height: ${sliderHeight.desktop}; }`
 		: '';
@@ -549,18 +549,18 @@ ${layerMotionCSS}
 	}[image?.hover];
 
 	const imageCSS = (!imageEffect || !hasCaption) ? '' : `@media (hover: hover) and (pointer: fine) {
-		#bsbCarousel-${clientId} .b-slider-item > .img {
+		#bsbCarousel-${clientId} .b-slider-item > .b-slider-img {
 			overflow: hidden;
 		}
 
-		#bsbCarousel-${clientId} .b-slider-item > .img img {
+		#bsbCarousel-${clientId} .b-slider-item > .b-slider-img img {
 			transform: ${imageEffect.rest};
 			${imageEffect.filter ? `filter: ${imageEffect.filter};` : ''}
 			transition: transform .6s ease, filter .6s ease;
 		}
 
-		#bsbCarousel-${clientId} .b-slider-item:hover > .img img,
-		#bsbCarousel-${clientId} .b-slider-item:focus-within > .img img {
+		#bsbCarousel-${clientId} .b-slider-item:hover > .b-slider-img img,
+		#bsbCarousel-${clientId} .b-slider-item:focus-within > .b-slider-img img {
 			transform: ${imageEffect.hover};
 			${imageEffect.filter ? 'filter: none;' : ''}
 		}
@@ -568,9 +568,9 @@ ${layerMotionCSS}
 
 	/* The colour change is not movement, so it stays; the scaling goes. */
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-		#bsbCarousel-${clientId} .b-slider-item > .img img,
-		#bsbCarousel-${clientId} .b-slider-item:hover > .img img,
-		#bsbCarousel-${clientId} .b-slider-item:focus-within > .img img {
+		#bsbCarousel-${clientId} .b-slider-item > .b-slider-img img,
+		#bsbCarousel-${clientId} .b-slider-item:hover > .b-slider-img img,
+		#bsbCarousel-${clientId} .b-slider-item:focus-within > .b-slider-img img {
 			transform: none;
 		}
 	}`;
@@ -708,7 +708,7 @@ ${layerMotionCSS}
 	${getTypoCSS(`#bsbCarousel-${clientId} p`, descTypo)?.styles}
 	${badgeCSS}
 
-	#bsbCarousel-${clientId} .grid {
+	#bsbCarousel-${clientId} .b-slider-grid {
 		grid-gap: ${rowGap} ${columnGap};
 	}
 
@@ -745,7 +745,7 @@ ${layerMotionCSS}
 	}
 
 	#bsbCarousel-${clientId} .b-slider-item,
-	#bsbCarousel-${clientId} .videoItem{
+	#bsbCarousel-${clientId} .b-slider-video-item{
 		position:relative;
 		height: ${sliderHeight?.desktop || height};
 		border-radius: ${getBoxValue(borderRadius)};
@@ -779,15 +779,15 @@ ${layerMotionCSS}
 	}
 	` : ''}
 
-	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail {
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail {
 		height: 120px;
 	}
 
-	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .img {
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .b-slider-img {
 		border-radius: ${getBoxValue(borderRadius)};
 	}
 
-	#bsbCarousel-${clientId} .thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .img::after{
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .b-slider-img::after{
 		background: ${overly?.color};
 	}
 
@@ -810,9 +810,9 @@ ${layerMotionCSS}
 	 * whatever the author stacked in it, and a height it never asked for would crop that.
 	 */
 	#bsbCarousel-${clientId} .b-slider-item, 
-	#bsbCarousel-${clientId} .videoItem,
+	#bsbCarousel-${clientId} .b-slider-video-item,
 	${swiperHeightSelector}
-	#bsbCarousel-${clientId} .thumbnails .bsb-main-carousel-wrapper .bsb-main-slider{
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-main-carousel-wrapper .bsb-main-slider{
 		height: ${sliderHeight?.desktop || height};
 	}
 
@@ -882,7 +882,7 @@ ${layerMotionCSS}
 		}
 
 		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper .carousel .swiper,
-		#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .bsb-main-slider {
+		#bsbCarousel-${clientId} .b-slider-layout-carousel .bsb-main-carousel-wrapper .bsb-main-slider {
 			width:calc(100% - (${deviceArrowWidth?.tablet} + ${deviceArrowWidth?.tablet} + 10px));
 		}
 	}
@@ -894,23 +894,23 @@ ${layerMotionCSS}
 		}
 
 		#bsbCarousel-${clientId} .bsb-main-carousel-wrapper .carousel .swiper,
-		#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .bsb-main-slider {
+		#bsbCarousel-${clientId} .b-slider-layout-carousel .bsb-main-carousel-wrapper .bsb-main-slider {
 			width:calc(100% - (${deviceArrowWidth?.mobile} + ${deviceArrowWidth?.mobile} + 10px));
 		}
 	}
 
-	#bsbCarousel-${clientId} .default .bsbButtonDesign button{
+	#bsbCarousel-${clientId} .b-slider-layout-default .bsbButtonDesign button{
 		width:calc(${safeLength(arrowOffset, '40px')} + ${deviceArrowWidth?.desktop || arrowWidth});
 	}
 
 	@media (max-width: 768px) {
-		#bsbCarousel-${clientId} .default .bsbButtonDesign button {
+		#bsbCarousel-${clientId} .b-slider-layout-default .bsbButtonDesign button {
 			width:calc(${safeLength(arrowOffset, '40px')} + ${deviceArrowWidth?.tablet || deviceArrowWidth?.desktop || arrowWidth});	 
 		}
 	}
 
 	@media (max-width: 576px) { 
-		#bsbCarousel-${clientId} .default .bsbButtonDesign button { 
+		#bsbCarousel-${clientId} .b-slider-layout-default .bsbButtonDesign button { 
 			width:calc(${safeLength(arrowOffset, '40px')} + ${deviceArrowWidth?.mobile || deviceArrowWidth?.tablet || deviceArrowWidth?.desktop || arrowWidth});
 		}
 	}
@@ -994,12 +994,12 @@ ${layerMotionCSS}
 
 	${imageCSS}
 
-	#bsbCarousel-${clientId} .mainLayout .b-slider-lightbox-area .contentArea .img .b-slider-play{
+	#bsbCarousel-${clientId} .b-slider-main-layout .b-slider-lightbox-area .b-slider-media-area .b-slider-img .b-slider-play{
 		background:${SliderOverly};
 	}
 
 	/* Inline video with text: the slider's tint under the controls until it plays. */
-	#bsbCarousel-${clientId} .videoItem.hasVideoCaption .plyr__video-wrapper::after {
+	#bsbCarousel-${clientId} .b-slider-video-item.b-slider-has-video-caption .plyr__video-wrapper::after {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -1009,11 +1009,11 @@ ${layerMotionCSS}
 		transition: opacity 0.3s ease;
 	}
 
-	#bsbCarousel-${clientId} .videoItem.hasVideoCaption .plyr--playing .plyr__video-wrapper::after {
+	#bsbCarousel-${clientId} .b-slider-video-item.b-slider-has-video-caption .plyr--playing .plyr__video-wrapper::after {
 		opacity: 0;
 	}
 
-	#bsbCarousel-${clientId} .video .b-slider-item:after {
+	#bsbCarousel-${clientId} .b-slider-source-video .b-slider-item:after {
 		content: '';
 		width: 0;
 		height: 0;
@@ -1034,7 +1034,7 @@ ${layerMotionCSS}
 			return '';
 		}
 
-		const sel = `#bsbCarousel-${clientId} .carousel-indicators.${isVertical ? 'vertical' : 'horizontal'}`;
+		const sel = `#bsbCarousel-${clientId} .carousel-indicators.b-slider-${isVertical ? 'vertical' : 'horizontal'}`;
 		const [vertical, horizontal] = String(indicator?.position || 'bottom-center').split(/[\s-]+/);
 
 		/* The vertical half of the position picks the edge. */
@@ -1087,7 +1087,7 @@ ${layerMotionCSS}
 	}
 
 	@media (max-width: 768px) {
-		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .videoItem {
+		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .b-slider-video-item {
 			height: ${sliderHeight?.tablet || sliderHeight?.desktop || height};
 		}
 
@@ -1099,7 +1099,7 @@ ${layerMotionCSS}
 	}
 
 	@media (max-width: 576px) {
-		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .videoItem {
+		#bsbCarousel-${clientId} .b-slider-item, #bsbCarousel-${clientId} .b-slider-video-item {
 			height: ${sliderHeight?.mobile || sliderHeight?.tablet || sliderHeight?.desktop || height};
 		}
 
@@ -1110,23 +1110,23 @@ ${layerMotionCSS}
 		${swiperViewport} { height: ${sliderHeight?.mobile || sliderHeight?.tablet || sliderHeight?.desktop}; }` : ''}
 	}
 
-	#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+	#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .b-slider-video-item .carousel-caption {
 		width:calc(100% - 180px);
 	}
 
 	@media (max-width: 768px) { 
-		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .b-slider-video-item .carousel-caption {
 			width:calc(100% - 140px);
 		}
 	}
 
 	@media (max-width: 576px) { 
-		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .videoItem .carousel-caption {
+		#bsbCarousel-${clientId} .b-slider-item .carousel-caption, #bsbCarousel-${clientId} .b-slider-video-item .carousel-caption {
 			width:calc(100% - 100px);
 		}
 	}
 
-	#bsbCarousel-${clientId} .carousel .bsb-main-carousel-wrapper .swiper {
+	#bsbCarousel-${clientId} .b-slider-layout-carousel .bsb-main-carousel-wrapper .swiper {
 		width:calc(100% - (${deviceArrowWidth?.desktop} + ${deviceArrowWidth?.desktop} + 10px));
 	}
 

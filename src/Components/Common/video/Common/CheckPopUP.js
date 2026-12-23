@@ -13,7 +13,7 @@ const VideoCaption = ({ slider, attributes, classNames = {} }) => {
     }
 
     return <div className={`${classNames.contentArea || 'carousel-caption'} bsbVideoCaption`}>
-        <div className={`captionContent ${classNames.captionContent || ''}`}>
+        <div className={`b-slider-caption-content ${classNames.captionContent || ''}`}>
             {showTitle && <h5 className={`bsbTitle ${classNames.title || ''}`} dangerouslySetInnerHTML={{ __html: slider.title }} />}
             {showDesc && <p className={classNames.desc || ''} dangerouslySetInnerHTML={{ __html: slider.desc }} />}
         </div>
@@ -50,11 +50,11 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
             const caption = <VideoCaption slider={slider} attributes={attributes} classNames={classNames} />;
             const captioned = Boolean((attributes?.title?.isVisible !== false && slider?.title) || (attributes?.desc?.isVisible !== false && slider?.desc));
             const linkProps = { [GALLERY_ATTR]: galleryOf(id), href: safeMediaUrl(video?.url), 'data-type': 'video', onClick: isBackEnd ? (e) => { e.preventDefault(); if (blockActivated) { e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } else { setBlockActivated(true); } } : undefined };
-            const poster = <div className={`contentArea`}>
-                <div className="img">
+            const poster = <div className="b-slider-media-area">
+                <div className="b-slider-img">
                     <img src={posterImage || placeholderImg} alt={img?.caption || img?.alt || img?.title} />
                     {icon && <div className="b-slider-play">
-                        <div className="icon">
+                        <div className="b-slider-play-icon">
                             {play}
                         </div>
                     </div>}
@@ -63,19 +63,19 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
 
             // With text, the player sits in its own box (plyrInt empties the ref'd element) and the poster link beside the text.
             if (captioned) {
-                return !isPopup ? <div key={index} className={`videoItem carousel-item hasVideoCaption ${index === 0 ? 'active' : ''}`}>
+                return !isPopup ? <div key={index} className={`b-slider-video-item carousel-item b-slider-has-video-caption ${index === 0 ? 'active' : ''}`}>
                     <div ref={(el) => (videoRefs.current[index] = el)} className="bsbVideoPlayer">{player}</div>
                     {caption}
-                </div> : <div key={index} className={`carousel-item videoItem hasVideoCaption ${index === 0 ? 'active' : ''}`}>
+                </div> : <div key={index} className={`carousel-item b-slider-video-item b-slider-has-video-caption ${index === 0 ? 'active' : ''}`}>
                     <a className="b-slider-lightbox-area" {...linkProps}>{poster}</a>
                     {caption}
                 </div>;
             }
 
-            return !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem carousel-item ${index === 0 ? 'active' : ''}`} >
+            return !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item carousel-item ${index === 0 ? 'active' : ''}`} >
                 {player}
             </div> :
-                <a key={index} className={`carousel-item videoItem b-slider-lightbox-area ${index === 0 ? 'active' : ''}`} {...linkProps}>
+                <a key={index} className={`carousel-item b-slider-video-item b-slider-lightbox-area ${index === 0 ? 'active' : ''}`} {...linkProps}>
                     {poster}
                 </a>
         })}

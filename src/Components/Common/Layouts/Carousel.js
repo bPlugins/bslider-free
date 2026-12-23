@@ -186,7 +186,7 @@ const Carousel = (props) => {
     };
 
     /* tabIndex -1: a click anywhere focuses the carousel so ← → work, without adding a Tab stop. */
-    const SWIPER_ELE = () => <div ref={rootRef} className={`bsb-main-carousel-wrapper ${sourceType}`} tabIndex={isBackEnd ? undefined : -1} onFocus={autoplays ? onFocusIn : undefined} onKeyDown={!isBackEnd ? onKeyDown : undefined}>
+    const SWIPER_ELE = () => <div ref={rootRef} className={`bsb-main-carousel-wrapper b-slider-source-${sourceType}`} tabIndex={isBackEnd ? undefined : -1} onFocus={autoplays ? onFocusIn : undefined} onKeyDown={!isBackEnd ? onKeyDown : undefined}>
 
         <div className="bsb-carousel-wrapper carousel-wrapper">
             {arrow?.visibility && (
@@ -220,7 +220,7 @@ const Carousel = (props) => {
                 {(() => {
                     switch (sourceType) {
                         case 'image':
-                            return sliders?.map((slide, index) => <SwiperSlide className={carouselStyle} key={index}>
+                            return sliders?.map((slide, index) => <SwiperSlide className={`b-slider-style-${carouselStyle}`} key={index}>
                                 <ImageItem {...{
                                     attributes, slide, index, clientId, isBackEnd, isSelected, classNames: {
                                         contentArea: 'b-slider-content-area'
@@ -229,7 +229,7 @@ const Carousel = (props) => {
                             </SwiperSlide>);
 
                         case 'posts':
-                            return firstPosts?.map((post, index) => <SwiperSlide className={carouselStyle} key={index}>
+                            return firstPosts?.map((post, index) => <SwiperSlide className={`b-slider-style-${carouselStyle}`} key={index}>
                                 <PostItem {...{
                                     attributes, post, index, clientId, isBackEnd, isSelected, classNames: {
                                         contentArea: 'b-slider-content-area'
@@ -238,7 +238,7 @@ const Carousel = (props) => {
                             </SwiperSlide>);
 
                         case 'woo':
-                            return products?.map((product, index) => <SwiperSlide className={carouselStyle} key={index}>
+                            return products?.map((product, index) => <SwiperSlide className={`b-slider-style-${carouselStyle}`} key={index}>
                                 <WooItem {...{
                                     attributes, product, index, clientId, isBackEnd, isSelected, classNames: {
                                         contentArea: 'b-slider-content-area'
@@ -247,17 +247,17 @@ const Carousel = (props) => {
                             </SwiperSlide>);
 
                         case 'video':
-                            return sliders?.map((slide, index) => <SwiperSlide className={carouselStyle} key={index}>
-                                {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem ${index === 0 ? 'active' : ''}`} >
+                            return sliders?.map((slide, index) => <SwiperSlide className={`b-slider-style-${carouselStyle}`} key={index}>
+                                {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
                                     <video controls poster={slide?.img.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
-                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area videoItem db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
-                                        <div className={`contentArea popContentArea`}>
-                                            <div className="img">
+                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area b-slider-video-item db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
+                                        <div className="b-slider-media-area b-slider-pop-content-area">
+                                            <div className="b-slider-img">
                                                 <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
                                                 {icon && <div className="b-slider-play">
-                                                    <div className="icon">
+                                                    <div className="b-slider-play-icon">
                                                         {play}
                                                     </div>
                                                 </div>}
@@ -273,7 +273,7 @@ const Carousel = (props) => {
             </Swiper>
         </div>
 
-        {indicator.visibility && <div className='indicatorsWrapper'>
+        {indicator.visibility && <div className='b-slider-indicators-wrapper'>
             <div className="bsb-carousel-pagination carousel-indicators"></div>
         </div>}
     </div>

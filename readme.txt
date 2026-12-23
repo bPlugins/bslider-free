@@ -168,17 +168,19 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Security: Imported templates keep only bSlider and core blocks (no Custom HTML or Classic blocks), and their HTML is filtered for users who may not post unfiltered HTML.
 * Security: The date format, image size and excerpt settings of posts sliders are checked, so unexpected values can no longer break the page.
 * Security: The colour and border controls in the editor no longer show saved values that load outside images.
+* Security: The `[bsb-slider]` shortcode shows only the slider. Other blocks placed around the slider in the slider post are no longer shown on the page.
+* Security: Posts sliders show and filter by public taxonomies only, and their excerpts leave out shortcodes.
 * Fix: With bSlider and bSlider Pro both active, sites that use OPcache no longer show a fatal error.
 * Fix: Importing a template also brings its Unsplash photos into your Media Library.
 * Change: Carousel slides can be dragged with the mouse, as well as swiped.
 * Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for jQuery or wp-api themselves, and slider pages no longer load the WordPress components package.
-* Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider, and the keyframes and the class names the slider prints (such as `b-slider-item`, `b-slider-play` and `b-slider-pagination`, formerly `item`, `play` and `pagination`) start with the plugin's prefix, so they no longer affect the rest of the page. Custom CSS written for the old class names needs the new ones.
-* Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`; the old names stay for this release.
+* Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider. The keyframes and every class name the slider prints now start with the plugin's prefix, so they no longer affect the rest of the page, for example `b-slider-item`, `b-slider-img`, `b-slider-caption-content`, `b-slider-grid`, `b-slider-columns-3` and `b-slider-layout-carousel` (formerly `item`, `img`, `captionContent`, `grid`, `columns-3` and `carousel`). Custom CSS written for the old class names needs the new ones.
+* Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`. The old names `price`, `sale` and `sale_percent` are removed.
 * Change: Notices about bSlider Pro use neutral icons.
 * Change: The PHP code follows the WordPress coding standards (formatting and doc comments only).
 * Fix: Corrected labels: "Posts, Pages & WooCommerce", "Move, scale & rotate in", and the Template Library notice. The source names can now be translated.
 * Readme: The Template Library entry lists Unsplash, and the source note says the source is on GitHub, not in the zip.
-* Update: Immer 11.2.16 and React Router 7.18.8, the versions listed under Third-Party Libraries.
+* Update: Immer 11.2.26 and React Router 7.18.8, the versions listed under Third-Party Libraries.
 * Update: Screenshots 1, 5 and 7 show the current settings.
 
 = 2.5.4 - 10 December, 2026 =
@@ -463,7 +465,7 @@ This plugin bundles the following libraries.
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
 * **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
-* **Immer 11.2.16** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
+* **Immer 11.2.26** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **@dnd-kit** (MIT): drag-and-drop reordering in the block editor's list panels, compiled into `build/index.js` through bpl-tools. https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools

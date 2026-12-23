@@ -16,7 +16,7 @@ const Default = ({ attributes, firstPosts, products, commonDeProps }) => {
     const classProps = {
         item: 'carousel-item',
         contentArea: 'carousel-caption',
-        captionContent: position?.top ? ('0' === position.top ? `center-center` : 'bottom-center') : position?.split(' ')?.join('-'),
+        captionContent: position?.top ? ('0' === position.top ? 'b-slider-pos-center-center' : 'b-slider-pos-bottom-center') : (position ? `b-slider-pos-${position.split(' ').join('-')}` : ''),
         title: `animate__animated animate__fadeInLeft`,
         desc: `animate__animated animate__fadeInRight`,
         btn: `animate__animated animate__zoomIn`,

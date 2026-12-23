@@ -48,7 +48,7 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
     }, [clientId, isLightboxOn]);
 
     return <div className="b-slider-grid-wrapper">
-        <div className={`grid bsbCarousel columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+        <div className={`b-slider-grid bsbCarousel b-slider-columns-${desktop} b-slider-columns-tablet-${tablet} b-slider-columns-mobile-${mobile}`}>
             {
                 shownPosts?.map((post, index) => {
                     const { thumbnail } = post;
@@ -66,14 +66,14 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
                         ? lightboxCaption(captionMode, { imageCaption: slideImg?.alt || '', title: String(postTitle || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() })
                         : '';
                     return <div key={index} className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} `}>
-                        <div className="img">
+                        <div className="b-slider-img">
                             {slideImg?.url && <LinkedPicture href={imageHref} linkTarget={image?.linkTarget} label={plainTitle || imageHref} lightbox={isLightbox} caption={lbCaption} clientId={clientId} attributes={attributes}>
                                 <img src={slideImg.url} />
                             </LinkedPicture>}
                         </div>
 
                         <div className={'b-slider-content-area'}>
-                            <div className={`captionContent`}>
+                            <div className="b-slider-caption-content">
                                 {showTitle && postTitle && createElement("h5", {
                                     className: `bsbTitle`, dangerouslySetInnerHTML: { __html: postTitle }
                                 }, null)}

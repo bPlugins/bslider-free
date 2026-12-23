@@ -24,7 +24,7 @@
 		"@svgr/webpack": "^8.1.0",
 		"@wordpress/components": "^29.0.0",
 		"animate.css": "^4.1.1",
-		"immer": "^11.2.16",
+		"immer": "^11.2.26",
 		"peekbox": "github:bPlugins/peekbox#v1.1.1",
 		"react-dom": "^19.1.1",
 		"react-router-dom": "^7.18.8",

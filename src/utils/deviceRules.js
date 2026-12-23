@@ -5,7 +5,7 @@ const PLACE_PROPS = ['left', 'right', 'top', 'bottom', 'translate', 'width', 'ma
 const place = (scope, device) => `${scope} .bsb-abs[data-bsb-devices] { ${PLACE_PROPS.map(prop => `--bsb-${prop}: var(--bsb-${prop}-${device});`).join(' ')} }`;
 
 const columns = (scope, device, count) => (Number.isInteger(Number(count)) && Number(count) > 0
-	? `${scope} .columns-${device}-${Number(count)} { grid-template-columns: repeat(${Number(count)}, 1fr); columns: ${Number(count)}; }`
+	? `${scope} .b-slider-columns-${device}-${Number(count)} { grid-template-columns: repeat(${Number(count)}, 1fr); columns: ${Number(count)}; }`
 	: '');
 
 const hidden = (scope, device) => `

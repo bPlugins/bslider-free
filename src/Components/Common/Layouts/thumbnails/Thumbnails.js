@@ -79,7 +79,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         className: `bsb-slider-thumbnail bsb-thumbnail-${position?.desktop}`
     }
 
-    const wrapperClass = `bsb-main-carousel-wrapper top-by-bottom ${position.desktop}`;
+    const wrapperClass = `bsb-main-carousel-wrapper b-slider-top-by-bottom b-slider-thumbs-${position.desktop}`;
 
     useEffect(() => {
         bSliderLightboxConfig(clientId, attributes);
@@ -136,15 +136,15 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
                             return sliders?.map((slide, index) => {
                                 return (
                                     <SwiperSlide key={index}>
-                                        {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`videoItem ${index === 0 ? 'active' : ''}`} >
+                                        {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
                                             <video controls poster={slide?.img?.url} className="bsbvid">
                                                 <source src={slide?.video?.url} type="video/mp4" /></video>
                                         </div> :
-                                            <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}> <div className={`contentArea popContentArea`}>
-                                                <div className="img">
+                                            <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}> <div className="b-slider-media-area b-slider-pop-content-area">
+                                                <div className="b-slider-img">
                                                     <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
                                                     {icon && <div className="b-slider-play">
-                                                        <div className="icon">
+                                                        <div className="b-slider-play-icon">
                                                             {play}
                                                         </div>
                                                     </div>}
@@ -177,7 +177,7 @@ export const ThumbnailsSlider = ({ attributes, thumbnailsSliderEle, setThumbsSwi
             return (
                 <SwiperSlide key={index}>
                     <div className="single_thumbnails">
-                        <div className="img">
+                        <div className="b-slider-img">
                             {url && (
                                 <img src={url} alt={altText} />
                             )}

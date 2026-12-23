@@ -14,8 +14,7 @@
 	"textdomain": "b-slider",
 	"attributes": {
 		"align": {
-			"type": "string",
-			"default": ""
+			"type": "string"
 		},
 		"layerScale": {
 			"type": "object",

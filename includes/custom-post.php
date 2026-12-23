@@ -122,26 +122,32 @@ class CustomPost {
 		}
 		$rendering[ $post->ID ] = true;
 
-		$blocks = parse_blocks( $post->post_content );
+		// The shortcode shows only the slider blocks of the slider post. Other blocks placed
+		// around a slider are not shown, since the post type has no public page of its own.
+		$output = $this->renderSliders( parse_blocks( $post->post_content ) );
 
+		unset( $rendering[ $post->ID ] );
+
+		return $output;
+	}
+
+	/**
+	 * Renders the slider blocks in a list of blocks, including sliders inside other blocks
+	 * such as a Group or Columns. The blocks around a slider are not rendered.
+	 *
+	 * @param array $blocks Blocks from parse_blocks().
+	 * @return string The sliders' HTML.
+	 */
+	private function renderSliders( $blocks ) {
 		$output = '';
 
 		foreach ( $blocks as $block ) {
-			// The shortcode shows the slider post as it looks in the editor: the slider plus any
-			// blocks placed around it. parse_blocks() also returns the whitespace between blocks
-			// as entries with no blockName; those are skipped.
-			if ( empty( $block['blockName'] ) ) {
-				continue;
+			if ( 'bsb/slider' === ( $block['blockName'] ?? '' ) ) {
+				$output .= render_block( $block );
+			} elseif ( ! empty( $block['innerBlocks'] ) ) {
+				$output .= $this->renderSliders( $block['innerBlocks'] );
 			}
-
-			$output .= render_block( $block );
 		}
-
-		// WordPress does not run shortcodes found in another shortcode's output, so a Shortcode
-		// block in the slider post would print as plain text. Run them here, as the_content does.
-		$output = do_shortcode( $output );
-
-		unset( $rendering[ $post->ID ] );
 
 		return $output;
 	}

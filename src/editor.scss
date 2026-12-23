@@ -1663,7 +1663,7 @@ svg#bsbSlider {
  * — none of this is in `style.scss` — and the canvas becomes a plain vertical list of slides,
  * which is also how the blocks themselves are ordered in the List View.
  */
-.bsbCarousel.blocks {
+.bsbCarousel.b-slider-source-blocks {
 
     /* Direct children throughout this block: a slide can hold another bSlider, and every rule
        here would otherwise reach past this slider's own slides into that one's — stacking its
@@ -1820,7 +1820,7 @@ svg#bsbSlider {
        neither the arrows nor the dots have anything left to do here. Both are still drawn on
        the front end, where they are the only way through the slides. */
     > .bsbButtonDesign,
-    > .indicatorsWrapper {
+    > .b-slider-indicators-wrapper {
         display: none;
     }
 
@@ -1976,14 +1976,14 @@ svg#bsbSlider {
 }
 
 /**
- * One slide on the canvas, of every slide stacked by `.bsbCarousel.blocks` above.
+ * One slide on the canvas, of every slide stacked by `.bsbCarousel.b-slider-source-blocks` above.
  *
  * The slides are child blocks, so which one is shown cannot be passed down as a prop — the
  * number is written onto a wrapper as `data-bsb-active-slide` and the rules below read it from
  * there, hiding the rest by position. `:nth-child` counts the slides themselves, since Gutenberg
  * gives each block its own wrapper and they are siblings within `.carousel-inner`.
  *
- * `!important` because the stacking rules above are written against `.bsbCarousel.blocks` and would
+ * `!important` because the stacking rules above are written against `.bsbCarousel.b-slider-source-blocks` and would
  * otherwise keep every slide on show.
  *
  * Written as "hide the others" rather than "hide all, then show one". The two say the same thing
@@ -1995,8 +1995,8 @@ svg#bsbSlider {
  * untouched, whatever it is.
  */
 @for $i from 0 through 49 {
-    [data-bsb-active-slide="#{$i}"] .bsbCarousel.blocks > .carousel-inner > .block-editor-inner-blocks > .block-editor-block-list__layout > *:not(:nth-child(#{$i + 1})),
-    [data-bsb-active-slide="#{$i}"] .bsbCarousel.blocks > .carousel-inner > *:not(.block-editor-inner-blocks):not(:nth-child(#{$i + 1})) {
+    [data-bsb-active-slide="#{$i}"] .bsbCarousel.b-slider-source-blocks > .carousel-inner > .block-editor-inner-blocks > .block-editor-block-list__layout > *:not(:nth-child(#{$i + 1})),
+    [data-bsb-active-slide="#{$i}"] .bsbCarousel.b-slider-source-blocks > .carousel-inner > *:not(.block-editor-inner-blocks):not(:nth-child(#{$i + 1})) {
         display: none !important;
     }
 }
@@ -2013,7 +2013,7 @@ svg#bsbSlider {
  * cannot be composed from several matched classes, so each combination that matters is spelled
  * out — three single devices and the pairs; all three at once reads as "hidden everywhere".
  */
-.bsbCarousel.blocks .bsb-layer[class*="bsb-hide-"] {
+.bsbCarousel.b-slider-source-blocks .bsb-layer[class*="bsb-hide-"] {
     position: relative;
     opacity: 0.45;
     outline: 1px dashed var(--bsb-line-strong);
@@ -2043,7 +2043,7 @@ svg#bsbSlider {
  * is saved straight into the markup as animate.css classes, and hover is a CSS transition — so
  * both are stopped here too. The published page still plays all of it.
  */
-.bsbCarousel.blocks {
+.bsbCarousel.b-slider-source-blocks {
 
     .carousel-item:not(.carousel-item *),
     .bsb-layer {
@@ -2063,7 +2063,7 @@ svg#bsbSlider {
 
 /* Motion switched off for a device: no fading, since the layer is drawn exactly as it will be —
    only the dashed edge to say a setting is in play here. */
-.bsbCarousel.blocks .bsb-layer[class*="bsb-still-"]:not([class*="bsb-hide-"]) {
+.bsbCarousel.b-slider-source-blocks .bsb-layer[class*="bsb-still-"]:not([class*="bsb-hide-"]) {
     outline: 1px dotted var(--bsb-line);
     outline-offset: 2px;
 }
@@ -2313,7 +2313,7 @@ svg#bsbSlider {
    `:has()` on the content wrapper rather than a sibling combinator, because the appender is not
    a sibling of the starter: `InnerBlocks` wraps it two levels down, inside its own layout div.
    The starter renders nothing once the slide has content, so the appender comes back on its own. */
-.bsbCarousel.blocks .bsb-slide-content:has(> .bsbSlideStart) .block-list-appender {
+.bsbCarousel.b-slider-source-blocks .bsb-slide-content:has(> .bsbSlideStart) .block-list-appender {
     display: none !important;
 }
 
@@ -2335,21 +2335,21 @@ svg#bsbSlider {
 }
 
 /* The canvas `display: block` above outranks style.scss's absolute-layer grid, so it is restated here. */
-.bsbCarousel.blocks .carousel-item:not(.carousel-item *):has(> .bsb-slide-content .bsb-abs) {
+.bsbCarousel.b-slider-source-blocks .carousel-item:not(.carousel-item *):has(> .bsb-slide-content .bsb-abs) {
     display: grid;
 }
 
 /* Plain blocks around a layer stay unpositioned as on the page, so X/Y count from the slide. */
-.bsbCarousel.blocks .bsb-slide-content .block-editor-block-list__block:not(.bsb-abs):not(.wp-block-cover):has(.bsb-abs) {
+.bsbCarousel.b-slider-source-blocks .bsb-slide-content .block-editor-block-list__block:not(.bsb-abs):not(.wp-block-cover):has(.bsb-abs) {
     position: static;
 }
 
 /* A Cover keeps its position for its picture and overlay; its layers are fixed boxes of the slide or group, as on the page. */
-.bsbCarousel.blocks :is(.bsb-slide-content, .bsb-abs):has(.wp-block-cover:not(.bsb-abs) .bsb-abs) {
+.bsbCarousel.b-slider-source-blocks :is(.bsb-slide-content, .bsb-abs):has(.wp-block-cover:not(.bsb-abs) .bsb-abs) {
     contain: layout;
 }
 
-.bsbCarousel.blocks .bsb-slide-content .wp-block-cover:not(.bsb-abs) .bsb-abs:not(.wp-block-cover .bsb-abs .bsb-abs) {
+.bsbCarousel.b-slider-source-blocks .bsb-slide-content .wp-block-cover:not(.bsb-abs) .bsb-abs:not(.wp-block-cover .bsb-abs .bsb-abs) {
     position: fixed !important;
 }
 
@@ -2391,7 +2391,7 @@ svg#bsbSlider {
 }
 
 /* A layer shown on every slide is labelled on the canvas, under it: the block toolbar covers the top. */
-.bsbCarousel.blocks .bsb-layer[data-bsb-static-label]::before {
+.bsbCarousel.b-slider-source-blocks .bsb-layer[data-bsb-static-label]::before {
     content: attr(data-bsb-static-label);
     position: absolute;
     top: 100%;

@@ -115,7 +115,7 @@ export const RenderLayout = ({ attributes, firstPosts, totalPosts, nonce, }) => 
 
 	const rtl = isRtlSlider(attributes);
 
-	return <div className={`mainLayout ${layoutType}${rtl ? ' bsb-rtl' : ''}`} dir={rtl ? 'rtl' : undefined}>
+	return <div className={`b-slider-main-layout b-slider-layout-${layoutType}${rtl ? ' bsb-rtl' : ''}`} dir={rtl ? 'rtl' : undefined}>
 		{isOld ? <>
 			<Style {...{ attributes, postsCount: firstPosts?.length, clientId: cId }} />
 			<Default {...{ attributes, firstPosts, commonDeProps, products: firstPosts }} />

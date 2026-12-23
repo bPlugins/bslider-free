@@ -180,7 +180,7 @@ const Edit = (props) => {
 			    the parent on every click there would take the click meant for a heading or a
 			    button and leave the user unable to edit anything inside a slide. */}
 			<div id={`bsbCarousel-${clientId}`} className={hasOwnBreakpoints(attributes) ? 'bsb-custom-bp' : undefined} onClick={sourceType === 'blocks' ? undefined : () => selectBlock(clientId)}>
-				<div className={`mainLayout ${layoutType}${isRtlSlider(attributes) ? ' bsb-rtl' : ''}`} dir={isRtlSlider(attributes) ? 'rtl' : undefined}>
+				<div className={`b-slider-main-layout b-slider-layout-${layoutType}${isRtlSlider(attributes) ? ' bsb-rtl' : ''}`} dir={isRtlSlider(attributes) ? 'rtl' : undefined}>
 
 					{isOld ? <>
 						<Settings {...settingsProps} />
@@ -343,7 +343,7 @@ export default compose(
 
 		const arrangedPosts = (posts) => {
 			return posts?.map(post => {
-				const { id, link, slug: name, featured_media, title, excerpt, author, categories, content, date, date_gmt, modified, modified_gmt, comment_status, status, b_slider_price, b_slider_sale, b_slider_sale_percent, price, sale, sale_percent } = post;
+				const { id, link, slug: name, featured_media, title, excerpt, author, categories, content, date, date_gmt, modified, modified_gmt, comment_status, status, b_slider_price, b_slider_sale, b_slider_sale_percent } = post;
 				const thumbnail = imageBySize(featured_media, fImgSize);
 				const taxonomies = {};
 				taxOfPostType?.map(t => {
@@ -387,9 +387,9 @@ export default compose(
 						sec: Math.floor((wordCount(plainContent) % 200) / (200 / 60))
 					},
 					status,
-					price: b_slider_price ?? price,
-					sale: b_slider_sale ?? sale,
-					sale_percent: b_slider_sale_percent ?? sale_percent
+					price: b_slider_price,
+					sale: b_slider_sale,
+					sale_percent: b_slider_sale_percent
 				};
 			})
 		}

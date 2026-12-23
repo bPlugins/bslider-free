@@ -230,7 +230,7 @@ const Sliders = (props) => {
 	const carouselProps = isBackend ? {} : { role: 'region', 'aria-roledescription': __('carousel', 'b-slider'), 'aria-label': __('Slider', 'b-slider'), tabIndex: -1 };
 
 	// Return All Slider
-	return <div className={`bsbCarousel slide carousel ${sourceType} ${animation === 'default' ? '' : animation} default`} ref={sliderDom} id={`bsbCarouselInner-${clientId}`} {...carouselProps}>
+	return <div className={`bsbCarousel slide carousel b-slider-source-${sourceType} ${animation === 'default' ? '' : animation} b-slider-layout-default`} ref={sliderDom} id={`bsbCarouselInner-${clientId}`} {...carouselProps}>
 		{
 			/* A `blocks` slider draws its dots from the DOM — see `SourceType/Blocks`. It has no
 			   `sliders` attribute to count, so for a while it had no indicators at all: the
@@ -240,8 +240,8 @@ const Sliders = (props) => {
 			   buttons to find; a count of zero still renders no element at all, which is what
 			   tells Bootstrap there are no indicators to keep in step. */
 			indicator.visibility && <>
-				<div className='indicatorsWrapper'>
-					<div className={`carousel-indicators ${indicator?.type} ${indicator.direction} bsbDynamicPosition ${indicator.position?.split(' ')?.join('-')}`}>
+				<div className='b-slider-indicators-wrapper'>
+					<div className={['carousel-indicators', indicator?.type && `b-slider-indicators-${indicator.type}`, indicator?.direction && `b-slider-${indicator.direction}`, 'bsbDynamicPosition', indicator?.position && `b-slider-pos-${indicator.position.split(' ').join('-')}`].filter(Boolean).join(' ')}>
 
 						<ImageIndicators {...{ attributes, clientId, firstPosts, products, sliderRef: sliderDom, blocksHtml: attributes._blocksHtml }} />
 					</div>

@@ -185,7 +185,9 @@ class Posts {
 	 * @param mixed $post_type The post type.
 	 */
 	public static function termsOfTaxonomy( $terms, $taxonomy, $post_type ) {
-		if ( empty( $terms ) || ! is_array( $terms ) || ! taxonomy_exists( $taxonomy ) ) {
+		// Only public taxonomies: the logged-out AJAX request can send its own filter, which must not
+		// reveal which posts carry a term of a private taxonomy.
+		if ( empty( $terms ) || ! is_array( $terms ) || ! taxonomy_exists( $taxonomy ) || ! is_taxonomy_viewable( $taxonomy ) ) {
 			return [];
 		}
 
@@ -225,7 +227,8 @@ class Posts {
 		$fImgSize             = is_string( $fImgSize ) && in_array( $fImgSize, array_merge( get_intermediate_image_sizes(), [ 'full' ] ), true ) ? $fImgSize : 'full';
 		$metaDateFormat       = is_string( $metaDateFormat ) ? sanitize_text_field( $metaDateFormat ) : 'M j, Y';
 		$isExcerptFromContent = is_scalar( $isExcerptFromContent ) ? rest_sanitize_boolean( $isExcerptFromContent ) : true;
-		$taxOfPostType = array_diff( get_object_taxonomies( $post_type ), array( 'post_format', 'category' ) );
+		// Only public taxonomies: this also answers logged-out AJAX requests.
+		$taxOfPostType = array_filter( array_diff( get_object_taxonomies( $post_type ), array( 'post_format', 'category' ) ), 'is_taxonomy_viewable' );
 
 		foreach ( $posts as $post ) {
 			$id = isset( $post->ID ) ? sanitize_text_field( $post->ID ) : '';
@@ -258,12 +261,15 @@ class Posts {
 				$taxonomies[ $slug ] = $links;
 			}
 
+			// Shortcodes are removed, not shown as text: their content may be meant for some visitors only.
+			$excerptSource = strip_shortcodes( excerpt_remove_blocks( $post->post_content ) );
+
 			$contentOrExcerptArr = $isExcerptFromContent ? [
 				'content' => $excerptLength > -1 ?
-					wp_trim_words( self::applyBSBFilter( $post->post_content ), $excerptLength, '' ) :
-					self::applyBSBFilter( $post->post_content ),
+					wp_trim_words( self::applyBSBFilter( $excerptSource ), $excerptLength, '' ) :
+					self::applyBSBFilter( $excerptSource ),
 			] : [
-				'excerpt' => self::applyBSBFilter( $post->post_excerpt ),
+				'excerpt' => self::applyBSBFilter( strip_shortcodes( $post->post_excerpt ) ),
 			];
 
 			$priceSale = ( isset( $post->post_type ) && 'product' === $post->post_type && class_exists( __NAMESPACE__ . '\AcfFields' ) )

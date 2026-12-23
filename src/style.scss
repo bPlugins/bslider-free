@@ -54,7 +54,7 @@
     /**
      * The anchor that wraps a slide's picture — see `LinkedPicture`.
      *
-     * It sits inside `.img` rather than around it, because the picture is sized by `.b-slider-item > .img img`
+     * It sits inside `.b-slider-img` rather than around it, because the picture is sized by `.b-slider-item > .b-slider-img img`
      * and a wrapper outside that box takes it out of the rule's reach.
      */
     .bsbLightboxImage,
@@ -70,8 +70,8 @@
     /**
      * A full-slide clickable anchor for slides that have no image.
      *
-     * `.bsbSlideLink` inside `.img` handles the image case — the image gives it a real height and
-     * the click area covers it naturally. But when there is no image `.img` is empty and zero-height,
+     * `.bsbSlideLink` inside `.b-slider-img` handles the image case — the image gives it a real height and
+     * the click area covers it naturally. But when there is no image `.b-slider-img` is empty and zero-height,
      * so that anchor has no surface to click.
      *
      * This overlay sits in the same stacking context as the slide, stretched across the whole item
@@ -578,7 +578,7 @@
 
     .bsbCarousel {
 
-        .indicatorsWrapper {
+        .b-slider-indicators-wrapper {
             width: 100%;
             height: 100%;
             position: absolute;
@@ -601,33 +601,33 @@
                 gap: 2px;
             }
 
-            &.horizontal {
+            &.b-slider-horizontal {
                 width: 100%;
                 height: auto;
                 justify-content: center;
 
-                &.top-left,
-                &.center-left,
-                &.bottom-left {
+                &.b-slider-pos-top-left,
+                &.b-slider-pos-center-left,
+                &.b-slider-pos-bottom-left {
                     justify-content: start;
                 }
 
-                &.center-left,
-                &.center-center,
-                &.center-right {
+                &.b-slider-pos-center-left,
+                &.b-slider-pos-center-center,
+                &.b-slider-pos-center-right {
                     top: 50%;
                     transform: translateY(-50%);
                 }
 
-                &.top-right,
-                &.center-right,
-                &.bottom-right {
+                &.b-slider-pos-top-right,
+                &.b-slider-pos-center-right,
+                &.b-slider-pos-bottom-right {
                     justify-content: end;
                 }
 
-                &.bottom-left,
-                &.bottom-center,
-                &.bottom-right {
+                &.b-slider-pos-bottom-left,
+                &.b-slider-pos-bottom-center,
+                &.b-slider-pos-bottom-right {
                     bottom: 0;
                 }
 
@@ -637,33 +637,33 @@
                 }
             }
 
-            &.vertical {
+            &.b-slider-vertical {
                 width: auto;
                 height: 100%;
                 align-content: center;
 
-                &.top-left,
-                &.top-center,
-                &.top-right {
+                &.b-slider-pos-top-left,
+                &.b-slider-pos-top-center,
+                &.b-slider-pos-top-right {
                     align-content: start;
                 }
 
-                &.top-center,
-                &.center-center,
-                &.bottom-center {
+                &.b-slider-pos-top-center,
+                &.b-slider-pos-center-center,
+                &.b-slider-pos-bottom-center {
                     left: 50%;
                     transform: translateX(-50%);
                 }
 
-                &.bottom-left,
-                &.bottom-center,
-                &.bottom-right {
+                &.b-slider-pos-bottom-left,
+                &.b-slider-pos-bottom-center,
+                &.b-slider-pos-bottom-right {
                     align-content: end;
                 }
 
-                &.top-right,
-                &.center-right,
-                &.bottom-right {
+                &.b-slider-pos-top-right,
+                &.b-slider-pos-center-right,
+                &.b-slider-pos-bottom-right {
                     right: 0;
                 }
 
@@ -702,7 +702,7 @@
                 }
             }
 
-            &.image {
+            &.b-slider-indicators-image {
                 margin-bottom: 0;
             }
         }
@@ -725,56 +725,56 @@
             left: 50%;
             transform: translate(-50%, -50%);
 
-            .captionContent {
+            .b-slider-caption-content {
                 position: absolute;
                 width: 100%;
                 max-width: 100%;
                 text-align: center;
 
-                &.top-left {
+                &.b-slider-pos-top-left {
                     text-align: left;
                     top: 0;
                 }
 
-                &.top-center {
+                &.b-slider-pos-top-center {
                     text-align: center;
                     top: 0;
                 }
 
-                &.top-right {
+                &.b-slider-pos-top-right {
                     text-align: right;
                     top: 0;
                 }
 
-                &.center-left {
+                &.b-slider-pos-center-left {
                     text-align: left;
                     top: 50%;
                     transform: translateY(-50%);
                 }
 
-                &.center-center {
+                &.b-slider-pos-center-center {
                     text-align: center;
                     top: 50%;
                     transform: translateY(-50%);
                 }
 
-                &.center-right {
+                &.b-slider-pos-center-right {
                     text-align: right;
                     top: 50%;
                     transform: translateY(-50%);
                 }
 
-                &.bottom-left {
+                &.b-slider-pos-bottom-left {
                     text-align: left;
                     bottom: 0;
                 }
 
-                &.bottom-center {
+                &.b-slider-pos-bottom-center {
                     text-align: center;
                     bottom: 0;
                 }
 
-                &.bottom-right {
+                &.b-slider-pos-bottom-right {
                     text-align: right;
                     bottom: 0;
                 }
@@ -813,11 +813,11 @@
             width: 100%;
             height: 100%;
 
-            .contentArea {
+            .b-slider-media-area {
                 position: relative;
                 height: 100%;
 
-                .img {
+                .b-slider-img {
                     height: 100%;
                 }
             }
@@ -834,7 +834,7 @@
         }
 
 
-        &.default {
+        &.b-slider-layout-default {
             .carousel-indicators {
                 // gap: 10px;
             }
@@ -862,7 +862,7 @@
                     .swiper-slide {
                         height: 100%;
 
-                        &.center {
+                        &.b-slider-style-center {
                             display: flex;
                             align-items: end;
                             justify-content: center;
@@ -928,11 +928,11 @@
 
     }
 
-    .mainLayout {
+    .b-slider-main-layout {
         .b-slider-grid-wrapper {
             box-sizing: border-box;
 
-            .grid {
+            .b-slider-grid {
                 display: grid;
 
                 &__item {
@@ -993,7 +993,7 @@
         .b-slider-item {
             height: 100%;
 
-            .img {
+            .b-slider-img {
                 height: 100%;
                 object-fit: cover;
 
@@ -1005,7 +1005,7 @@
     }
 
     // Thumbnails layout 
-    .thumbnails {
+    .b-slider-layout-thumbnails {
 
         .bsb-main-carousel-wrapper {
 
@@ -1028,7 +1028,7 @@
                 }
             }
 
-            &.top-by-bottom {
+            &.b-slider-top-by-bottom {
                 display: flex;
                 flex-direction: column;
 
@@ -1036,7 +1036,7 @@
                     width: 100%;
                 }
 
-                &.bottom {
+                &.b-slider-thumbs-bottom {
                     flex-direction: column-reverse;
                 }
 
@@ -1066,7 +1066,7 @@
                     height: 100%;
                     cursor: pointer;
 
-                    .img {
+                    .b-slider-img {
                         width: 100%;
                         height: 100%;
                         position: relative;
@@ -1099,9 +1099,9 @@
         }
     }
 
-    .mainLayout {
+    .b-slider-main-layout {
 
-        .videoItem {
+        .b-slider-video-item {
 
             .bsbvid {
                 width: 100%;
@@ -1125,10 +1125,10 @@
             height: 100%;
             position: relative;
 
-            .contentArea {
+            .b-slider-media-area {
                 height: 100%;
 
-                .img {
+                .b-slider-img {
                     height: 100%;
 
                     img {
@@ -1148,7 +1148,7 @@
                         justify-content: center;
                         cursor: pointer;
 
-                        .icon {
+                        .b-slider-play-icon {
                             width: 40px;
                             height: 40px;
                             border-radius: 50%;
@@ -1179,7 +1179,7 @@
 */
 /* Inside bSlider only, so WooCommerce's ul.products.columns-4 and the Gallery's columns-3 are left alone. */
 @for $i from 1 through 12 {
-    .wp-block-bsb-slider .columns-#{$i} {
+    .wp-block-bsb-slider .b-slider-columns-#{$i} {
         grid-template-columns: repeat(#{$i}, 1fr);
         columns: $i;
     }
@@ -1190,7 +1190,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (max-width: 768px) {
     @for $i from 1 through 12 {
-        .wp-block-bsb-slider .columns-tablet-#{$i}#{$bsb-std-bp} {
+        .wp-block-bsb-slider .b-slider-columns-tablet-#{$i}#{$bsb-std-bp} {
             grid-template-columns: repeat(#{$i}, 1fr);
             columns: $i;
         }
@@ -1199,7 +1199,7 @@ $bsb-std-bp: ':where(:not(.bsb-custom-bp *))';
 
 @media (max-width: 576px) {
     @for $i from 1 through 12 {
-        .wp-block-bsb-slider .columns-mobile-#{$i}#{$bsb-std-bp} {
+        .wp-block-bsb-slider .b-slider-columns-mobile-#{$i}#{$bsb-std-bp} {
             grid-template-columns: repeat(#{$i}, 1fr);
             columns: $i;
         }
@@ -1884,7 +1884,7 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
  * Undone only on `.blocks`, and only where no height was asked for: `Style.js` writes a height on
  * `.carousel .swiper` when the author sets one, and an id-scoped rule beats these three.
  */
-.bsb-main-carousel-wrapper.blocks {
+.bsb-main-carousel-wrapper.b-slider-source-blocks {
 
     .bsb-carousel-wrapper .swiper,
     .bsb-carousel-wrapper .swiper .swiper-wrapper,
@@ -2329,16 +2329,16 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
     }
 
     /* Dots run right to left; start/end swapped so a left or right position stays on that side. */
-    .bsbCarousel .carousel-indicators.horizontal {
-        &.top-left,
-        &.center-left,
-        &.bottom-left {
+    .bsbCarousel .carousel-indicators.b-slider-horizontal {
+        &.b-slider-pos-top-left,
+        &.b-slider-pos-center-left,
+        &.b-slider-pos-bottom-left {
             justify-content: end;
         }
 
-        &.top-right,
-        &.center-right,
-        &.bottom-right {
+        &.b-slider-pos-top-right,
+        &.b-slider-pos-center-right,
+        &.b-slider-pos-bottom-right {
             justify-content: start;
         }
     }
@@ -2355,7 +2355,7 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
         }
     }
 
-    .thumbnails .bsb-main-carousel-wrapper .bsbArrowWrapper {
+    .b-slider-layout-thumbnails .bsb-main-carousel-wrapper .bsbArrowWrapper {
         .bsbArrowButtonPrev {
             left: auto;
             right: 10px;
@@ -2538,7 +2538,7 @@ $bsb-wave-prev: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
 }
 
 /* Video slides with text (CheckPopUp): over the poster, and over an inline player until it plays. */
-.wp-block-bsb-slider .videoItem.hasVideoCaption {
+.wp-block-bsb-slider .b-slider-video-item.b-slider-has-video-caption {
     position: relative;
 
     > .bsbVideoPlayer,

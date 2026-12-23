@@ -49,12 +49,13 @@ export const PRO_FEATURES = {
 	/**
 	 * The Lightbox panel. The lightbox itself is free — a picture opens full size, with the toolbar,
 	 * a caption and its styling — so what is named here is only the half that Premium adds.
+	 * The gallery loops in the free plugin too (Peekbox's default); Premium adds a switch to turn it off.
 	 */
 	lightbox: [
 		__('Glass effect', 'b-slider'),
 		__('Button styling', 'b-slider'),
 		__('Max width and height', 'b-slider'),
-		__('Gallery loop', 'b-slider'),
+		__('Switching the gallery loop off', 'b-slider'),
 	],
 
 	/**

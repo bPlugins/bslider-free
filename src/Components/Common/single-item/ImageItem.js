@@ -129,14 +129,14 @@ const ImageItem = (props) => {
     </>;
 
     return <div className={`b-slider-item ${index === 0 ? 'active' : ''} ${isLightbox ? 'is-linked' : ''} ${classNames.item || ''}`}>
-        <div className="img">
+        <div className="b-slider-img">
             {img?.url && <LightboxPicture enabled={isLightbox} clientId={clientId} href={safeMediaUrl(img.url)} caption={lbCaption} attributes={attributes} isBackEnd={isBackEnd} isSelected={isSelected}>
                 <img src={img.url} alt={altText || img?.alt || img?.title || String(slideTitle || '').replace(/<[^>]*>/g, '').trim()} />
             </LightboxPicture>}
         </div>
 
         <div className={classNames.contentArea || 'b-slider-content-area'}>
-            <div className={`captionContent ${classNames.captionContent || ''}`}>
+            <div className={`b-slider-caption-content ${classNames.captionContent || ''}`}>
                 {'box' === attributes?.caption?.background ? <div className='bsb-caption-box'>{captionParts}</div> : captionParts}
             </div>
         </div>

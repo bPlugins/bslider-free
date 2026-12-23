@@ -54,25 +54,15 @@ class AcfFields {
 			]
 		);
 
-		// Prefixed fields for the block editor. The unprefixed price, sale and sale_percent stay for one more release, for anything that still reads them.
+		// Prefixed price and sale fields on products, for the block editor.
 		foreach ( [ 'price', 'sale', 'sale_percent' ] as $key ) {
-			$get = function ( $product ) use ( $key ) {
-				return self::product_price_sale_for( $product['id'] )[ $key ];
-			};
-
 			register_rest_field(
 				'product',
 				'b_slider_' . $key,
 				[
-					'get_callback' => $get,
-					'schema' => null,
-				]
-			);
-			register_rest_field(
-				'product',
-				$key,
-				[
-					'get_callback' => $get,
+					'get_callback' => function ( $product ) use ( $key ) {
+						return self::product_price_sale_for( $product['id'] )[ $key ];
+					},
 					'schema' => null,
 				]
 			);
