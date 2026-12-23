@@ -9,8 +9,8 @@
  * @props className (optional): 'mt10' (String)
  */
 
-import Notice from '../../../../bpl-tools/Components/Notice';
 import { proFeatureSentence } from '../../utils/pro-features';
+import './ProNotice.scss';
 
 const ProNotice = ({ features = [], className }) => {
 	const message = proFeatureSentence(features);
@@ -19,8 +19,8 @@ const ProNotice = ({ features = [], className }) => {
 		return null;
 	}
 
-	// No icon: the shared notice's premium icon is a crown.
-	return <Notice className={className} status='premium' isIcon={false}>{message}</Notice>;
+	// The plugin's own plain notice: no icon, so no lock or crown is drawn or shipped.
+	return <div className={['b-slider-pro-notice', className].filter(Boolean).join(' ')}><span>{message}</span></div>;
 };
 
 export default ProNotice;

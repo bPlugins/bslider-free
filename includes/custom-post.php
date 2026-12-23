@@ -54,13 +54,16 @@ class CustomPost {
 				'public'				=> false,
 				'show_ui'				=> true,
 				'show_in_rest'			=> true,
+				// The block editor reads sliders through REST; visitors may not (see SlidersRestController).
+				'rest_controller_class'	=> SlidersRestController::class,
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
 				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- WordPress takes a menu icon as a base64 data URI.
 				'has_archive'			=> false,
 				'hierarchical'			=> false,
 				'capability_type'		=> 'page',
-				'rewrite'				=> [ 'slug' => 'bsb' ],
+				// No front-end URLs: the post type is not public, and a /bsb/ rule would take over the site's own /bsb/<child>/ pages.
+				'rewrite'				=> false,
 				'supports'				=> [ 'title', 'editor' ],
 				'template'				=> [ [ 'bsb/slider' ] ],
 			]

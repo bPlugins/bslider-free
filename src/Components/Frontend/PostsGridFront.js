@@ -81,7 +81,7 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
                                 {showDesc && <Excerpt attributes={attributes} post={post} />}
 
                                 {itemBtnLabel && <>
-                                    <div className={`carousel-button`}>
+                                    <div className={`b-slider-carousel-button`}>
                                         {/* The same switch the picture follows. */}
                                         <a href={resolveButtonLink(post, attributes)} rel={'_blank' === image?.linkTarget ? 'noopener noreferrer' : 'noreferrer'} target={image?.linkTarget || undefined} dangerouslySetInnerHTML={{ __html: itemBtnLabel }} />
                                     </div>

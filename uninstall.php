@@ -47,6 +47,7 @@ delete_option( 'b_slider_google_fonts_notice' );
 // The Template Library's and Stock Images' connections, and this setting.
 delete_option( 'b_slider_options' );
 delete_option( 'b_slider_db_version' );
+delete_option( 'b_slider_rewrite_version' );
 // The same settings under the names 2.5.0 used.
 delete_option( 'bsb_google_fonts' );
 delete_option( 'bsb_google_fonts_notice' );

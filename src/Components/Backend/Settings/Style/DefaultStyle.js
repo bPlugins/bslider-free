@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { produce } from 'immer';
 import { ToggleControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl, __experimentalAlignmentMatrixControl as AlignmentMatrixControl, RangeControl, BorderControl, SelectControl, PanelRow } from "@wordpress/components";
 import { PanelBody } from '../../../Panel/AccordionPanel';
 import { useState } from 'react';
@@ -51,7 +50,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
             were panels of settings that changed nothing. */}
         {'blocks' !== sourceType && <>
         <PanelBody className='bPlPanelBody' title={__('Title', 'b-slider')} initialOpen={false}>
-            <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: 25 }} produce={produce} />
+            <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: 25 }} />
             <GoogleFontHint typo={titleTypo} />
 
             <ColorControl className='mb20' label={__('Color', 'b-slider')} value={titleColor} defaultColor="#fff" onChange={val => setAttributes({ titleColor: val })} />
@@ -62,7 +61,7 @@ const DefaultStyle = ({ attributes, setAttributes, updateObject }) => {
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Description', 'b-slider')} initialOpen={false}>
-            <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={descTypo} onChange={val => setAttributes({ descTypo: val })} defaults={{ fontSize: 25 }} produce={produce} />
+            <Typography className='mt20 mb10' label={__('Typography:', 'b-slider')} value={descTypo} onChange={val => setAttributes({ descTypo: val })} defaults={{ fontSize: 25 }} />
             <GoogleFontHint typo={descTypo} />
 
             <ColorControl className='mb20' label={__('Color', 'b-slider')} value={descColor} defaultColor="#000" onChange={val => { setAttributes({ descColor: val }) }} />

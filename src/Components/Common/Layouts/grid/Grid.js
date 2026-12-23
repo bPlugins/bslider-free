@@ -120,22 +120,22 @@ const Grid = ({ attributes, commonDeProps }) => {
             {(paginationType === 'pagination' && perPage < items?.length) && (
                 <div className="b-slider-pagination b-slider-button-area">
                     {/* Prev Button */}
-                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button prev ${currentPage === 1 ? 'disabled' : ''}`} >Prev</button>
+                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} >Prev</button>
 
                     {/* Numbered Pagination */}
                     {Array.from({ length: totalPages }, (_, i) => (
-                        <button key={i} onClick={() => handlePageChange(i + 1)} className={`b-slider-pagination__button ${currentPage === i + 1 ? "active" : ""}`} > {i + 1} </button>
+                        <button key={i} onClick={() => handlePageChange(i + 1)} className={`b-slider-pagination__button ${currentPage === i + 1 ? "b-slider-pagination__button--active" : ""}`} > {i + 1} </button>
                     ))}
 
                     {/* Next Button */}
-                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`b-slider-pagination__button next ${currentPage === totalPages ? 'disabled' : ''}`} > Next </button>
+                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`b-slider-pagination__button b-slider-pagination__button--next ${currentPage === totalPages ? 'b-slider-pagination__button--disabled' : ''}`} > Next </button>
                 </div>
             )}
 
 
             {paginationType === 'loadMore' && visibleCount < items?.length && (
                 <div className="b-slider-load-more b-slider-button-area">
-                    <button className="load-more__button" onClick={handleLoadMore} disabled={loading}>
+                    <button className="b-slider-load-more__button" onClick={handleLoadMore} disabled={loading}>
                         {loading ? (
                             <span className="b-slider-loader" aria-label="Loading">
                                 {loaderIcon}

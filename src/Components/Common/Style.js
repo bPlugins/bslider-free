@@ -250,8 +250,8 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 		captionParts.push(['.bsb-free-parts p.animate__animated', 'opacity: 0; translate: 100% 0;', 0.7]);
 	}
 	if (caption?.hoverBtn !== false) {
-		captionParts.push(['.carousel-caption .carousel-button', 'opacity: 0; scale: 0.3;', 1.4]);
-		captionParts.push(['.bsb-free-parts .carousel-button', 'opacity: 0; scale: 0.3;', 1.4]);
+		captionParts.push(['.carousel-caption .b-slider-carousel-button', 'opacity: 0; scale: 0.3;', 1.4]);
+		captionParts.push(['.bsb-free-parts .b-slider-carousel-button', 'opacity: 0; scale: 0.3;', 1.4]);
 	}
 
 	const hoverMotionCSS = captionParts.map(([selector, resting, delay]) => `		/* At rest, and the way back: no delay, so the caption leaves as soon as the pointer does. */
@@ -402,7 +402,7 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 		);
 	}
 	if (caption?.hoverBtn !== false) {
-		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .carousel-button`);
+		hoverIndividualSelectors.push(`#bsbCarousel-${clientId} .b-slider-item .b-slider-carousel-button`);
 	}
 
 	const parentHidingCSS = hasAlwaysVisibleField ? '' : `
@@ -726,12 +726,12 @@ ${layerMotionCSS}
 		animation-duration: 0.7s;
 	}
 
-	#bsbCarousel-${clientId} .carousel-button {
+	#bsbCarousel-${clientId} .b-slider-carousel-button {
 		animation-delay: 1.4s;
 		animation-duration: 0.7s;
 	}
 
-	#bsbCarousel-${clientId} .carousel-button a {
+	#bsbCarousel-${clientId} .b-slider-carousel-button a {
 		${getColorsCSS({ color: btnColors.color || '#fff', bg: '' })};
 		padding: 5px 8px;
 		border: 3px solid #e1e1e1;
@@ -739,7 +739,7 @@ ${layerMotionCSS}
 		transition:0.3s;
 	}
 
-	#bsbCarousel-${clientId} .carousel-button a:hover {
+	#bsbCarousel-${clientId} .b-slider-carousel-button a:hover {
 		${getColorsCSS({ color: '#000', bg: '#fff' })};
 		transition:0.3s;
 	}
@@ -783,11 +783,11 @@ ${layerMotionCSS}
 		height: 120px;
 	}
 
-	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .b-slider-img {
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .b-slider-single-thumbnails .b-slider-img {
 		border-radius: ${getBoxValue(borderRadius)};
 	}
 
-	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .single_thumbnails .b-slider-img::after{
+	#bsbCarousel-${clientId} .b-slider-layout-thumbnails .bsb-slider-thumbnail .swiper-wrapper .swiper-slide .b-slider-single-thumbnails .b-slider-img::after{
 		background: ${overly?.color};
 	}
 
@@ -1141,7 +1141,7 @@ ${layerMotionCSS}
 		${getColorsCSS(loadMoreBtn?.hovColors)};
 	}
 
-	#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-pagination button.active {
+	#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-pagination button.b-slider-pagination__button--active {
 		${getColorsCSS(loadMoreBtn?.hovColors)};
 	}
 

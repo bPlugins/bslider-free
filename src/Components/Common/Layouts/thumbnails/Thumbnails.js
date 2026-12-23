@@ -88,7 +88,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
     return <div className={wrapperClass}>
         <ThumbnailsSlider {...{ attributes, thumbnailsSliderEle, setThumbsSwiper, firstPosts }} />
 
-        <div className="bsb-carousel-wrapper carousel-wrapper">
+        <div className="bsb-carousel-wrapper b-slider-carousel-wrapper">
 
             <div className="bsbArrowWrapper bsbButtonDesign">
                 <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
@@ -140,7 +140,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
                                             <video controls poster={slide?.img?.url} className="bsbvid">
                                                 <source src={slide?.video?.url} type="video/mp4" /></video>
                                         </div> :
-                                            <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}> <div className="b-slider-media-area b-slider-pop-content-area">
+                                            <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area b-slider-db-carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}> <div className="b-slider-media-area b-slider-pop-content-area">
                                                 <div className="b-slider-img">
                                                     <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />
                                                     {icon && <div className="b-slider-play">
@@ -176,7 +176,7 @@ export const ThumbnailsSlider = ({ attributes, thumbnailsSliderEle, setThumbsSwi
 
             return (
                 <SwiperSlide key={index}>
-                    <div className="single_thumbnails">
+                    <div className="b-slider-single-thumbnails">
                         <div className="b-slider-img">
                             {url && (
                                 <img src={url} alt={altText} />

@@ -43,7 +43,7 @@ export const PRO_FEATURES = {
 	/** Thumbnails panel: the free plugin always shows the arrows here; Premium adds the toggle to hide them. */
 	thumbnailsControls: [
 		__('Direction (Horizontal, Vertical)', 'b-slider'),
-		__('Show Arrow/Navigation', 'b-slider'),
+		__('Hiding the arrows', 'b-slider'),
 	],
 
 	/**

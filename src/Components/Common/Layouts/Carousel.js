@@ -188,7 +188,7 @@ const Carousel = (props) => {
     /* tabIndex -1: a click anywhere focuses the carousel so ← → work, without adding a Tab stop. */
     const SWIPER_ELE = () => <div ref={rootRef} className={`bsb-main-carousel-wrapper b-slider-source-${sourceType}`} tabIndex={isBackEnd ? undefined : -1} onFocus={autoplays ? onFocusIn : undefined} onKeyDown={!isBackEnd ? onKeyDown : undefined}>
 
-        <div className="bsb-carousel-wrapper carousel-wrapper">
+        <div className="bsb-carousel-wrapper b-slider-carousel-wrapper">
             {arrow?.visibility && (
                 <div className="bsbArrowWrapper bsbButtonDesign">
 
@@ -252,7 +252,7 @@ const Carousel = (props) => {
                                     <video controls poster={slide?.img.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
-                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area b-slider-video-item db_carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
+                                    <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area b-slider-video-item b-slider-db-carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>
                                         <div className="b-slider-media-area b-slider-pop-content-area">
                                             <div className="b-slider-img">
                                                 <img src={safeMediaUrl(slide?.img?.url) || placeholderImg} alt={slide?.img?.caption || slide?.img?.alt || slide?.img?.title} />

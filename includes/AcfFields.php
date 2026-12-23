@@ -13,6 +13,9 @@ class AcfFields {
 
 	const UNSUPPORTED_TYPES = [ 'repeater', 'group', 'flexible_content', 'clone', 'tab', 'accordion', 'message' ];
 
+	// Field types whose values are never sent, not even to the editor.
+	const SENSITIVE_TYPES = [ 'password' ];
+
 	/**
 	 * Registers the REST routes and fields.
 	 */
@@ -160,6 +163,12 @@ class AcfFields {
 		$results = [];
 
 		foreach ( $post_ids as $id ) {
+			// Only the post types a posts slider shows, and only public ones.
+			$postType = get_post_type( $id );
+			if ( ! $postType || ! Posts::isSupportedPostType( $postType ) || ! is_post_type_viewable( $postType ) ) {
+				continue;
+			}
+
 			if ( ! current_user_can( 'read_post', $id ) ) {
 				continue;
 			}
@@ -290,7 +299,7 @@ class AcfFields {
 
 		$type = ! empty( $acfObj['type'] ) ? $acfObj['type'] : 'text';
 
-		if ( in_array( $type, self::UNSUPPORTED_TYPES, true ) ) {
+		if ( in_array( $type, self::UNSUPPORTED_TYPES, true ) || in_array( $type, self::SENSITIVE_TYPES, true ) ) {
 			return null;
 		}
 
@@ -798,7 +807,8 @@ class AcfFields {
 					if ( empty( $field['name'] ) || isset( $seen[ $field['name'] ] ) ) {
 						continue;
 					}
-					if ( in_array( $field['type'] ?? 'text', self::UNSUPPORTED_TYPES, true ) ) {
+					$fieldType = $field['type'] ?? 'text';
+					if ( in_array( $fieldType, self::UNSUPPORTED_TYPES, true ) || in_array( $fieldType, self::SENSITIVE_TYPES, true ) ) {
 						continue;
 					}
 					$seen[ $field['name'] ] = true;

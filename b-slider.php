@@ -45,6 +45,7 @@ if ( ! function_exists( 'b_slider_fs' ) ) {
 }
 
 	require_once plugin_dir_path( __FILE__ ) . '/includes/Posts.php';
+	require_once plugin_dir_path( __FILE__ ) . '/includes/SlidersRestController.php';
 	require_once plugin_dir_path( __FILE__ ) . '/includes/PostsAjax.php';
 	require_once plugin_dir_path( __FILE__ ) . '/includes/AcfFields.php';
 	require_once plugin_dir_path( __FILE__ ) . '/includes/AiSlides.php';

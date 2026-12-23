@@ -67,7 +67,7 @@ const PostItem = (props) => {
     }, null);
     const descEl = showDesc && <Excerpt attributes={attributes} classNames={classNames} post={post} />;
     // Same new-tab switch as the picture.
-    const btnEl = btnLabel && <div className={`carousel-button ${classNames.btn || ''}`}>
+    const btnEl = btnLabel && <div className={`b-slider-carousel-button ${classNames.btn || ''}`}>
         <SlideLink href={btnLink} linkTarget={image?.linkTarget} isBackEnd={isBackEnd} isSelected={isSelected} dangerouslySetInnerHTML={{ __html: btnLabel }} />
     </div>;
 

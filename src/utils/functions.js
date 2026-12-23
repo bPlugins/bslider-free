@@ -1,5 +1,4 @@
 
-import { produce } from 'immer';
 import { assetsUrl } from './assetsUrl';
 
 
@@ -48,12 +47,14 @@ export const postTypeTaxonomies = (postType, sourceType) => {
  * `childType` reaches one level further in, for the items that keep a value inside an object of
  * their own.
  */
-export const updateArrayItem = (list, index, type, val, childType = false) => produce(list, draft => {
-    if (childType) {
-        draft[index][type][childType] = val;
-    } else {
-        draft[index][type] = val;
+export const updateArrayItem = (list, index, type, val, childType = false) => (list || []).map((item, i) => {
+    if (i !== index) {
+        return item;
     }
+
+    return childType
+        ? { ...item, [type]: { ...(item?.[type] || {}), [childType]: val } }
+        : { ...item, [type]: val };
 });
 
 

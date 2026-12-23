@@ -35,21 +35,21 @@ const Pagination = ({ attributes, totalCount, onChange, isLoading }) => {
     }
 
     return paginationType === 'pagination' ? <div className={`b-slider-pagination b-slider-button-area`}>
-        <button className={`b-slider-pagination__button ${currentPage === 1 ? 'disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>Prev</button>
+        <button className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>Prev</button>
 
         {paginationRange.map((pageNumber, index) => {
             if (pageNumber === DOTS) {
                 return <button className='b-slider-pagination__button b-slider-dots' key={index}>&#183;&#183;&#183;&#183;&#183;</button>;
             }
 
-            return <button key={index} className={`b-slider-pagination__button ${pageNumber === currentPage ? 'active' : ''}`} onClick={() => setPageNumber(pageNumber)} > {pageNumber}</button>;
+            return <button key={index} className={`b-slider-pagination__button ${pageNumber === currentPage ? 'b-slider-pagination__button--active' : ''}`} onClick={() => setPageNumber(pageNumber)} > {pageNumber}</button>;
         })}
 
-        <button className={`b-slider-pagination__button ${currentPage === lastPage ? 'disabled' : ''}`}
+        <button className={`b-slider-pagination__button b-slider-pagination__button--next ${currentPage === lastPage ? 'b-slider-pagination__button--disabled' : ''}`}
             onClick={() => setPageNumber(currentPage + 1)}
         >Next</button>
     </div> : (paginationType === 'loadMore' && (currentPage * pageSize < totalCount)) ? <div className="b-slider-load-more b-slider-button-area">
-        <button className="load_more_btn" onClick={() => setPageNumber(currentPage + 1)}>
+        <button className="b-slider-load-more__button" onClick={() => setPageNumber(currentPage + 1)}>
             {isLoading ? <span className="b-slider-loader" aria-label="Loading">
                 {loaderIcon}
             </span> : <>

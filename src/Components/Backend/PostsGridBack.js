@@ -69,7 +69,7 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
                                 {showDesc && <Excerpt attributes={attributes} post={post} />}
 
                                 {itemBtnLabel && <>
-                                    <div className={`carousel-button`}>
+                                    <div className={`b-slider-carousel-button`}>
                                         {/* The same switch the picture follows. */}
                                         {/* `buttonHref`, not `imageHref`: in lightbox mode the picture
                                             points at the image file, and the button still goes to the post. */}

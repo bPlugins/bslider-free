@@ -421,8 +421,17 @@ class Templates {
 			wp_send_json_error( self::unreachable() );
 		}
 
+		// The template's files are copied to the Media Library on import; without that right they would stay on other sites.
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_send_json_error( __( 'You cannot add files to the Media Library, so this template cannot be imported. Ask an editor to import it.', 'b-slider' ) );
+		}
+
 		try {
-			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
+			$data = Image::instance()->maybe_import_images( $content );
+
+			if ( is_wp_error( $data ) ) {
+				wp_send_json_error( $data->get_error_message() );
+			}
 
 			wp_send_json_success( $data );
 		} catch ( \Throwable $th ) {

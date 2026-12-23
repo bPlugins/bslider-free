@@ -1,0 +1,15 @@
+// The Pro notice under a panel: a plain text box with an orange edge, no icon.
+.b-slider-pro-notice {
+	display: flex;
+	padding: 6px 8px 6px 10px;
+	border-left: 3px solid #ff7a00;
+	background: rgba(255, 122, 0, 0.05);
+	color: #9a3412;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.625;
+
+	span {
+		display: block;
+	}
+}

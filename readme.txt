@@ -170,17 +170,23 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Security: The colour and border controls in the editor no longer show saved values that load outside images.
 * Security: The `[bsb-slider]` shortcode shows only the slider. Other blocks placed around the slider in the slider post are no longer shown on the page.
 * Security: Posts sliders show and filter by public taxonomies only, and their excerpts leave out shortcodes.
+* Security: The slider REST route (`wp/v2/bsb`) answers only users who can edit posts; visitors get a 401. Sliders on pages are not affected.
+* Security: ACF password fields are never sent to the editor, and ACF values are read only from public posts, pages and products.
+* Security: Only users who can upload files can import a template.
+* Fix: The slider post type no longer claims the `/bsb/` URL, so a page named `bsb` and its child pages open again. The rewrite rules are refreshed once after the update.
 * Fix: With bSlider and bSlider Pro both active, sites that use OPcache no longer show a fatal error.
-* Fix: Importing a template also brings its Unsplash photos into your Media Library.
+* Fix: Importing a template also brings its Unsplash photos, Mixkit video clips and Iconify icons into your Media Library. Resized copies are imported from their full-size file, WebP pictures are imported, and a file that cannot be downloaded stops the import with a message instead of leaving the template pointing to another site.
 * Change: Carousel slides can be dragged with the mouse, as well as swiped.
 * Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for jQuery or wp-api themselves, and slider pages no longer load the WordPress components package.
-* Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider. The keyframes and every class name the slider prints now start with the plugin's prefix, so they no longer affect the rest of the page, for example `b-slider-item`, `b-slider-img`, `b-slider-caption-content`, `b-slider-grid`, `b-slider-columns-3` and `b-slider-layout-carousel` (formerly `item`, `img`, `captionContent`, `grid`, `columns-3` and `carousel`). Custom CSS written for the old class names needs the new ones.
+* Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider. The keyframes and every class name the slider prints now start with the plugin's prefix, so they no longer affect the rest of the page, for example `b-slider-item`, `b-slider-img`, `b-slider-caption-content`, `b-slider-grid`, `b-slider-columns-3`, `b-slider-carousel-button`, `b-slider-load-more__button`, `b-slider-pagination__button--next` and `b-slider-layout-carousel` (formerly `item`, `img`, `captionContent`, `grid`, `columns-3`, `carousel-button`, `load-more__button`, `next` and `carousel`). Custom CSS written for the old class names needs the new ones.
 * Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`. The old names `price`, `sale` and `sale_percent` are removed.
-* Change: Notices about bSlider Pro use neutral icons.
+* Change: Notices about bSlider Pro use neutral icons; the notice in the block settings is the plugin's own and has no icon.
 * Change: The PHP code follows the WordPress coding standards (formatting and doc comments only).
+* Fix: The Thumbnails notice names hiding the arrows as the bSlider Pro part, since the arrows always show here.
+* Fix: The Compare and Pricing pages list looping the gallery as free, as it is in the free lightbox.
 * Fix: Corrected labels: "Posts, Pages & WooCommerce", "Move, scale & rotate in", and the Template Library notice. The source names can now be translated.
-* Readme: The Template Library entry lists Unsplash, and the source note says the source is on GitHub, not in the zip.
-* Update: Immer 11.2.26 and React Router 7.18.8, the versions listed under Third-Party Libraries.
+* Readme: The Template Library entry lists Unsplash, Mixkit and Iconify, the source note says the source is on GitHub, not in the zip, and the Source Code section names the git tags of older releases.
+* Update: React Router 7.18.8. bSlider's own code no longer uses Immer, so the build carries only the one copy that comes with bpl-tools.
 * Update: Screenshots 1, 5 and 7 show the current settings.
 
 = 2.5.4 - 10 December, 2026 =
@@ -381,6 +387,7 @@ The JavaScript and CSS in `build/` are compiled from source code that is not inc
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
 * **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
+* **Older releases:** 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
 
 == 💙 Love bSlider? ==
 
@@ -437,9 +444,9 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's images from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com` into your Media Library, so your visitors' browsers load them from your site.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted, so no template content keeps pointing to these sites.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
-* **Terms of Service:** https://bplugins.com/terms-of-service/ and https://unsplash.com/terms — **Privacy Policy:** https://bplugins.com/privacy-policy/ and https://unsplash.com/privacy
+* **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://iconify.design/docs/api/ (Iconify) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
 
 = Openverse =
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
@@ -465,7 +472,7 @@ This plugin bundles the following libraries.
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
 * **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
-* **Immer 11.2.26** (MIT): updates slide settings in the block editor. https://github.com/immerjs/immer
+* **Immer 11.2.26** (MIT): used by the shared bpl-tools controls in the block editor, compiled into `build/` through bpl-tools. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **@dnd-kit** (MIT): drag-and-drop reordering in the block editor's list panels, compiled into `build/index.js` through bpl-tools. https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools

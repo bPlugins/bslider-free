@@ -11,6 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Migration {
 	const VERSION_OPTION = 'b_slider_db_version';
 
+	// The version whose rewrite rules the site has; 2.5.5 dropped the slider post type's /bsb/ rule.
+	const REWRITE_OPTION = 'b_slider_rewrite_version';
+
+	const REWRITE_VERSION = '2.5.5';
+
 	const RENAMED_OPTIONS = [
 		'bsb_google_fonts'        => 'b_slider_google_fonts',
 		'bsb_google_fonts_notice' => 'b_slider_google_fonts_notice',
@@ -21,6 +26,20 @@ class Migration {
 	 */
 	public function __construct() {
 		add_action( 'init', [ $this, 'migrate' ], 1 );
+		add_action( 'init', [ $this, 'flushRewrites' ], 99 );
+	}
+
+	/**
+	 * Flushes the rewrite rules once after an update, so the /bsb/ rule of the slider post type, removed in 2.5.5, stops
+	 * taking over the site's own /bsb/<child>/ pages. Runs after the post type is registered.
+	 */
+	public function flushRewrites() {
+		if ( self::REWRITE_VERSION === get_option( self::REWRITE_OPTION ) ) {
+			return;
+		}
+
+		flush_rewrite_rules( false );
+		update_option( self::REWRITE_OPTION, self::REWRITE_VERSION );
 	}
 
 	/**
