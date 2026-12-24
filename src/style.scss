@@ -1863,7 +1863,7 @@ $bsb-device-props: left, right, top, bottom, translate, width, max-width, margin
  * along with the float and negative margin it uses to stack slides on top of each other, which
  * in a Swiper track would lay them over one another instead of side by side.
  */
-.swiper-slide .carousel-item {
+.wp-block-bsb-slider .swiper-slide .carousel-item {
     display: block;
     float: none;
     width: 100%;

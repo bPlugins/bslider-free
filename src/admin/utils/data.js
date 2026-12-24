@@ -20,7 +20,6 @@ export const dashboardInfo = (info) => {
         displayOurPlugins: false,
         media: {
             logo: `${imagesUrl}dashboard-icon.png`,
-            banner: `${imagesUrl}dashboard-banner.png`,
             thumbnail: `${imagesUrl}dashboard-thumbnail.png`,
             video: 'https://www.youtube.com/watch?v=DOvUG5ArWHE&t=3s'
         },
@@ -63,7 +62,7 @@ export const demoInfo = {
             title: 'Gutenberg',
             children: [
                 {
-                    title: 'Luxury Real Estate Lightbox Slider',
+                    title: 'Luxury Real Estate Lightbox Slider (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/luxury-real-estate-lightbox-slider/'
                 },
                 {
@@ -71,23 +70,23 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/photography-portfolio-slider-with-lightbox-captions/'
                 },
                 {
-                    title: 'Movie Showcase Slider',
+                    title: 'Movie Showcase Slider (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/movie-showcase-slider-counters-gallery-trailer-lightbox/'
                 },
                 {
-                    title: 'Business Intro to Contact',
+                    title: 'Business Intro to Contact (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/business-intro-to-contact/'
                 },
                 {
-                    title: 'Software Products & Reviews',
+                    title: 'Software Products & Reviews (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/software-products-reviews/'
                 },
                 {
-                    title: 'Full Page Portfolio',
+                    title: 'Full Page Portfolio (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/full-page-portfolio/'
                 },
                 {
-                    title: 'What Our Customers Say',
+                    title: 'What Our Customers Say (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/what-our-customers-say/'
                 },
                 {
@@ -99,7 +98,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/dynamic-post-slider-live-wordpress-data/'
                 },
                 {
-                    title: 'Agency Portfolio Cover Slides',
+                    title: 'Agency Portfolio Cover Slides (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/agency-portfolio-full-screen-cover-slides/'
                 },
                 {
@@ -107,7 +106,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/restaurant-menu-carousel-with-3-cards-per-view/'
                 },
                 {
-                    title: 'SaaS Product Launch',
+                    title: 'SaaS Product Launch (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/saas-product-launch/'
                 }
             ]
@@ -667,9 +666,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Open ShortCode Generator',
-                        body: 'Go to <strong>B Slider &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Add a New Slider',
+                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong> in your WordPress admin.',
+                        link: { url: `${adminUrl}post-new.php?post_type=bsb`, label: 'Add New Slider' }
                     },
                     {
                         num: 2,
@@ -684,7 +683,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 4,
                         title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the ShortCode Generator list — the shortcode <code>[bsb-slider id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard.'
+                        body: 'Publish the slider. In <strong>bSlider &rsaquo; All Sliders</strong>, the <strong>Shortcode</strong> column shows <code>[bsb-slider id=POST_ID]</code>. Click it to copy it to the clipboard.'
                     },
                     {
                         num: 5,
@@ -700,9 +699,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>B Slider &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Create a Slider',
+                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its shortcode is in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.',
+                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'All Sliders' }
                     },
                     {
                         num: 2,
@@ -712,7 +711,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Enter & Preview',
-                        body: 'Type <code>[bsb-slider id=2400]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live.'
+                        body: 'Type <code>[bsb-slider id=YOUR_ID]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your slider\'s ID) and click <strong>Preview</strong> to see the slider.'
                     }
                 ]
             },
@@ -723,9 +722,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>B Slider Block &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the post ID shown in the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'ShortCode Generator' }
+                        title: 'Create a Slider',
+                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its ID is in the shortcode shown in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.',
+                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'All Sliders' }
                     },
                     {
                         num: 2,

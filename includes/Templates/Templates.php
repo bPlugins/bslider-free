@@ -19,6 +19,9 @@ class Templates {
 
 	const TIMEOUT = 8;
 
+	// Free templates the free plugin does not offer: 43113 (Client Logos) uses the Pro ticker style, and 43137 (Real Estate Vimeo) embeds videos from Vimeo.
+	const REMOVED_TEMPLATES = [ 43113, 43137 ];
+
 	// bSlider's settings array; the Template Library's connection is its `template_consent` key.
 	const OPTIONS_KEY = 'b_slider_options';
 
@@ -146,11 +149,20 @@ class Templates {
 
 		foreach ( $body->patterns as $item ) {
 			if ( isset( $item->ID ) && absint( $item->ID ) === $id ) {
-				return $item;
+				return self::isRemovedTemplate( $item ) ? null : $item;
 			}
 		}
 
 		return null;
+	}
+
+	/**
+	 * Whether the template is one the free plugin does not offer (REMOVED_TEMPLATES): it is not listed, counted or imported.
+	 *
+	 * @param mixed $item The item.
+	 */
+	private static function isRemovedTemplate( $item ) {
+		return isset( $item->ID ) && in_array( absint( $item->ID ), self::REMOVED_TEMPLATES, true );
 	}
 
 	/**
@@ -218,7 +230,7 @@ class Templates {
 		$categories = [];
 
 		foreach ( $body->patterns as $pattern ) {
-			if ( isset( $pattern->category ) && is_array( $pattern->category ) ) {
+			if ( ! self::isRemovedTemplate( $pattern ) && isset( $pattern->category ) && is_array( $pattern->category ) ) {
 				$categories = array_merge( $categories, $pattern->category );
 			}
 		}
@@ -266,7 +278,7 @@ class Templates {
 	/**
 	 * Every match is fetched and paged here, free templates first: the modal's Free filter works on each page, so mixed pages came out half empty.
 	 * Titles arrive HTML-encoded ("&amp;"); the modal prints them as text.
-	 * A Pro template is listed with its thumbnail only. Its markup is not sent, and templateImport() refuses it.
+	 * A Pro template, or one with media on another site, is listed with its thumbnail only. Its markup is not sent, and templateImport() refuses it.
 	 *
 	 * @param mixed $body       The response body.
 	 * @param mixed $pageNumber The page number.
@@ -280,6 +292,10 @@ class Templates {
 		$free = [];
 		$pro  = [];
 		foreach ( $body->patterns as $item ) {
+			if ( self::isRemovedTemplate( $item ) ) {
+				continue;
+			}
+
 			if ( isset( $item->title ) ) {
 				$item->title = html_entity_decode( $item->title, ENT_QUOTES, 'UTF-8' );
 			}
@@ -292,12 +308,17 @@ class Templates {
 			}
 		}
 
-		$body->count    = count( $body->patterns );
+		$body->count    = count( $free ) + count( $pro );
 		$body->patterns = array_slice( array_merge( $free, $pro ), ( $pageNumber - 1 ) * $perPage, $perPage );
 
 		foreach ( $body->patterns as $item ) {
 			if ( isset( $item->original_content ) ) {
 				$item->original_content = self::cleanMarkup( $item->original_content );
+
+				// A template that shows media from another site cannot be imported (templateImport()), and is not previewed either, so browsing never loads that site.
+				if ( array_diff( self::remoteMediaHosts( $item->original_content ), Image::IMPORT_HOSTS ) ) {
+					$item->original_content = '';
+				}
 			}
 		}
 
@@ -306,7 +327,8 @@ class Templates {
 
 	/**
 	 * Template markup comes from another server, and the modal previews and inserts it.
-	 * Only bSlider and core blocks are kept (not Custom HTML or Classic), and a user who may not post unfiltered HTML gets it filtered as WordPress filters their own posts.
+	 * Only bSlider and core blocks are kept (not Custom HTML or Classic), and script is taken out for every user, administrators included.
+	 * A user who may not post unfiltered HTML also gets it filtered as WordPress filters their own posts.
 	 *
 	 * @param mixed $content The post content.
 	 */
@@ -315,9 +337,159 @@ class Templates {
 			return '';
 		}
 
-		$content = self::allowedBlocks( $content );
+		$content = self::sanitizeMarkup( self::allowedBlocks( $content ) );
 
 		return current_user_can( 'unfiltered_html' ) ? $content : wp_kses_post( $content );
+	}
+
+	/**
+	 * Takes out what can run script: script-like elements, on* attributes, script URLs, and HTML in block attributes that kses would refuse.
+	 * Everything else is left byte for byte, so the blocks stay valid (wp_kses_post() would rewrite every tag and drop data: images).
+	 *
+	 * @param string $content The template markup.
+	 */
+	private static function sanitizeMarkup( $content ) {
+		$elements = 'script|style|iframe|object|embed|applet|form|base|meta|link|noscript|template|frame|frameset';
+		$content  = (string) preg_replace( '#<(' . $elements . ')\b[^>]*>.*?</\1\s*>#is', '', $content );
+		$content  = (string) preg_replace( '#</?(' . $elements . ')\b[^>]*>#i', '', $content );
+
+		$tags = new \WP_HTML_Tag_Processor( $content );
+
+		while ( $tags->next_tag() ) {
+			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
+				$value = $tags->get_attribute( $name );
+
+				if ( 0 === strpos( $name, 'on' ) || ( is_string( $value ) && self::unsafeAttribute( $name, $value ) ) ) {
+					$tags->remove_attribute( $name );
+				}
+			}
+		}
+
+		return self::sanitizeBlockAttributes( $tags->get_updated_html() );
+	}
+
+	/**
+	 * Whether an attribute value can run script: a javascript: or vbscript: URL, a data: URL other than a picture, or a CSS expression.
+	 *
+	 * @param string $name  The attribute name.
+	 * @param string $value The decoded attribute value.
+	 */
+	private static function unsafeAttribute( $name, $value ) {
+		$compact = strtolower( (string) preg_replace( '/[\s\x00-\x1f]+/', '', $value ) );
+
+		if ( 'style' === $name ) {
+			return (bool) preg_match( '/expression\(|javascript:|behavior:|-moz-binding/', $compact );
+		}
+
+		if ( ! in_array( $name, [ 'href', 'src', 'srcset', 'action', 'formaction', 'xlink:href', 'poster', 'background', 'data', 'cite' ], true ) ) {
+			return false;
+		}
+
+		if ( preg_match( '/^(javascript|vbscript|livescript):/', $compact ) ) {
+			return true;
+		}
+
+		// Inline pictures (decorations drawn as SVG) are kept on src; any other data: URL is not.
+		return 0 === strpos( $compact, 'data:' ) && ! ( in_array( $name, [ 'src', 'srcset', 'poster' ], true ) && 0 === strpos( $compact, 'data:image/' ) );
+	}
+
+	/**
+	 * Block attributes can hold HTML that the editor prints (slide titles and descriptions): such strings go through wp_kses_post().
+	 * A block comment is rewritten only when one of its strings changed.
+	 *
+	 * @param string $content The template markup.
+	 */
+	private static function sanitizeBlockAttributes( $content ) {
+		return (string) preg_replace_callback(
+			'/<!--\s+(wp:[a-z][a-z0-9_\/-]*)\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?})\s+(\/)?-->/s',
+			function ( $parts ) {
+				$attrs = json_decode( $parts[2], true );
+
+				if ( ! is_array( $attrs ) ) {
+					return $parts[0];
+				}
+
+				$changed = false;
+				$clean   = self::cleanAttributeValues( $attrs, $changed );
+
+				return $changed ? '<!-- ' . $parts[1] . ' ' . serialize_block_attributes( $clean ) . ' ' . ( isset( $parts[3] ) ? $parts[3] : '' ) . '-->' : $parts[0];
+			},
+			$content
+		);
+	}
+
+	/**
+	 * The attribute values with HTML strings filtered and script URLs emptied.
+	 *
+	 * @param array $values  The attribute values.
+	 * @param bool  $changed Set to true when a value changed.
+	 */
+	private static function cleanAttributeValues( $values, &$changed ) {
+		foreach ( $values as $key => $value ) {
+			if ( is_array( $value ) ) {
+				$values[ $key ] = self::cleanAttributeValues( $value, $changed );
+			} elseif ( is_string( $value ) ) {
+				$compact = strtolower( (string) preg_replace( '/[\s\x00-\x1f]+/', '', $value ) );
+				$clean   = preg_match( '/^(javascript|vbscript|livescript):/', $compact ) ? '' : ( false !== strpos( $value, '<' ) ? wp_kses_post( $value ) : $value );
+
+				if ( $clean !== $value ) {
+					$values[ $key ] = $clean;
+					$changed        = true;
+				}
+			}
+		}
+
+		return $values;
+	}
+
+	/**
+	 * The message for a template that shows media from other sites.
+	 *
+	 * @param string[] $hosts The other sites.
+	 */
+	private static function remoteMediaMessage( $hosts ) {
+		/* translators: %s: the other sites, for example vimeo.com. */
+		return sprintf( __( 'This template shows media from another site (%s), so it cannot be imported.', 'b-slider' ), implode( ', ', $hosts ) );
+	}
+
+	/**
+	 * Hosts of media still loaded from another site in imported markup: pictures, videos, backgrounds and embeds.
+	 *
+	 * @param string $content The imported markup.
+	 * @return string[]
+	 */
+	private static function remoteMediaHosts( $content ) {
+		$local = array_filter(
+			[
+				wp_parse_url( home_url(), PHP_URL_HOST ),
+				wp_parse_url( site_url(), PHP_URL_HOST ),
+				wp_parse_url( (string) ( wp_get_upload_dir()['baseurl'] ?? '' ), PHP_URL_HOST ),
+			]
+		);
+
+		$patterns = [
+			'/\b(?:src|poster)=["\'](https?:[^"\']+)/i',
+			'/url\(\s*["\']?(https?:[^"\')\s]+)/i',
+			'/"(?:src|video|poster)"\s*:\s*"(https?:[^"]+)"/i',
+			'/"img"\s*:\s*\{[^{}]*?"url"\s*:\s*"(https?:[^"]+)"/i',
+			'/<!--\s+wp:(?:core\/)?embed\s+\{[^}]*?"url"\s*:\s*"(https?:[^"]+)"/i',
+		];
+
+		$hosts = [];
+
+		foreach ( $patterns as $pattern ) {
+			preg_match_all( $pattern, $content, $found );
+
+			foreach ( $found[1] as $url ) {
+				$host = strtolower( (string) wp_parse_url( str_replace( '\\/', '/', $url ), PHP_URL_HOST ) );
+
+				if ( $host && ! in_array( $host, $local, true ) ) {
+					$hosts[ $host ] = true;
+				}
+			}
+		}
+
+		return array_keys( $hosts );
 	}
 
 	/**
@@ -426,11 +598,26 @@ class Templates {
 			wp_send_json_error( __( 'You cannot add files to the Media Library, so this template cannot be imported. Ask an editor to import it.', 'b-slider' ) );
 		}
 
+		// Media the importer cannot bring over (a video embedded from Vimeo, a picture on another site) would load from that site on every visit.
+		// This is checked before anything is copied, so a refused template leaves nothing in the Media Library.
+		$remote = array_values( array_diff( self::remoteMediaHosts( $content ), Image::IMPORT_HOSTS ) );
+
+		if ( $remote ) {
+			wp_send_json_error( self::remoteMediaMessage( $remote ) );
+		}
+
 		try {
 			$data = Image::instance()->maybe_import_images( $content );
 
 			if ( is_wp_error( $data ) ) {
 				wp_send_json_error( $data->get_error_message() );
+			}
+
+			// Every file must now be local; anything still on another site refuses the import.
+			$remote = self::remoteMediaHosts( $data );
+
+			if ( $remote ) {
+				wp_send_json_error( self::remoteMediaMessage( $remote ) );
 			}
 
 			wp_send_json_success( $data );
@@ -477,6 +664,10 @@ class Templates {
 			];
 
 			foreach ( $body->patterns as $template ) {
+				if ( self::isRemovedTemplate( $template ) ) {
+					continue;
+				}
+
 				$cats        = isset( $template->category ) && is_array( $template->category ) ? $template->category : [];
 				$proTemplate = self::isProTemplate( $template );
 

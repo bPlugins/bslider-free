@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -163,6 +163,17 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
+= 2.5.6 - 24 December, 2026 =
+* Security: The HTML of imported templates is cleaned for every user, administrators included: scripts, event attributes and script links are taken out, also from the slide titles and descriptions stored in block settings.
+* Security: The ACF routes of the editor refuse parameters of the wrong type with a 400 instead of logging a PHP warning.
+* Fix: A template that shows media from another site, such as a Vimeo video, is not imported or previewed, so it never loads that site. The check runs before any file is copied, so nothing is left in the Media Library.
+* Fix: The Template Library no longer offers the "Client Logos" template, which needs a bSlider Pro carousel style, or the "Real Estate Vimeo" template, which embeds videos from Vimeo.
+* Fix: The plugin finds its own assets folder even when its folder is renamed or linked and the page cache drops the inline script that names it.
+* Fix: The rule that shows every slide of a Bootstrap carousel inside a Swiper slide applies only inside the slider, and the Template Library sets its colours on its own window instead of the whole page.
+* Fix: Help & Demos: the Compare page says Pro adds the features marked Pro, the Pricing page no longer promises prorating or downgrades (plans are lifetime), the getting-started steps name the real screens (bSlider › Add New and the Shortcode column of All Sliders), the eight demos built with bSlider Pro effects are marked "(Pro)", and an unused dashboard image is removed.
+* Readme: The Source Code section names tag `v2.5.6` and explains the history of tag `v2.5.5`. The 2.5.5 entry about Pro notices names the dashboard icons that still come from the shared bpl-tools library.
+* Update: Screenshot 2 shows the current source names ("Posts, Pages & WooCommerce").
+
 = 2.5.5 - 22 December, 2026 =
 * Security: Template Library favorites are sanitized before they are decoded.
 * Security: Imported templates keep only bSlider and core blocks (no Custom HTML or Classic blocks), and their HTML is filtered for users who may not post unfiltered HTML.
@@ -180,7 +191,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for jQuery or wp-api themselves, and slider pages no longer load the WordPress components package.
 * Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider. The keyframes and every class name the slider prints now start with the plugin's prefix, so they no longer affect the rest of the page, for example `b-slider-item`, `b-slider-img`, `b-slider-caption-content`, `b-slider-grid`, `b-slider-columns-3`, `b-slider-carousel-button`, `b-slider-load-more__button`, `b-slider-pagination__button--next` and `b-slider-layout-carousel` (formerly `item`, `img`, `captionContent`, `grid`, `columns-3`, `carousel-button`, `load-more__button`, `next` and `carousel`). Custom CSS written for the old class names needs the new ones.
 * Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`. The old names `price`, `sale` and `sale_percent` are removed.
-* Change: Notices about bSlider Pro use neutral icons; the notice in the block settings is the plugin's own and has no icon.
+* Change: The bSlider Pro notice in the block settings is the plugin's own and has no icon. The "Upgrade" buttons of the dashboard and the Template Library still use icons from the shared bpl-tools library.
 * Change: The PHP code follows the WordPress coding standards (formatting and doc comments only).
 * Fix: The Thumbnails notice names hiding the arrows as the bSlider Pro part, since the arrows always show here.
 * Fix: The Compare and Pricing pages list looping the gallery as free, as it is in the free lightbox.
@@ -349,6 +360,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Upgrade Notice ==
 
+= 2.5.6 =
+Security fixes for the Template Library and the editor's ACF routes. Existing sliders keep working. Clear your page cache after updating.
+
 = 2.5.5 =
 Security fixes for the Template Library and posts sliders, and a fix for sites with bSlider and bSlider Pro both active. Existing sliders keep working. Clear your page cache after updating.
 
@@ -378,16 +392,16 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.5/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.6/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.5` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.6` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
 * **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
-* **Older releases:** 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
+* **Older releases:** 2.5.5 was not released on WordPress.org. Its tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5); 2.5.6 is the first release after 2.5.4. 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
 
 == 💙 Love bSlider? ==
 
@@ -444,7 +458,7 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted, so no template content keeps pointing to these sites.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted. A template that shows media from any other site, such as a Vimeo video, is neither previewed nor imported, so no template content keeps pointing to other sites.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
 * **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://iconify.design/docs/api/ (Iconify) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
 

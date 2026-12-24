@@ -44,6 +44,14 @@ class AcfFields {
 				'methods'  => 'GET',
 				'callback' => [ $this, 'get_acf_fields' ],
 				'permission_callback' => [ __CLASS__, 'can_edit' ],
+				'args'     => [
+					'post_type' => [
+						'type'              => 'string',
+						'default'           => 'post',
+						'sanitize_callback' => 'sanitize_key',
+						'validate_callback' => 'rest_validate_request_arg',
+					],
+				],
 			]
 		);
 
@@ -54,6 +62,21 @@ class AcfFields {
 				'methods'  => 'GET',
 				'callback' => [ $this, 'get_post_acf_values' ],
 				'permission_callback' => [ __CLASS__, 'can_edit' ],
+				// Comma-separated lists; anything that is not a string is refused with a 400.
+				'args'     => [
+					'post_ids' => [
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_text_field',
+						'validate_callback' => 'rest_validate_request_arg',
+					],
+					'fields'   => [
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_text_field',
+						'validate_callback' => 'rest_validate_request_arg',
+					],
+				],
 			]
 		);
 
@@ -154,8 +177,8 @@ class AcfFields {
 	public function get_post_acf_values( \WP_REST_Request $request ) {
 		$post_ids     = $request->get_param( 'post_ids' );
 		$fields_param = $request->get_param( 'fields' );
-		$post_ids_str = sanitize_text_field( $post_ids ? $post_ids : '' );
-		$fields_str   = sanitize_text_field( $fields_param ? $fields_param : '' );
+		$post_ids_str = is_string( $post_ids ) ? sanitize_text_field( $post_ids ) : '';
+		$fields_str   = is_string( $fields_param ) ? sanitize_text_field( $fields_param ) : '';
 
 		$post_ids = array_filter( array_map( 'intval', explode( ',', $post_ids_str ) ) );
 		$fields   = array_filter( array_map( 'trim', explode( ',', $fields_str ) ) );
@@ -762,7 +785,7 @@ class AcfFields {
 	 */
 	public function get_acf_fields( \WP_REST_Request $request ) {
 		$post_type = $request->get_param( 'post_type' );
-		$post_type = sanitize_key( (string) ( $post_type ? $post_type : 'post' ) );
+		$post_type = is_string( $post_type ) && '' !== $post_type ? sanitize_key( $post_type ) : 'post';
 		if ( ! Posts::isSupportedPostType( $post_type ) ) {
 			$post_type = 'post';
 		}

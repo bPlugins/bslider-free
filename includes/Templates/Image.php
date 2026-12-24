@@ -27,6 +27,9 @@ class Image {
 	// The hosts of the pictures, videos and icons in the template catalog. Everything else stays as it is.
 	const BPLUGINS_HOSTS = [ 'templates.bplugins.com', 'b-slider.bplugins.com' ];
 
+	// Every host whose files the importer copies to the Media Library.
+	const IMPORT_HOSTS = [ 'templates.bplugins.com', 'b-slider.bplugins.com', 'images.unsplash.com', 'assets.mixkit.co', 'api.iconify.design' ];
+
 	// Largest icon accepted from Iconify, in bytes.
 	const MAX_SVG_BYTES = 102400;
 
