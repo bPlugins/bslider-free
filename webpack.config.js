@@ -71,6 +71,62 @@ class AssetPhpAbspathGuard {
 	}
 }
 
+/**
+ * Keeps the Swiper and Peekbox stylesheets inside the slider.
+ *
+ * Both libraries ship global CSS: Swiper sets `:root` variables and bare `.swiper*` rules, and the
+ * Peekbox root rule `.peekbox` turns any element with that class into a fixed full-screen layer.
+ * Swiper rules get a `:where(.wp-block-bsb-slider)` ancestor, `.peekbox` matches only the lightbox
+ * `<dialog>`, and their keyframes get a `bsb-` prefix. `:where()` adds no specificity, so the
+ * cascade inside the slider stays the same.
+ */
+const sliderScope = ':where(.wp-block-bsb-slider)';
+const libraryCssScope = () => ({
+	postcssPlugin: 'bsb-library-css-scope',
+	Once(root, { result }) {
+		const file = (result.opts.from || '').replace(/\\/g, '/');
+		const isSwiper = file.includes('/node_modules/swiper/');
+		const isPeekbox = file.includes('/node_modules/peekbox/');
+
+		if (!isSwiper && !isPeekbox) {
+			return;
+		}
+
+		const keyframes = new Map();
+		root.walkAtRules(/keyframes$/i, atRule => {
+			const name = atRule.params.trim();
+			keyframes.set(name, `bsb-${name}`);
+			atRule.params = `bsb-${name}`;
+		});
+		root.walkDecls(/^(-webkit-)?animation(-name)?$/i, decl => {
+			decl.value = decl.value.replace(/[\w-]+/g, word => keyframes.get(word) || word);
+		});
+		root.walkRules(rule => {
+			if ('atrule' === rule.parent?.type && /keyframes$/i.test(rule.parent.name)) {
+				return;
+			}
+			rule.selectors = rule.selectors.map(selector => {
+				if (isPeekbox) {
+					return selector.replace(/\.peekbox(?![\w-])/g, ':where(dialog).peekbox');
+				}
+				return ':root' === selector.trim() ? sliderScope : `${sliderScope} ${selector}`;
+			});
+		});
+	}
+});
+libraryCssScope.postcss = true;
+
+// Adds the scope step in front of the wp-scripts PostCSS plugins (the loader list is shared by the CSS and Sass rules).
+defaultConfig.module.rules.forEach(rule => {
+	(Array.isArray(rule.use) ? rule.use : []).forEach(use => {
+		const plugins = use?.options?.postcssOptions?.plugins;
+
+		if (String(use?.loader).includes('postcss-loader') && Array.isArray(plugins) && !plugins.includes(libraryCssScope)) {
+			plugins.unshift(libraryCssScope);
+		}
+	});
+});
+
 module.exports = {
 	...defaultConfig,
 	entry: {

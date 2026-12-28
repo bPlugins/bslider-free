@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import '../../../../bpl-tools/Admin/Pricing/style.scss';
 
-import { pricing, proOnlyFeatures, moneyBackDays, checkoutUrl, formatPrice, planLabels, checkIcon, chevronIcon, shieldIcon, refreshIcon, chatIcon, lockIcon } from '../utils/plans';
+import { pricing, proOnlyFeatures, moneyBackDays, checkoutUrl, formatPrice, planLabels, checkIcon, chevronIcon, shieldIcon, refreshIcon, chatIcon } from '../utils/plans';
 
 // The Pricing page, drawn from the data bundled with the plugin (no remote request).
 const Pricing = () => {
@@ -24,7 +24,7 @@ const Pricing = () => {
 		{ icon: shieldIcon, title: sprintf(__('%d days money back', 'b-slider'), moneyBackDays), text: __('Risk-free purchase', 'b-slider') },
 		{ icon: refreshIcon, title: __('Lifetime updates', 'b-slider'), text: __('On every plan', 'b-slider') },
 		{ icon: chatIcon, title: __('Priority support', 'b-slider'), text: __('Get help when you need it', 'b-slider') },
-		{ icon: lockIcon, title: __('Secure checkout', 'b-slider'), text: __('Powered by Freemius', 'b-slider') }
+		{ icon: checkIcon, title: __('Secure checkout', 'b-slider'), text: __('Powered by Freemius', 'b-slider') }
 	];
 
 	return <div className='bPlDashboardPricing'>

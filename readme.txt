@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.7
+Stable tag: 2.5.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -168,16 +168,20 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.5.7 - 28 December, 2026 =
+= 2.5.8 - 28 December, 2026 =
+* Security: The slider's alignment accepts only the WordPress values (left, center, right, wide, full), so block settings cannot add other classes to the slider.
+* Fix: The Swiper and lightbox styles apply only inside the slider and the lightbox window, and their animations have the plugin's prefix, so other content with the same class names is not changed.
+* Fix: The data printed for a slider leaves out bSlider Pro settings that the free plugin does not use.
+* Update: The Template Library connect screen no longer lists usage tracking, which the plugin does not have. The Pricing tab shows a check mark instead of a padlock next to "Secure checkout".
 * Security: Template Library markup must pass WordPress's own list of HTML allowed in posts for every user, administrators included. A template that holds anything outside it (script, style, SVG, frames, event attributes, script or data links, unfinished tags, or block settings that are not valid JSON) is refused whole, in the preview and on import, instead of being repaired. Templates that pass are inserted unchanged, so their blocks stay valid.
 * Fix: The Template Library no longer offers the "Animated City Slider" template: its city is drawn with Custom HTML blocks, which are not imported, so it imported without its artwork.
 * Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt. Some entries are shorter and two sections moved into the FAQ, so WordPress.org no longer cuts the end of the readme (Description and the other sections must stay under 2,500 words).
 * Update: Screenshot 11 no longer gives a number of templates.
-$1
+* Dev: Plugin Check and a clean install also run on pushes to main and on version tags, so the release commit is checked.
 * Dev: Built from bpl-tools 3.2.1, the shared library that now holds only free code. The dashboard "Upgrade Pro" button and the Template Library "Get Access" button use an arrow icon instead of a padlock or crown, the editor no longer gets the library's page-wide rules, and its spacing classes have the bPl prefix. The bpl-tools dependencies are installed from its lock file (`npm ci`), so Immer is 11.2.14.
 
 = 2.5.6 - 24 December, 2026 =
-* Security: The HTML of imported templates is cleaned for every user, administrators included, also in the slide titles and descriptions stored in block settings. (2.5.7 replaces this cleaning with a stricter check.)
+* Security: The HTML of imported templates is cleaned for every user, administrators included, also in the slide titles and descriptions stored in block settings. (2.5.8 replaces this cleaning with a stricter check.)
 * Security: The ACF routes of the editor refuse parameters of the wrong type with a 400 instead of logging a PHP warning.
 * Fix: A template that shows media from another site, such as a Vimeo video, is not imported or previewed, so it never loads that site. The check runs before any file is copied, so nothing is left in the Media Library.
 * Fix: The Template Library no longer offers the "Client Logos" template, which needs a bSlider Pro carousel style, or the "Real Estate Vimeo" template, which embeds videos from Vimeo.
@@ -241,8 +245,8 @@ Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider
 
 == Upgrade Notice ==
 
-= 2.5.7 =
-Security fix for the Template Library. Existing sliders keep working. Clear your page cache after updating.
+= 2.5.8 =
+Security fixes for the Template Library and the slider's alignment. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.5.6 =
 Security fixes for the Template Library and the editor's ACF routes. Existing sliders keep working. Clear your page cache after updating.
@@ -273,15 +277,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.7 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.7/src), where you can also report bugs and contribute. To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.8 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.8/src), where you can also report bugs and contribute. To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.7` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.8` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** 2.5.5 and 2.5.6 were not released on WordPress.org; 2.5.7 is the first release after 2.5.4. Tag `v2.5.6` is on [243dbea](https://github.com/bPlugins/bslider-free/tree/v2.5.6). Tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5). 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
+* **Older releases:** 2.5.5, 2.5.6 and 2.5.7 were not released on WordPress.org; 2.5.8 is the first release after 2.5.4. Tag `v2.5.7` is on [cdd8f05](https://github.com/bPlugins/bslider-free/tree/v2.5.7), tag `v2.5.6` on [243dbea](https://github.com/bPlugins/bslider-free/tree/v2.5.6). Tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5). 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
 
 == External Services ==
 

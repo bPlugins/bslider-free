@@ -90,7 +90,9 @@ const Library = () => {
 			ajaxAction: 'b_slider_template_consent',
 			host: 'templates.bplugins.com',
 			termsUrl: 'https://bplugins.com/terms-of-service/',
-			privacyUrl: 'https://bplugins.com/privacy-policy/'
+			privacyUrl: 'https://bplugins.com/privacy-policy/',
+			// No usage tracking in this plugin: favourites are user meta and imports send nothing about the template.
+			tracking: false
 		}}
 	/></div>;
 };

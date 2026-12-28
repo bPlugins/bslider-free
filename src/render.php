@@ -120,6 +120,46 @@ call_user_func(
 		// The browser builds Google Fonts links only when the site has turned them on (Settings: Load Google Fonts).
 		$attributes['_googleFonts'] = \B_SLIDER\GoogleFonts::isOn();
 
+		// Pro settings that nothing in this plugin reads. They stay saved in the block and are only left out of the
+		// data printed for view.js.
+		$attributes = array_diff_key(
+			$attributes,
+			array_flip(
+				[
+					'listLayout',
+					'socialQuery',
+					'woocommerceQuery',
+					'headerNameTypo',
+					'headerNameColor',
+					'headerBioTypo',
+					'headerBioColor',
+					'headerFollowersTypo',
+					'headerFollowersColor',
+					'headerBtnTypo',
+					'headerBtnColors',
+					'likesCommentsTypo',
+					'likesCommentsColor',
+					'playIconColor',
+					'playIconBg',
+					'playIconHoverBg',
+					'cardLayout',
+					'cardPadding',
+					'cardRadius',
+					'btnTypo',
+					'btnHovColors',
+					'btnPadding',
+					'btnBorder',
+					'btnRadius',
+					'isArrowFollowSlide',
+					'isMouseDrag',
+					'slideInnerGap',
+					'slideInnerGapDevice',
+					'tickerSpeed',
+					'isLazyLoad',
+				]
+			)
+		);
+
 		if ( 'blocks' === ( isset( $attributes['sourceType'] ) ? $attributes['sourceType'] : '' ) ) {
 
 				// The slides reach the browser as a string that JS drops in with innerHTML, so nothing
