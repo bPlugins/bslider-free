@@ -1,5 +1,5 @@
 import { sanitizeHref } from '../../../utils/functions';
-import { anchorName, insetFrom, ownShift, pointSides } from '../../../utils/layerAttach';
+import { ownShift } from '../../../utils/layerAttach';
 import { DEVICES, hasDevicePlaces, placeFor } from '../../../utils/layerDevices';
 
 /** `rgb()`/`rgba()` as `#rrggbbaa`: kses drops custom properties whose value holds `rgba(`. */
@@ -28,19 +28,17 @@ const placeLook = (place, live, depth = 0) => {
 	const style = {};
 	const dataAttrs = {};
 
-	// Attached: X/Y run right and down from the target's point to this layer's own anchor point.
+	// Attached (saved by bSlider Pro): the attributes are kept so the block stays valid, and the layer sits at its plain
+	// X/Y offsets in the editor and on the page, as the free plugin has no control or runtime for attaching layers.
 	if (to) {
-		const sides = pointSides(toPoint);
-
 		dataAttrs['data-bsb-to'] = to;
 
 		if (toPoint && 'top-left' !== toPoint) {
 			dataAttrs['data-bsb-to-point'] = toPoint;
 		}
 
-		// `live` is the canvas; saved markup keeps plain offsets for attachLayersIn, as kses strips anchor().
-		style.left = live ? insetFrom(to, sides.x, length(x, xUnit)) : length(x, xUnit);
-		style.top = live ? insetFrom(to, sides.y, length(y, yUnit)) : length(y, yUnit);
+		style.left = length(x, xUnit);
+		style.top = length(y, yUnit);
 
 		if (ownShift(anchor)) {
 			style.translate = ownShift(anchor);
@@ -86,7 +84,7 @@ const placeLook = (place, live, depth = 0) => {
 		}
 	}
 
-	// Parallax: a share of the pointer or scroll shift the slider sets as `--bsb-plx-*`, on top of the anchor's own shift.
+	// Pro-saved. Parallax: a share of the pointer or scroll shift the slider sets as `--bsb-plx-*`, on top of the anchor's own shift.
 	if (depth) {
 		const [shiftX = '0px', shiftY = '0px'] = (style.translate || '').split(' ').filter(Boolean).map(part => ('0' === part ? '0px' : part));
 		const share = depth / 100;
@@ -134,6 +132,11 @@ const placeLook = (place, live, depth = 0) => {
  * classes, because a keyframe animation only plays once per element — the class has to be taken
  * off and put back to replay when the visitor returns to a slide, which is `layerAnimations.js`'s
  * job at runtime. Only a loop with no entry animation is baked in as a class here (see below).
+ *
+ * Several settings below are bSlider Pro's (exit, timing and easing, distance, scale and angle, hover colour,
+ * play button, word stagger, count-up, progress ring, parallax, attached layers). The free plugin has no
+ * control or runtime for them; they are written exactly as Pro writes them only so that a block saved with
+ * Pro stays valid when the free plugin is active. Each such section is marked "Pro-saved".
  */
 /** `legacyLightbox`: the markup older free releases saved, with no lightbox data (see layerSaveProps). */
 /** `imageUrl`: an Image block's own picture, which Recolour masks. */
@@ -185,13 +188,9 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 			dataAttrs['data-bsb-static'] = '1';
 		}
 
-		// A layer others attach to is named for them.
+		// A layer bSlider Pro attaches others to keeps its id, so the block stays valid.
 		if (position.id) {
 			dataAttrs['data-bsb-layer-id'] = position.id;
-
-			if (live) {
-				style.anchorName = anchorName(position.id);
-			}
 		}
 
 		// Moves on the page only; the canvas stays still so layers can be placed.
@@ -248,6 +247,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 			style['--bsb-anim-delay'] = `${entry.delay}s`;
 		}
 
+		// Pro-saved: early start, play once, easing, distance, start scale and angle.
 		if (entry.early) {
 			dataAttrs['data-bsb-early'] = '1';
 		}
@@ -256,7 +256,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 			dataAttrs['data-bsb-once'] = '1';
 		}
 
-		// A key, not CSS: layerAnimations.js maps it to the curve.
+		// A key, not CSS: bSlider Pro maps it to the curve.
 		if (['easeOutQuart', 'easeOutExpo', 'spring'].includes(entry.easing)) {
 			dataAttrs['data-bsb-ease'] = entry.easing;
 		}
@@ -292,7 +292,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 		}
 	}
 
-	// Exit
+	// Pro-saved. Exit.
 	if (exit.effect) {
 		dataAttrs['data-bsb-exit'] = exit.effect;
 
@@ -334,7 +334,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 	}
 
 	/*
-	 * Hover colour, which is deliberately not one of the effects above.
+	 * Pro-saved. Hover colour, which is deliberately not one of the effects above.
 	 *
 	 * The effects are mutually exclusive — a layer cannot grow and lift at once — but colour
 	 * combines with any of them, so it gets its own flag and its own class. That is also why
@@ -449,7 +449,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 	}
 
 	/*
-	 * The play button: a Button block redrawn as a disc or a ring with a triangle in it.
+	 * Pro-saved. The play button: a Button block redrawn as a disc or a ring with a triangle in it.
 	 *
 	 * Only the shape changes, which is why this is a class on an ordinary Button rather than a
 	 * block of its own — the link, the colours and every other layer setting still apply. All the
@@ -491,19 +491,18 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 		}
 	}
 
-	// Word stagger — the words themselves are split by `wordStagger.js`; this only carries the
-	// spacing between them.
+	// Pro-saved. Word stagger: the spacing between the words that bSlider Pro splits.
 	if (words.enabled && words.offset) {
 		style['--bsb-word-offset'] = `${words.offset}s`;
 	}
 
-	// Line by line: the same word spans, grouped into visual lines at play time (layerAnimations.js).
+	// Pro-saved. Line by line: the same word spans, grouped into visual lines.
 	if (words.enabled && 'line' === words.by) {
 		dataAttrs['data-bsb-split'] = 'line';
 	}
 
 	/*
-	 * Count-up — a statistic that tallies to its figure as the slide arrives.
+	 * Pro-saved. Count-up: a statistic that tallies to its figure in bSlider Pro.
 	 *
 	 * `to` is the destination only; the finished number stays in the block's own text, so the
 	 * figure is right for a reader whose scripts never ran and for a search engine reading the
@@ -553,7 +552,7 @@ export const buildLayerProps = (layer, { live = false, device, legacyLightbox = 
 	}
 
 	/*
-	 * The progress ring, as measurements rather than as markup.
+	 * Pro-saved. The progress ring, as measurements rather than as markup.
 	 *
 	 * `getSaveContent.extraProps` can only add a class, a style or a data attribute to the
 	 * block's own root element — it cannot put an `<svg>` inside one. So the ring is described

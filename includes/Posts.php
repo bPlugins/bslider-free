@@ -89,6 +89,55 @@ class Posts {
 		return apply_filters( 'b_slider_posts_excerpt_filter', $plainText, $content );
 	}
 
+	/**
+	 * A post's content or excerpt as its own page shows it to the current visitor: the text goes through the
+	 * the_content / get_the_excerpt filters, so membership and paywall plugins can hide it here too. The content
+	 * is prepared the way WordPress prepares an automatic excerpt (wp_trim_excerpt): shortcodes and dynamic
+	 * blocks removed, then the_content.
+	 *
+	 * @param WP_Post $item         The post.
+	 * @param bool    $fromContent  True for the content, false for the manual excerpt.
+	 */
+	private static function publicTextOf( $item, $fromContent ) {
+		static $building = [];
+
+		// A filter that renders this same post again would come back here.
+		if ( ! $item instanceof \WP_Post || isset( $building[ $item->ID ] ) ) {
+			return '';
+		}
+
+		// No manual excerpt shows nothing, as before (get_the_excerpt would make one from the content).
+		if ( ! $fromContent && '' === trim( (string) $item->post_excerpt ) ) {
+			return '';
+		}
+
+		$building[ $item->ID ] = true;
+
+		global $post;
+		$previous = $post;
+		$post     = $item; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored below.
+		setup_postdata( $post );
+
+		if ( $fromContent ) {
+			$text = excerpt_remove_blocks( strip_shortcodes( $item->post_content ) );
+			if ( function_exists( 'excerpt_remove_footnotes' ) ) {
+				$text = excerpt_remove_footnotes( $text );
+			}
+			$text = apply_filters( 'the_content', $text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
+		} else {
+			$text = get_the_excerpt( $item );
+		}
+
+		$post = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restores the global.
+		if ( $previous instanceof \WP_Post ) {
+			setup_postdata( $previous );
+		}
+
+		unset( $building[ $item->ID ] );
+
+		return strip_shortcodes( (string) $text );
+	}
+
 	const ACF_ROLE_KEYS = [ 'imageField', 'buttonTextField', 'buttonLinkField', 'titleField', 'descField' ];
 
 	// The post types a slider can show: posts, pages and WooCommerce products.
@@ -261,15 +310,14 @@ class Posts {
 				$taxonomies[ $slug ] = $links;
 			}
 
-			// Shortcodes are removed, not shown as text: their content may be meant for some visitors only.
-			$excerptSource = strip_shortcodes( excerpt_remove_blocks( $post->post_content ) );
+			$text = self::publicTextOf( $post, $isExcerptFromContent );
 
 			$contentOrExcerptArr = $isExcerptFromContent ? [
 				'content' => $excerptLength > -1 ?
-					wp_trim_words( self::applyBSBFilter( $excerptSource ), $excerptLength, '' ) :
-					self::applyBSBFilter( $excerptSource ),
+					wp_trim_words( self::applyBSBFilter( $text ), $excerptLength, '' ) :
+					self::applyBSBFilter( $text ),
 			] : [
-				'excerpt' => self::applyBSBFilter( strip_shortcodes( $post->post_excerpt ) ),
+				'excerpt' => self::applyBSBFilter( $text ),
 			];
 
 			$priceSale = ( isset( $post->post_type ) && 'product' === $post->post_type && class_exists( __NAMESPACE__ . '\AcfFields' ) )
@@ -384,6 +432,16 @@ class Posts {
 					];
 				}
 			}
+		}
+
+		// Products hidden from the shop catalogue stay hidden here too.
+		if ( 'product' === $post_type && taxonomy_exists( 'product_visibility' ) ) {
+			$termsQuery[] = [
+				'taxonomy' => 'product_visibility',
+				'field'    => 'name',
+				'terms'    => [ 'exclude-from-catalog' ],
+				'operator' => 'NOT IN',
+			];
 		}
 
 		$query = array_merge(

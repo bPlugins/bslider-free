@@ -274,10 +274,16 @@ const CSS_FUNCTIONS = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab
 
 const CSS_KEY = /^[A-Za-z0-9_-]+$/;
 
+// Keyword-only typography settings: letters, digits, spaces and hyphens (`700`, `italic`, `line-through`).
+const CSS_WORD_KEYS = ['fontWeight', 'fontStyle', 'textTransform', 'textDecoration'];
+
+// Settings that hold words or links, not CSS: a quote (an apostrophe) is part of their text.
+const TEXT_KEY = /(text|link|url|name|format|title)$/i;
+
 // Also used by the Style panels, so a colour control never shows a saved value the front end would drop.
-export const cssSafe = (value, isLabel = false) => {
+export const cssSafe = (value, isLabel = false, key = '') => {
     if ('string' === typeof value) {
-        const cleaned = value.replace(CSS_BREAKOUT, '');
+        let cleaned = value.replace(CSS_BREAKOUT, '');
 
         if (isLabel) {
             return cleaned;
@@ -288,17 +294,31 @@ export const cssSafe = (value, isLabel = false) => {
             return '';
         }
 
+        // A font name is saved without quotes; any quote in it is dropped, so it cannot open a CSS string.
+        if ('fontFamily' === key) {
+            cleaned = cleaned.replace(/["']/g, '');
+        }
+
+        if (CSS_WORD_KEYS.includes(key) && !/^[A-Za-z0-9 -]*$/.test(cleaned)) {
+            return '';
+        }
+
+        // A quote would open a CSS string that swallows the rules after it, so a CSS value with one is dropped.
+        if (!TEXT_KEY.test(key) && /["']/.test(cleaned)) {
+            return '';
+        }
+
         const calls = [...cleaned.matchAll(/(-?[a-z][a-z0-9-]*)?\s*\(/gi)].map(match => (match[1] || '').toLowerCase());
 
         return calls.every(name => '' === name || CSS_FUNCTIONS.includes(name)) ? cleaned : '';
     }
 
     if (Array.isArray(value)) {
-        return value.map(item => cssSafe(item));
+        return value.map(item => cssSafe(item, false, key));
     }
 
     if (value && 'object' === typeof value) {
-        return Object.fromEntries(Object.entries(value).filter(([itemKey]) => CSS_KEY.test(itemKey)).map(([itemKey, item]) => [itemKey, cssSafe(item)]));
+        return Object.fromEntries(Object.entries(value).filter(([itemKey]) => CSS_KEY.test(itemKey)).map(([itemKey, item]) => [itemKey, cssSafe(item, false, itemKey)]));
     }
 
     return value;
@@ -310,7 +330,7 @@ export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
             return [key, value];
         }
 
-        const clean = cssSafe(value);
+        const clean = cssSafe(value, false, key);
 
         return [key, 'button' === key && clean && 'object' === typeof clean && 'text' in (value || {}) ? { ...clean, text: cssSafe(value.text, true) } : clean];
     })

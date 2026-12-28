@@ -529,6 +529,8 @@ class StockImporter {
 	 * @param mixed $photo  The photo details.
 	 */
 	private static function sideload( $source, $id, $photo ) {
+		// A REST request does not load wp-admin/includes, and media_handle_sideload() lives there: loaded only here,
+		// right before the import that needs it, and only when no other code has loaded it.
 		if ( ! function_exists( 'media_handle_sideload' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 			require_once ABSPATH . 'wp-admin/includes/media.php';

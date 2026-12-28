@@ -41,6 +41,10 @@ foreach ( $b_slider_ids as $b_slider_id ) {
 // The mark on pictures the Template Library imported; the pictures stay in the Media Library.
 delete_post_meta_by_key( '_bsb_templates_image_hash' );
 delete_post_meta_by_key( '_b_slider_template_image_hash' );
+// The same mark on photos the Stock Images tab imported.
+delete_post_meta_by_key( '_b_slider_openverse_id' );
+delete_post_meta_by_key( '_b_slider_pixabay_id' );
+delete_post_meta_by_key( '_b_slider_unsplash_id' );
 
 delete_option( 'b_slider_google_fonts' );
 delete_option( 'b_slider_google_fonts_notice' );

@@ -248,7 +248,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/creative-process/'
                 },
                 {
-                    title: 'Client Logos',
+                    title: 'Client Logos (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/client-logos/'
                 },
                 {
@@ -552,7 +552,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/arrow-follow-mouse/'
                 },
                 {
-                    title: 'Mouse Drag Slide (Pro)',
+                    title: 'Mouse Drag Slide, Default Layout (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/mouse-drag-slide/'
                 },
                 {

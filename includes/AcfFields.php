@@ -180,7 +180,8 @@ class AcfFields {
 		$post_ids_str = is_string( $post_ids ) ? sanitize_text_field( $post_ids ) : '';
 		$fields_str   = is_string( $fields_param ) ? sanitize_text_field( $fields_param ) : '';
 
-		$post_ids = array_filter( array_map( 'intval', explode( ',', $post_ids_str ) ) );
+		// No more posts than one page of a posts slider can hold.
+		$post_ids = array_slice( array_filter( array_map( 'intval', explode( ',', $post_ids_str ) ) ), 0, PostsAjax::MAX_PER_PAGE );
 		$fields   = array_filter( array_map( 'trim', explode( ',', $fields_str ) ) );
 
 		$results = [];

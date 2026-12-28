@@ -14,13 +14,18 @@ call_user_func(
 		// The slides and the post query are cleaned further down. Keep in step with cssSafe() in utils/functions.js.
 		$css_functions = [ 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity' ];
 
-		$css_safe = function ( $value, $is_label = false ) use ( &$css_safe, $css_functions ) {
+		// A quote opens a CSS string that swallows the rules after it: a CSS value with one is dropped, a font name
+		// (saved without quotes) loses them, and the keyword-only typography settings keep letters, digits, spaces
+		// and hyphens only. Settings that hold words or links (…text, …link, …url, …name, …format, …title) keep theirs.
+		$css_safe = function ( $value, $is_label = false, $key = '' ) use ( &$css_safe, $css_functions ) {
 			if ( is_array( $value ) ) {
 				$clean = [];
 
 				foreach ( $value as $sub_key => $item ) {
-					if ( is_int( $sub_key ) || preg_match( '/^[A-Za-z0-9_-]+$/', $sub_key ) ) {
-						$clean[ $sub_key ] = $css_safe( $item, $is_label && 'text' === $sub_key );
+					if ( is_int( $sub_key ) ) {
+						$clean[ $sub_key ] = $css_safe( $item, false, $key );
+					} elseif ( preg_match( '/^[A-Za-z0-9_-]+$/', $sub_key ) ) {
+						$clean[ $sub_key ] = $css_safe( $item, $is_label && 'text' === $sub_key, $sub_key );
 					}
 				}
 
@@ -42,6 +47,18 @@ call_user_func(
 				return '';
 			}
 
+			if ( 'fontFamily' === $key ) {
+				$value = str_replace( [ '"', "'" ], '', $value );
+			}
+
+			if ( in_array( $key, [ 'fontWeight', 'fontStyle', 'textTransform', 'textDecoration' ], true ) && ! preg_match( '/^[A-Za-z0-9 -]*$/', $value ) ) {
+				return '';
+			}
+
+			if ( ! preg_match( '/(text|link|url|name|format|title)$/i', (string) $key ) && preg_match( '/["\']/', $value ) ) {
+				return '';
+			}
+
 			preg_match_all( '/(-?[a-z][a-z0-9-]*)?\s*\(/i', $value, $calls );
 
 			foreach ( $calls[1] as $name ) {
@@ -55,7 +72,7 @@ call_user_func(
 
 		foreach ( $attributes as $key => $value ) {
 			if ( ! in_array( $key, [ 'sliders', 'postsQuery' ], true ) ) {
-				$attributes[ $key ] = 'button' === $key && is_array( $value ) ? array_merge( $css_safe( $value ), isset( $value['text'] ) ? [ 'text' => $css_safe( $value['text'], true ) ] : [] ) : $css_safe( $value );
+				$attributes[ $key ] = 'button' === $key && is_array( $value ) ? array_merge( $css_safe( $value, false, $key ), isset( $value['text'] ) ? [ 'text' => $css_safe( $value['text'], true ) ] : [] ) : $css_safe( $value, false, $key );
 			}
 		}
 
@@ -120,8 +137,8 @@ call_user_func(
 		// The browser builds Google Fonts links only when the site has turned them on (Settings: Load Google Fonts).
 		$attributes['_googleFonts'] = \B_SLIDER\GoogleFonts::isOn();
 
-		// Pro settings that nothing in this plugin reads. They stay saved in the block and are only left out of the
-		// data printed for view.js.
+		// Pro settings that nothing in this plugin reads, and the arrow animation, which only the wrapper's data-bsb-arrow-*
+		// attributes above use. They stay saved in the block and are only left out of the data printed for view.js.
 		$attributes = array_diff_key(
 			$attributes,
 			array_flip(
@@ -156,6 +173,8 @@ call_user_func(
 					'slideInnerGapDevice',
 					'tickerSpeed',
 					'isLazyLoad',
+					'arrowAnim',
+					'arrowAnimOn',
 				]
 			)
 		);
@@ -272,35 +291,42 @@ call_user_func(
 			$attributes['button']['text'] = wp_kses_post( $attributes['button']['text'] );
 		}
 
-		$query = \B_SLIDER\Posts::query( $attributes );
+		// Image and video sliders show their own slides, so they print an empty post list and run no query. Every other
+		// source keeps it: view.js (Layout.js) draws a slider with an empty or unknown source only when posts are found.
+		$posts       = [];
+		$total_posts = 0;
 
-		$post_type = $query['post_type'];
-		$fimg_size = isset( $posts_query['fImgSize'] ) ? $posts_query['fImgSize'] : 'full';
-		$meta_date_format = isset( $posts_query['metaDateFormat'] ) ? $posts_query['metaDateFormat'] : 'M j, Y';
-		$is_excerpt_from_content = isset( $posts_query['isExcerptFromContent'] ) ? $posts_query['isExcerptFromContent'] : true;
-		$excerpt_length = \B_SLIDER\Posts::excerptLengthOf( $posts_query );
+		if ( ! in_array( isset( $attributes['sourceType'] ) ? $attributes['sourceType'] : '', [ 'image', 'video' ], true ) ) {
+			$query = \B_SLIDER\Posts::query( $attributes );
 
-		$selected_acf_fields = \B_SLIDER\Posts::acfFieldsToFetch( $posts_query, $post_type );
+			$post_type = $query['post_type'];
+			$fimg_size = isset( $posts_query['fImgSize'] ) ? $posts_query['fImgSize'] : 'full';
+			$meta_date_format = isset( $posts_query['metaDateFormat'] ) ? $posts_query['metaDateFormat'] : 'M j, Y';
+			$is_excerpt_from_content = isset( $posts_query['isExcerptFromContent'] ) ? $posts_query['isExcerptFromContent'] : true;
+			$excerpt_length = \B_SLIDER\Posts::excerptLengthOf( $posts_query );
 
-		// The AJAX pages send the query back from the browser, so its ACF fields and excerpt length are signed here and checked in PostsAjax.
-		if ( is_array( $posts_query ) ) {
-			$attributes['postsQuery'] = array_merge( $posts_query, [ 'querySig' => \B_SLIDER\Posts::querySignature( $posts_query ) ] );
+			$selected_acf_fields = \B_SLIDER\Posts::acfFieldsToFetch( $posts_query, $post_type );
+
+			// The AJAX pages send the query back from the browser, so its ACF fields and excerpt length are signed here and checked in PostsAjax.
+			if ( is_array( $posts_query ) ) {
+				$attributes['postsQuery'] = array_merge( $posts_query, [ 'querySig' => \B_SLIDER\Posts::querySignature( $posts_query ) ] );
+			}
+
+			$posts = \B_SLIDER\Posts::arrangedPosts( get_posts( $query ), $post_type, $fimg_size, $meta_date_format, $is_excerpt_from_content, $excerpt_length, $selected_acf_fields );
+
+			// How many posts match in all, for the pagination: one ID is fetched and the database counts the rest.
+			$count_args = array_merge(
+				$query,
+				[
+					'posts_per_page' => 1,
+					'fields' => 'ids',
+					'no_found_rows' => false,
+					'ignore_sticky_posts' => true,
+				]
+			);
+			unset( $count_args['offset'], $count_args['nopaging'] );
+			$total_posts = ( new \WP_Query( $count_args ) )->found_posts;
 		}
-
-		$posts = \B_SLIDER\Posts::arrangedPosts( get_posts( $query ), $post_type, $fimg_size, $meta_date_format, $is_excerpt_from_content, $excerpt_length, $selected_acf_fields );
-
-		// How many posts match in all, for the pagination: one ID is fetched and the database counts the rest.
-		$count_args = array_merge(
-			$query,
-			[
-				'posts_per_page' => 1,
-				'fields' => 'ids',
-				'no_found_rows' => false,
-				'ignore_sticky_posts' => true,
-			]
-		);
-		unset( $count_args['offset'], $count_args['nopaging'] );
-		$total_posts = ( new \WP_Query( $count_args ) )->found_posts;
 
 		?>
 	<div

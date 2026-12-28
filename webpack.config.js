@@ -76,8 +76,10 @@ class AssetPhpAbspathGuard {
  *
  * Both libraries ship global CSS: Swiper sets `:root` variables and bare `.swiper*` rules, and the
  * Peekbox root rule `.peekbox` turns any element with that class into a fixed full-screen layer.
- * Swiper rules get a `:where(.wp-block-bsb-slider)` ancestor, `.peekbox` matches only the lightbox
- * `<dialog>`, and their keyframes get a `bsb-` prefix. `:where()` adds no specificity, so the
+ * Swiper rules get a `:where(.wp-block-bsb-slider)` ancestor, `.peekbox` and its modifiers match only
+ * the lightbox `<dialog>`, its other parts (`.peekbox-item` …) only inside that dialog, and the
+ * keyframes get a `bsb-` prefix. Plyr's and Bootstrap's static copies in assets/css are scoped the
+ * same way (see their headers). `:where()` adds no specificity, so the
  * cascade inside the slider stays the same.
  */
 const sliderScope = ':where(.wp-block-bsb-slider)';
@@ -105,9 +107,17 @@ const libraryCssScope = () => ({
 			if ('atrule' === rule.parent?.type && /keyframes$/i.test(rule.parent.name)) {
 				return;
 			}
+			// A nested rule (`&::-webkit-scrollbar`, `> .swiper-wrapper`) is already inside its scoped parent.
+			for (let parent = rule.parent; parent; parent = parent.parent) {
+				if ('rule' === parent.type) {
+					return;
+				}
+			}
 			rule.selectors = rule.selectors.map(selector => {
 				if (isPeekbox) {
-					return selector.replace(/\.peekbox(?![\w-])/g, ':where(dialog).peekbox');
+					// The root and its modifiers (`.peekbox--fade`) sit on the <dialog>; every other part is inside it.
+					const scoped = selector.replace(/\.peekbox(?=--|(?![\w-]))/g, ':where(dialog).peekbox');
+					return scoped.trimStart().startsWith(':where(dialog).peekbox') ? scoped : `:where(dialog.peekbox) ${scoped.trimStart()}`;
 				}
 				return ':root' === selector.trim() ? sliderScope : `${sliderScope} ${selector}`;
 			});

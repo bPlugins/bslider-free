@@ -67,9 +67,9 @@ class B_Slider {
 
 			$dashboardLink = admin_url( 'edit.php?post_type=bsb&page=b-slider' );
 
-			$links['go_pro'] = sprintf( '<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( 'https://bplugins.com/products/b-slider/pricing' ), esc_attr( 'color:#f18500;font-weight:bold' ), esc_html__( 'Go Pro!', 'b-slider' ) );
+			$links['go_pro'] = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( 'https://bplugins.com/products/b-slider/pricing' ), esc_html__( 'Go Pro', 'b-slider' ) );
 
-			$links['dashboard'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $dashboardLink ), esc_attr( 'color:#f18500;font-weight:bold' ), esc_html__( 'Dashboard!', 'b-slider' ) );
+			$links['dashboard'] = sprintf( '<a href="%s">%s</a>', esc_url( $dashboardLink ), esc_html__( 'Dashboard', 'b-slider' ) );
 		}
 
 		return $links;

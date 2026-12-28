@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.8
+Stable tag: 2.5.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,25 +77,25 @@ Add the **bSlider** block, choose a source and layout, then publish — or paste
 
 ### From Gutenberg Editor:
 1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **b-Slider Block**
-3. Click on the **b-Slider Block** to add the block
+2. Search for **Slider** (the bSlider block)
+3. Click the **Slider** block to add it
 
 ### Download & Upload:
-1. Download the **b-Slider** plugin (*.zip file*)
+1. Download the **bSlider** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
 3. Click on **Upload Plugin** and choose the **`b-slider.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 ### Manually:
-1. Download and upload the **b-Slider Block** plugin to the **`/wp-content/plugins/`** directory
+1. Download and upload the **bSlider** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
 == Frequently Asked Questions ==
 
-= Is Slider Block free? =
+= Is bSlider free? =
 
-Yes, Slider Block is a free Gutenberg block plugin.
+Yes, bSlider is a free block plugin.
 
 = Does it work with any WordPress theme? =
 
@@ -167,6 +167,13 @@ Please report security bugs found in the source code of the bSlider plugin throu
 12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
+
+= 2.5.9 - 28 December, 2026 =
+* Security: Posts and WooCommerce sliders build their excerpts through WordPress's own content and excerpt filters, so text that a membership or paywall plugin hides on the post's page stays hidden in the slider and in its "load more" requests. Products hidden from the shop catalogue are not listed.
+* Security: A quote in a typography or colour setting no longer breaks the slider's styles. Font weight, style, transform and decoration accept only plain keywords.
+* Fix: The video player (Plyr) and carousel (Bootstrap) styles, and every part of the lightbox, apply only inside the slider and the lightbox window, so other content with the same class names is not changed.
+* Fix: The data printed for a slider leaves out the arrow animation settings, which only the slider's wrapper uses.
+* Readme: The Source Code section lists the git tag of every older WordPress.org release, says which releases have no matching commit, and that SVN tags/2.4.0 was changed after it was created.
 
 = 2.5.8 - 28 December, 2026 =
 * Security: The slider's alignment accepts only the WordPress values (left, center, right, wide, full), so block settings cannot add other classes to the slider.
@@ -245,6 +252,9 @@ Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider
 
 == Upgrade Notice ==
 
+= 2.5.9 =
+Security fixes for posts sliders, the slider's styles and the alignment, and the Template Library. Existing sliders keep working. Clear your page cache after updating.
+
 = 2.5.8 =
 Security fixes for the Template Library and the slider's alignment. Existing sliders keep working. Clear your page cache after updating.
 
@@ -277,15 +287,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.8 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.8/src), where you can also report bugs and contribute. To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.9 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.9/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.8` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.9` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** 2.5.5, 2.5.6 and 2.5.7 were not released on WordPress.org; 2.5.8 is the first release after 2.5.4. Tag `v2.5.7` is on [cdd8f05](https://github.com/bPlugins/bslider-free/tree/v2.5.7), tag `v2.5.6` on [243dbea](https://github.com/bPlugins/bslider-free/tree/v2.5.6). Tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5). 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
+* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.5–2.5.8 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
 
 == External Services ==
 
@@ -296,7 +306,7 @@ Used only when you click Create in the "Create with AI" box of the slider's setu
 
 * **What is sent:** the sentence you type about the slider, how many slides you asked for, and the plugin's instructions for writing them. Nothing about your posts, your users or your visitors is sent.
 * **When:** your text is sent only when you click Create. To show the box, WordPress may fetch the connected service's list of models (none of your content; kept for a day). Without a connector, nothing is sent.
-* **Terms and privacy:** those of the AI service you connected (for example Google, OpenAI or Anthropic), shown on its connector under Settings → Connectors.
+* **Terms and privacy:** those of the AI service you connected, shown on its connector under Settings → Connectors. Google Gemini: https://ai.google.dev/gemini-api/terms — https://policies.google.com/privacy
 
 = Google Fonts (only if you turn it on) =
 Off by default. Used only after a site administrator turns on **Load Google Fonts** in a bSlider block's Style tab, and only for sliders where you picked a Google font.
@@ -338,7 +348,7 @@ Loads ready-made sliders into the Template Library in the block editor. It is of
 * **Previews:** while you browse, the previews also load photos from `https://images.unsplash.com`, video clips from Mixkit (`https://assets.mixkit.co`) and icons from Iconify (`https://api.iconify.design`) in your browser, which tells these sites your IP address and browser.
 * **Import:** your server downloads the template's pictures, videos and icons from `https://templates.bplugins.com`, `https://b-slider.bplugins.com`, `https://images.unsplash.com`, `https://assets.mixkit.co` and `https://api.iconify.design` into your Media Library, sending only each file's address, so visitors load them from your site. Only users who can upload files can import; if a download fails, nothing is inserted. A template with media from any other site (such as a Vimeo video), or with markup bSlider does not allow, is neither previewed nor imported.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
-* **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://iconify.design/docs/api/ (Iconify) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
+* **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://icon-sets.iconify.design/ (Iconify has no terms; each icon set's licence is listed there) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
 
 = Openverse =
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
