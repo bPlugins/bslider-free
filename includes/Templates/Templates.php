@@ -19,8 +19,13 @@ class Templates {
 
 	const TIMEOUT = 8;
 
-	// Free templates the free plugin does not offer: 43113 (Client Logos) uses the Pro ticker style, and 43137 (Real Estate Vimeo) embeds videos from Vimeo.
-	const REMOVED_TEMPLATES = [ 43113, 43137 ];
+	// Free templates the free plugin does not offer: 43113 (Client Logos) uses the Pro ticker style, 43137 (Real Estate Vimeo) embeds videos from Vimeo, and 42775 (Animated City Slider) draws its city with Custom HTML blocks, which are not imported.
+	const REMOVED_TEMPLATES = [ 43113, 43137, 42775 ];
+
+	/**
+	 * Elements refused in template markup even where kses allows them: their content is not markup, or they load or run other documents.
+	 */
+	const REFUSED_ELEMENTS = [ 'script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'base', 'meta', 'link', 'noscript', 'noembed', 'noframes', 'template', 'title', 'textarea', 'xmp', 'plaintext', 'svg', 'math', 'form', 'input', 'button', 'select', 'option' ];
 
 	// bSlider's settings array; the Template Library's connection is its `template_consent` key.
 	const OPTIONS_KEY = 'b_slider_options';
@@ -327,7 +332,8 @@ class Templates {
 
 	/**
 	 * Template markup comes from another server, and the modal previews and inserts it.
-	 * Only bSlider and core blocks are kept (not Custom HTML or Classic), and script is taken out for every user, administrators included.
+	 * Only bSlider and core blocks are kept (not Custom HTML or Classic). The rest must pass an allow-list for every user, administrators included:
+	 * markup with any element, attribute, URL or block comment outside it is refused whole (an empty string), never repaired, so nothing can be rebuilt into script.
 	 * A user who may not post unfiltered HTML also gets it filtered as WordPress filters their own posts.
 	 *
 	 * @param mixed $content The post content.
@@ -337,35 +343,89 @@ class Templates {
 			return '';
 		}
 
-		$content = self::sanitizeMarkup( self::allowedBlocks( $content ) );
+		$content = self::allowedBlocks( $content );
+
+		if ( ! self::isSafeMarkup( $content ) ) {
+			return '';
+		}
+
+		$content = self::sanitizeBlockAttributes( $content );
+
+		// The library's script turns \" into " before parsing; markup that holds that pair could change meaning there, so it is refused.
+		if ( null === $content || false !== strpos( $content, '\\"' ) ) {
+			return '';
+		}
 
 		return current_user_can( 'unfiltered_html' ) ? $content : wp_kses_post( $content );
 	}
 
 	/**
-	 * Takes out what can run script: script-like elements, on* attributes, script URLs, and HTML in block attributes that kses would refuse.
-	 * Everything else is left byte for byte, so the blocks stay valid (wp_kses_post() would rewrite every tag and drop data: images).
+	 * Whether the markup holds only what WordPress allows in a post: the elements and attributes of wp_kses_allowed_html( 'post' ) without
+	 * the ones whose content is not markup (script, style, iframe, svg, title, textarea...), plain HTML comments, safe URLs and styles,
+	 * and block comments whose attributes are valid JSON. The markup is read with the HTML API, which splits it as a browser does.
 	 *
 	 * @param string $content The template markup.
 	 */
-	private static function sanitizeMarkup( $content ) {
-		$elements = 'script|style|iframe|object|embed|applet|form|base|meta|link|noscript|template|frame|frameset';
-		$content  = (string) preg_replace( '#<(' . $elements . ')\b[^>]*>.*?</\1\s*>#is', '', $content );
-		$content  = (string) preg_replace( '#</?(' . $elements . ')\b[^>]*>#i', '', $content );
+	private static function isSafeMarkup( $content ) {
+		$allowed = wp_kses_allowed_html( 'post' );
+		$tags    = new \WP_HTML_Tag_Processor( $content );
 
-		$tags = new \WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_token() ) {
+			$type = $tags->get_token_type();
 
-		while ( $tags->next_tag() ) {
-			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
-				$value = $tags->get_attribute( $name );
+			if ( '#text' === $type ) {
+				continue;
+			}
 
-				if ( 0 === strpos( $name, 'on' ) || ( is_string( $value ) && self::unsafeAttribute( $name, $value ) ) ) {
-					$tags->remove_attribute( $name );
+			if ( '#comment' === $type ) {
+				if ( \WP_HTML_Tag_Processor::COMMENT_AS_HTML_COMMENT !== $tags->get_comment_type() || ! self::isSafeComment( $tags->get_modifiable_text() ) ) {
+					return false;
+				}
+				continue;
+			}
+
+			if ( '#tag' !== $type ) {
+				return false;
+			}
+
+			$name = strtolower( (string) $tags->get_tag() );
+
+			if ( ! isset( $allowed[ $name ] ) || in_array( $name, self::REFUSED_ELEMENTS, true ) ) {
+				return false;
+			}
+
+			if ( $tags->is_tag_closer() ) {
+				continue;
+			}
+
+			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $attribute ) {
+				$known = isset( $allowed[ $name ][ $attribute ] ) || 0 === strpos( $attribute, 'data-' ) || 0 === strpos( $attribute, 'aria-' );
+				$value = $tags->get_attribute( $attribute );
+
+				if ( ! $known || 0 === strpos( $attribute, 'on' ) || ( is_string( $value ) && self::unsafeAttribute( $attribute, $value ) ) ) {
+					return false;
 				}
 			}
 		}
 
-		return self::sanitizeBlockAttributes( $tags->get_updated_html() );
+		return ! $tags->paused_at_incomplete_token();
+	}
+
+	/**
+	 * Whether an HTML comment is harmless: any comment that is not a block comment, or a block comment whose attributes decode as JSON.
+	 *
+	 * @param string $text The comment's text, between <!-- and -->.
+	 */
+	private static function isSafeComment( $text ) {
+		if ( ! preg_match( '#^\s+/?wp:#', $text ) ) {
+			return true;
+		}
+
+		if ( ! preg_match( '#^\s+/?wp:[a-z][a-z0-9_-]*(?:/[a-z][a-z0-9_-]*)?\s+(?:(\{.*\})\s+)?/?$#s', $text, $parts ) ) {
+			return false;
+		}
+
+		return empty( $parts[1] ) || is_array( json_decode( $parts[1], true ) );
 	}
 
 	/**
@@ -395,18 +455,22 @@ class Templates {
 
 	/**
 	 * Block attributes can hold HTML that the editor prints (slide titles and descriptions): such strings go through wp_kses_post().
-	 * A block comment is rewritten only when one of its strings changed.
+	 * A block comment is rewritten only when one of its strings changed. Null when a block comment's attributes are not valid JSON.
 	 *
 	 * @param string $content The template markup.
+	 * @return string|null
 	 */
 	private static function sanitizeBlockAttributes( $content ) {
-		return (string) preg_replace_callback(
+		$broken = false;
+
+		$content = (string) preg_replace_callback(
 			'/<!--\s+(wp:[a-z][a-z0-9_\/-]*)\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?})\s+(\/)?-->/s',
-			function ( $parts ) {
+			function ( $parts ) use ( &$broken ) {
 				$attrs = json_decode( $parts[2], true );
 
 				if ( ! is_array( $attrs ) ) {
-					return $parts[0];
+					$broken = true;
+					return '';
 				}
 
 				$changed = false;
@@ -416,6 +480,8 @@ class Templates {
 			},
 			$content
 		);
+
+		return $broken ? null : $content;
 	}
 
 	/**
@@ -587,10 +653,11 @@ class Templates {
 			wp_send_json_error( __( 'This template is made with bSlider Pro, a separate plugin, and cannot be imported here.', 'b-slider' ) );
 		}
 
-		$content = self::cleanMarkup( $template->original_content ?? '' );
+		$original = (string) ( $template->original_content ?? '' );
+		$content  = self::cleanMarkup( $original );
 
 		if ( '' === trim( $content ) ) {
-			wp_send_json_error( self::unreachable() );
+			wp_send_json_error( '' === trim( $original ) ? self::unreachable() : __( 'This template holds markup that bSlider does not allow, so it cannot be imported.', 'b-slider' ) );
 		}
 
 		// The template's files are copied to the Media Library on import; without that right they would stay on other sites.

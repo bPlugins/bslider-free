@@ -4,16 +4,16 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.6
+Stable tag: 2.5.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Responsive sliders from images, posts, WooCommerce, videos or blocks — or start from 70+ ready-made templates. Block editor & shortcode.
+Responsive sliders from images, posts, WooCommerce, videos or blocks — or start from free ready-made templates. Block editor & shortcode.
 
 == Description ==
 
-**Create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks — or start from more than 70 ready-made templates — with multiple layouts, animations, and styling controls, right in the block editor.**
+**Create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks — or start from ready-made templates — with multiple layouts, animations, and styling controls, right in the block editor.**
 
 [Documentation](https://bplugins.com/docs/bslider) | [Demo](https://bplugins.com/products/b-slider/#demos) | [Support](https://bplugins.com/support/)
 
@@ -23,7 +23,7 @@ bSlider makes it easy to build engaging sliders without coding. Choose transitio
 
 Use it for product showcases, portfolios, testimonials or hero sections. It works with any theme: add the Gutenberg block, or place a shortcode anywhere.
 
-Start from a ready-made design. The Template Library, opened from the block editor toolbar, has more than 70 free sliders for agencies, shops, restaurants, real estate, portfolios and video. Pick one, click Import, and change anything you like:
+Start from a ready-made design. The Template Library, opened from the block editor toolbar, has free sliders for agencies, shops, restaurants, real estate, portfolios and video. Pick one, click Import, and change anything you like:
 
 https://www.youtube.com/watch?v=y7jrdRujlpY
 
@@ -163,8 +163,15 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
+= 2.5.7 - 28 December, 2026 =
+* Security: Template Library markup must pass WordPress's own list of HTML allowed in posts for every user, administrators included. A template that holds anything outside it (script, style, SVG, frames, event attributes, script or data links, unfinished tags, or block settings that are not valid JSON) is refused whole, in the preview and on import, instead of being repaired. Templates that pass are inserted unchanged, so their blocks stay valid.
+* Fix: The Template Library no longer offers the "Animated City Slider" template: its city is drawn with Custom HTML blocks, which are not imported, so it imported without its artwork.
+* Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt.
+* Update: Screenshot 11 no longer gives a number of templates.
+* Dev: The release checks (Plugin Check, WordPress.org rules and a clean install) also run on pushes to main and on version tags.
+
 = 2.5.6 - 24 December, 2026 =
-* Security: The HTML of imported templates is cleaned for every user, administrators included: scripts, event attributes and script links are taken out, also from the slide titles and descriptions stored in block settings.
+* Security: The HTML of imported templates is cleaned for every user, administrators included, also in the slide titles and descriptions stored in block settings. (2.5.7 replaces this cleaning with a stricter check.)
 * Security: The ACF routes of the editor refuse parameters of the wrong type with a 400 instead of logging a PHP warning.
 * Fix: A template that shows media from another site, such as a Vimeo video, is not imported or previewed, so it never loads that site. The check runs before any file is copied, so nothing is left in the Media Library.
 * Fix: The Template Library no longer offers the "Client Logos" template, which needs a bSlider Pro carousel style, or the "Real Estate Vimeo" template, which embeds videos from Vimeo.
@@ -224,141 +231,12 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Improvement: Faster posts sliders and a lighter front end.
 * Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
 
-= 2.4.0 - 2 December, 2026 =
-* New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
-* New: Three photo sources in one tab: Openverse (public domain), Pixabay and Unsplash. Switch between them and keep your search word.
-* New: One click puts the photo on your slide. Openverse and Pixabay photos are added to your Media Library with the photographer's credit in the description, and picking the same photo again reuses the copy already there.
-* New: Unsplash photos are shown straight from Unsplash, as Unsplash asks, so they don't fill up your Media Library.
-* New: Black Friday deal page under the bSlider menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
-* Improvement: A licence line under the photos links to each source's licence: free to use, also for commercial work, with no credit needed.
-* Improvement: Load more for more results, and in windows that pick several images at once, each click adds a photo to the pick.
-
-= 2.3.0 - 19 November, 2026 =
-* Security: Users who may not add scripts to posts (such as Contributors and Authors) can no longer add HTML that the slider script would run on the page. If your site uses a page cache, clear it after updating.
-* New: Create with AI in the setup wizard: say what the slider is for and the AI writes the slides, all of them editable. Uses the AI service set up under Settings → Connectors (WordPress 7.0 and newer). Authors and above can use it.
-* New: Slides with AI panel for Gutenberg Blocks sliders: add or replace slides from one line at any time.
-* New: Make many slides at once for Custom Images sliders: choose images from the Media Library or paste image links, one slide per picture.
-* New: Show Pause Button: a small button that stops and starts autoplay, for visitors who need the slider to stand still (WCAG 2.2.2).
-* New: Click a slider, then use the left and right arrow keys to change slides.
-* New: More layer entry animations: Wipe In from four sides, Mask Reveal Up, Scale In, Rotate In, Tilt In (3D), Skew In, Custom (move, scale and rotate together) and Fade In from each corner.
-* New: Text Effects for layers: gradient text, text shadow, curved text and vertical text.
-* New: Glass Effect (background blur and tint) and Image Filters (brightness, saturation and recolour) for layers.
-* New: Font size in cqw, so text grows and shrinks with the slider's width.
-* New: Clip overflowing content on group and column layers, and Rotation and Z-Index for layers that are not absolutely positioned.
-* New: Block order on tablet and mobile, for example text before the photo on phones.
-* New: Shadow on hover for layers.
-* New: Two more Google Fonts: Kaisei Tokumin and Be Vietnam Pro.
-* New: Reveal on first view: the whole slider fades, zooms or wipes in the first time it scrolls into view.
-* New: Slider border, and a box behind the caption text for Image sliders.
-* New: Separate background for the next arrow.
-* New: Arrow entrance: arrows fade, slide or zoom in when the slider comes into view or on mouse over.
-* New: Right to left (RTL) slide direction for the Default, Carousel and Thumbnails layouts.
-* New: Wipe, Wave and Parallax slide transitions.
-* New: Transition Speed setting.
-* New: Slider Width, for a boxed slider with its own width on each device.
-* New: Post Types sliders can show the title, text and button below or beside the picture, not only over it.
-* New: Title and description over Video slides.
-* New: Cover Video controls in Gutenberg Blocks sliders: play only on its own slide, a sound button and a play/pause button.
-* Improvement: Ken Burns zoom on slide background images no longer needs Pro.
-* Improvement: Arrow hover colours, all six arrow styles and the mouse wheel option no longer need Pro.
-* Improvement: The mouse wheel now works in Firefox, changes one slide per scroll, and lets the page scroll on at the first and last slide.
-* Improvement: Screen readers now announce the slider, each slide ("2 of 5") and every slide change, and the arrows and dots have clear names that can be translated.
-* Improvement: Keyboard focus shows a clear ring and stops autoplay, and autoplay does not start when the visitor's device asks for less motion.
-* Improvement: Images without alt text use the slide title.
-* Fix: Slides with Vertical Align set showed on top of each other on the site.
-* Fix: The Post Query panel no longer breaks on sliders with no categories selected.
-* Fix: An animating layer could show above a layer placed over it.
-* Fix: Google Fonts on layers did not show in the editor, and only the 400 weight loaded.
-* Fix: Layers made with Pro settings (lightbox, entry distance, hover colours) showed "Attempt Block Recovery" when bSlider Pro was not active.
-
-= 2.2.6 - 17 November, 2026 =
-* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
-* Update: Added Black Friday special discount action link and UI enhancements.
-
-= 2.2.5 - 4 November, 2026 =
-* New: Absolute Position for Gutenberg Blocks layers (Position panel): place any block anywhere on the slide by X and Y, in px or %, from one of 9 anchors.
-* New: Drag layers on the canvas, with smart guides, snapping and arrow-key nudge (Shift moves 10px).
-* New: Resize and rotate layers with handles, or type an exact width, height and rotation.
-* New: Z-Index and Layer Order buttons, to choose which layer sits on top.
-* New: Select several layers with Shift-click, then align them or space them evenly.
-* New: Lock position and Hide on canvas for layers.
-* New: Show on all slides (a logo on every slide) and Full slide (ignore the slide padding).
-* New: Separate Tablet and Mobile places and font sizes for each layer.
-* New: Auto-scale layers (Layers panel): the whole slide design shrinks evenly on smaller screens.
-* New: Breakpoints panel: choose the widths where Tablet and Mobile settings begin.
-* New: Absolute Position for the Title, Description and Button of Image, Posts and WooCommerce sliders, with Tablet and Mobile places, Auto-scale placed parts and Z-Index.
-* Improvement: Layers hidden on the current device stay visible, faded, on the editor canvas.
-* Fix: A button set to Next slide, Previous slide or Scroll to a section no longer also follows its own link.
-* Fix: Layer fonts now load in the weight you pick, so bold and semi-bold text no longer shows as regular.
-
-= 2.2.4 - 26 October, 2026 =
-* Security: Fixed a stored cross-site scripting (XSS) issue in slider settings (reported by V1T via Patchstack);
-* Security: Hardened arrow settings, video and image lightbox links, ACF field loading and Template Library image import;
-* Fix: Template Library lists free templates before Pro ones, so filtered pages are no longer half empty;
-* Update: Screenshots for Style with AI and Template Library;
-
-= 2.2.2 - 5 October, 2026 =
-* New: Template Library — pick a ready-made slider from the editor toolbar and insert it in one click, its images brought into your media library;
-* New: Browse Templates button under the source cards, so a new slider can start from a template instead of an empty block;
-* New: Lightbox caption typography — font, weight, size per device, style, transform, line height and letter spacing;
-* Fix: Lightbox issues reported after 2.2.1;
-* Improvement: Smaller editor script — settings panels now load only the controls they use;
-
-= 2.2.1 - 16 September, 2026 =
-* New: Image lightbox — click a slide picture to open it full size, as one gallery per slider, with caption, toolbar and backdrop settings;
-* New: Post and WooCommerce slides open their featured image in the same lightbox, on every layout;
-
-= 2.2.0 - 9 September, 2026 =
-* New: Gutenberg Blocks source — build each slide from real WordPress blocks;
-* New: Layer animations, loop animations, hover and click actions, a visual timeline, and per-layer typography and responsive controls;
-* New: Per-slide background, overlay, border, padding and alignment;
-
-= 2.0.20 - 19 August, 2026 =
-* New: No limit on the number of ACF fields per slide;
-
-= 2.0.19 - 17 August, 2026 =
-* New: Badge typography and colours now apply to ACF fields too;
-* Fix: ACF fields and badges with the same name no longer share position and style;
-
-= 2.0.18 - 11 August, 2026 =
-* New: Slide Content panel, content on hover, picture hover effects and linked slide pictures;
-* New: Post date and author badges, WooCommerce price and sale badges, and badge animation;
-* Fix: ACF link fields are sanitised before use;
-
-= 2.0.17 - 02 August, 2026 =
-* New: Sliders from Posts, Pages and Products, and Advanced Custom Fields on slides;
-
-= 2.0.15 - 17 July, 2026 =
-* Fix: CSS and JS now load when the block is added from the block search;
-
-= 2.0.14 - 24 June, 2026 =
-* Update: New dashboard;
-
-= 2.0.13 - 20 May, 2026 =
-* Fix: Default, carousel and thumbnail layouts in the editor;
-
-= 2.0.12 - 13 May, 2026 =
-* Security: Fixed a vulnerability reported through responsible disclosure;
-
-= 2.0.11 - 9 May, 2026 =
-* New: Slider height, indicator, carousel, grid pagination, post query and video player options;
-
-= 2.0.10 - 5 April, 2026 =
-* New: Modern dashboard;
-
-= 2.0.9 - 7 Feb, 2026 =
-* New: Shortcode support in the free plugin;
-
-= 2.0.7 - 18 Jan, 2026 =
-* Security: Fixed a cross-site scripting issue;
-
-= 2.0.1 - 12 Aug, 2025 =
-* Security: Fixed issues reported by Wordfence;
-
-= 2.0.0 - 9 Aug, 2025 =
-* Security: Fixed a missing authorization check;
+Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider-free/blob/main/changelog.txt), which is also in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.5.7 =
+Security fix for the Template Library. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.5.6 =
 Security fixes for the Template Library and the editor's ACF routes. Existing sliders keep working. Clear your page cache after updating.
@@ -392,16 +270,16 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
 
-The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.6/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.7/src). To build them yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.6` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.7` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
 * **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
-* **Older releases:** 2.5.5 was not released on WordPress.org. Its tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5); 2.5.6 is the first release after 2.5.4. 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
+* **Older releases:** 2.5.5 and 2.5.6 were not released on WordPress.org; 2.5.7 is the first release after 2.5.4. Tag `v2.5.6` is on [243dbea](https://github.com/bPlugins/bslider-free/tree/v2.5.6). Tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5). 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
 
 == 💙 Love bSlider? ==
 
@@ -458,7 +336,7 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. The template previews also show photos that load in your browser from Unsplash (`https://images.unsplash.com`) while you browse the library, so Unsplash receives your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted. A template that shows media from any other site, such as a Vimeo video, is neither previewed nor imported, so no template content keeps pointing to other sites.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. While you browse the library, the template previews also load media in your browser: photos from Unsplash (`https://images.unsplash.com`), the free video clips of some templates from Mixkit (`https://assets.mixkit.co`) and the icons of some templates from Iconify (`https://api.iconify.design`), so these sites receive your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted. A template that shows media from any other site, such as a Vimeo video, is neither previewed nor imported, so no template content keeps pointing to other sites.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
 * **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://iconify.design/docs/api/ (Iconify) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
 
