@@ -72,8 +72,6 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 
 Add the **bSlider** block, choose a source and layout, then publish — or paste the generated shortcode anywhere.
 
-[Live Demo](https://bplugins.com/products/b-slider/#demos) | [Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
-
 
 == Installation ==
 
@@ -138,13 +136,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 Please report security bugs found in the source code of the bSlider plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/wordpress/plugin/b-slider/vulnerabilities). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
-
-== Our Other Plugins ==
+= Do you make other plugins? =
 
 - [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – Best audio player plugin for WordPress.
 - [PDF Poster](https://bplugins.com/products/pdf-poster/) – A fully-featured PDF Viewer Plugin for WordPress.
 - [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – A fully-featured Radio Player Plugin for WordPress.
 - [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
+
+= Where can I learn more or leave a review? =
+
+👥 [Join our Facebook Community](https://facebook.com/groups/1828495198556137)
+
+🎬 [Watch Video Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
+
+⭐ [Rate us on WordPress.org](https://wordpress.org/support/plugin/b-slider/reviews/#new-post)
 
 == Screenshots ==
 
@@ -166,9 +171,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 = 2.5.7 - 28 December, 2026 =
 * Security: Template Library markup must pass WordPress's own list of HTML allowed in posts for every user, administrators included. A template that holds anything outside it (script, style, SVG, frames, event attributes, script or data links, unfinished tags, or block settings that are not valid JSON) is refused whole, in the preview and on import, instead of being repaired. Templates that pass are inserted unchanged, so their blocks stay valid.
 * Fix: The Template Library no longer offers the "Animated City Slider" template: its city is drawn with Custom HTML blocks, which are not imported, so it imported without its artwork.
-* Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt.
+* Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt. Some entries are shorter and two sections moved into the FAQ, so WordPress.org no longer cuts the end of the readme (Description and the other sections must stay under 2,500 words).
 * Update: Screenshot 11 no longer gives a number of templates.
-* Dev: The release checks (Plugin Check, WordPress.org rules and a clean install) also run on pushes to main and on version tags.
+* Dev: Plugin Check and a clean install also run on pushes to main and on version tags, so the release commit is checked.
 
 = 2.5.6 - 24 December, 2026 =
 * Security: The HTML of imported templates is cleaned for every user, administrators included, also in the slide titles and descriptions stored in block settings. (2.5.7 replaces this cleaning with a stricter check.)
@@ -267,10 +272,7 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
-
-The JavaScript and CSS in `build/` are compiled from source code that is not included in the plugin zip. The source of this version is on GitHub: [the source of this version](https://github.com/bPlugins/bslider-free/tree/v2.5.7/src). To build them yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.7 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.7/src), where you can also report bugs and contribute. To build it yourself (Node.js 22 or newer):
 
 1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.7` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
@@ -278,16 +280,7 @@ The JavaScript and CSS in `build/` are compiled from source code that is not inc
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Shared components that `src` imports:** [bpl-tools v2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
 * **Older releases:** 2.5.5 and 2.5.6 were not released on WordPress.org; 2.5.7 is the first release after 2.5.4. Tag `v2.5.6` is on [243dbea](https://github.com/bPlugins/bslider-free/tree/v2.5.6). Tag `v2.5.5` was re-pointed while the plugin was under review (25a6faa → 2e1277d → a731998 → 7792359) and stays on [7792359](https://github.com/bPlugins/bslider-free/tree/v2.5.5). 2.5.4 is tag [`v2.5.4`](https://github.com/bPlugins/bslider-free/tree/v2.5.4), 2.5.0 is tag [`svn-2.5.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.5.0), 2.4.0 is tag [`svn-2.4.0`](https://github.com/bPlugins/bslider-free/tree/svn-2.4.0) and 2.2.6 is tag [`svn-2.2.6`](https://github.com/bPlugins/bslider-free/tree/svn-2.2.6). Their `build/` and `languages/` folders are compiled files and are not kept in git. Version 2.3.0 and the versions before 2.2.6 have no public git commit; their code is available only from the WordPress.org SVN tags.
-
-== 💙 Love bSlider? ==
-
-👥 [Join our Facebook Community](https://facebook.com/groups/1828495198556137)
-
-🎬 [Watch Video Tutorials](https://www.youtube.com/playlist?list=PLaYpMGTB1oSs)
-
-⭐ [Rate us on WordPress.org](https://wordpress.org/support/plugin/b-slider/reviews/#new-post)
 
 == External Services ==
 
@@ -297,7 +290,7 @@ bSlider can connect to the services below. Each one is contacted only after the 
 Used only when you click Create in the "Create with AI" box of the slider's setup screen. The plugin does not hold an AI key and contacts no AI company itself: it hands the request to the AI built into WordPress 7.0 and newer, which sends it to the AI service you chose under Settings → Connectors. When a Google connector is set up, the plugin asks for Google Gemini first.
 
 * **What is sent:** the sentence you type about the slider, how many slides you asked for, and the plugin's instructions for writing them. Nothing about your posts, your users or your visitors is sent.
-* **When:** your text is sent only when you click Create. When the setup screen opens, the plugin asks WordPress whether a connector can write text; to answer, WordPress may fetch the connected service's list of models (no content of yours, kept for a day). Without a connector set up nothing is sent at all.
+* **When:** your text is sent only when you click Create. To show the box, WordPress may fetch the connected service's list of models (none of your content; kept for a day). Without a connector, nothing is sent.
 * **Terms and privacy:** those of the AI service you connected (for example Google, OpenAI or Anthropic), shown on its connector under Settings → Connectors.
 
 = Google Fonts (only if you turn it on) =
@@ -313,7 +306,7 @@ Used only when you add a YouTube or Vimeo link to a video slide.
 
 * **What is sent:** the visitor's browser loads the player and the video from YouTube or Vimeo when the slide plays it, or when the visitor opens that video in the lightbox. This tells YouTube or Vimeo the visitor's IP address and browser. Videos from your Media Library or another link are not sent anywhere.
 * **Endpoints:** `https://www.youtube.com` (video slides), `www.youtube-nocookie.com` (the lightbox, which uses YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
-* **Note:** the video player library (Plyr) also contains addresses for its own YouTube title lookup (`noembed.com`) and its advertising add-ons (`imasdk.googleapis.com`, `go.aniview.com`). bSlider never turns those parts on, so they are never contacted.
+* **Note:** Plyr also holds addresses for its YouTube title lookup (`noembed.com`) and ad add-ons (`imasdk.googleapis.com`, `go.aniview.com`); bSlider never turns these on, so they are never contacted.
 * **YouTube:** https://www.youtube.com/t/terms — https://policies.google.com/privacy
 * **Vimeo:** https://vimeo.com/terms — https://vimeo.com/privacy
 
@@ -327,30 +320,32 @@ Used only if you give a slide's lightbox a Google Maps link. The lightbox then s
 = bPlugins, YouTube and Freemius links (bSlider dashboard pages) =
 Used only on the bSlider dashboard pages under the bSlider admin menu, while an administrator has one open. Nothing is loaded on your site's front end.
 
-* **Pricing and Compare pages:** the plans, prices and features they show ship with the plugin, so these pages contact no server. No dashboard page sends a request on its own; bSlider's logo, banner and pictures ship with the plugin too.
-* **Links:** a site is contacted only when you click a link to it. The Demos page links to the demo pages on `https://b-slider.bplugins.com`, which open in a new tab. The tutorial video on the Welcome page shows a picture that ships with the plugin; clicking it opens the video on youtube.com in a new tab. Like any web request, this tells the site you open your IP address and browser. Nothing about your posts, your users or your visitors is sent.
-* **Checkout:** nothing loads until you click a Buy button. Each Buy button is a plain link that opens the Freemius checkout at `https://checkout.freemius.com` in a new browser tab; the link carries only the plan, the number of sites and the billing cycle. That page is run by Freemius: it loads Stripe (`js.stripe.com`) and PayPal (`www.paypal.com`) for the payment, and Google Tag Manager (`www.googletagmanager.com`) for Freemius's own statistics. What you type there goes to Freemius and to the payment provider you choose.
+* **What loads:** the plans, prices, features and pictures of these pages ship with the plugin, so no dashboard page sends a request on its own.
+* **Links:** a site is contacted only when you click a link to it. The demo pages on `https://b-slider.bplugins.com` and the tutorial video on youtube.com open in a new tab, which tells that site your IP address and browser. Nothing about your posts, your users or your visitors is sent.
+* **Checkout:** each Buy button is a plain link that opens the Freemius checkout (`https://checkout.freemius.com`) in a new tab, carrying only the plan, the number of sites and the billing cycle. That page is run by Freemius and loads Stripe (`js.stripe.com`), PayPal (`www.paypal.com`) and Google Tag Manager (`www.googletagmanager.com`); what you type there goes to Freemius and your payment provider.
 * **Terms:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ — **Privacy:** https://bplugins.com/privacy-policy/, https://freemius.com/privacy/, https://stripe.com/privacy, https://www.paypal.com/webapps/mpp/ua/privacy-full and https://policies.google.com/privacy (YouTube and Google Tag Manager)
 
 = bPlugins Template Library =
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
 * **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
-* **What is sent:** the plugin's name and version, the template type, category, page number and any search words you choose. Requests are made by your server with their own User-Agent, so your site's address is not sent, and nothing about your posts, your users or your visitors is sent. The template thumbnails load in your browser from the same server without a Referer. While you browse the library, the template previews also load media in your browser: photos from Unsplash (`https://images.unsplash.com`), the free video clips of some templates from Mixkit (`https://assets.mixkit.co`) and the icons of some templates from Iconify (`https://api.iconify.design`), so these sites receive your IP address and browser details, as with any web request. Importing downloads the template's pictures, videos and icons into your Media Library, so your visitors' browsers load them from your site: pictures from `https://templates.bplugins.com`, `https://b-slider.bplugins.com` and `https://images.unsplash.com`, the free Mixkit video clips of some templates from `https://assets.mixkit.co`, and the Iconify icons of some templates from `https://api.iconify.design` (each icon is cleaned to its drawing before it is saved). Your server makes these downloads with the plugin's own User-Agent and sends only the file's address. Only users who can upload files can import a template; if a file cannot be downloaded, the import stops with a message and nothing is inserted. A template that shows media from any other site, such as a Vimeo video, is neither previewed nor imported, so no template content keeps pointing to other sites.
+* **What is sent:** the plugin's name and version, the template type, category, page number and any search words. Your server sends them with the plugin's own User-Agent, so neither your site's address nor anything about your posts, users or visitors is sent. Thumbnails load in your browser from the same server without a Referer.
+* **Previews:** while you browse, the previews also load photos from `https://images.unsplash.com`, video clips from Mixkit (`https://assets.mixkit.co`) and icons from Iconify (`https://api.iconify.design`) in your browser, which tells these sites your IP address and browser.
+* **Import:** your server downloads the template's pictures, videos and icons from `https://templates.bplugins.com`, `https://b-slider.bplugins.com`, `https://images.unsplash.com`, `https://assets.mixkit.co` and `https://api.iconify.design` into your Media Library, sending only each file's address, so visitors load them from your site. Only users who can upload files can import; if a download fails, nothing is inserted. A template with media from any other site (such as a Vimeo video), or with markup bSlider does not allow, is neither previewed nor imported.
 * **Endpoint:** `https://templates.bplugins.com/wp-json/gutenberg-templates/v1/`
 * **Terms of Service:** https://bplugins.com/terms-of-service/, https://unsplash.com/terms, https://mixkit.co/terms/ (Mixkit) and https://iconify.design/docs/api/ (Iconify) — **Privacy Policy:** https://bplugins.com/privacy-policy/, https://unsplash.com/privacy, https://www.envato.com/privacy/ (Mixkit is run by Envato) and https://iconify.design/privacy/
 
 = Openverse =
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
 
-* **What is sent:** your browser sends the search words and the chosen filters to Openverse. When you pick a photo, your server asks Openverse for that photo's details and downloads it into your Media Library.
+* **What is sent:** your browser sends the search words and filters to Openverse. When you pick a photo, your server fetches its details and downloads it into your Media Library.
 * **Endpoint:** `api.openverse.org`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
 * **Terms:** https://docs.openverse.org/terms_of_service.html — **Privacy:** https://wordpress.org/about/privacy/
 
 = Pixabay and Unsplash (through the bPlugins stock service) =
 Used by the Stock Images tab when you choose Pixabay or Unsplash, only after an administrator has connected the tab (see Openverse above), and only when you search there or pick a photo.
 
-* **What is sent:** your server sends the search words and page number, or the ID of the photo you pick, to the bPlugins stock service, which asks Pixabay or Unsplash with bPlugins' own API keys. No key of yours and nothing about your visitors is sent; the service sees your server's IP address, which it uses only to limit how many requests one site can make. The tab's thumbnails load in your browser from Pixabay and Unsplash.
+* **What is sent:** your server sends the search words and page number, or the picked photo's ID, to the bPlugins stock service, which asks Pixabay or Unsplash with bPlugins' own API keys. Nothing about your visitors is sent; the service uses your server's IP address only to limit requests per site. Thumbnails load in your browser from Pixabay and Unsplash.
 * **The photo you pick** is downloaded into your Media Library, so your visitors' browsers load it from your site, not from Pixabay or Unsplash. For an Unsplash photo, Unsplash is also told the photo was downloaded, as its API asks.
 * **Endpoints:** `https://api.bplugins.com/wp-json/bpl-stock/v1/`, `https://pixabay.com`, `https://cdn.pixabay.com` and `https://images.unsplash.com`
 * **Terms:** https://bplugins.com/terms-of-service/, https://pixabay.com/service/terms/ and https://unsplash.com/terms — **Privacy:** https://bplugins.com/privacy-policy/, https://pixabay.com/service/privacy/ and https://unsplash.com/privacy
@@ -359,15 +354,15 @@ Used by the Stock Images tab when you choose Pixabay or Unsplash, only after an 
 
 This plugin bundles the following libraries.
 
-* **Bootstrap 5.3.9** (MIT): `build/bootstrap-carousel.js` is Bootstrap's Carousel only, built from `src/bootstrap-carousel.js` with the steps above, and runs the Default slider; `assets/css/bootstrap.min.css` holds only its carousel styles. https://github.com/twbs/bootstrap
+* **Bootstrap 5.3.9** (MIT): only its Carousel, which runs the Default slider: `build/bootstrap-carousel.js` (built from `src/bootstrap-carousel.js`) and the carousel styles in `assets/css/bootstrap.min.css`. https://github.com/twbs/bootstrap
 * **Plyr 3.8.5** (MIT): the video player for video slides. Its icon sprite and blank video are in `assets/plyr/`, so nothing loads from cdn.plyr.io. https://github.com/sampotts/plyr
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
-* **animate.css 4.1.1** (MIT): entry and loop animations on slide content and layers. Only the effects bSlider offers are included. They are compiled into `build/` from `src/animate-effects.css`, which is in the source on GitHub (linked above). https://github.com/animate-css/animate.css
-* **Immer 11.2.26** (MIT): used by the shared bpl-tools controls in the block editor, compiled into `build/` through bpl-tools. https://github.com/immerjs/immer
+* **animate.css 4.1.1** (MIT): entry and loop animations, only the effects bSlider offers, compiled into `build/` from `src/animate-effects.css`. https://github.com/animate-css/animate.css
+* **Immer 11.2.26** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
-* **@dnd-kit** (MIT): drag-and-drop reordering in the block editor's list panels, compiled into `build/index.js` through bpl-tools. https://github.com/clauderic/dnd-kit
-* **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`. In bSlider it contacts no server: the dashboard's prices and features ship with the plugin, and the checkout opens only when you click a Buy button. https://github.com/bPlugins/bpl-tools
+* **@dnd-kit** (MIT): drag-and-drop reordering in the editor's list panels (through bpl-tools). https://github.com/clauderic/dnd-kit
+* **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`; in bSlider it contacts no server. https://github.com/bPlugins/bpl-tools
 
 = Placeholder Images =
-The three sample photos a new Custom Images slider starts with (`assets/images/n-37.jpg`, `n-38.jpg` and `n-39.jpg`) are bPlugins' own photos, licensed with the plugin under GPLv2 or later. They are bundled and load from your own site. Replace them with your own pictures at any time.
+The three sample photos of a new Custom Images slider (`assets/images/n-37.jpg`, `n-38.jpg`, `n-39.jpg`) are bPlugins' own, licensed with the plugin under GPLv2 or later, and load from your site.

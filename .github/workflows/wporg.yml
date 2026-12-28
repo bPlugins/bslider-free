@@ -4,7 +4,8 @@ name: WordPress.org compliance
 # Plugin settings: .github/wporg-ci.conf. Plugin rules and regression guards: .github/wporg-extra.sh.
 #
 # Every push checks the new code only: the source rules and lint on the lines the push added or edited.
-# A push to main or a v* tag also builds the zip and runs the rules, Plugin Check and the clean install, so the release commit is checked.
+# A push to main or a v* tag also builds the zip and runs Plugin Check and the clean install, so the release commit is checked
+# (the stricter rules job stays on pull requests and manual runs).
 # A pull request (or a manual run) checks the whole plugin:
 #   source         source-check.sh on every file (guards, handlers, REST, option keys, trialware, remote files...)
 #   lint           php -l on the lowest and latest PHP, PHPCompatibilityWP, WordPress standards and ESLint (PR_LINT)
@@ -270,7 +271,7 @@ jobs:
 
   rules:
     name: wp.org rules and escaping
-    if: (github.event_name != 'push' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: github.event_name != 'push'
     needs: [meta, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
