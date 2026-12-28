@@ -13,7 +13,7 @@
 		"build": "wp-scripts build --webpack-copy-php",
 		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/b-slider-js.pot",
 		"i18n-pot": "wp i18n make-pot . languages/b-slider.pot --include=\"b-slider.php,uninstall.php,includes,build,assets\"",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
+		"i18n-json": "wp i18n make-json languages/",
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
