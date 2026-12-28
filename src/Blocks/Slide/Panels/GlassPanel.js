@@ -19,7 +19,7 @@ const GlassPanel = ({ layer, update }) => {
 
 		{glass && <>
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Blur (px)', 'b-slider')}
 				value={glass.blur}
 				onChange={val => update('glass', { blur: val ?? DEFAULT_GLASS.blur })}
@@ -28,7 +28,7 @@ const GlassPanel = ({ layer, update }) => {
 			/>
 
 			<ColorControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Tint', 'b-slider')}
 				value={glass.tint}
 				onChange={val => update('glass', { tint: val || '' })}

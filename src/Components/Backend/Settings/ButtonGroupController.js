@@ -2,7 +2,7 @@
 import { Button, ButtonGroup, Tooltip } from '@wordpress/components';
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 /**
- * @props className (optional): 'mt20' (String)
+ * @props className (optional): 'bPlMT20' (String)
  * @props value (String)
  * @props onChange: (Function)
  * @return Value (String)

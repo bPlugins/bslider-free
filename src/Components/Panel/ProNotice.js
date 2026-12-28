@@ -6,7 +6,7 @@
  * what the carousel `Controls` and `Thumbnails` panels used to get wrong, showing two.
  *
  * @props features (required): (Array) names from `PRO_FEATURES`; nested arrays are flattened
- * @props className (optional): 'mt10' (String)
+ * @props className (optional): 'bPlMT10' (String)
  */
 
 import { proFeatureSentence } from '../../utils/pro-features';

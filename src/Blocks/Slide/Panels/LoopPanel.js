@@ -26,7 +26,7 @@ const LoopPanel = ({ layer, update }) => {
 			onChange={val => update('loop', { speed: parseFloat(val) })}
 		/>}
 
-		<ProNotice className='mt10' features={PRO_FEATURES.loopAnimation} />
+		<ProNotice className='bPlMT10' features={PRO_FEATURES.loopAnimation} />
 	</>;
 };
 

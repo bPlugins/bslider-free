@@ -75,7 +75,7 @@ const PartPlacement = ({ part, name, place = {}, onChange }) => {
 		/>
 
 		{place.absolute && <>
-			{onDevice && <Flex className='mt10 bsb-device-place' align='center'>
+			{onDevice && <Flex className='bPlMT10 bsb-device-place' align='center'>
 				<span className='bsb-device-badge'>{DEVICE_NAMES[device]}</span>
 
 				{place[device] && <Button variant='link' onClick={sameAsAbove}>
@@ -83,19 +83,19 @@ const PartPlacement = ({ part, name, place = {}, onChange }) => {
 				</Button>}
 			</Flex>}
 
-			<div className='mt10'>
-				<Label className='mb5'>{__('Anchor', 'b-slider')}</Label>
+			<div className='bPlMT10'>
+				<Label className='bPlMB5'>{__('Anchor', 'b-slider')}</Label>
 				{/* Named per part, or the three grids would form one radio group. */}
 				<AnchorPicker name={`bsbPartAnchor-${part}`} value={desktop.anchor || 'top-left'} onChange={setAnchor} />
 			</div>
 
-			<Flex className='mt10' align='flex-start'>
+			<Flex className='bPlMT10' align='flex-start'>
 				{axisField('x', __('X', 'b-slider'))}
 				{axisField('y', __('Y', 'b-slider'))}
 			</Flex>
 
-			<div className='mt10'>
-				<Label className='mb5'>
+			<div className='bPlMT10'>
+				<Label className='bPlMB5'>
 					{__('Z-Index', 'b-slider')}
 					<HelpTip>{__('Where placed parts overlap, the one with the higher number is on top. Empty keeps the usual order: Button over Description over Title. The same on every device.', 'b-slider')}</HelpTip>
 				</Label>

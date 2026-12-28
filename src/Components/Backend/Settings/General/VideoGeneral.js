@@ -12,16 +12,16 @@ const VideoGeneral = ({ attributes, setAttributes, updateObject }) => {
 
     return <>
         <PanelBody className='bPlPanelBody' title={__('Video', 'b-slider')} initialOpen={false}>
-            <ToggleControl className='mt10' label={__('Popup enable', 'b-slider')} checked={isPopup} onChange={val => updateObject('videoConf', 'isPopup', val)} />
+            <ToggleControl className='bPlMT10' label={__('Popup enable', 'b-slider')} checked={isPopup} onChange={val => updateObject('videoConf', 'isPopup', val)} />
 
-            {isPopup && <ToggleControl className='mt10' label={__('Icon', 'b-slider')} checked={icon} onChange={val => updateObject('videoConf', 'icon', val)} />}
+            {isPopup && <ToggleControl className='bPlMT10' label={__('Icon', 'b-slider')} checked={icon} onChange={val => updateObject('videoConf', 'icon', val)} />}
 
-            <ToggleControl className='mt10' label={__('Repeat', 'b-slider')} checked={repeat} onChange={val => updateObject('videoConf', 'repeat', val)} />
+            <ToggleControl className='bPlMT10' label={__('Repeat', 'b-slider')} checked={repeat} onChange={val => updateObject('videoConf', 'repeat', val)} />
 
-            <ToggleControl className='mt10' label={__('Autoplay', 'b-slider')} checked={isAutoPlay} onChange={val => updateObject('videoConf', 'isAutoPlay', val)} />
+            <ToggleControl className='bPlMT10' label={__('Autoplay', 'b-slider')} checked={isAutoPlay} onChange={val => updateObject('videoConf', 'isAutoPlay', val)} />
             <small>{__('Autoplay might require muting based on the browser.', 'b-slider')}</small>
 
-            <ToggleControl className='mt10' label={__('Muted', 'b-slider')} checked={muted} onChange={val => updateObject('videoConf', 'muted', val)} />
+            <ToggleControl className='bPlMT10' label={__('Muted', 'b-slider')} checked={muted} onChange={val => updateObject('videoConf', 'muted', val)} />
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Controls', 'b-slider')} initialOpen={false}>
@@ -29,7 +29,7 @@ const VideoGeneral = ({ attributes, setAttributes, updateObject }) => {
                 the panel draws whatever is in it. */}
             {videoControlOpt.map(({ key, label }, index) => <ToggleControl
                 key={key}
-                className={index ? 'mt10' : ''}
+                className={index ? 'bPlMT10' : ''}
                 label={label}
                 checked={controls[key]}
                 onChange={val => updateControl(key, val)}

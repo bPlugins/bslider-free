@@ -21,7 +21,7 @@ const CoverVideoPanel = ({ layer, update }) => {
 		/>
 
 		<TipToggle
-			className='mt15'
+			className='bPlMT15'
 			label={__('Sound button', 'b-slider')}
 			checked={Boolean(video.sound)}
 			onChange={val => set({ sound: val })}
@@ -29,14 +29,14 @@ const CoverVideoPanel = ({ layer, update }) => {
 		/>
 
 		<TipToggle
-			className='mt15'
+			className='bPlMT15'
 			label={__('Play/Pause button', 'b-slider')}
 			checked={Boolean(video.playPause)}
 			onChange={val => set({ playPause: val })}
 		/>
 
 		{(video.sound || video.playPause) && <SelectControl
-			className='mt15'
+			className='bPlMT15'
 			label={__('Button position', 'b-slider')}
 			value={video.at || 'br'}
 			options={[

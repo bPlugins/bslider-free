@@ -22,7 +22,7 @@ const ImageFilterPanel = ({ layer, update, blockName }) => {
 		/>
 
 		<RangeControl
-			className='mt15'
+			className='bPlMT15'
 			label={__('Saturation (%)', 'b-slider')}
 			value={filter.saturate ?? 100}
 			onChange={val => set({ saturate: val ?? 100 })}
@@ -32,13 +32,13 @@ const ImageFilterPanel = ({ layer, update, blockName }) => {
 
 		{/* Only the Image block: the mask needs its picture's address. */}
 		{'core/image' === blockName && <ColorControl
-			className='mt15'
+			className='bPlMT15'
 			label={__('Recolour', 'b-slider')}
 			value={filter.recolor}
 			onChange={val => set({ recolor: val || undefined })}
 		/>}
 
-		{layer.imgFilter && <Button className='mt5' variant='link' onClick={() => update('imgFilter', undefined, true)}>
+		{layer.imgFilter && <Button className='bPlMT5' variant='link' onClick={() => update('imgFilter', undefined, true)}>
 			{__('Reset', 'b-slider')}
 		</Button>}
 	</>;

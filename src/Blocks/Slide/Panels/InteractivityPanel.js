@@ -37,7 +37,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		{range && <>
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={range.label}
 				value={hover.amount ?? range.initial}
 				onChange={val => update('hover', { amount: val })}
@@ -47,7 +47,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 			/>
 
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Speed (seconds)', 'b-slider')}
 				value={hover.speed ?? 0.3}
 				onChange={val => update('hover', { speed: val })}
@@ -58,12 +58,12 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 		</>}
 
 		{isAlreadyClickable
-			? <Notice status="info" isDismissible={false} className="mt15">
+			? <Notice status="info" isDismissible={false} className="bPlMT15">
 				{__('A button carries its own link — set it on the button itself.', 'b-slider')}
 			</Notice>
 			: <>
 				<SelectControl
-					className="mt15"
+					className="bPlMT15"
 					label={__('On click', 'b-slider')}
 					value={click.action || ''}
 					options={clickActionOpt}
@@ -72,7 +72,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 				{'url' === click.action && <>
 					<TextControl
-						className='mt15'
+						className='bPlMT15'
 						label={__('Link', 'b-slider')}
 						value={click.url || ''}
 						onChange={val => update('click', { url: val })}
@@ -80,7 +80,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 					/>
 
 					<ToggleControl
-						className='mt15'
+						className='bPlMT15'
 						label={__('Open in a new tab', 'b-slider')}
 						checked={Boolean(click.newTab)}
 						onChange={val => update('click', { newTab: val })}
@@ -88,7 +88,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 				</>}
 
 				{'scroll' === click.action && <TipText
-					className='mt15'
+					className='bPlMT15'
 					label={__('Scroll to', 'b-slider')}
 					value={click.selector || ''}
 					onChange={val => update('click', { selector: val })}

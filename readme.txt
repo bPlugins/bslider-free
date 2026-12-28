@@ -173,7 +173,8 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: The Template Library no longer offers the "Animated City Slider" template: its city is drawn with Custom HTML blocks, which are not imported, so it imported without its artwork.
 * Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt. Some entries are shorter and two sections moved into the FAQ, so WordPress.org no longer cuts the end of the readme (Description and the other sections must stay under 2,500 words).
 * Update: Screenshot 11 no longer gives a number of templates.
-* Dev: Plugin Check and a clean install also run on pushes to main and on version tags, so the release commit is checked.
+$1
+* Dev: Built from bpl-tools 3.2.1, the shared library that now holds only free code. The dashboard "Upgrade Pro" button and the Template Library "Get Access" button use an arrow icon instead of a padlock or crown, the editor no longer gets the library's page-wide rules, and its spacing classes have the bPl prefix. The bpl-tools dependencies are installed from its lock file (`npm ci`), so Immer is 11.2.14.
 
 = 2.5.6 - 24 December, 2026 =
 * Security: The HTML of imported templates is cleaned for every user, administrators included, also in the slide titles and descriptions stored in block settings. (2.5.7 replaces this cleaning with a stricter check.)
@@ -274,8 +275,8 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.7 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.7/src), where you can also report bugs and contribute. To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.7` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) at tag `v2.3.0` into a folder named `bpl-tools` next to it.
-2. In the `bpl-tools` folder, run `npm install --omit=dev --legacy-peer-deps`.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.7` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
@@ -359,7 +360,7 @@ This plugin bundles the following libraries.
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
 * **animate.css 4.1.1** (MIT): entry and loop animations, only the effects bSlider offers, compiled into `build/` from `src/animate-effects.css`. https://github.com/animate-css/animate.css
-* **Immer 11.2.26** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
+* **Immer 11.2.14** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **@dnd-kit** (MIT): drag-and-drop reordering in the editor's list panels (through bpl-tools). https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`; in bSlider it contacts no server. https://github.com/bPlugins/bpl-tools

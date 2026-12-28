@@ -20,7 +20,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 		/>
 
 		{fx.gradient && <GradientPicker
-			className='mt10'
+			className='bPlMT10'
 			value={fx.gradient}
 			onChange={val => update('textFx', { gradient: val || DEFAULT_GRADIENT })}
 			gradients={[]}
@@ -28,7 +28,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 		/>}
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			label={__('Text direction', 'b-slider')}
 			value={fx.direction || ''}
 			options={[
@@ -40,7 +40,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 		/>
 
 		{!fx.direction && <TipRange
-			className='mt15'
+			className='bPlMT15'
 			label={__('Curve (°)', 'b-slider')}
 			value={fx.curve ?? 0}
 			onChange={val => update('textFx', { curve: val || undefined })}
@@ -51,7 +51,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 		/>}
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			label={__('Text shadow', 'b-slider')}
 			checked={Boolean(fx.shadow)}
 			onChange={val => update('textFx', { shadow: val ? DEFAULT_SHADOW : undefined })}
@@ -59,14 +59,14 @@ const TextEffectsPanel = ({ layer, update }) => {
 
 		{fx.shadow && <>
 			<ColorControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Shadow colour', 'b-slider')}
 				value={shadow.color}
 				onChange={val => setShadow({ color: val || DEFAULT_SHADOW.color })}
 			/>
 
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Horizontal (px)', 'b-slider')}
 				value={shadow.x}
 				onChange={val => setShadow({ x: val ?? 0 })}
@@ -75,7 +75,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 			/>
 
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Vertical (px)', 'b-slider')}
 				value={shadow.y}
 				onChange={val => setShadow({ y: val ?? 0 })}
@@ -84,7 +84,7 @@ const TextEffectsPanel = ({ layer, update }) => {
 			/>
 
 			<RangeControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Blur (px)', 'b-slider')}
 				value={shadow.blur}
 				onChange={val => setShadow({ blur: val ?? 0 })}

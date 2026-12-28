@@ -26,14 +26,14 @@ const EntryExitPanel = ({ layer, update }) => {
 
 		{entry.effect && <>
 			<SelectControl
-				className='mt15'
+				className='bPlMT15'
 				label={__('Start after', 'b-slider')}
 				value={String(entry.delay ?? 0)}
 				options={entryDelayOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('entry', { delay: parseFloat(val) })}
 			/>
 
-			<ProNotice className='mt10' features={PRO_FEATURES.layerTiming} />
+			<ProNotice className='bPlMT10' features={PRO_FEATURES.layerTiming} />
 		</>}
 
 	</>;

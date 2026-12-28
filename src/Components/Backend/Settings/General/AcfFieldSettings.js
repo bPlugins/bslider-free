@@ -92,7 +92,7 @@ const AcfFieldSettings = ({
             people came for: every field carries its own `Style`, and this is only what they fall
             back to — so it belongs after them, not in front of them. */}
         <div>
-            <Label className="mb10">{__('Default Field Style:', 'b-slider')}</Label>
+            <Label className="bPlMB10">{__('Default Field Style:', 'b-slider')}</Label>
             <PresetPicker value={acfDisplayStyle} onChange={onStyleChange} />
             <small className="bsb_acf_hint">
                 {__('Used by every field left on Default.', 'b-slider')}

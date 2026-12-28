@@ -15,9 +15,9 @@ const GridGeneral = ({ attributes, updateObject }) => {
         <PanelBody className='bPlPanelBody' title={__('Pagination', 'b-slider')} initialOpen={false}>
 
             {/* A queried source sets its own page size in the query panel. */}
-            {!isPostSource(sourceType) && <RangeControl label={__('Per Page', 'b-slider')} labelPosition='side' className='mt10' value={per_page} onChange={val => updateObject('postsQuery', 'per_page', val)} min={1} />}
+            {!isPostSource(sourceType) && <RangeControl label={__('Per Page', 'b-slider')} labelPosition='side' className='bPlMT10' value={per_page} onChange={val => updateObject('postsQuery', 'per_page', val)} min={1} />}
 
-            <SelectControl label={__('Pagination Type', 'b-slider')} className='mt10' options={paginationTypeOpt} value={paginationType} onChange={val => updateObject('grid', 'paginationType', val)} />
+            <SelectControl label={__('Pagination Type', 'b-slider')} className='bPlMT10' options={paginationTypeOpt} value={paginationType} onChange={val => updateObject('grid', 'paginationType', val)} />
 
             <ProNotice features={PRO_FEATURES.gridPagination} />
 

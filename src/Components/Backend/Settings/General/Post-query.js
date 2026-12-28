@@ -26,8 +26,8 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
 
     return (
         <PanelBody className='bPlPanelBody' title={sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Query', 'b-slider'), itemLabel)} initialOpen={false}>
-            <div className="mb20">
-                <Label className='mb5'>{sourceType === 'woo' ? __('Select Product Categories:', 'b-slider') : __('Select Categories:', 'b-slider')}</Label>
+            <div className="bPlMB20">
+                <Label className='bPlMB5'>{sourceType === 'woo' ? __('Select Product Categories:', 'b-slider') : __('Select Categories:', 'b-slider')}</Label>
                 <SelectTokenField
                     value={filterSelected(categoriesList, selectedCategories).map(cat => cat.toString())}
                     onChange={val => updateObject("postsQuery", "selectedCategories", val.map(cat => parseInt(cat)))}
@@ -35,8 +35,8 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
                 />
             </div>
 
-            <div className="mb20">
-                <Label className="mb5">{sourceType === 'woo' ? __('Select Product Tags:', 'b-slider') : __('Select Tags:', 'b-slider')}</Label>
+            <div className="bPlMB20">
+                <Label className="bPlMB5">{sourceType === 'woo' ? __('Select Product Tags:', 'b-slider') : __('Select Tags:', 'b-slider')}</Label>
                 <SelectTokenField
                     value={filterSelected(tagsList, selectedTags)?.map(tag => tag.toString())}
                     onChange={val => updateObject("postsQuery", "selectedTags", val.map(tag => parseInt(tag)))}
@@ -47,7 +47,7 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
             {/* The label goes through RangeControl rather than a `Label` above it, the way the
                 sliders elsewhere in this plugin do it. BaseControl then owns the whole field — label
                 on its own line, slider and number box sharing the row under it. */}
-            <div className="mb20">
+            <div className="bPlMB20">
                 <RangeControl
                     __nextHasNoMarginBottom
                     label={sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Per Page:', 'b-slider'), itemLabel)}
@@ -60,28 +60,28 @@ const PostQuery = ({ updateObject, attributes, getTaxonomy }) => {
                 <small className="bsb_field_hint">{__('Set -1 to show every post.', 'b-slider')}</small>
             </div>
 
-            <div className="mb20">
-                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order By:', 'b-slider'), itemLabel)}</Label>
+            <div className="bPlMB20">
+                <Label className='bPlMB10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order By:', 'b-slider'), itemLabel)}</Label>
                 <SelectControl value={orderby} onChange={val => updateObject("postsQuery", "orderby", val)} options={postsOrdersBy} />
             </div>
 
-            <div className="mb20">
-                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order:', 'b-slider'), itemLabel)}</Label>
+            <div className="bPlMB20">
+                <Label className='bPlMB10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Order:', 'b-slider'), itemLabel)}</Label>
                 <SelectControl value={order} onChange={val => updateObject("postsQuery", "order", val)} options={postsOrders} />
             </div>
 
-            <div className="mb20">
-                <Label className='mb10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Offset:', 'b-slider'), itemLabel)}</Label>
+            <div className="bPlMB20">
+                <Label className='bPlMB10'>{sprintf(/* translators: %s: what the slider shows, such as Posts or Products */ __('%s Offset:', 'b-slider'), itemLabel)}</Label>
                 {/* An emptied field parses to NaN, which would wipe the attribute. */}
                 <NumberControl value={offset} onChange={val => updateObject("postsQuery", "offset", parseInt(val, 10) || 0)} min={0} />
                 <small className="bsb_field_hint">{__('Skips the first N posts. Ignored when `Per Page` is -1.', 'b-slider')}</small>
             </div>
 
-            <div className="mb20">
+            <div className="bPlMB20">
                 <ToggleControl label={__('Show Excerpt from Content', 'b-slider')} checked={isExcerptFromContent} onChange={val => updateObject("postsQuery", "isExcerptFromContent", val)} />
             </div>
 
-            <div className="mb20">
+            <div className="bPlMB20">
                 <RangeControl
                     __nextHasNoMarginBottom
                     label={__('Content Length:', 'b-slider')}

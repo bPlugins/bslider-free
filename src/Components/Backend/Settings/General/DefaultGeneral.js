@@ -35,13 +35,13 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
      * Both toggles appear in the carousel panel and again in the plain slider's options panel; the
      * two differ only in how far the first one sits from the control above it.
      */
-    const visibilityToggles = (topClass = 'mt10') => <>
+    const visibilityToggles = (topClass = 'bPlMT10') => <>
         <ToggleControl className={topClass} label={__('Show Arrow/Navigation', 'b-slider')} checked={arrow.visibility} onChange={(value) => { updateObject('arrow', 'visibility', value) }} />
 
-        <ToggleControl className='mt10' label={__('Show Indicators/Pagination', 'b-slider')} checked={indicator.visibility} onChange={(value) => updateObject('indicator', 'visibility', value)} />
+        <ToggleControl className='bPlMT10' label={__('Show Indicators/Pagination', 'b-slider')} checked={indicator.visibility} onChange={(value) => updateObject('indicator', 'visibility', value)} />
     </>;
 
-    const pauseButtonToggle = <ToggleControl className='mt10' label={<>{__('Show Pause Button', 'b-slider')} <HelpTip label={__('About the pause button', 'b-slider')}>{__('Shows a small button in the top right corner that stops and starts autoplay. It helps visitors who need the slider to stand still, and accessibility rules (WCAG 2.2.2) ask for it.', 'b-slider')}</HelpTip></>} checked={!!attributes.autoplayToggle} onChange={value => setAttributes({ autoplayToggle: value })} />;
+    const pauseButtonToggle = <ToggleControl className='bPlMT10' label={<>{__('Show Pause Button', 'b-slider')} <HelpTip label={__('About the pause button', 'b-slider')}>{__('Shows a small button in the top right corner that stops and starts autoplay. It helps visitors who need the slider to stand still, and accessibility rules (WCAG 2.2.2) ask for it.', 'b-slider')}</HelpTip></>} checked={!!attributes.autoplayToggle} onChange={value => setAttributes({ autoplayToggle: value })} />;
 
     return <>
 
@@ -51,7 +51,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
         {'blocks' !== sourceType && <>
         <PanelBody className='bPlPanelBody' title={__('Title', 'b-slider')} initialOpen={false}>
 
-            <ToggleControl className='mt10' label={__('Import Title From Media Caption', 'b-slider')} checked={titleFCaption} onChange={(val) => setAttributes({ titleFCaption: val })} />
+            <ToggleControl className='bPlMT10' label={__('Import Title From Media Caption', 'b-slider')} checked={titleFCaption} onChange={(val) => setAttributes({ titleFCaption: val })} />
 
             <ProNotice features={PRO_FEATURES.title} />
 
@@ -67,7 +67,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
 
                 {carousel?.isAutoPlay && pauseButtonToggle}
 
-                {carouselStyle === "standard" && <SelectControl className='mt10' label={__('Direction', 'b-slider')} value={caroDirection} options={caroDirectionOpt} onChange={val => updateObject("carousel", "caroDirection", val)} />}
+                {carouselStyle === "standard" && <SelectControl className='bPlMT10' label={__('Direction', 'b-slider')} value={caroDirection} options={caroDirectionOpt} onChange={val => updateObject("carousel", "caroDirection", val)} />}
 
                 <RtlToggle attributes={attributes} setAttributes={setAttributes} />
 
@@ -80,8 +80,8 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
         <PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-slider')} initialOpen={false}>
             {
                 (layoutType === "grid" || layoutType === "carousel" || layoutType === "thumbnails") && <>
-                    <PanelRow className='bsb_device_row mt10'>
-                        <Label className='mb0'>{__('Columns:', 'b-slider')}</Label>
+                    <PanelRow className='bsb_device_row bPlMT10'>
+                        <Label className='bPlMB0'>{__('Columns:', 'b-slider')}</Label>
                         <BDevice device={device} onChange={val => setDevice(val)} />
                     </PanelRow>
 
@@ -91,12 +91,12 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                     <small className="bsb_field_hint">{__('Set a count for each device using the icons above.', 'b-slider')}</small>
 
                     {/* column Gap  */}
-                    <UnitControl className='mt20' label={__('Column Gap:', 'b-slider')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
+                    <UnitControl className='bPlMT20' label={__('Column Gap:', 'b-slider')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
                 </>
             }
 
             {/* row Gap  */}
-            {layoutType === 'grid' && <UnitControl className='mt20' label={__('Row Gap:', 'b-slider')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
+            {layoutType === 'grid' && <UnitControl className='bPlMT20' label={__('Row Gap:', 'b-slider')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
 
             {/* Not for `blocks`: it has no caption to place. Its slides return early in
                 Default.js, before the `captionContent` class this writes is ever built, and a
@@ -104,15 +104,15 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 position instead. */}
             {'blocks' !== sourceType && <SelectControl label={__('Content Position:', 'b-slider')} labelPosition='left' value={position} options={contentPosition} onChange={(val) => { setAttributes({ position: val }) }} />}
 
-            {(arrow?.visibility || 'thumbnails' === layoutType) && 'grid' !== layoutType && <div className='mt20'>
+            {(arrow?.visibility || 'thumbnails' === layoutType) && 'grid' !== layoutType && <div className='bPlMT20'>
                 <ButtonGroupController label={__('Arrow Style:', 'b-slider')} value={arrowStyle} onChange={(arrowStyle) => setAttributes({ arrowStyle })} options={arrowStyles} />
             </div>}
 
-            {isDefaultLayout(layoutType) && <RtlToggle attributes={attributes} setAttributes={setAttributes} className='mt20' />}
+            {isDefaultLayout(layoutType) && <RtlToggle attributes={attributes} setAttributes={setAttributes} className='bPlMT20' />}
 
             {/* Height define option  */}
-            <PanelRow className='bsb_device_row mt20'>
-                <Label className='mb0'>{layoutType === 'grid' ? __('Item Height:', 'b-slider') : __('Slider Height:', 'b-slider')}</Label>
+            <PanelRow className='bsb_device_row bPlMT20'>
+                <Label className='bPlMB0'>{layoutType === 'grid' ? __('Item Height:', 'b-slider') : __('Slider Height:', 'b-slider')}</Label>
                 <BDevice device={device} onChange={val => setDevice(val)} />
             </PanelRow>
 
@@ -121,14 +121,14 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 claim a value nobody chose and leave no way to ask for auto. Every other source
                 crops a picture into a fixed box and has always had a height, so those keep the
                 default in the field. */}
-            <UnitControl className='mb0' value={sourceType === 'blocks' ? sliderHeight[device] : (sliderHeight[device] || height)} placeholder={sourceType === 'blocks' ? __('Auto', 'b-slider') : undefined} onChange={val => { setAttributes({ sliderHeight: { ...sliderHeight, [device]: val } }) }} units={[pxUnit(400), vhUnit(30)]} isResetValueOnUnitChange={true} beforeIcon='grid-view' />
+            <UnitControl className='bPlMB0' value={sourceType === 'blocks' ? sliderHeight[device] : (sliderHeight[device] || height)} placeholder={sourceType === 'blocks' ? __('Auto', 'b-slider') : undefined} onChange={val => { setAttributes({ sliderHeight: { ...sliderHeight, [device]: val } }) }} units={[pxUnit(400), vhUnit(30)]} isResetValueOnUnitChange={true} beforeIcon='grid-view' />
             <small className="bsb_field_hint">{__('Tablet falls back to desktop, and mobile to tablet, wherever a height is left unset.', 'b-slider')}</small>
 
             {/* Boxed: at most this wide and centred; empty fills what the theme gives. */}
-            <UnitControl className='mt20' label={<>{__('Slider Width', 'b-slider')} <HelpTip label={__('About slider width', 'b-slider')}>{__('Keeps the slider at most this wide and centred, for example 1000px. Leave it empty to fill the space the theme gives it.', 'b-slider')}</HelpTip></>} labelPosition='left' value={sliderWidth?.[device] || ''} placeholder={__('Full', 'b-slider')} onChange={val => setAttributes({ sliderWidth: { ...(sliderWidth || {}), [device]: parseFloat(val) > 0 ? val : '' } })} units={[pxUnit(1000), perUnit(80), vwUnit(80)]} isResetValueOnUnitChange={true} />
+            <UnitControl className='bPlMT20' label={<>{__('Slider Width', 'b-slider')} <HelpTip label={__('About slider width', 'b-slider')}>{__('Keeps the slider at most this wide and centred, for example 1000px. Leave it empty to fill the space the theme gives it.', 'b-slider')}</HelpTip></>} labelPosition='left' value={sliderWidth?.[device] || ''} placeholder={__('Full', 'b-slider')} onChange={val => setAttributes({ sliderWidth: { ...(sliderWidth || {}), [device]: parseFloat(val) > 0 ? val : '' } })} units={[pxUnit(1000), perUnit(80), vwUnit(80)]} isResetValueOnUnitChange={true} />
 
             <TipSelect
-                className='mt20'
+                className='bPlMT20'
                 label={__('Reveal on first view', 'b-slider')}
                 value={attributes.firstReveal || ''}
                 options={firstRevealOpt}
@@ -147,25 +147,25 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                     splitting its children apart, and `Animation/Effect:` next to two text buttons
                     runs past the inspector width — the label broke mid-word and the buttons were
                     squeezed. `BtnGroup` places its own label, so the row is not needed. */}
-                <BtnGroup className='mb20' label={__('Animation/Effect:', 'b-slider')} labelPosition='top' value={animation} onChange={val => setAttributes({ animation: val })} options={animationFreeOptions} />
+                <BtnGroup className='bPlMB20' label={__('Animation/Effect:', 'b-slider')} labelPosition='top' value={animation} onChange={val => setAttributes({ animation: val })} options={animationFreeOptions} />
 
-                <SlideSpeed attributes={attributes} setAttributes={setAttributes} initial={['bsb-wipe', 'bsb-wave', 'bsb-parallax'].includes(animation) ? 900 : 600} className='mb20' />
+                <SlideSpeed attributes={attributes} setAttributes={setAttributes} initial={['bsb-wipe', 'bsb-wave', 'bsb-parallax'].includes(animation) ? 900 : 600} className='bPlMB20' />
 
-                <ToggleControl className='mt20' label={__('Autoplay', 'b-slider')} checked={options.ride} onChange={(value) => updateObject('options', 'ride', value)} />
+                <ToggleControl className='bPlMT20' label={__('Autoplay', 'b-slider')} checked={options.ride} onChange={(value) => updateObject('options', 'ride', value)} />
 
                 {options.ride && <>
-                    <NumberControl className='mb10' label={__('Interval(ms)', 'b-slider')} labelPosition='left' value={options.interval} onChange={(value) => updateObject('options', 'interval', parseInt(value))} min={1000} max={10000} />
+                    <NumberControl className='bPlMB10' label={__('Interval(ms)', 'b-slider')} labelPosition='left' value={options.interval} onChange={(value) => updateObject('options', 'interval', parseInt(value))} min={1000} max={10000} />
                     <small className="bsb_field_hint">{__('How long each slide holds before the next one comes in, in milliseconds. 1000 is one second.', 'b-slider')}</small>
 
-                    <ToggleControl className='mt10' label={__('Pause on Mouse over', 'b-slider')} checked={options.pause} onChange={(value) => updateObject('options', 'pause', value)} />
+                    <ToggleControl className='bPlMT10' label={__('Pause on Mouse over', 'b-slider')} checked={options.pause} onChange={(value) => updateObject('options', 'pause', value)} />
 
                     {pauseButtonToggle}
                 </>}
 
                 {/* Already inside `isDefault`, so both toggles apply. */}
-                {visibilityToggles('mt20')}
+                {visibilityToggles('bPlMT20')}
 
-                <ToggleControl className='mt20' label={__('Slide On MouseWheel', 'b-slider')} checked={Boolean(attributes.isMouseWheel)} onChange={val => setAttributes({ isMouseWheel: val })} />
+                <ToggleControl className='bPlMT20' label={__('Slide On MouseWheel', 'b-slider')} checked={Boolean(attributes.isMouseWheel)} onChange={val => setAttributes({ isMouseWheel: val })} />
 
                 <ProNotice features={PRO_FEATURES.sliderOptions} />
             </PanelBody>
@@ -204,7 +204,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
               * without needing a `false` of its own.
               */}
             {['image', 'posts', 'woo'].includes(sourceType) && <ToggleControl
-                className='mt10'
+                className='bPlMT10'
                 label={__('Lightbox on click', 'b-slider')}
                 checked={'lightbox' === image?.link}
                 /* Off writes `link` rather than clearing the key: `none` is what the removed dropdown
@@ -240,7 +240,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 and a slide built from blocks has no one picture to stand for it — see
                 ImageIndicators/SourceType/Blocks, which draws plain dots for that reason. Leaving
                 the choice on show offered a type that rendered the same as Default. */}
-            {'blocks' !== sourceType && <SelectControl className='mt10' label={__('Type', 'b-slider')} value={indicator?.type} labelPosition='left' onChange={(val) => setAttributes({
+            {'blocks' !== sourceType && <SelectControl className='bPlMT10' label={__('Type', 'b-slider')} value={indicator?.type} labelPosition='left' onChange={(val) => setAttributes({
                 indicator: {
                     ...indicator,
                     type: val,
@@ -251,8 +251,8 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 }
             })} options={indicatorOption} />}
 
-            <PanelRow className='mt20 mb10'>
-                <Label className='mb0'>{__('Position:', 'b-slider')}</Label>
+            <PanelRow className='bPlMT20 bPlMB10'>
+                <Label className='bPlMB0'>{__('Position:', 'b-slider')}</Label>
                 <AlignmentMatrixControl value={indicator.position}
                     onChange={val => {
                         setAttributes({
@@ -266,7 +266,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
 
             {/* customEdge marks a value set here; see Style.js for why older values are not applied. */}
             {indicator.position !== 'center center' && <>
-                <UnitControl className='mb20 mt20 marginLeft' label={__('Move From Edge', 'b-slider')} labelPosition='left' value={indicator?.customEdge ? indicator.moveFromEdge : ''} onChange={(val) => setAttributes({ indicator: { ...indicator, moveFromEdge: val, customEdge: true } })} units={[pxUnit(40), perUnit(50)]} isResetValueOnUnitChange={true} />
+                <UnitControl className='bPlMB20 bPlMT20 marginLeft' label={__('Move From Edge', 'b-slider')} labelPosition='left' value={indicator?.customEdge ? indicator.moveFromEdge : ''} onChange={(val) => setAttributes({ indicator: { ...indicator, moveFromEdge: val, customEdge: true } })} units={[pxUnit(40), perUnit(50)]} isResetValueOnUnitChange={true} />
                 <small className='b-slider-warning'>{__('Use a negative or positive value to move in or out.', 'b-slider')}</small>
             </>}
         </PanelBody>}

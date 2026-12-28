@@ -4,7 +4,7 @@ import HelpTip from '../../../Panel/HelpTip';
 import { isRtlSlider } from '../../../../utils/functions';
 
 /** Shown only where slides move sideways (see isRtlSlider). */
-const RtlToggle = ({ attributes, setAttributes, className = 'mt10' }) => {
+const RtlToggle = ({ attributes, setAttributes, className = 'bPlMT10' }) => {
     if (!isRtlSlider({ ...attributes, isRtl: true })) {
         return null;
     }

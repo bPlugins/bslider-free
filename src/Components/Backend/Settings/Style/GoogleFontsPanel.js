@@ -35,7 +35,7 @@ const GoogleFontsPanel = () => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Google Fonts', 'b-slider')} initialOpen={false}>
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Load Google Fonts', 'b-slider')}
 			checked={on}
 			disabled={!canManage || busy}

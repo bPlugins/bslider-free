@@ -17,18 +17,18 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
     return <>
         <div key={index} className="components_button_main" onClick={() => setActiveIndex(index)}>
-            <Label className="mt10" >{__('Slide', 'b-slider')} {sourceType === 'video' ? 'Video' : 'Image'}</Label>
+            <Label className="bPlMT10" >{__('Slide', 'b-slider')} {sourceType === 'video' ? 'Video' : 'Image'}</Label>
 
-            {sourceType === 'video' && <InlineDetailMediaUpload className='mt10' value={video} types={['video']} onChange={val => updateSlider('video', val)} placeholder={__('Enter Video URL', 'b-slider')} />}
+            {sourceType === 'video' && <InlineDetailMediaUpload className='bPlMT10' value={video} types={['video']} onChange={val => updateSlider('video', val)} placeholder={__('Enter Video URL', 'b-slider')} />}
 
             <InlineDetailMediaUpload label={`${sourceType === 'video' ? 'Poster Url' : ''}`} value={img?.url ? { ...img, url: localSamplePicture(img.url) } : img} types={['image']} onChange={val => updateSlider('img', val)} placeholder={__('Enter Image URL', 'b-slider')} />
 
             {/* Where Pro has its per-slide Rewrite with AI button. */}
-            {'image' === sourceType && <ProNotice className='mt10 mb10' features={PRO_FEATURES.slideRewriteAi} />}
+            {'image' === sourceType && <ProNotice className='bPlMT10 bPlMB10' features={PRO_FEATURES.slideRewriteAi} />}
 
             {/* Shown over the poster, and over an inline player until it plays. */}
             {'video' === sourceType && <>
-                <TextControl className='mt15' label={__("Title", 'b-slider')} labelPosition={__('top', 'b-slider')} value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
+                <TextControl className='bPlMT15' label={__("Title", 'b-slider')} labelPosition={__('top', 'b-slider')} value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
 
                 <TextareaControl label={__("Description", 'b-slider')} labelPosition={__('top', 'b-slider')} value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />
             </>}
@@ -50,14 +50,14 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                   * to six names in one sentence, eight lines deep in a 280px column. Two short
                   * sentences read faster than one long one, and nothing is repeated between them.
                   */}
-                <ProNotice className='mt15' features={PRO_FEATURES.slides} />
+                <ProNotice className='bPlMT15' features={PRO_FEATURES.slides} />
 
                 {/* Always, not only while the slider's `Lightbox on click` is on. A free build has no
                     per-slide lightbox settings at all, so there is nothing here for the switch to
                     reveal — the notice is the whole of what this panel says about them, and hiding it
                     behind a setting in another panel would leave an author who has not found that
                     switch believing the feature does not exist. */}
-                <ProNotice className='mt10' features={PRO_FEATURES.lightboxSlide} />
+                <ProNotice className='bPlMT10' features={PRO_FEATURES.lightboxSlide} />
             </>}
         </div>
     </>

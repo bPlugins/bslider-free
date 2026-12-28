@@ -52,8 +52,8 @@ const PostBadges = ({ attributes, updateObject }) => {
             badge={__('New', 'b-slider')}
             initialOpen={false}
         >
-            <div className="mb15">
-                <Label className="mb5">{__('Select Badges to Display:', 'b-slider')}</Label>
+            <div className="bPlMB15">
+                <Label className="bPlMB5">{__('Select Badges to Display:', 'b-slider')}</Label>
                 <SelectTokenField
                     value={activeBadges}
                     onChange={handleBadgesChange}
@@ -100,7 +100,7 @@ const PostBadges = ({ attributes, updateObject }) => {
 
                                     {caption?.display === 'hover' && (
                                         <ToggleControl
-                                            className="mt15"
+                                            className="bPlMT15"
                                             label={__('Show on hover only', 'b-slider')}
                                             checked={cfg.hoverOnly !== false}
                                             onChange={val => setBadgeSetting(badgeKey, 'hoverOnly', val)}
@@ -128,7 +128,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                                     />
 
                                     <div>
-                                        <Label className="mb10">{__('Position:', 'b-slider')}</Label>
+                                        <Label className="bPlMB10">{__('Position:', 'b-slider')}</Label>
                                         {/* Named per badge — one shared name would make both grids a single
                                             radio group, so choosing a corner for one would clear the other. */}
                                         <AnchorPicker
@@ -160,7 +160,7 @@ const PostBadges = ({ attributes, updateObject }) => {
 
                                     {badgeKey === 'sale' && (
                                         <ToggleControl
-                                            className='mt15'
+                                            className='bPlMT15'
                                             label={__('Show Discount Percentage', 'b-slider')}
                                             checked={cfg.showPercentage === true}
                                             onChange={val => setBadgeSetting(badgeKey, 'showPercentage', val)}
@@ -169,15 +169,15 @@ const PostBadges = ({ attributes, updateObject }) => {
 
                                     {badgeKey === 'price' && (
                                         <ToggleControl
-                                            className='mt15'
+                                            className='bPlMT15'
                                             label={__('Show Sale Price Only', 'b-slider')}
                                             checked={cfg.showSaleOnly === true}
                                             onChange={val => setBadgeSetting(badgeKey, 'showSaleOnly', val)}
                                         />
                                     )}
 
-                                    <div className="mt15">
-                                        <Label className="mb10">{__('Style:', 'b-slider')}</Label>
+                                    <div className="bPlMT15">
+                                        <Label className="bPlMB10">{__('Style:', 'b-slider')}</Label>
                                         <PresetPicker
                                             name={`bsbPostBadgePreset-${badgeKey}`}
                                             presets={['chips', 'outline', 'plain', 'ribbon']}
@@ -192,7 +192,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                     </AccordionGroup>
 
                     <div>
-                        <Label className="mb10">{__('Default Badges Style:', 'b-slider')}</Label>
+                        <Label className="bPlMB10">{__('Default Badges Style:', 'b-slider')}</Label>
                         <PresetPicker
                             value={badgeDisplayStyle}
                             onChange={val => updateObject('postsQuery', 'badgeDisplayStyle', val)}
@@ -211,7 +211,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                 <FieldGroup title={__('Animation', 'b-slider')} />
 
                 <SelectControl
-                    className='mt15'
+                    className='bPlMT15'
                     label={__('Effect', 'b-slider')}
                     value={badgeAnimation?.effect ?? 'fadeInUp'}
                     options={[{ label: __('None', 'b-slider'), value: '' }, ...contentAniOption]}
@@ -222,7 +222,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                     {/* Off, the badges follow whichever of the title, text and button finishes last, and
                         there is nothing to set. On, the two fields under it are theirs. */}
                     <ToggleControl
-                        className='mt15'
+                        className='bPlMT15'
                         label={__('Set my own delay', 'b-slider')}
                         checked={'custom' === badgeAnimation?.start}
                         onChange={val => updateObject('badgeAnimation', 'start', val ? 'custom' : 'afterButton')}
@@ -230,7 +230,7 @@ const PostBadges = ({ attributes, updateObject }) => {
 
                     {'custom' === badgeAnimation?.start && <>
                         <RangeControl
-                            className='mt15'
+                            className='bPlMT15'
                             label={__('Delay (s)', 'b-slider')}
                             value={badgeAnimation?.delay ?? 0}
                             onChange={val => updateObject('badgeAnimation', 'delay', val)}
@@ -240,7 +240,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                         />
 
                         <RangeControl
-                            className='mt15'
+                            className='bPlMT15'
                             label={__('Duration (s)', 'b-slider')}
                             value={badgeAnimation?.duration ?? 0.6}
                             onChange={val => updateObject('badgeAnimation', 'duration', val)}
@@ -253,7 +253,7 @@ const PostBadges = ({ attributes, updateObject }) => {
                     {/* Last, and always: the spacing between badges is theirs whichever way the timing is
                         decided above. */}
                     <RangeControl
-                        className='mt15'
+                        className='bPlMT15'
                         label={__('Gap between badges (s)', 'b-slider')}
                         value={badgeAnimation?.stagger ?? 0.12}
                         onChange={val => updateObject('badgeAnimation', 'stagger', val)}
@@ -267,7 +267,7 @@ const PostBadges = ({ attributes, updateObject }) => {
             {/* Below the whole panel, not inside each badge's section — the icon field is in every
                 one of them, and a slider showing a date and an author would print the sentence
                 twice. Only once a badge is chosen, since that is when the icon field exists. */}
-            {activeBadges.length > 0 && <ProNotice className='mt10' features={PRO_FEATURES.iconLibrary} />}
+            {activeBadges.length > 0 && <ProNotice className='bPlMT10' features={PRO_FEATURES.iconLibrary} />}
         </PanelBody>
     );
 };

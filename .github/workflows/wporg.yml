@@ -33,7 +33,7 @@ env:
   INSTALL_COMMAND: npm ci --no-audit --no-fund --legacy-peer-deps   # @wordpress/components has an old peer conflict (as in check.yml)
   BUILD_COMMAND: npm run zip           # build + i18n (wp-cli) + b-slider.zip; must leave the release zip at ZIP_FILE
   ZIP_FILE: ''                         # relative to the plugin folder; default <slug>.zip
-  BPL_TOOLS_REF: 'v2.3.0'   # bpl-tools v2.3.0 (needs Admin/Welcome/Free and Admin/Header/Free, from v2.1.0), as in .bpl-tools-ref
+  BPL_TOOLS_REF: 'v3.2.1'   # bpl-tools v3.2.1, the free-only library (Admin/Header, Admin/Welcome, bPl spacing classes), as in .bpl-tools-ref
   PLUGIN_CHECK_STRICT: 'true'          # warnings fail Plugin Check too
   CHECK_LINKS: 'true'                  # readme links that return 404 fail
   PR_LINT: all                         # pull requests: lint every line (all), or only the changed lines (changed)
@@ -212,7 +212,7 @@ jobs:
       - name: bpl-tools dependencies
         if: env.BPL_TOOLS_REF != ''
         working-directory: bpl-tools
-        run: npm install --omit=dev --no-audit --no-fund --legacy-peer-deps
+        run: npm ci --omit=dev --no-audit --no-fund --legacy-peer-deps
 
       - name: gettext
         run: command -v msgmerge >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gettext; }

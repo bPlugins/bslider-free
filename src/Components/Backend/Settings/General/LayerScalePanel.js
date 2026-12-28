@@ -36,8 +36,8 @@ const LayerScalePanel = ({ attributes, setAttributes, clientId }) => {
 				: __('Turn this on in the Desktop view, so the design width is the width you placed the layers at.', 'b-slider')}
 		/>
 
-		{layerScale.on && <div className='mt15'>
-			<Label className='mb10'>
+		{layerScale.on && <div className='bPlMT15'>
+			<Label className='bPlMB10'>
 				{__('Design width', 'b-slider')}
 				<HelpTip>{__('The slide width the layers were placed at. Narrower screens scale them down by the same share.', 'b-slider')}</HelpTip>
 			</Label>
@@ -51,7 +51,7 @@ const LayerScalePanel = ({ attributes, setAttributes, clientId }) => {
 			/>
 
 			<Button
-				className='mt10'
+				className='bPlMT10'
 				variant='link'
 				disabled={!onDesktop}
 				title={onDesktop ? undefined : __('In the Desktop view', 'b-slider')}
@@ -61,7 +61,7 @@ const LayerScalePanel = ({ attributes, setAttributes, clientId }) => {
 			</Button>
 		</div>}
 
-		<ProNotice className='mt15' features={PRO_FEATURES.layerMotion} />
+		<ProNotice className='bPlMT15' features={PRO_FEATURES.layerMotion} />
 	</PanelBody>;
 };
 

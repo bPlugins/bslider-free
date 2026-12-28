@@ -15,7 +15,7 @@ const GridStyle = ({ attributes, multipleAttrChange }) => {
 
     return (
         paginationType !== 'none' && <PanelBody className='bPlPanelBody' title={`${paginationType === 'pagination' ? 'Pagination' : 'Load More'} Button`} initialOpen={false}>
-            <Typography className="mt20" label={__('Typography:', 'b-slider')} value={typo} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'typo', val)} defaults={{ fontSize: 14 }} />
+            <Typography className="bPlMT20" label={__('Typography:', 'b-slider')} value={typo} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'typo', val)} defaults={{ fontSize: 14 }} />
             <GoogleFontHint typo={typo} />
 
             <ColorsControl className='' label={__('Colors', 'b-slider')} value={cssSafe(colors)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'colors', val)} defaults={{ color: '#fff', bg: '#ff3b5c' }} />
@@ -24,9 +24,9 @@ const GridStyle = ({ attributes, multipleAttrChange }) => {
 
             <BoxControl label={__('Padding', 'b-slider')} values={padding} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'padding', val)} resetValues={{ top: '0px', left: '0px', right: '0px', bottom: '0px' }} />
 
-            <BorderControl className='mt10' label={__('Border', 'b-slider')} value={cssSafe(border)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'border', val)} />
+            <BorderControl className='bPlMT10' label={__('Border', 'b-slider')} value={cssSafe(border)} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'border', val)} />
 
-            <BoxControl className='mt20' label={__('Border Radius', 'b-slider')} values={radius} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'radius', val)} resetValues={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} units={[pxUnit(3), emUnit(2)]} />
+            <BoxControl className='bPlMT20' label={__('Border Radius', 'b-slider')} values={radius} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'radius', val)} resetValues={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} units={[pxUnit(3), emUnit(2)]} />
         </PanelBody>
     );
 };

@@ -10,7 +10,7 @@ const ThumbnailsStyle = ({ attributes, multipleAttrChange }) => {
 
     return <>
         <PanelBody className='bPlPanelBody' title={__('Thumbnails', 'b-slider')} initialOpen={false}>
-            <ColorControl className='mb20' label={__('Overlay Color', 'b-slider')} value={overly?.color} defaultColor="" onChange={(val) => { multipleAttrChange('thumbnails', 'overly', 'color', val) }} />
+            <ColorControl className='bPlMB20' label={__('Overlay Color', 'b-slider')} value={overly?.color} defaultColor="" onChange={(val) => { multipleAttrChange('thumbnails', 'overly', 'color', val) }} />
             <small className="bsb_field_hint">{__('Tints every thumbnail. Leave it empty to show the images untouched.', 'b-slider')}</small>
 
             <ProNotice features={PRO_FEATURES.thumbnailsStyle} />

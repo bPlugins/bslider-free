@@ -783,8 +783,8 @@ svg#bsbSlider {
     /**
      * One gap for the whole ACF area, inside the panels and between them.
      *
-     * The blocks here come from three components that each used to space themselves — an `mt20` on
-     * the settings wrapper, an `mb15` under the display style, an `mt10` on every slot select — so
+     * The blocks here come from three components that each used to space themselves — an `bPlMT20` on
+     * the settings wrapper, an `bPlMB15` under the display style, an `bPlMT10` on every slot select — so
      * every seam in the sidebar was a different size. The value is stated once, below.
      *
      * It has to be a flex `gap` and not a margin: `.bPlPanelBody` carries `margin-top: 0 !important`

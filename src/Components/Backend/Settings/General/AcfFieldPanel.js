@@ -99,7 +99,7 @@ const AcfFieldPanel = ({
 
             {caption?.display === 'hover' && (
                 <ToggleControl
-                    className="mt15"
+                    className="bPlMT15"
                     label={__('Show on hover only', 'b-slider')}
                     checked={cfg.hoverOnly !== false}
                     onChange={val => onFieldChange(field.value, { hoverOnly: val })}
@@ -126,7 +126,7 @@ const AcfFieldPanel = ({
             />
 
             <div>
-                <Label className="mb10">{__('Position:', 'b-slider')}</Label>
+                <Label className="bPlMB10">{__('Position:', 'b-slider')}</Label>
                 {/* Named per field — one shared name would make every field's grid a single radio
                     group, so choosing a corner for one would clear it for all the others. */}
                 <AnchorPicker
@@ -162,7 +162,7 @@ const AcfFieldPanel = ({
                 here that is not about this field alone: `Default` follows the set, so the answer is
                 usually already right and the picker is passed over rather than used. */}
             <div>
-                <Label className="mb10">{__('Style:', 'b-slider')}</Label>
+                <Label className="bPlMB10">{__('Style:', 'b-slider')}</Label>
                 <PresetPicker
                     name={`bsbAcfPreset-${field.value}`}
                     presets={FIELD_PRESETS}
@@ -183,7 +183,7 @@ const AcfFieldPanel = ({
             />
 
             {queriedPosts.length > 0 && <div className="bsb_acf_overrides">
-                <Label className="mb10">
+                <Label className="bPlMB10">
                     {__('Per Item:', 'b-slider')}
                     {overrideCount > 0 && <span className="bsb_override_count">{overrideCount}</span>}
                 </Label>

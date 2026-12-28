@@ -3,7 +3,7 @@ import { RangeControl } from '@wordpress/components';
 import HelpTip from '../../../Panel/HelpTip';
 
 /** Slide change time in ms; empty keeps the layout's own speed. */
-export const SlideSpeed = ({ attributes, setAttributes, initial = 600, className = 'mt20' }) => <RangeControl
+export const SlideSpeed = ({ attributes, setAttributes, initial = 600, className = 'bPlMT20' }) => <RangeControl
     className={className}
     label={<>{__('Transition Speed (ms)', 'b-slider')} <HelpTip label={__('About transition speed', 'b-slider')}>
         {__('How long one slide change takes. Reset goes back to the built-in speed.', 'b-slider')}

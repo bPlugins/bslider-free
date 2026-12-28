@@ -21,7 +21,7 @@ const PartScale = ({ layerScale = {}, setAttributes, clientId }) => {
 	// Off removes it, so the slider saves exactly what it did before.
 	const setOn = (on) => setAttributes({ layerScale: on ? { on: true, width: layerScale.width || measure() } : {} });
 
-	return <div className='mt15'>
+	return <div className='bPlMT15'>
 		<TipToggle
 			label={__('Auto-scale placed parts', 'b-slider')}
 			checked={Boolean(layerScale.on)}
@@ -32,8 +32,8 @@ const PartScale = ({ layerScale = {}, setAttributes, clientId }) => {
 				: __('Turn this on in the Desktop view, so the design width is the width you placed the parts at.', 'b-slider')}
 		/>
 
-		{layerScale.on && <div className='mt10'>
-			<Label className='mb10'>
+		{layerScale.on && <div className='bPlMT10'>
+			<Label className='bPlMB10'>
 				{__('Design width', 'b-slider')}
 				<HelpTip>{__('The slide width the parts were placed at. Narrower slides scale their X and Y down by the same share.', 'b-slider')}</HelpTip>
 			</Label>
@@ -47,7 +47,7 @@ const PartScale = ({ layerScale = {}, setAttributes, clientId }) => {
 			/>
 
 			<Button
-				className='mt10'
+				className='bPlMT10'
 				variant='link'
 				disabled={!onDesktop}
 				title={onDesktop ? undefined : __('In the Desktop view', 'b-slider')}

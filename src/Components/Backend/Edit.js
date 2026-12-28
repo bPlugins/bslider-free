@@ -21,7 +21,7 @@ import { hasOwnBreakpoints } from '../../utils/breakpoints';
 import { syncGoogleFonts } from '../../utils/fontLink';
 import { useLayerDevice } from '../../Blocks/Slide/extensions/layerDevice';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
-// The sidebar markup leans on bpl-tools' `mt*`/`mb*` spacing classes, which live here.
+// The sidebar markup leans on bpl-tools' `bPlMT*`/`bPlMB*` spacing classes, which live here.
 import '../../../../bpl-tools/Components/style.scss';
 
 /** The `rest_base` of the two core taxonomies, which does not match their slug. */

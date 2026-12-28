@@ -9,7 +9,7 @@ const DARK = { title: '#1e1e1e', desc: '#4b5563', btn: '#1e1e1e' };
 const isWhite = color => ['#fff', '#ffffff', 'white'].includes(String(color || '').trim().toLowerCase());
 
 /** Post Types, Default and Carousel: text over the picture, under it, or beside it. */
-const ContentLayout = ({ attributes, setAttributes, className = 'mt15' }) => {
+const ContentLayout = ({ attributes, setAttributes, className = 'bPlMT15' }) => {
     const { sourceType, layoutType, titleColor, descColor, btnColors = {}, cardBgColor } = attributes;
 
     if ('posts' !== sourceType || !['default', 'carousel'].includes(layoutType)) {
@@ -53,7 +53,7 @@ const ContentLayout = ({ attributes, setAttributes, className = 'mt15' }) => {
             onChange={onChange}
         />
 
-        {'overlay' !== current && <ColorControl className='mt10' label={__('Content Background', 'b-slider')} value={cardBgColor} defaultColor='#ffffff' onChange={val => setAttributes({ cardBgColor: val })} />}
+        {'overlay' !== current && <ColorControl className='bPlMT10' label={__('Content Background', 'b-slider')} value={cardBgColor} defaultColor='#ffffff' onChange={val => setAttributes({ cardBgColor: val })} />}
     </>;
 };
 

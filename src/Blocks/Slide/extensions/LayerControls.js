@@ -192,7 +192,7 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 				/>
 
 				{canClip(name) && <TipToggle
-					className='mt15'
+					className='bPlMT15'
 					label={__('Clip overflowing content', 'b-slider')}
 					checked={Boolean(layer.clip)}
 					onChange={val => update('clip', val || undefined, true)}

@@ -49,7 +49,7 @@ const TypographyPanel = ({ layer, update, device = 'desktop' }) => {
 
 		<GoogleFontHint typo={typo} />
 
-		<Flex className='mt15 bsb-device-place' align='center'>
+		<Flex className='bPlMT15 bsb-device-place' align='center'>
 			<Label className=''>
 				{__('Font size', 'b-slider')}
 				<HelpTip>{__('Follows the device shown in the editor (Desktop, Tablet, Mobile). Empty takes the size of the device above. With Auto-scale on, a Tablet or Mobile size is the size seen on that screen. cqw is a percentage of the slider’s width, so the text grows and shrinks with the slider; leave Auto-scale off with it, or the text shrinks twice.', 'b-slider')}</HelpTip>
@@ -59,14 +59,14 @@ const TypographyPanel = ({ layer, update, device = 'desktop' }) => {
 		</Flex>
 
 		<UnitControl
-			className='mt5'
+			className='bPlMT5'
 			value={withUnit(sizes[device])}
 			onChange={setSize}
 			units={SIZE_UNITS}
 			placeholder={'desktop' === device ? __('Theme', 'b-slider') : withUnit(sizes[above]) || __('Theme', 'b-slider')}
 		/>
 
-		{'desktop' !== device && withUnit(sizes[device]) && <Button className='mt5' variant='link' onClick={() => setSize(null)}>
+		{'desktop' !== device && withUnit(sizes[device]) && <Button className='bPlMT5' variant='link' onClick={() => setSize(null)}>
 			{sprintf(/* translators: %s: Desktop or Tablet */ __('Same as %s', 'b-slider'), DEVICE_NAMES[above])}
 		</Button>}
 	</>;

@@ -40,7 +40,7 @@ const BadgeStyle = ({ attributes, setAttributes }) => {
             {/* Text and background as one control, because on a chip they are one decision: a colour that
                 cannot be read on its background is the only way to get this wrong. */}
             <ColorsControl
-                className='mt20'
+                className='bPlMT20'
                 label={__('Colors', 'b-slider')}
                 value={cssSafe(badgeStyle?.colors)}
                 onChange={val => set('colors', val)}

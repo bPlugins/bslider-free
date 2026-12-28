@@ -21,7 +21,7 @@ const SetupNote = ({ supported }) => {
 				? __('To use this, set up an AI service under Settings → Connectors.', 'b-slider')
 				: __('This uses the AI built into WordPress 7.0 and newer. Update WordPress, then set up an AI service under Settings → Connectors.', 'b-slider')}
 		</small>
-		{supported && canManage && <Button className='mt10' variant='secondary' href={adminPage('options-connectors.php')} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</Button>}
+		{supported && canManage && <Button className='bPlMT10' variant='secondary' href={adminPage('options-connectors.php')} target='_blank' rel='noopener noreferrer'>{__('Set up AI', 'b-slider')}</Button>}
 	</>;
 };
 
@@ -62,23 +62,23 @@ const AiSlidesPanel = ({ clientId }) => {
 				disabled={ai.busy}
 			/>
 
-			<div className='bsbAiActions mt10'>
+			<div className='bsbAiActions bPlMT10'>
 				<Button variant='primary' onClick={() => ai.create(brief, count)} disabled={ai.busy || !brief.trim() || !!ai.pending}>
 					{ai.busy ? <><Spinner /> {__('Making slides…', 'b-slider')}</> : __('Create slides', 'b-slider')}
 				</Button>
 			</div>
 
-			{ai.pending && <Notice status='warning' isDismissible={false} className='mt10'>
+			{ai.pending && <Notice status='warning' isDismissible={false} className='bPlMT10'>
 				<p>{__('This slider already has slides. Replace them, or add the new ones at the end?', 'b-slider')}</p>
-				<div className='bsbAiActions mt10'>
+				<div className='bsbAiActions bPlMT10'>
 					<Button variant='primary' isDestructive onClick={ai.replace}>{__('Replace', 'b-slider')}</Button>
 					<Button variant='secondary' onClick={ai.append}>{__('Add to end', 'b-slider')}</Button>
 					<Button variant='tertiary' onClick={ai.cancel}>{__('Cancel', 'b-slider')}</Button>
 				</div>
 			</Notice>}
 
-			{ai.message && <Notice status='success' isDismissible={false} className='mt10'>{ai.message}</Notice>}
-			{ai.error && <Notice status='error' isDismissible={false} className='mt10'>{ai.error}</Notice>}
+			{ai.message && <Notice status='success' isDismissible={false} className='bPlMT10'>{ai.message}</Notice>}
+			{ai.error && <Notice status='error' isDismissible={false} className='bPlMT10'>{ai.error}</Notice>}
 		</div>}
 	</PanelBody>;
 };

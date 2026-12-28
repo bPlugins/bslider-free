@@ -14,7 +14,7 @@ const FlowPlace = ({ layer, update }) => {
 
 	return <>
 		<TipRange
-			className='mt15'
+			className='bPlMT15'
 			label={__('Rotation (°)', 'b-slider')}
 			value={flow.rotate ?? 0}
 			onChange={val => set({ rotate: val || undefined })}
@@ -25,7 +25,7 @@ const FlowPlace = ({ layer, update }) => {
 		/>
 
 		<NumberControl
-			className='mt15'
+			className='bPlMT15'
 			label={__('Z-Index', 'b-slider')}
 			value={flow.z ?? ''}
 			onChange={raw => set({ z: '' === raw || undefined === raw ? undefined : Math.max(0, parseInt(raw, 10) || 0) })}

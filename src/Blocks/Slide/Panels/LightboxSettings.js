@@ -40,31 +40,31 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 
 	return <>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Counter', 'b-slider')}
 		checked={lightbox?.counter !== false}
 		onChange={val => setLightbox({ counter: val })}
 	/>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Thumbnail strip', 'b-slider')}
 		checked={lightbox?.thumbs !== false}
 		onChange={val => setLightbox({ thumbs: val })}
 	/>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Zoom', 'b-slider')}
 		checked={lightbox?.zoom !== false}
 		onChange={val => setLightbox({ zoom: val })}
 	/>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Slideshow', 'b-slider')}
 		checked={lightbox?.slideshow !== false}
 		onChange={val => setLightbox({ slideshow: val })}
 	/>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Fullscreen', 'b-slider')}
 		checked={lightbox?.fullscreen !== false}
 		onChange={val => setLightbox({ fullscreen: val })}
@@ -74,13 +74,13 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 	    before they became switches, so defaulting them off would take something away; these have
 	    never shown, so defaulting them on would add buttons to every lightbox. */}
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Rotate & Flip', 'b-slider')}
 		checked={!!lightbox?.rotate}
 		onChange={val => setLightbox({ rotate: val })}
 	/>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Download', 'b-slider')}
 		checked={!!lightbox?.download}
 		onChange={val => setLightbox({ download: val })}
@@ -96,7 +96,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 	  * is the product's. Same `title` value either way — only the wording changes.
 	  */}
 	<SelectControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Caption', 'b-slider')}
 		value={lightbox?.caption || 'none'}
 		options={[
@@ -117,21 +117,21 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 	    something the visitor never sees. */}
 	{'none' !== (lightbox?.caption || 'none') && <>
 		<ColorControl
-			className='mt10 mb20'
+			className='bPlMT10 bPlMB20'
 			label={__('Caption Color', 'b-slider')}
 			value={lightbox?.captionColor}
 			onChange={val => setLightbox({ captionColor: val })}
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Caption Background', 'b-slider')}
 			checked={!!lightbox?.hasCaptionBg}
 			onChange={val => setLightbox({ hasCaptionBg: val })}
 		/>
 
 		{lightbox?.hasCaptionBg && <ColorControl
-			className='mt10 mb20'
+			className='bPlMT10 bPlMB20'
 			label={__('Background Color', 'b-slider')}
 			value={lightbox?.captionBg}
 			onChange={val => setLightbox({ captionBg: val })}
@@ -150,7 +150,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		  * this panel.
 		  */}
 		<Typography
-			className='mt20 mb20'
+			className='bPlMT20 bPlMB20'
 			label={__('Caption Typography', 'b-slider')}
 			value={lightbox?.captionTypo || {}}
 			onChange={val => setLightbox({ captionTypo: val })}
@@ -158,7 +158,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		<GoogleFontHint typo={lightbox?.captionTypo} />
 
 		<SelectControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Caption Alignment', 'b-slider')}
 			value={lightbox?.captionAlign || ''}
 			options={[
@@ -173,7 +173,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		{/* Whether the box hugs its text or spans the picture. On by default, so a slider saved
 		    before this switch existed keeps the hugging box it already had. */}
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Fit to Content', 'b-slider')}
 			help={lightbox?.captionFitContent !== false ? __('Caption fits to content size', 'b-slider') : __('Caption takes full width', 'b-slider')}
 			checked={lightbox?.captionFitContent !== false}
@@ -186,7 +186,7 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		{/* Wrapped rather than given a `className`: `BoxControl` does not accept one — its props
 		    list has no `className` at all, so the class was silently dropped and the gap never
 		    appeared. The wrapper is what carries the spacing. */}
-		<div className='mt10'>
+		<div className='bPlMT10'>
 			<BoxControl
 				label={__('Caption Margin', 'b-slider')}
 				values={lightbox?.captionMargin}
@@ -196,19 +196,19 @@ const LightboxSettings = ({ lightbox = {}, setLightbox, sourceType, showCaptionC
 		</div>
 	</>}
 
-	<Label className='mt15'>{__('Backdrop', 'b-slider')}</Label>
+	<Label className='bPlMT15'>{__('Backdrop', 'b-slider')}</Label>
 
 	{/* Empty leaves Peekbox's own dark backdrop in place — `paintLightbox` only writes a variable
 	    that was actually set. */}
 	<ColorControl
-		className='mt10 mb20'
+		className='bPlMT10 bPlMB20'
 		label={__('Color', 'b-slider')}
 		value={lightbox?.backdrop}
 		onChange={val => setLightbox({ backdrop: val })}
 	/>
 
 	<RangeControl
-		className='mt10'
+		className='bPlMT10'
 		label={__('Opacity (%)', 'b-slider')}
 		value={undefined === lightbox?.backdropOpacity ? 100 : lightbox.backdropOpacity}
 		min={0}

@@ -49,7 +49,7 @@ const ResponsivePanel = ({ layer, update }) => {
 	return <>
 		{devices.map(({ key, label }, index) => <TipToggle
 			key={key}
-			className={index ? 'mt15' : ''}
+			className={index ? 'bPlMT15' : ''}
 			label={/* translators: %s is a device name — Desktop, Tablet or Mobile. */
 				sprintf(__('Hide on %s', 'b-slider'), label)}
 			checked={Boolean(hideOn[key])}
@@ -59,7 +59,7 @@ const ResponsivePanel = ({ layer, update }) => {
 
 		{!layer.position?.absolute && ['tablet', 'mobile'].map(key => <NumberControl
 			key={`order-${key}`}
-			className='mt15'
+			className='bPlMT15'
 			label={<>
 				{'tablet' === key ? __('Order on Tablet', 'b-slider') : __('Order on Mobile', 'b-slider')}
 				<HelpTip>{__('1 comes first, then 2, and so on, among the blocks beside it; blocks with no number follow, in the order they are placed. For text before the photo on phones, give the text 1 on Mobile. Mobile left empty follows Tablet.', 'b-slider')}</HelpTip>
@@ -71,7 +71,7 @@ const ResponsivePanel = ({ layer, update }) => {
 
 		{hasMotion && devices.map(({ key, label }) => <ToggleControl
 			key={`motion-${key}`}
-			className='mt15'
+			className='bPlMT15'
 			label={/* translators: %s is a device name — Desktop, Tablet or Mobile. */
 				sprintf(__('Animate on %s', 'b-slider'), label)}
 			checked={false !== stillOn[key]}

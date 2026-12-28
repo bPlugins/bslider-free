@@ -42,7 +42,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
      * each field brings its own — see the note beside that rule in editor.scss. Without it the
      * toggles and selects in that panel sit flush against each other with nothing between them.
      */
-    const gap = 'mt15';
+    const gap = 'bPlMT15';
 
     const isPostSource = sourceType === 'posts' || sourceType === 'woo';
 
@@ -115,7 +115,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
         <HelpPanel slug="b-slider" docsLink="https://bplugins.com/docs/b-slider" />
 
         <PanelBody className='bPlPanelBody bsb_panel_source_layout' title={__('Source & Layout', 'b-slider')} initialOpen={true}>
-            <Label className="mt10 mb5">{__('Source Type', 'b-slider')}</Label>
+            <Label className="bPlMT10 bPlMB5">{__('Source Type', 'b-slider')}</Label>
             <div className="bsb_panel_grid_selector">
                 {sourceTypeOpt.map((opt) => (
                     <button
@@ -141,13 +141,13 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
             {isPostSource && postTypes?.length > 0 && (
                 <>
                     <div className="bsb_post_type_select">
-                        <Label className="mt15 mb5">{__('Post Type', 'b-slider')}</Label>
+                        <Label className="bPlMT15 bPlMB5">{__('Post Type', 'b-slider')}</Label>
                         <SelectControl value={dropdownValue} onChange={handlePostTypeSelect} options={postTypeOptions} />
                     </div>
                 </>
             )}
 
-            <Label className="mt15 mb5">{__('Select Layout', 'b-slider')}</Label>
+            <Label className="bPlMT15 bPlMB5">{__('Select Layout', 'b-slider')}</Label>
             <div className="bsb_panel_grid_selector">
                 {/* A `blocks` slider has one layout, Default: its slides arrive as one HTML blob for Bootstrap. */}
                 {(sourceType === 'blocks' ? selectLayoutOpt.filter(opt => opt.value === 'default') : selectLayoutOpt).map((opt) => (
@@ -280,7 +280,7 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
 
             {'hover' === caption?.display && (
                 <div className="bsb-hover-fields-settings" style={{ paddingLeft: '15px', borderLeft: '2px solid #e2e8f0', marginTop: '10px' }}>
-                    <Label className="mb10 mt10">{__('Enable hover for:', 'b-slider')}</Label>
+                    <Label className="bPlMB10 bPlMT10">{__('Enable hover for:', 'b-slider')}</Label>
 
                     {title?.isVisible !== false && (
                         <ToggleControl

@@ -80,7 +80,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							    text readable on a photograph — the commonest thing a slide needs,
 							    and the one thing a plain background colour cannot do. */}
 							<ColorControl
-								className='mt20'
+								className='bPlMT20'
 								label={__('Overlay', 'b-slider')}
 								value={overlay}
 								onChange={val => setAttributes({ overlay: val })}
@@ -88,7 +88,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
 							{/* Ken Burns zoom in is free; Zoom Out and the duration are Pro. */}
 							<ToggleControl
-								className='mt20'
+								className='bPlMT20'
 								label={__('Ken Burns effect', 'b-slider')}
 								checked={Boolean(kenBurns) && hasBgImage}
 								onChange={val => setAttributes({ kenBurns: val })}
@@ -99,7 +99,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 								{__('Needs a background image above.', 'b-slider')}
 							</small>}
 
-							<ProNotice className='mt10' features={PRO_FEATURES.slideBackground} />
+							<ProNotice className='bPlMT10' features={PRO_FEATURES.slideBackground} />
 						</PanelBody>
 
 						<PanelBody className='bPlPanelBody' title={__('Border', 'b-slider')} badge={__('New', 'b-slider')} initialOpen={false}>
@@ -111,7 +111,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							/>
 
 							<BoxControl
-								className='mt10'
+								className='bPlMT10'
 								label={__('Corner radius', 'b-slider')}
 								values={radius}
 								onChange={val => setAttributes({ radius: val })}
@@ -128,7 +128,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							/>
 
 							<SelectControl
-								className='mt20'
+								className='bPlMT20'
 								label={__('Align content', 'b-slider')}
 								value={contentAlign}
 								options={[{ label: __('Default', 'b-slider'), value: '' }, ...alignBtnOpt]}
@@ -138,7 +138,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							{/* Only has room to do anything on a slider taller than its content,
 							    which is the usual case — the height is set on the slider. */}
 							<SelectControl
-								className='mt20'
+								className='bPlMT20'
 								label={__('Vertical position', 'b-slider')}
 								value={verticalAlign}
 								options={[
@@ -163,7 +163,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							    toggle that does nothing — the setting is invisible until
 							    someone happens to paste a URL into a narrow slide. */}
 							<TipToggle
-								className='mt20'
+								className='bPlMT20'
 								label={__('Wrap long words', 'b-slider')}
 								checked={wordWrap}
 								onChange={val => setAttributes({ wordWrap: val })}

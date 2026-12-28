@@ -19,13 +19,13 @@ const Controls = ({ attributes, setAttributes, updateObject }) => {
     return <>
         <ToggleControl className='' label={__("Loop", 'b-slider')} checked={loop} onChange={val => updateObject("carousel", "loop", val)} />
 
-        <ToggleControl className='mt10' label={__("Auto Play", 'b-slider')} checked={isAutoPlay} onChange={val => updateObject("carousel", "isAutoPlay", val)} />
+        <ToggleControl className='bPlMT10' label={__("Auto Play", 'b-slider')} checked={isAutoPlay} onChange={val => updateObject("carousel", "isAutoPlay", val)} />
 
-        {isAutoPlay && <NumberControl className='mt10' label={__("Duration", 'b-slider')} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} onChange={val => updateObject("carousel", "autoPlayDelay", val)} />}
+        {isAutoPlay && <NumberControl className='bPlMT10' label={__("Duration", 'b-slider')} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} onChange={val => updateObject("carousel", "autoPlayDelay", val)} />}
 
-        {setAttributes && <SlideSpeed attributes={attributes} setAttributes={setAttributes} initial={300} className='mt10' />}
+        {setAttributes && <SlideSpeed attributes={attributes} setAttributes={setAttributes} initial={300} className='bPlMT10' />}
 
-        <ToggleControl className='mt10' label={__("Mouse Wheel", 'b-slider')} checked={Boolean(mousewheel)} onChange={val => updateObject("carousel", "mousewheel", val)} />
+        <ToggleControl className='bPlMT10' label={__("Mouse Wheel", 'b-slider')} checked={Boolean(mousewheel)} onChange={val => updateObject("carousel", "mousewheel", val)} />
     </>
 }
 export default Controls;

@@ -99,7 +99,7 @@ const ImageLinksPanel = ({ attributes, setAttributes }) => {
 			disabled={checking}
 		/>
 
-		<Button variant='secondary' className='mt10' onClick={create} disabled={checking || !found.length}>
+		<Button variant='secondary' className='bPlMT10' onClick={create} disabled={checking || !found.length}>
 			{checking && <><Spinner /> {__('Checking links…', 'b-slider')}</>}
 			{!checking && (found.length
 				? sprintf(
@@ -110,7 +110,7 @@ const ImageLinksPanel = ({ attributes, setAttributes }) => {
 				: __('Create slides', 'b-slider'))}
 		</Button>
 
-		{report && report.added > 0 && <Notice status='success' isDismissible={false} className='mt10'>
+		{report && report.added > 0 && <Notice status='success' isDismissible={false} className='bPlMT10'>
 			{sprintf(
 				/* translators: %d: how many slides were made. */
 				_n('Created %d slide.', 'Created %d slides.', report.added, 'b-slider'),
@@ -118,7 +118,7 @@ const ImageLinksPanel = ({ attributes, setAttributes }) => {
 			)}
 		</Notice>}
 
-		{report && report.broken.length > 0 && <Notice status='warning' isDismissible={false} className='mt10'>
+		{report && report.broken.length > 0 && <Notice status='warning' isDismissible={false} className='bPlMT10'>
 			{sprintf(
 				/* translators: %d: how many links could not be loaded as images. */
 				_n('%d link did not load as an image and was left out:', '%d links did not load as images and were left out:', report.broken.length, 'b-slider'),
@@ -127,7 +127,7 @@ const ImageLinksPanel = ({ attributes, setAttributes }) => {
 			<ul className='bsbLinkList'>{report.broken.map(url => <li key={url}>{url}</li>)}</ul>
 		</Notice>}
 
-		{report && report.cut > 0 && <Notice status='warning' isDismissible={false} className='mt10'>
+		{report && report.cut > 0 && <Notice status='warning' isDismissible={false} className='bPlMT10'>
 			{sprintf(
 				/* translators: 1: the most links one paste takes, 2: how many were not used. */
 				__('Only the first %1$d links were used; %2$d more were left out.', 'b-slider'),

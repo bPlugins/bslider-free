@@ -213,7 +213,7 @@ const AcfConfigure = ({ attributes, setAttributes, updateObject, queriedPosts = 
         </Notice>}
 
         {acfOptions.length > 0 && <>
-            <Label className="mb5">{__('Select ACF Fields:', 'b-slider')}</Label>
+            <Label className="bPlMB5">{__('Select ACF Fields:', 'b-slider')}</Label>
 
             <SelectTokenField
                 value={selectedAcfFields}
@@ -272,7 +272,7 @@ const AcfConfigure = ({ attributes, setAttributes, updateObject, queriedPosts = 
             field actually is: a slider with five fields would otherwise carry five copies of the
             same sentence, each behind a different accordion. Only once there are fields to put an
             icon on — the notice is about a control that is not on screen until then. */}
-        {acfOptions.length > 0 && hasAcfInPlay && <ProNotice className='mt10' features={PRO_FEATURES.iconLibrary} />}
+        {acfOptions.length > 0 && hasAcfInPlay && <ProNotice className='bPlMT10' features={PRO_FEATURES.iconLibrary} />}
     </PanelBody>
 }
 export default AcfConfigure;

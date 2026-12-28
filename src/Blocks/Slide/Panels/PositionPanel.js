@@ -159,14 +159,14 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 
 		{position.absolute && <>
 			{inSlide && <TipToggle
-				className='mt15'
+				className='bPlMT15'
 				label={__('Show on all slides', 'b-slider')}
 				checked={Boolean(position.static)}
 				onChange={setStatic}
 				tip={__('Shows this layer over every slide, in the same place; it stays still while the slides change.', 'b-slider')}
 			/>}
 
-			{onDevice && <Flex className='mt15 bsb-device-place' align='center'>
+			{onDevice && <Flex className='bPlMT15 bsb-device-place' align='center'>
 				<span className='bsb-device-badge'>
 					{DEVICE_NAMES[device]}
 					<HelpTip>{__('Anchor, X, Y, Width, Height and Full slide set here are for this device only. The rest is shared with every device.', 'b-slider')}</HelpTip>
@@ -178,15 +178,15 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 			</Flex>}
 
 			{inSlide && <TipToggle
-				className='mt15'
+				className='bPlMT15'
 				label={__('Full slide (ignore padding)', 'b-slider')}
 				checked={'slide' === offset.area}
 				onChange={setFullSlide}
 				tip={__('X and Y count from the slide\'s own edges instead of the content area inside the slide\'s padding. Good for a logo right in the corner.', 'b-slider')}
 			/>}
 
-			<div className='mt15'>
-				<Label className='mb10'>{__('Anchor', 'b-slider')}</Label>
+			<div className='bPlMT15'>
+				<Label className='bPlMB10'>{__('Anchor', 'b-slider')}</Label>
 				{/* Named per block, or every layer's grid would form one radio group. */}
 				<AnchorPicker
 					name={`bsbLayerAnchor-${clientId}`}
@@ -195,7 +195,7 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 				/>
 			</div>
 
-			<Flex className='mt15' align='flex-start'>
+			<Flex className='bPlMT15' align='flex-start'>
 				<FlexBlock>
 					<UnitControl
 						label={__('X', 'b-slider')}
@@ -215,7 +215,7 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 				</FlexBlock>
 			</Flex>
 
-			<Flex className='mt15' align='flex-start'>
+			<Flex className='bPlMT15' align='flex-start'>
 				<FlexBlock>
 					<UnitControl
 						label={__('Width', 'b-slider')}
@@ -239,7 +239,7 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 				</FlexBlock>
 			</Flex>
 
-			<Flex className='mt15' align='flex-start'>
+			<Flex className='bPlMT15' align='flex-start'>
 				<FlexBlock>
 					<NumberControl
 						label={__('Rotation', 'b-slider')}
@@ -262,8 +262,8 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 				</FlexBlock>
 			</Flex>
 
-			<div className='mt15'>
-				<Label className='mb10'>{__('Layer Order', 'b-slider')}</Label>
+			<div className='bPlMT15'>
+				<Label className='bPlMB10'>{__('Layer Order', 'b-slider')}</Label>
 				<Flex justify='flex-start' gap={1}>
 					{ORDER_ACTIONS.map(action => <Button
 						key={action.key}
@@ -277,7 +277,7 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 			</div>
 
 			<TipToggle
-				className='mt15'
+				className='bPlMT15'
 				label={__('Lock position', 'b-slider')}
 				checked={Boolean(lock?.move)}
 				onChange={setLocked}
@@ -285,14 +285,14 @@ const PositionPanel = ({ layer, update, clientId, device = 'desktop' }) => {
 			/>
 
 			<TipToggle
-				className='mt15'
+				className='bPlMT15'
 				label={__('Hide on canvas', 'b-slider')}
 				checked={hiddenOnCanvas}
 				onChange={val => setLayerHidden(clientId, val)}
 				tip={__('Hides the layer in the editor only, to reach the ones behind it. The page still shows it, and a reload brings it back.', 'b-slider')}
 			/>
 
-			<ProNotice className='mt15' features={PRO_FEATURES.layerPosition} />
+			<ProNotice className='bPlMT15' features={PRO_FEATURES.layerPosition} />
 		</>}
 	</>;
 };
