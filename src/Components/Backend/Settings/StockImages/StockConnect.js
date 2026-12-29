@@ -34,12 +34,12 @@ const StockConnect = ({ canConnect, onConnected }) => {
 		{
 			icon: search,
 			title: __('Your search words', 'b-slider'),
-			desc: __('Sent to Openverse from your browser, and to Pixabay and Unsplash through the bPlugins stock service.', 'b-slider'),
+			desc: __('Sent to Openverse from your browser, and to Pixabay through the bPlugins stock service.', 'b-slider'),
 		},
 		{
 			icon: download,
 			title: __('The photo you pick', 'b-slider'),
-			desc: __('It is downloaded into your Media Library. Unsplash is told the photo was downloaded.', 'b-slider'),
+			desc: __('It is downloaded into your Media Library.', 'b-slider'),
 		},
 		{
 			icon: image,
@@ -53,7 +53,7 @@ const StockConnect = ({ canConnect, onConnected }) => {
 			<span className='bsbStockConnectLogo'><Icon icon={image} size={28} /></span>
 
 			<h2>{__('Connect to Stock Images', 'b-slider')}</h2>
-			<p className='bsbStockConnectIntro'>{__('Free photos are searched on Openverse, Pixabay and Unsplash. Nothing is sent to them until you connect.', 'b-slider')}</p>
+			<p className='bsbStockConnectIntro'>{__('Free photos are searched on Openverse and Pixabay. Nothing is sent to them until you connect.', 'b-slider')}</p>
 
 			<div className='bsbStockConnectList'>
 				<p className='bsbStockConnectHeading'>{__('Shared while you browse', 'b-slider')}</p>

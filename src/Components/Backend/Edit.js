@@ -239,8 +239,9 @@ const Edit = (props) => {
 export default compose(
 	withSelect((select, { attributes }) => {
 
-		const currentPostId = select('core/editor').getCurrentPostId();
-		const CPTType = select('core/editor').getCurrentPostType?.();
+		// The Widgets screen and the Site Editor's template parts may run without the core/editor store.
+		const currentPostId = select('core/editor')?.getCurrentPostId?.();
+		const CPTType = select('core/editor')?.getCurrentPostType?.();
 
 		if (["", "image", "blocks"].includes(attributes.sourceType)) {
 

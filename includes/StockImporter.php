@@ -20,7 +20,6 @@ class StockImporter {
 	const META = [
 		'openverse' => '_b_slider_openverse_id',
 		'pixabay'   => '_b_slider_pixabay_id',
-		'unsplash'  => '_b_slider_unsplash_id',
 	];
 
 	const LICENSES = [ 'pdm', 'cc0' ];
@@ -98,7 +97,7 @@ class StockImporter {
 					'source' => [
 						'type'    => 'string',
 						'default' => 'openverse',
-						'enum'    => [ 'openverse', 'unsplash', 'pixabay' ],
+						'enum'    => [ 'openverse', 'pixabay' ],
 					],
 					'id'     => [
 						'type'     => 'string',
@@ -120,7 +119,7 @@ class StockImporter {
 					'source'      => [
 						'type'     => 'string',
 						'required' => true,
-						'enum'     => [ 'unsplash', 'pixabay' ],
+						'enum'     => [ 'pixabay' ],
 					],
 					'q'           => [
 						'type'              => 'string',
@@ -201,25 +200,6 @@ class StockImporter {
 	}
 
 	/**
-	 * Whether a URL is an Unsplash image.
-	 *
-	 * @param mixed $url The URL.
-	 */
-	private static function is_unsplash_image( $url ) {
-		return 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) && 'images.unsplash.com' === wp_parse_url( $url, PHP_URL_HOST );
-	}
-
-	/**
-	 * Whether a URL is an image of the given source.
-	 *
-	 * @param mixed $source The photo source.
-	 * @param mixed $url    The URL.
-	 */
-	private static function is_source_image( $source, $url ) {
-		return 'pixabay' === $source ? self::is_pixabay_image( $url ) : self::is_unsplash_image( $url );
-	}
-
-	/**
 	 * Sends a request to an allowed host.
 	 *
 	 * @param mixed $method The HTTP method.
@@ -283,7 +263,7 @@ class StockImporter {
 			$id        = (string) ( $photo['id'] ?? '' );
 			$thumbnail = (string) ( $photo['thumbnail'] ?? '' );
 
-			if ( ! preg_match( '/^[A-Za-z0-9_-]{1,40}$/', $id ) || ! self::is_source_image( $source, $thumbnail ) ) {
+			if ( ! preg_match( '/^[A-Za-z0-9_-]{1,40}$/', $id ) || ! self::is_pixabay_image( $thumbnail ) ) {
 				continue;
 			}
 
@@ -333,8 +313,6 @@ class StockImporter {
 
 		if ( 'pixabay' === $source ) {
 			$photo = self::pixabay_photo( $id );
-		} elseif ( 'unsplash' === $source ) {
-			$photo = self::unsplash_photo( $id );
 		} else {
 			$photo = self::openverse_photo( $id );
 		}
@@ -436,47 +414,6 @@ class StockImporter {
 			'url'         => $photo['url'],
 			'title'       => $title,
 			'description' => self::pixabay_credit( $photo, $creator ),
-		];
-	}
-
-	/**
-	 * The proxy's download call also tells Unsplash the photo was used, as the Unsplash API asks.
-	 *
-	 * @param mixed $id The photo ID.
-	 */
-	private static function unsplash_photo( $id ) {
-		$photo = self::remote(
-			'POST',
-			self::proxy() . '/unsplash/download',
-			[
-				'headers' => [
-					'Accept' => 'application/json',
-					'Content-Type' => 'application/json',
-				],
-				'body'    => wp_json_encode( [ 'id' => $id ] ),
-			]
-		);
-
-		if ( is_wp_error( $photo ) ) {
-			return $photo;
-		}
-
-		if ( empty( $photo['url'] ) || ! self::is_unsplash_image( $photo['url'] ) ) {
-			return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
-		}
-
-		$creator = self::clean( $photo['creator'] ?? '' );
-		$title   = self::clean( $photo['title'] ?? '' );
-
-		if ( '' === $title && $creator ) {
-			/* translators: %s: photographer name. */
-			$title = sprintf( __( 'Photo by %s', 'b-slider' ), $creator );
-		}
-
-		return [
-			'url'         => $photo['url'],
-			'title'       => $title,
-			'description' => self::unsplash_credit( $photo, $creator ),
 		];
 	}
 
@@ -627,24 +564,6 @@ class StockImporter {
 			? sprintf( __( 'Image by %1$s from %2$s', 'b-slider' ), self::link( $photo['creatorUrl'] ?? '', $creator ), $pixabay )
 			/* translators: %s: Pixabay. */
 			: sprintf( __( 'Image from %s', 'b-slider' ), $pixabay );
-
-		return wp_kses_post( $credit );
-	}
-
-	/**
-	 * Credit line for an Unsplash photo.
-	 *
-	 * @param mixed $photo   The photo details.
-	 * @param mixed $creator The creator.
-	 */
-	private static function unsplash_credit( $photo, $creator ) {
-		$unsplash = self::link( $photo['link'] ?? 'https://unsplash.com/?utm_source=bslider&utm_medium=referral', 'Unsplash' );
-
-		$credit = $creator
-			/* translators: 1: photographer name, 2: Unsplash. */
-			? sprintf( __( 'Photo by %1$s on %2$s', 'b-slider' ), self::link( $photo['creatorUrl'] ?? '', $creator ), $unsplash )
-			/* translators: %s: Unsplash. */
-			: sprintf( __( 'Photo from %s', 'b-slider' ), $unsplash );
 
 		return wp_kses_post( $credit );
 	}

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.9
+Stable tag: 2.5.10
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -54,7 +54,7 @@ https://www.youtube.com/watch?v=Zy23dW0uQDc
 - **Post & Product Badges**: Date, author, price, sale or discount badges, animated and styled.
 - **Video Sliders**: Popup or inline playback with autoplay, loop and mute, and the play, rewind, progress, time and mute buttons you choose.
 - **Image Lightbox**: Open slide pictures full size as one gallery, with captions, zoom, slideshow, fullscreen and download.
-- **Stock Images**: Search free photos from Openverse, Pixabay and Unsplash inside the media window and add one to your slide in a click.
+- **Stock Images**: Search free photos from Openverse and Pixabay inside the media window and add one to your slide in a click.
 
 === bSlider Pro ===
 [bSlider Pro](https://bplugins.com/products/b-slider/pricing/) is a separate plugin, sold on bplugins.com, with more sources, layouts and animation options. Its code is not in this plugin, and everything in this plugin works without it. bSlider Pro adds:
@@ -158,7 +158,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 3. Four layouts: Default, Carousel, Grid and Thumbnails.
 4. Template Library: start from a ready-made template and change anything you like.
 5. Build slides from Gutenberg blocks and give each block an entry animation.
-6. Stock Images: search free photos from Openverse, Unsplash and Pixabay in the media window.
+6. Stock Images: search free photos from Openverse and Pixabay in the media window.
 7. Effect, speed, autoplay, pause on hover, arrows and dots, all in the sidebar.
 8. Style the arrows, dots, titles and descriptions.
 9. WooCommerce products in a carousel.
@@ -167,6 +167,10 @@ Please report security bugs found in the source code of the bSlider plugin throu
 12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
+
+= 2.5.10 - 29 December, 2026 =
+* Fix: The Slider block no longer shows "This block has encountered an error" under Appearance › Widgets, where the post editor's data is not loaded.
+* Change: Unsplash is removed from the Stock Images tab, because Unsplash's API terms ask sites to load its photos from Unsplash instead of keeping a copy. Openverse and Pixabay stay, and photos you imported from Unsplash earlier stay in your Media Library.
 
 = 2.5.9 - 28 December, 2026 =
 * Security: Posts and WooCommerce sliders build their excerpts through WordPress's own content and excerpt filters, so text that a membership or paywall plugin hides on the post's page stays hidden in the slider and in its "load more" requests. Products hidden from the shop catalogue are not listed.
@@ -252,6 +256,9 @@ Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider
 
 == Upgrade Notice ==
 
+= 2.5.10 =
+The Slider block works in the Widgets screen again. Unsplash is removed from the Stock Images tab; Openverse and Pixabay stay.
+
 = 2.5.9 =
 Security fixes for posts sliders, the slider's styles and the alignment, and the Template Library. Existing sliders keep working. Clear your page cache after updating.
 
@@ -287,15 +294,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.9 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.9/src). To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.10 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.10/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.9` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.10` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.5–2.5.8 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
+* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.5–2.5.9 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
 
 == External Services ==
 
@@ -357,13 +364,13 @@ Used by the Stock Images tab in the media window. The tab is off until a site ad
 * **Endpoint:** `api.openverse.org`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
 * **Terms:** https://docs.openverse.org/terms_of_service.html — **Privacy:** https://wordpress.org/about/privacy/
 
-= Pixabay and Unsplash (through the bPlugins stock service) =
-Used by the Stock Images tab when you choose Pixabay or Unsplash, only after an administrator has connected the tab (see Openverse above), and only when you search there or pick a photo.
+= Pixabay (through the bPlugins stock service) =
+Used by the Stock Images tab when you choose Pixabay, only after an administrator has connected the tab (see Openverse above), and only when you search there or pick a photo.
 
-* **What is sent:** your server sends the search words and page number, or the picked photo's ID, to the bPlugins stock service, which asks Pixabay or Unsplash with bPlugins' own API keys. Nothing about your visitors is sent; the service uses your server's IP address only to limit requests per site. Thumbnails load in your browser from Pixabay and Unsplash.
-* **The photo you pick** is downloaded into your Media Library, so your visitors' browsers load it from your site, not from Pixabay or Unsplash. For an Unsplash photo, Unsplash is also told the photo was downloaded, as its API asks.
-* **Endpoints:** `https://api.bplugins.com/wp-json/bpl-stock/v1/`, `https://pixabay.com`, `https://cdn.pixabay.com` and `https://images.unsplash.com`
-* **Terms:** https://bplugins.com/terms-of-service/, https://pixabay.com/service/terms/ and https://unsplash.com/terms — **Privacy:** https://bplugins.com/privacy-policy/, https://pixabay.com/service/privacy/ and https://unsplash.com/privacy
+* **What is sent:** your server sends the search words and page number, or the picked photo's ID, to the bPlugins stock service, which asks Pixabay with bPlugins' own API key. Nothing about your visitors is sent; the service uses your server's IP address only to limit requests per site. Thumbnails load in your browser from Pixabay.
+* **The photo you pick** is downloaded into your Media Library, so your visitors' browsers load it from your site, not from Pixabay.
+* **Endpoints:** `https://api.bplugins.com/wp-json/bpl-stock/v1/`, `https://pixabay.com` and `https://cdn.pixabay.com`
+* **Terms:** https://bplugins.com/terms-of-service/ and https://pixabay.com/service/terms/ — **Privacy:** https://bplugins.com/privacy-policy/ and https://pixabay.com/service/privacy/
 
 == Third-Party Libraries ==
 

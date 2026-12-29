@@ -375,13 +375,14 @@ const General = ({ attributes, setAttributes, clientId, activeIndex, setActiveIn
 export default withSelect((select, { attributes, clientId }) => {
 
     const { getPostTypes, getTaxonomies, getEntityRecords } = select('core');
-    const { getDeviceType, getCurrentPostType, getCurrentPostId } = select('core/editor');
+    // The Widgets screen has no core/editor store: every value then falls back.
+    const { getDeviceType, getCurrentPostType, getCurrentPostId } = select('core/editor') ?? {};
 
     const { post_type } = attributes;
     const taxonomies = getTaxonomies({ per_page: -1 });
 
     return {
-        device: getDeviceType()?.toLowerCase(),
+        device: getDeviceType?.()?.toLowerCase() ?? 'desktop',
 
         // Gates the data-loss confirm in `handleSourceSelect` — only worth asking about if the
         // slide actually has content built into it.
@@ -389,9 +390,9 @@ export default withSelect((select, { attributes, clientId }) => {
 
         postTypes: getPostTypes({ per_page: -1 })?.filter(p => POST_TYPES.includes(p.slug))?.map(({ name, slug }) => ({ label: name, value: slug })),
 
-        currentPostType: getCurrentPostType(),
+        currentPostType: getCurrentPostType?.(),
 
-        currentPostId: getCurrentPostId(),
+        currentPostId: getCurrentPostId?.(),
 
         allTaxonomies: 'post' === post_type ? taxonomies?.filter(tax => tax.types.includes('post')).filter(tax => tax.slug !== 'category' && tax.slug !== 'post_tag') : taxonomies?.filter(tax => tax.types.includes(post_type)),
 

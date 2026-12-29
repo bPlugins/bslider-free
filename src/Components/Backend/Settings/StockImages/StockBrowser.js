@@ -6,18 +6,15 @@ import useStockSearch from '../../../../hooks/useStockSearch';
 import StockConnect, { setStockConsent } from './StockConnect';
 import './style.scss';
 
-const UNSPLASH = 'https://unsplash.com/?utm_source=bslider&utm_medium=referral';
 const PIXABAY = 'https://pixabay.com/';
 
 const LICENSES = {
 	openverse: { url: 'https://creativecommons.org/publicdomain/zero/1.0/', label: 'CC0 / Public Domain' },
-	unsplash: { url: 'https://unsplash.com/license', label: 'Unsplash License' },
 	pixabay: { url: 'https://pixabay.com/service/license-summary/', label: 'Pixabay Content License' },
 };
 
 const SOURCES = [
 	{ value: 'openverse', label: 'Openverse' },
-	{ value: 'unsplash', label: 'Unsplash' },
 	{ value: 'pixabay', label: 'Pixabay' },
 ];
 
@@ -145,7 +142,6 @@ const StockSearch = ({ onImported, multiple = false, canConnect, onDisconnected 
 		</div>}
 
 		<p className='bsbStockCredit'>
-			{'unsplash' === from && <>{__('Photos from', 'b-slider')} <ExternalLink href={UNSPLASH}>Unsplash</ExternalLink>.</>}
 			{'pixabay' === from && <>{__('Images from', 'b-slider')} <ExternalLink href={PIXABAY}>Pixabay</ExternalLink>.</>}
 			{'openverse' === from && <>{__('Public domain photos (CC0 / PDM) from', 'b-slider')} <ExternalLink href='https://openverse.org/'>Openverse</ExternalLink>.</>}
 			{' '}{multiple ? __('Click photos to add them to your Media Library and to this pick.', 'b-slider') : __('Clicking a photo adds it to your Media Library and selects it.', 'b-slider')}
