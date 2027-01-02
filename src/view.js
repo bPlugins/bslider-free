@@ -94,6 +94,13 @@ export const mountSliders = (scope = document) => {
 		}
 		ownSliderId(sliderEl, attributes);
 
+		// Lists typed by hand in another form would stop the slider.
+		['selectedBadges', 'selectedAcfFields'].forEach(key => {
+			if (attributes.postsQuery?.[key] && !Array.isArray(attributes.postsQuery[key])) {
+				attributes.postsQuery[key] = [];
+			}
+		});
+
 		// The site's "Load Google Fonts" setting, from render.php; bpl-tools keeps them off until told.
 		syncGoogleFonts(attributes);
 		const nonce = JSON.parse(sliderEl.dataset.nonce);
@@ -139,7 +146,8 @@ const mountWhenReady = (tries = 0) => {
 
 // Speed plugins can hold scripts back until after these events; a slider that already runs is skipped.
 if ('complete' === document.readyState) {
-	mountWhenReady();
+	// After this file has run to its end: RenderLayout below does not exist yet.
+	setTimeout(mountWhenReady);
 } else {
 	document.addEventListener('DOMContentLoaded', () => mountSliders(document));
 	window.addEventListener('load', () => mountSliders(document));

@@ -54,7 +54,7 @@ addFilter('editor.BlockListBlock', 'b-slider/layer-editor-props', createHigherOr
 	/* Editor-only label of hidden devices, read by editor.scss; must never reach post_content. */
 	const hiddenOn = Object.entries(props.attributes.bsbLayer?.visibility?.hideOn || {})
 		.filter(([, isHidden]) => isHidden)
-		.map(([name]) => name.charAt(0).toUpperCase() + name.slice(1));
+		.map(([name]) => ({ desktop: __('Desktop', 'b-slider'), tablet: __('Tablet', 'b-slider'), mobile: __('Mobile', 'b-slider') }[name] || name));
 
 	return <BlockListBlock
 		{...props}

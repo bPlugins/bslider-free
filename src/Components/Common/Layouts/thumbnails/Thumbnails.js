@@ -9,7 +9,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
 import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../../utils/config';
-import { isEmbedVideo, isRtlSlider, safeMediaUrl, slideSpeedMs } from '../../../../utils/functions';
+import { gapValue, holdTime, isEmbedVideo, isRtlSlider, safeMediaUrl, slideCount, slideSpeedMs } from '../../../../utils/functions';
 import { arrowSvg } from '../../../../utils/arrows';
 import ImageItem from '../../single-item/ImageItem';
 import PostItem from '../../single-item/PostItem';
@@ -45,13 +45,13 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
     const bp = breakpointsOf(attributes);
     const breakpoints = {
         0: {
-            slidesPerView: columns?.mobile
+            slidesPerView: slideCount(columns?.mobile)
         },
         [bp.mobile + 1]: {
-            slidesPerView: columns?.tablet
+            slidesPerView: slideCount(columns?.tablet)
         },
         [bp.tablet + 1]: {
-            slidesPerView: columns?.desktop
+            slidesPerView: slideCount(columns?.desktop)
         }
     };
 
@@ -62,7 +62,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         loop,
         mousewheel: mousewheel ? { releaseOnEdges: true } : false,
         // This layout has no pause button, so it stands still for visitors who ask for less motion.
-        autoplay: isAutoPlay && !prefersReducedMotion() ? { delay: autoPlayDelay } : false,
+        autoplay: isAutoPlay && !prefersReducedMotion() ? { delay: holdTime(autoPlayDelay) } : false,
         className: "bsb-main-slider",
         // The Thumbnails layout always shows its arrows in the free plugin.
         navigation: {
@@ -76,7 +76,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         modules: [FreeMode, Thumbs],
         freeMode: true,
         loop: true,
-        spaceBetween: columnGap,
+        spaceBetween: gapValue(columnGap),
         breakpoints,
         watchSlidesProgress: true,
         className: `bsb-slider-thumbnail bsb-thumbnail-${position?.desktop}`

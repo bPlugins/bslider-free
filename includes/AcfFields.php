@@ -626,11 +626,26 @@ class AcfFields {
 	}
 
 	/**
-	 * Title of a post given as an object or an ID.
+	 * Title of a post given as an object, an ID or (page link) its address. Empty for a draft, private, scheduled or
+	 * deleted post, because visitors see this text.
 	 *
 	 * @param mixed $item The item.
 	 */
 	private static function post_title_of( $item ) {
+		if ( $item instanceof \WP_Post ) {
+			$id = $item->ID;
+		} elseif ( is_array( $item ) ) {
+			$id = $item['ID'] ?? $item['id'] ?? 0;
+		} elseif ( is_string( $item ) && ! is_numeric( $item ) ) {
+			$id = url_to_postid( $item );
+		} else {
+			$id = $item;
+		}
+
+		if ( is_numeric( $id ) && (int) $id > 0 && ! is_post_status_viewable( (string) get_post_status( (int) $id ) ) ) {
+			return '';
+		}
+
 		if ( $item instanceof \WP_Post ) {
 			return $item->post_title;
 		}
@@ -645,11 +660,18 @@ class AcfFields {
 	}
 
 	/**
-	 * Name of a term given as an object or an ID.
+	 * Name of a term given as an object or an ID. Empty for a term of a taxonomy that is not public.
 	 *
 	 * @param mixed $item The item.
 	 */
 	private static function term_name_of( $item ) {
+		$id   = $item instanceof \WP_Term ? $item->term_id : ( is_array( $item ) ? ( $item['term_id'] ?? 0 ) : $item );
+		$term = is_numeric( $id ) && (int) $id > 0 ? get_term( (int) $id ) : null;
+
+		if ( $term instanceof \WP_Term && ! is_taxonomy_viewable( $term->taxonomy ) ) {
+			return '';
+		}
+
 		if ( $item instanceof \WP_Term ) {
 			return $item->name;
 		}

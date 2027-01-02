@@ -140,7 +140,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/gradient-illustration-agency-slider/'
                 },
                 {
-                    title: 'Arch Photo Business Slider',
+                    title: 'Arch Photo Business Slider (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/arch-photo-business-slider/'
                 },
                 {
@@ -244,7 +244,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/productivity-guide/'
                 },
                 {
-                    title: 'Creative Process',
+                    title: 'Creative Process (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/creative-process/'
                 },
                 {
@@ -292,7 +292,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/mobile-app-rtl/'
                 },
                 {
-                    title: 'Marketing Agency',
+                    title: 'Marketing Agency (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/marketing-agency/'
                 },
                 {
@@ -300,19 +300,19 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/lawyer/'
                 },
                 {
-                    title: 'Innovative Web Design',
+                    title: 'Innovative Web Design (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/innovative-web-design/'
                 },
                 {
-                    title: 'Grow Business',
+                    title: 'Grow Business (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/grow-business/'
                 },
                 {
-                    title: 'Green Business',
+                    title: 'Green Business (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/green-business/'
                 },
                 {
-                    title: 'Future Agency',
+                    title: 'Future Agency (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/future-agency/'
                 },
                 {
@@ -358,7 +358,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/suit-shop/'
                 },
                 {
-                    title: 'Ladies Perfume Shop',
+                    title: 'Ladies Perfume Shop (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/ladies-perfume-shop/'
                 },
                 {
@@ -400,7 +400,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/interior-design/'
                 },
                 {
-                    title: 'Home design',
+                    title: 'Home design (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/home-design/'
                 },
                 {
@@ -458,7 +458,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/cosmetics/'
                 },
                 {
-                    title: 'Minimal Shop',
+                    title: 'Minimal Shop (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/minimal-shop/'
                 },
                 {
@@ -528,7 +528,7 @@ export const demoInfo = {
             title: __('Image Slider', 'b-slider'),
             children: [
                 {
-                    title: 'Default',
+                    title: 'Default (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/default/'
                 },
                 {
@@ -536,7 +536,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/image-slider/'
                 },
                 {
-                    title: 'Animation Slider',
+                    title: 'Animation Slider (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/animation-slider/'
                 },
                 {
@@ -544,7 +544,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/vertical-slide/'
                 },
                 {
-                    title: 'Slide on Mouse Wheel',
+                    title: 'Slide on Mouse Wheel (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/slide-on-mouse-wheel/'
                 },
                 {
@@ -556,7 +556,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/mouse-drag-slide/'
                 },
                 {
-                    title: 'Image Indicators',
+                    title: 'Image Indicators (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/image-indicators/'
                 }
             ]
@@ -600,7 +600,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/woo-carousel-layout-center-style/'
                 },
                 {
-                    title: 'Thumbnails Layout',
+                    title: 'Thumbnails Layout (Pro)',
                     url: 'https://b-slider.bplugins.com/demo/woo-thumbnails-layout/'
                 }
             ]

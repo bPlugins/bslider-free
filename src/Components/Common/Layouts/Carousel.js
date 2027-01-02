@@ -10,7 +10,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
-import { isEmbedVideo, isRtlSlider, isVerticalCarousel, safeMediaUrl, slideSpeedMs } from '../../../utils/functions';
+import { gapValue, holdTime, isEmbedVideo, isRtlSlider, isVerticalCarousel, safeMediaUrl, slideCount, slideSpeedMs } from '../../../utils/functions';
 import { placeholderImg, play } from '../../../utils/icons';
 import { arrowSvg } from '../../../utils/arrows';
 import ImageItem from '../single-item/ImageItem';
@@ -86,7 +86,7 @@ const Carousel = (props) => {
         }
     }, [activeIndex]);
     const { isPopup, icon } = videoConf;
-    const autoplay = isAutoPlay ? { delay: autoPlayDelay } : false;
+    const autoplay = isAutoPlay ? { delay: holdTime(autoPlayDelay) } : false;
     /* Moves only with Autoplay on. Reduced motion starts paused. */
     const autoplays = !isBackEnd && !!isAutoPlay;
     const pausedRef = useRef(prefersReducedMotion());
@@ -96,16 +96,16 @@ const Carousel = (props) => {
     const bp = breakpointsOf(attributes);
     const breakpoints = {
         0: {
-            slidesPerView: columns?.mobile,
-            spaceBetween: columnGap
+            slidesPerView: slideCount(columns?.mobile),
+            spaceBetween: gapValue(columnGap)
         },
         [bp.mobile + 1]: {
-            slidesPerView: columns?.tablet,
-            spaceBetween: columnGap
+            slidesPerView: slideCount(columns?.tablet),
+            spaceBetween: gapValue(columnGap)
         },
         [bp.tablet + 1]: {
-            slidesPerView: columns?.desktop,
-            spaceBetween: columnGap
+            slidesPerView: slideCount(columns?.desktop),
+            spaceBetween: gapValue(columnGap)
         }
     };
 

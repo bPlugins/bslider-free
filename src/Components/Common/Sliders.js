@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import AutoplayToggle, { isKeyboardFocusIn, prefersReducedMotion } from './AutoplayToggle';
 import ImageIndicators from './ImageIndicators/ImageIndicators';
-import { bindSlideWheel, ensureActiveCarouselItem, isRtlSlider, ownCarouselItems, slideSpeedMs } from '../../utils/functions';
+import { bindSlideWheel, ensureActiveCarouselItem, holdTime, isRtlSlider, ownCarouselItems, slideSpeedMs } from '../../utils/functions';
 import { initLayerAnimations } from '../../utils/layerAnimations';
 import { liftStaticLayers } from '../../utils/staticLayers';
 import { watchSlidePads } from '../../utils/slidePads';
@@ -54,8 +54,8 @@ const Sliders = (props) => {
 				keyboard: false,
 				touch: false,
 			} : {
-				// An emptied Interval field was saved as null, and Bootstrap stops on anything but a number.
-				interval: Number.isFinite(options?.interval) ? options.interval : 2000,
+				// An emptied Interval field was saved as null (Bootstrap stops), 0 makes the slides race, and text such as "3000" is read as a number.
+				interval: holdTime(options?.interval),
 				ride: options.ride === true && (isBackend || playingRef.current) ? 'carousel' : false,
 				pause: options.pause === true ? 'hover' : false,
 			});
@@ -259,7 +259,7 @@ const Sliders = (props) => {
 			   tells Bootstrap there are no indicators to keep in step. */
 			indicator.visibility && <>
 				<div className='b-slider-indicators-wrapper'>
-					<div className={['carousel-indicators', indicator?.type && `b-slider-indicators-${indicator.type}`, indicator?.direction && `b-slider-${indicator.direction}`, 'bsbDynamicPosition', indicator?.position && `b-slider-pos-${indicator.position.split(' ').join('-')}`].filter(Boolean).join(' ')}>
+					<div className={['carousel-indicators', indicator?.type && `b-slider-indicators-${indicator.type}`, indicator?.direction && `b-slider-${indicator.direction}`, 'bsbDynamicPosition', 'string' === typeof indicator?.position && `b-slider-pos-${indicator.position.split(' ').join('-')}`].filter(Boolean).join(' ')}>
 
 						<ImageIndicators {...{ attributes, clientId, firstPosts, products, sliderRef: sliderDom, blocksHtml: attributes._blocksHtml }} />
 					</div>

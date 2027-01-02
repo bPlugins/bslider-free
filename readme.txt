@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -168,6 +168,16 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
+= 2.6.1 - 2 January, 2027 =
+* Fix: An emptied Duration field, or a time of 0, no longer makes Carousel, Thumbnails or Default slides change without a pause. A time saved as text is used as typed.
+* Fix: Empty or out-of-range Columns and Column Gap values no longer stop a Carousel or Thumbnails slider.
+* Fix: A slider whose script loads late, after the page has finished loading, starts again.
+* Fix: ACF post and taxonomy fields show only published posts and public terms.
+* Fix: The slider width set for a widget no longer changes other blocks with the same number on the page.
+* Fix: More YouTube addresses (gaming, kids, www.youtu.be) open in the lightbox without loading anything before a click.
+* Fix: Hand-edited values (a layout or indicator position of the wrong kind, odd animation names, badge lists) no longer stop the slider.
+* Fix: Layout picker, slide labels and device names in the editor can be translated.
+
 = 2.6.0 - 2 January, 2027 =
 * Fix: A video slide without a poster picture no longer hides a Carousel or Grid slider on the page, or stops the block in the editor.
 * Fix: YouTube, YouTube Music and Vimeo links in video slides always open in the lightbox; the page asks them for nothing until a visitor clicks.
@@ -236,7 +246,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: With bSlider and bSlider Pro both active, sites that use OPcache no longer show a fatal error.
 * Fix: Importing a template also brings its Unsplash photos, Mixkit video clips and Iconify icons into your Media Library. Resized copies are imported from their full-size file, WebP pictures are imported, and a file that cannot be downloaded stops the import with a message instead of leaving the template pointing to another site.
 * Change: Carousel slides can be dragged with the mouse, as well as swiped.
-* Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for jQuery or wp-api themselves, and slider pages no longer load the WordPress components package.
+* Change: The Default layout loads only Bootstrap's Carousel, the block's scripts no longer ask for wp-api or for jQuery directly (jQuery still comes with wp-util, which the Posts grid uses to load pages), and slider pages no longer load the WordPress components package.
 * Change: The grid columns, Swiper easing and animate.css rules apply only inside the slider. The keyframes and every class name the slider prints now start with the plugin's prefix, so they no longer affect the rest of the page, for example `b-slider-item`, `b-slider-img`, `b-slider-caption-content`, `b-slider-grid`, `b-slider-columns-3`, `b-slider-carousel-button`, `b-slider-load-more__button`, `b-slider-pagination__button--next` and `b-slider-layout-carousel` (formerly `item`, `img`, `captionContent`, `grid`, `columns-3`, `carousel-button`, `load-more__button`, `next` and `carousel`). Custom CSS written for the old class names needs the new ones.
 * Change: The WooCommerce REST fields are now named `b_slider_price`, `b_slider_sale` and `b_slider_sale_percent`. The old names `price`, `sale` and `sale_percent` are removed.
 * Change: The bSlider Pro notice in the block settings is the plugin's own and has no icon. The "Upgrade" buttons of the dashboard and the Template Library still use icons from the shared bpl-tools library.
@@ -251,6 +261,9 @@ Please report security bugs found in the source code of the bSlider plugin throu
 Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider-free/blob/main/changelog.txt), which is also in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.6.1 =
+Fixes empty or zero slide timings, odd column values, late-loading scripts and ACF fields that could show unpublished titles. Existing sliders keep their settings.
 
 = 2.6.0 =
 Fixes video slides without a poster, YouTube and Vimeo slides, an empty Interval, a slider shown twice, clashes with a theme's Bootstrap carousel, and sliders on sites that delay scripts. Existing sliders keep working. Clear your page cache after updating.
@@ -293,9 +306,9 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.6.0 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.6.0/src). To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.6.1 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.6.1/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.6.0` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.6.1` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm ci --legacy-peer-deps`, then `npm run build`.
 
@@ -326,7 +339,7 @@ Off by default. Used only after a site administrator turns on **Load Google Font
 Used only when you add a YouTube or Vimeo link to a video slide.
 
 * **What is sent:** the visitor's browser loads the player and the video from YouTube or Vimeo when the visitor clicks the slide and the video opens in the lightbox. Nothing is asked from them before that click. This tells YouTube or Vimeo the visitor's IP address and browser. A video from your Media Library loads from your own site; a video or poster you add by a link to another site loads from that site, which then sees the visitor's IP address and browser.
-* **Endpoints:** `https://www.youtube-nocookie.com` (YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
+* **Endpoints:** `www.youtube-nocookie.com` (YouTube's privacy-enhanced mode) and `player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
 * **Note:** Plyr also holds addresses for its YouTube title lookup (`noembed.com`) and ad add-ons (`imasdk.googleapis.com`, `go.aniview.com`); bSlider never turns these on, so they are never contacted.
 * **YouTube:** https://www.youtube.com/t/terms — https://policies.google.com/privacy
 * **Vimeo:** https://vimeo.com/terms — https://vimeo.com/privacy
@@ -382,7 +395,7 @@ This plugin bundles the following libraries.
 * **animate.css 4.1.1** (MIT): entry and loop animations, only the effects bSlider offers, compiled into `build/` from `src/animate-effects.css`. https://github.com/animate-css/animate.css
 * **Immer 11.2.26** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
-* **@dnd-kit** (MIT): drag-and-drop reordering in the editor's list panels (through bpl-tools). https://github.com/clauderic/dnd-kit
+* **@dnd-kit 6.3.1 (core) and 10.0.0 (sortable)** (MIT): drag-and-drop reordering in the editor's list panels (through bpl-tools). https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`; in bSlider it contacts no server. https://github.com/bPlugins/bpl-tools
 
 = Placeholder Images =

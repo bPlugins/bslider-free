@@ -341,6 +341,19 @@ export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
     })
 );
 
+/** How long a slide stays, in milliseconds. An emptied field was saved as '' or null, and 0 or a tiny value makes the slides race. */
+export const holdTime = (value) => {
+    const ms = Number(value);
+
+    return ms >= 100 ? ms : 2000;
+};
+
+/** Slides shown at once in a carousel: a whole number from 1 to 12. An emptied or odd value shows one. */
+export const slideCount = (value) => Math.min(12, Math.max(1, parseInt(value, 10) || 1));
+
+/** Space between carousel slides: a number or a length Swiper can read; anything else is 0. */
+export const gapValue = (value) => ('number' === typeof value ? Math.max(0, value) : (parseFloat(value) >= 0 ? value : 0));
+
 /** The slider id goes into CSS selectors: letters, digits, `-` and `_` only. */
 export const cssSafeId = (id) => String(id ?? '').replace(/[^A-Za-z0-9_-]/g, '');
 
@@ -349,7 +362,7 @@ export const isEmbedVideo = (url) => {
     try {
         const { hostname } = new URL(String(url || '').trim(), window.location.href);
 
-        return /^(?:(?:www\.|m\.|music\.)?youtube\.com|(?:www\.)?youtube-nocookie\.com|youtu\.be|(?:www\.|player\.)?vimeo\.com)$/i.test(hostname);
+        return /^(?:(?:[a-z0-9-]+\.)*youtube\.com|(?:www\.)?youtube-nocookie\.com|(?:www\.)?youtu\.be|(?:www\.|player\.)?vimeo\.com)$/i.test(hostname);
     } catch {
         return false;
     }
@@ -366,8 +379,8 @@ export const safeMediaUrl = (url) => {
     try {
         const { protocol, href } = new URL(raw, window.location.href);
 
-        // The lightbox knows YouTube Music's videos by their www.youtube.com address.
-        return ['http:', 'https:'].includes(protocol) && !/["<>`\s\\]/.test(href) ? href.replace(/^(https?:\/\/)music\.(?=youtube\.com\/)/i, '$1www.') : undefined;
+        // The lightbox knows the videos of YouTube's other hosts (music., gaming. …) by their www.youtube.com address.
+        return ['http:', 'https:'].includes(protocol) && !/["<>`\s\\]/.test(href) ? href.replace(/^(https?:\/\/)(?:[a-z0-9-]+\.)+(?=youtube\.com\/)/i, '$1www.').replace(/^(https?:\/\/)www\.(?=youtu\.be\/)/i, '$1') : undefined;
     } catch {
         return undefined;
     }

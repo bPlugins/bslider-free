@@ -39,12 +39,16 @@ const Style = ({ attributes: savedAttributes, clientId: blockId, postsCount, pro
 
 	const rtl = isRtlSlider(attributes);
 
-	/** Boxed: a max width per device (tablet and mobile inherit), centred. */
-	const boxedAt = (device) => {
-		const value = safeLength(attributes?.sliderWidth?.[device], '');
+	// Only the editor passes `device`.
+	const inEditor = undefined !== device;
 
-		// Front: the block wrapper carries the id; editor: `#block-` wraps it, so the width is set once either way.
-		return value && parseFloat(value) > 0 ? `.wp-block-bsb-slider#bsbCarousel-${clientId}, #block-${clientId} { max-width: ${value}; margin-left: auto; margin-right: auto; }` : '';
+	/** Boxed: a max width per device (tablet and mobile inherit), centred. */
+	const boxedAt = (width) => {
+		const value = safeLength(attributes?.sliderWidth?.[width], '');
+
+		// Front: the block wrapper carries the id. Editor: `#block-` wraps it. Never on the page:
+		// block widgets have ids such as `block-7`, and a slider id can be typed by hand.
+		return value && parseFloat(value) > 0 ? `.wp-block-bsb-slider#bsbCarousel-${clientId}${inEditor ? `, #block-${clientId}` : ''} { max-width: ${value}; margin-left: auto; margin-right: auto; }` : '';
 	};
 	/** Post Types text below or beside the picture, on a panel; the slide keeps the slider's height. */
 	const contentLayout = postContentLayout(attributes);

@@ -21,7 +21,7 @@ const Controls = ({ attributes, setAttributes, updateObject }) => {
 
         <ToggleControl className='bPlMT10' label={__("Auto Play", 'b-slider')} checked={isAutoPlay} onChange={val => updateObject("carousel", "isAutoPlay", val)} />
 
-        {isAutoPlay && <NumberControl className='bPlMT10' label={__("Duration", 'b-slider')} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} onChange={val => updateObject("carousel", "autoPlayDelay", val)} />}
+        {isAutoPlay && <NumberControl className='bPlMT10' label={__("Duration", 'b-slider')} isShiftStepEnabled={true} shiftStep={10} value={autoPlayDelay} min={100} onChange={val => updateObject("carousel", "autoPlayDelay", parseInt(val, 10) || 2000)} />}
 
         {setAttributes && <SlideSpeed attributes={attributes} setAttributes={setAttributes} initial={300} className='bPlMT10' />}
 

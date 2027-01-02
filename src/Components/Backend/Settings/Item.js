@@ -28,17 +28,17 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
             {/* Shown over the poster, and over an inline player until it plays; only the Default layout prints them. */}
             {'video' === sourceType && isDefaultLayout(layoutType) && <>
-                <TextControl className='bPlMT15' label={__("Title", 'b-slider')} labelPosition={__('top', 'b-slider')} value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
+                <TextControl className='bPlMT15' label={__("Title", 'b-slider')} labelPosition='top' value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
 
-                <TextareaControl label={__("Description", 'b-slider')} labelPosition={__('top', 'b-slider')} value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />
+                <TextareaControl label={__("Description", 'b-slider')} labelPosition='top' value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />
             </>}
 
             {(!isPostSource(sourceType) && sourceType !== 'video') && <>
-                <TextControl label={__("Image Alt", 'b-slider')} labelPosition={__('top', 'b-slider')} value={altText != null ? altText : img?.caption || img?.title} placeholder={__('Enter Image Alt Text', 'b-slider')} onChange={val => updateSlider('altText', val)} />
+                <TextControl label={__("Image Alt", 'b-slider')} labelPosition='top' value={altText != null ? altText : img?.caption || img?.title} placeholder={__('Enter Image Alt Text', 'b-slider')} onChange={val => updateSlider('altText', val)} />
 
-                <TextControl label={__("Title", 'b-slider')} labelPosition={__('top', 'b-slider')} value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
+                <TextControl label={__("Title", 'b-slider')} labelPosition='top' value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
 
-                <TextareaControl label={__("Description", 'b-slider')} labelPosition={__('top', 'b-slider')} value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />
+                <TextareaControl label={__("Description", 'b-slider')} labelPosition='top' value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />
 
                 {/**
                   * Two notices rather than one, and that is a deliberate exception.

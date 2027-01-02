@@ -42,7 +42,7 @@ const playEntry = (el, index, offset) => {
 
 	el.classList.remove(PENDING);
 
-	el.classList.add(ANIMATED, `animate__${effect}`);
+	el.classList.add(ANIMATED, `animate__${String(effect).trim().replace(/\s+/g, '-')}`);
 
 	const onEnd = () => {
 		el.removeEventListener('animationend', onEnd);
