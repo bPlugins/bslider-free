@@ -18,7 +18,7 @@ import { SlideSpeed } from './SpeedControl';
 import { PRO_FEATURES } from '../../../../utils/pro-features';
 import { VideoHelpLink, videoLabels } from '../../../../utils/videos';
 
-import { AlignmentMatrixControl } from '@wordpress/components';
+import { AlignmentMatrixControl } from '../../../../utils/wpControls';
 import { checkDirection, isDefaultLayout } from '../../../../utils/functions';
 
 const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDevice }) => {
@@ -51,7 +51,8 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
         {'blocks' !== sourceType && <>
         <PanelBody className='bPlPanelBody' title={__('Title', 'b-slider')} initialOpen={false}>
 
-            <ToggleControl className='bPlMT10' label={__('Import Title From Media Caption', 'b-slider')} checked={titleFCaption} onChange={(val) => setAttributes({ titleFCaption: val })} />
+            {/* Only picture slides have a media caption. */}
+            {['', 'image'].includes(sourceType || '') && <ToggleControl className='bPlMT10' label={__('Import Title From Media Caption', 'b-slider')} checked={titleFCaption} onChange={(val) => setAttributes({ titleFCaption: val })} />}
 
             <ProNotice features={PRO_FEATURES.title} />
 
@@ -85,7 +86,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                         <BDevice device={device} onChange={val => setDevice(val)} />
                     </PanelRow>
 
-                    <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={100} step={1} beforeIcon='grid-view' />
+                    <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={12} step={1} beforeIcon='grid-view' />
                     {/* Unlike the sizes below, each device reads its own count directly — there is no
                         fallback to desktop, so all three want setting. */}
                     <small className="bsb_field_hint">{__('Set a count for each device using the icons above.', 'b-slider')}</small>
@@ -102,7 +103,8 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 Default.js, before the `captionContent` class this writes is ever built, and a
                 slide's own content is positioned by the Slide block's Align content / Vertical
                 position instead. */}
-            {'blocks' !== sourceType && <SelectControl label={__('Content Position:', 'b-slider')} labelPosition='left' value={position} options={contentPosition} onChange={(val) => { setAttributes({ position: val }) }} />}
+            {/* Only the Default layout places its text this way. */}
+            {'blocks' !== sourceType && isDefault && <SelectControl label={__('Content Position:', 'b-slider')} labelPosition='left' value={position} options={contentPosition} onChange={(val) => { setAttributes({ position: val }) }} />}
 
             {(arrow?.visibility || 'thumbnails' === layoutType) && 'grid' !== layoutType && <div className='bPlMT20'>
                 <ButtonGroupController label={__('Arrow Style:', 'b-slider')} value={arrowStyle} onChange={(arrowStyle) => setAttributes({ arrowStyle })} options={arrowStyles} />

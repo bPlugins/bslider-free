@@ -3,6 +3,7 @@ import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
+import { getSaveElement } from '@wordpress/blocks';
 import { InspectorControls } from '@wordpress/block-editor';
 import { AccordionGroup, PanelBody } from '../../../Components/Panel/AccordionPanel';
 import { canCarryLayer, canCarryImageFilter, canClip, canCarryTypography } from './allowedLayerBlocks';
@@ -44,6 +45,10 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 			&& select('core/block-editor').getBlockParentsByBlockName(clientId, 'bsb/slide').length > 0,
 		[name, clientId]
 	);
+
+	/* A block the server prints (Latest Posts, Search, Site Title) saves no markup of its own, so a layer setting on it has nowhere
+	   to go and would do nothing on the page: it gets no panels. What such a block already holds stays saved. */
+	const isServerPrinted = isInsideSlide && null === getSaveElement(name, attributes, []);
 
 	/* The source of the slider this layer sits in. Only a `blocks` slider is offered the Lightbox
 	   panel: every other source keeps those settings in the slider's own sidebar, where the
@@ -100,7 +105,7 @@ const withLayerControls = createHigherOrderComponent((BlockEdit) => (props) => {
 		};
 	}, [isInsideSlide, coverButtons, clientId, attributes?.url, device]);
 
-	if (!isInsideSlide) {
+	if (!isInsideSlide || isServerPrinted) {
 		return <BlockEdit {...props} />;
 	}
 

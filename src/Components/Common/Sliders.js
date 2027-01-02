@@ -9,7 +9,7 @@ import { watchSlidePads } from '../../utils/slidePads';
 import { scaleLayersIn } from '../../utils/layerScale';
 import { reviveSlideScripts } from '../../utils/reviveSlideScripts';
 import { mountSlidersIn } from '../../utils/sliderMounter';
-import arrows from '../../utils/arrows';
+import { arrowSvg } from '../../utils/arrows';
 import { animationFreeOptions } from '../../utils/options';
 
 
@@ -47,8 +47,7 @@ const Sliders = (props) => {
 			// moving it while someone types in a slide. The tab bar picks the slide there.
 			const isStill = isBackend && 'blocks' === sourceType;
 
-			// eslint-disable-next-line no-undef
-			var initialize = new bootstrap.Carousel(sliderDom.current, isStill ? {
+			var initialize = new window.bSliderCarousel(sliderDom.current, isStill ? {
 				interval: false,
 				ride: false,
 				pause: false,
@@ -66,6 +65,24 @@ const Sliders = (props) => {
 			setCarousel && setCarousel(initialize);
 		}
 	}, [options, attributes._blocksHtml, rtl]);
+
+	/* A click on a dot goes to its slide. A slider inside a slide handles its own dots. */
+	useEffect(() => {
+		const root = sliderDom?.current;
+		if (!root) return;
+
+		const onClick = e => {
+			const dot = e.target.closest?.('[data-bsb-slide-to]');
+			if (!dot || dot.closest('.carousel') !== root) return;
+
+			const instance = window.bSliderCarousel?.getInstance(root);
+			instance?.to(Number(dot.dataset.bsbSlideTo));
+			instance?._maybeEnableCycle();
+		};
+
+		root.addEventListener('click', onClick);
+		return () => root.removeEventListener('click', onClick);
+	}, []);
 
 	/* Mousewheel slide, front end only: in the editor the wheel scrolls the canvas. */
 	const carouselRef = useRef(null);
@@ -256,13 +273,13 @@ const Sliders = (props) => {
 
 				<button className={`carousel-control-prev`} id={`bsbCarousel-prev-${clientId}`} type="button" onClick={(e) => { e.stopPropagation(); carousel && carousel.prev(); }} aria-label={__('Previous slide', 'b-slider')}>
 
-					<div className="bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}>
+					<div className="bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}>
 					</div>
 				</button>
 
 				<button className="carousel-control-next" id={`bsbCarousel-next-${clientId}`} type="button" onClick={(e) => { e.stopPropagation(); carousel && carousel.next(); }} aria-label={__('Next slide', 'b-slider')}>
 
-					<div className="bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}>
+					<div className="bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}>
 					</div>
 				</button>
 			</div>

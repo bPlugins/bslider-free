@@ -62,7 +62,7 @@ const Blocks = ({ clientId, sliderRef, blocksHtml }) => {
 		key={index}
 		type="button"
 		data-bs-target={`#bsbCarousel-${clientId} .carousel`}
-		data-bs-slide-to={index}
+		data-bsb-slide-to={index}
 		className={0 === index ? 'active' : ''}
 		aria-current={0 === index ? 'true' : undefined}
 		aria-label={sprintf(/* translators: %d: slide number. */ __('Go to slide %d', 'b-slider'), index + 1)}

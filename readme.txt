@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.10
+Stable tag: 2.5.11
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -168,6 +168,19 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
+= 2.5.11 - 2 January, 2027 =
+* Fix: A video slide without a poster picture no longer hides a Carousel or Grid slider on the page, or stops the block in the editor.
+* Fix: YouTube and Vimeo links in video slides always open in the lightbox; the page asks YouTube or Vimeo for nothing until a visitor clicks.
+* Fix: The Default layout's carousel no longer reacts to a theme's own Bootstrap carousels or their controls, and picture dots show their pictures.
+* Fix: The slide border, alignment and other style controls open on WordPress 6.6 and 6.7.
+* Fix: Two carousels on one page each keep their own dots; grid pages count the Offset setting; grid columns stop at 12; corner radius values keep their corners; autoplay starts for video slides inside the Default layout.
+* Fix: Settings that do nothing in the chosen layout or source are hidden, and the editor no longer marks a post as changed just by opening it.
+* Security: The Template Library checks every block setting of an imported template, and drops templates that do not arrive in the expected form. A product price is cleaned again after it is decoded. Arrow colours accept only colour values.
+* Change: Posts by users who may not post unfiltered HTML keep rgba(), hsl() and gradient colours in their saved styles.
+* Change: Uninstalling on a network cleans each site that chose "Delete data on uninstall". A second copy of bSlider up to 2.0.12 that is still active no longer stops the site; this version stands aside until it is deactivated.
+* Readme: External Services describes the YouTube, Vimeo and Openverse requests more exactly. More texts can be translated.
+* Dev: Built from bpl-tools 3.2.1 at commit 0d99103, with Immer 11.2.26.
+
 = 2.5.10 - 29 December, 2026 =
 * Fix: The Slider block no longer shows "This block has encountered an error" under Appearance › Widgets, where the post editor's data is not loaded.
 * Change: Unsplash is removed from the Stock Images tab, because Unsplash's API terms ask sites to load its photos from Unsplash instead of keeping a copy. Openverse and Pixabay stay, and photos you imported from Unsplash earlier stay in your Media Library.
@@ -184,7 +197,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Fix: The Swiper and lightbox styles apply only inside the slider and the lightbox window, and their animations have the plugin's prefix, so other content with the same class names is not changed.
 * Fix: The data printed for a slider leaves out bSlider Pro settings that the free plugin does not use.
 * Update: The Template Library connect screen no longer lists usage tracking, which the plugin does not have. The Pricing tab shows a check mark instead of a padlock next to "Secure checkout".
-* Security: Template Library markup must pass WordPress's own list of HTML allowed in posts for every user, administrators included. A template that holds anything outside it (script, style, SVG, frames, event attributes, script or data links, unfinished tags, or block settings that are not valid JSON) is refused whole, in the preview and on import, instead of being repaired. Templates that pass are inserted unchanged, so their blocks stay valid.
+* Security: Template Library markup must pass WordPress's own list of HTML allowed in posts for every user, administrators included. A template that holds anything outside it (script, style, SVG, frames, event attributes, script or data links, unfinished tags, or block settings that are not valid JSON) is refused whole, in the preview and on import, instead of being repaired. Templates that pass keep their markup for users who may post unfiltered HTML; for others WordPress filters it as it filters their own posts.
 * Fix: The Template Library no longer offers the "Animated City Slider" template: its city is drawn with Custom HTML blocks, which are not imported, so it imported without its artwork.
 * Readme: External Services says the template previews also load Mixkit video clips and Iconify icons in your browser. The number of templates is no longer given, because it changes with the library. Entries older than 2.5.0 moved to changelog.txt. Some entries are shorter and two sections moved into the FAQ, so WordPress.org no longer cuts the end of the readme (Description and the other sections must stay under 2,500 words).
 * Update: Screenshot 11 no longer gives a number of templates.
@@ -256,6 +269,9 @@ Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider
 
 == Upgrade Notice ==
 
+= 2.5.11 =
+Fixes video slides without a poster, YouTube and Vimeo slides, and clashes with a theme's Bootstrap carousel. Existing sliders keep working. Clear your page cache after updating.
+
 = 2.5.10 =
 The Slider block works in the Widgets screen again. Unsplash is removed from the Stock Images tab; Openverse and Pixabay stay.
 
@@ -294,15 +310,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.10 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.10/src). To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.11 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.11/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.10` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.11` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
-3. In the `b-slider` folder, run `npm install --legacy-peer-deps`, then `npm run build`.
+3. In the `b-slider` folder, run `npm ci --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.5–2.5.9 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
+* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.10 was built from bpl-tools commit `93af000`, where tag `v3.2.1` pointed at the time; the tag was later moved to `0d99103` by the library's maintainers. 2.5.5–2.5.9 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
 
 == External Services ==
 
@@ -326,8 +342,8 @@ Off by default. Used only after a site administrator turns on **Load Google Font
 = YouTube and Vimeo (video slides) =
 Used only when you add a YouTube or Vimeo link to a video slide.
 
-* **What is sent:** the visitor's browser loads the player and the video from YouTube or Vimeo when the slide plays it, or when the visitor opens that video in the lightbox. This tells YouTube or Vimeo the visitor's IP address and browser. Videos from your Media Library or another link are not sent anywhere.
-* **Endpoints:** `https://www.youtube.com` (video slides), `www.youtube-nocookie.com` (the lightbox, which uses YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
+* **What is sent:** the visitor's browser loads the player and the video from YouTube or Vimeo when the visitor clicks the slide and the video opens in the lightbox. Nothing is asked from them before that click. This tells YouTube or Vimeo the visitor's IP address and browser. A video from your Media Library loads from your own site; a video or poster you add by a link to another site loads from that site, which then sees the visitor's IP address and browser.
+* **Endpoints:** `https://www.youtube-nocookie.com` (YouTube's privacy-enhanced mode) and `https://player.vimeo.com`. The YouTube player loads its own pictures from `i.ytimg.com`.
 * **Note:** Plyr also holds addresses for its YouTube title lookup (`noembed.com`) and ad add-ons (`imasdk.googleapis.com`, `go.aniview.com`); bSlider never turns these on, so they are never contacted.
 * **YouTube:** https://www.youtube.com/t/terms — https://policies.google.com/privacy
 * **Vimeo:** https://vimeo.com/terms — https://vimeo.com/privacy
@@ -350,7 +366,7 @@ Used only on the bSlider dashboard pages under the bSlider admin menu, while an 
 = bPlugins Template Library =
 Loads ready-made sliders into the Template Library in the block editor. It is off until a site administrator connects it.
 
-* **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice.
+* **When:** only after an administrator clicks **Connect** on the library's first screen, and then only while someone browses the library in the editor or clicks Import. Until then nothing is sent. Editors who are not administrators see that an administrator has to connect it. **Disconnect**, at the bottom of the library's sidebar, turns it off again; deleting the plugin removes the choice when "Delete data on uninstall" is on.
 * **What is sent:** the plugin's name and version, the template type, category, page number and any search words. Your server sends them with the plugin's own User-Agent, so neither your site's address nor anything about your posts, users or visitors is sent. Thumbnails load in your browser from the same server without a Referer.
 * **Previews:** while you browse, the previews also load photos from `https://images.unsplash.com`, video clips from Mixkit (`https://assets.mixkit.co`) and icons from Iconify (`https://api.iconify.design`) in your browser, which tells these sites your IP address and browser.
 * **Import:** your server downloads the template's pictures, videos and icons from `https://templates.bplugins.com`, `https://b-slider.bplugins.com`, `https://images.unsplash.com`, `https://assets.mixkit.co` and `https://api.iconify.design` into your Media Library, sending only each file's address, so visitors load them from your site. Only users who can upload files can import; if a download fails, nothing is inserted. A template with media from any other site (such as a Vimeo video), or with markup bSlider does not allow, is neither previewed nor imported.
@@ -360,7 +376,7 @@ Loads ready-made sliders into the Template Library in the block editor. It is of
 = Openverse =
 Used by the Stock Images tab in the media window. The tab is off until a site administrator clicks **Connect** on its first screen; after that it is used only when you search there or pick a photo. **Disconnect**, at the bottom of the tab, turns it off again.
 
-* **What is sent:** your browser sends the search words and filters to Openverse. When you pick a photo, your server fetches its details and downloads it into your Media Library.
+* **What is sent:** your browser sends the search words and filters to Openverse. Like any web request from a page, this tells Openverse your IP address, your browser and your site's address. When you pick a photo, your server fetches its details and downloads it into your Media Library.
 * **Endpoint:** `api.openverse.org`. The photo itself is downloaded from the site Openverse lists as its source, and the tab's thumbnails load from Openverse.
 * **Terms:** https://docs.openverse.org/terms_of_service.html — **Privacy:** https://wordpress.org/about/privacy/
 
@@ -381,7 +397,7 @@ This plugin bundles the following libraries.
 * **Peekbox 1.1.1** (MIT): the lightbox for slide pictures and videos. https://github.com/bPlugins/peekbox
 * **Swiper 14.5.0** (MIT): the Carousel and Thumbnails layouts and their transitions. https://github.com/nolimits4web/swiper
 * **animate.css 4.1.1** (MIT): entry and loop animations, only the effects bSlider offers, compiled into `build/` from `src/animate-effects.css`. https://github.com/animate-css/animate.css
-* **Immer 11.2.14** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
+* **Immer 11.2.26** (MIT): used by the shared bpl-tools editor controls. https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT): moves between the pages of the bSlider dashboard. https://github.com/remix-run/react-router
 * **@dnd-kit** (MIT): drag-and-drop reordering in the editor's list panels (through bpl-tools). https://github.com/clauderic/dnd-kit
 * **bpl-tools** (GPL-2.0-or-later): dashboard components and shared editor controls, compiled into `build/`; in bSlider it contacts no server. https://github.com/bPlugins/bpl-tools

@@ -253,8 +253,7 @@ export const initLayerAnimations = (root, { isBackend = false } = {}) => {
 
 		if ('next' === action || 'prev' === action) {
 			e.preventDefault();
-			// eslint-disable-next-line no-undef
-			bootstrap?.Carousel?.getInstance(root)?.[action]();
+			window.bSliderCarousel?.getInstance(root)?.[action]();
 			return;
 		}
 

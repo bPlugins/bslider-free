@@ -12,7 +12,12 @@ export const adminPage = (path = '') => {
 export const adminUrl = () => adminPage('edit.php?post_type=bsb&page=b-slider#/pricing');
 
 
-export const getBoxValue = object => Object.values(object).join(" ");
+/** A box setting (top, right, bottom, left) in the order CSS reads it, whatever order it was saved in; any other object as it is. */
+export const getBoxValue = object => {
+    const sides = ['top', 'right', 'bottom', 'left'];
+
+    return sides.every(side => side in (object || {})) ? sides.map(side => object[side] || '0').join(' ') : Object.values(object || {}).join(' ');
+};
 
 /** The post types a slider can show: posts, pages and WooCommerce products (the same list as Posts::POST_TYPES). */
 export const POST_TYPES = ['post', 'page', 'product'];
@@ -270,7 +275,7 @@ export const withLocalPlaceholders = (attributes) => {
 // query are cleaned on their own. render.php does the same on the front end.
 const CSS_BREAKOUT = /[{}\\]|\/\*|\*\//g;
 
-const CSS_FUNCTIONS = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity'];
+const CSS_FUNCTIONS = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'light-dark', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity'];
 
 const CSS_KEY = /^[A-Za-z0-9_-]+$/;
 
@@ -338,6 +343,17 @@ export const cssSafeAttributes = (attributes = {}) => Object.fromEntries(
 
 /** The slider id goes into CSS selectors: letters, digits, `-` and `_` only. */
 export const cssSafeId = (id) => String(id ?? '').replace(/[^A-Za-z0-9_-]/g, '');
+
+/** A YouTube or Vimeo page address: no video file, so it plays in the lightbox only and never goes into a <video> tag. */
+export const isEmbedVideo = (url) => {
+    try {
+        const { hostname } = new URL(String(url || '').trim(), window.location.href);
+
+        return /^(?:(?:www\.|m\.)?youtube\.com|(?:www\.)?youtube-nocookie\.com|youtu\.be|(?:www\.|player\.)?vimeo\.com)$/i.test(hostname);
+    } catch {
+        return false;
+    }
+};
 
 /**
  * A slide's video or picture URL, safe to hand to the lightbox: http(s) only, and nothing that could

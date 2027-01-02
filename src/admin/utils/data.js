@@ -532,7 +532,7 @@ export const demoInfo = {
                     url: 'https://b-slider.bplugins.com/demo/default/'
                 },
                 {
-                    title: 'Imae Slider',
+                    title: 'Image Slider',
                     url: 'https://b-slider.bplugins.com/demo/image-slider/'
                 },
                 {

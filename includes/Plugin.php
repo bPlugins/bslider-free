@@ -32,6 +32,7 @@ class B_Slider {
 		add_filter( 'plugin_row_meta', array( $this, 'insert_plugin_row_meta' ), 10, 2 );
 		add_filter( 'register_block_type_args', [ $this, 'registerBlockTypeArgs' ], 10, 2 );
 		add_filter( 'safe_style_css', [ $this, 'allowLayerStyles' ] );
+		add_filter( 'safecss_filter_attr_allow_css', [ $this, 'allowColorFunctions' ], 10, 2 );
 	}
 
 	/**
@@ -196,7 +197,26 @@ class B_Slider {
 	 * @param mixed $properties The allowed CSS properties.
 	 */
 	public function allowLayerStyles( $properties ) {
-		return array_merge( $properties, [ 'rotate', 'translate', 'box-sizing' ] );
+		return array_merge( $properties, [ 'rotate', 'translate', 'box-sizing', 'inset' ] );
+	}
+
+	/**
+	 * Allows see-through colours (rgba() and hsla() with plain numbers) and gradients of them in the styles of slides saved by users
+	 * without unfiltered_html. WordPress drops them, which loses the slide's overlay and leaves an invalid block. The rest of the value
+	 * passes the same check WordPress makes.
+	 *
+	 * @param bool   $allow Whether WordPress allows the CSS.
+	 * @param string $css   The CSS without the functions that WordPress allows.
+	 */
+	public function allowColorFunctions( $allow, $css ) {
+		if ( $allow || ! is_string( $css ) ) {
+			return $allow;
+		}
+
+		$rest = preg_replace( '/\b(?:rgb|hsl)a?\([\d\s.,%\/]+\)/i', '', $css );
+		$rest = preg_replace( '/\b(?:repeating-)?(?:linear|radial|conic)-gradient\([^()&=}\\\\]*\)/i', '', (string) $rest );
+
+		return ! preg_match( '%[\\\\(&=}]|/\*%', $rest );
 	}
 
 	/**

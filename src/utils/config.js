@@ -91,7 +91,7 @@ export const plyrInt = (id, videoRefs, hiddenVideoRefs, attributes) => {
                 if (nextEle) nextEle.style.display = 'block';
             });
 
-            if (isAutoPlay && carouselItem.classList.contains('active')) {
+            if (isAutoPlay && (carouselItem.classList.contains('active') || carouselItem.closest('.carousel-item')?.classList.contains('active'))) {
                 player.play();
             }
         }

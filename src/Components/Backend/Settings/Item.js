@@ -2,12 +2,12 @@ import { __ } from '@wordpress/i18n';
 import { TextControl, TextareaControl } from "@wordpress/components";
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
-import { isPostSource, localSamplePicture, updateArrayItem } from '../../../utils/functions';
+import { isDefaultLayout, isPostSource, localSamplePicture, updateArrayItem } from '../../../utils/functions';
 import ProNotice from '../../Panel/ProNotice';
 import { PRO_FEATURES } from '../../../utils/pro-features';
 
 const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false }) => {
-    const { sourceType } = attributes;
+    const { sourceType, layoutType } = attributes;
     const sliders = attributes[arrKey];
     const { title, img, video, desc, altText, } = sliders[index];
 
@@ -17,17 +17,17 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
     return <>
         <div key={index} className="components_button_main" onClick={() => setActiveIndex(index)}>
-            <Label className="bPlMT10" >{__('Slide', 'b-slider')} {sourceType === 'video' ? 'Video' : 'Image'}</Label>
+            <Label className="bPlMT10" >{__('Slide', 'b-slider')} {sourceType === 'video' ? __('Video', 'b-slider') : __('Image', 'b-slider')}</Label>
 
             {sourceType === 'video' && <InlineDetailMediaUpload className='bPlMT10' value={video} types={['video']} onChange={val => updateSlider('video', val)} placeholder={__('Enter Video URL', 'b-slider')} />}
 
-            <InlineDetailMediaUpload label={`${sourceType === 'video' ? 'Poster Url' : ''}`} value={img?.url ? { ...img, url: localSamplePicture(img.url) } : img} types={['image']} onChange={val => updateSlider('img', val)} placeholder={__('Enter Image URL', 'b-slider')} />
+            <InlineDetailMediaUpload label={sourceType === 'video' ? __('Poster Url', 'b-slider') : ''} value={img?.url ? { ...img, url: localSamplePicture(img.url) } : img} types={['image']} onChange={val => updateSlider('img', val)} placeholder={__('Enter Image URL', 'b-slider')} />
 
             {/* Where Pro has its per-slide Rewrite with AI button. */}
             {'image' === sourceType && <ProNotice className='bPlMT10 bPlMB10' features={PRO_FEATURES.slideRewriteAi} />}
 
-            {/* Shown over the poster, and over an inline player until it plays. */}
-            {'video' === sourceType && <>
+            {/* Shown over the poster, and over an inline player until it plays; only the Default layout prints them. */}
+            {'video' === sourceType && isDefaultLayout(layoutType) && <>
                 <TextControl className='bPlMT15' label={__("Title", 'b-slider')} labelPosition={__('top', 'b-slider')} value={title} placeholder={__('Enter Title', 'b-slider')} onChange={val => updateSlider('title', val)} />
 
                 <TextareaControl label={__("Description", 'b-slider')} labelPosition={__('top', 'b-slider')} value={desc} placeholder={__('Enter desc', 'b-slider')} onChange={val => updateSlider('desc', val)} />

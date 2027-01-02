@@ -1,5 +1,4 @@
-import { getBoxValue } from '../../../../bpl-tools/utils/functions';
-import { cssSafeAttributes, cssSafeId, isRtlSlider, postContentLayout, slideSpeedMs } from '../../utils/functions';
+import { getBoxValue, cssSafeAttributes, cssSafeId, isRtlSlider, postContentLayout, slideSpeedMs } from '../../utils/functions';
 import { getTypoCSS, getColorsCSS } from '../../../../bpl-tools/utils/getCSS';
 import { fontLinkCSS } from '../../utils/fontLink';
 import { breakpointsOf, hasOwnBreakpoints, toPluginBreakpoints } from '../../utils/breakpoints';
@@ -703,7 +702,7 @@ ${layerMotionCSS}
 	${fontLinkCSS(titleTypo, attributes)}
 	${fontLinkCSS(descTypo, attributes)}
 	 
-	${getTypoCSS(`#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-load-more button`, loadMoreBtn?.typo)?.styles}
+	${getTypoCSS(`#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-button-area button`, loadMoreBtn?.typo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} .bsbTitle`, titleTypo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} p`, descTypo)?.styles}
 	${badgeCSS}

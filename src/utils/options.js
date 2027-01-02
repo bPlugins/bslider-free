@@ -34,10 +34,10 @@ export const paginationTypeOpt = [
 ]
 
 export const selectLayoutOpt = [
-    { label: 'Default', value: 'default', icon: slider(24, 24) },
-    { label: 'Carousel', value: 'carousel', icon: carousel(24, 24) },
-    { label: 'Grid', value: 'grid', icon: grid(24, 24) },
-    { label: 'Thumbnails', value: 'thumbnails', icon: post_thumbnails(24, 24) }
+    { label: __('Default', 'b-slider'), value: 'default', icon: slider(24, 24) },
+    { label: __('Carousel', 'b-slider'), value: 'carousel', icon: carousel(24, 24) },
+    { label: __('Grid', 'b-slider'), value: 'grid', icon: grid(24, 24) },
+    { label: __('Thumbnails', 'b-slider'), value: 'thumbnails', icon: post_thumbnails(24, 24) }
 ]
 
 export const contentPosition = [
@@ -46,11 +46,11 @@ export const contentPosition = [
 ]
 
 export const sourceTypeOpt = [
-    { label: 'Image', value: 'image', icon: image(24, 24) },
-    { label: 'Posts', value: 'posts', icon: wordpress(24, 24) },
-    { label: 'WooCommerce', value: 'woo', icon: woo(24, 24) },
-    { label: 'Video', value: 'video', icon: video(24, 24) },
-    { label: 'Gutenberg Blocks', value: 'blocks', icon: layers(24, 24) }
+    { label: __('Image', 'b-slider'), value: 'image', icon: image(24, 24) },
+    { label: __('Posts', 'b-slider'), value: 'posts', icon: wordpress(24, 24) },
+    { label: __('WooCommerce', 'b-slider'), value: 'woo', icon: woo(24, 24) },
+    { label: __('Video', 'b-slider'), value: 'video', icon: video(24, 24) },
+    { label: __('Gutenberg Blocks', 'b-slider'), value: 'blocks', icon: layers(24, 24) }
 ]
 
 /**

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import useAjaxPosts from '../../hooks/useAjaxPosts';
 import Excerpt from '../Common/Layouts/grid/Excerpt';
 import AcfFields, { resolveSlideImage, resolveButtonLink, resolveButtonText, resolveTitle } from '../Common/single-item/AcfFields';
+import FreeParts, { isPlaced } from '../Common/single-item/FreeParts';
 import LinkedPicture from '../Common/single-item/LinkedPicture';
 import Pagination from '../Common/Layouts/grid/Pagination/Pagination';
 import { bSliderLightboxConfig } from '../../utils/config';
@@ -27,7 +28,8 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
     const showTitle = title?.isVisible !== false;
     const showDesc = desc?.isVisible !== false;
 
-    const { desktop, tablet, mobile } = columns;
+    // style.scss has classes for 1 to 12 columns; a larger saved number is drawn as 12.
+    const [desktop, tablet, mobile] = [columns?.desktop, columns?.tablet, columns?.mobile].map(count => Math.min(12, count) || count);
     const dpPosts = (Array.isArray(posts) && posts?.length) ? posts : [];
     const shownPosts = pageNumber > 1 ? dpPosts : firstPosts;
 
@@ -65,6 +67,15 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
                     const lbCaption = isLightbox
                         ? lightboxCaption(captionMode, { imageCaption: slideImg?.alt || '', title: String(postTitle || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() })
                         : '';
+                    const titleEl = showTitle && postTitle && createElement('h5', {
+                        className: 'bsbTitle', dangerouslySetInnerHTML: { __html: postTitle }
+                    }, null);
+                    const descEl = showDesc && <Excerpt attributes={attributes} post={post} />;
+                    // The same new-tab switch the picture follows.
+                    const btnEl = itemBtnLabel && <div className='b-slider-carousel-button'>
+                        <a href={resolveButtonLink(post, attributes)} rel={'_blank' === image?.linkTarget ? 'noopener noreferrer' : 'noreferrer'} target={image?.linkTarget || undefined} dangerouslySetInnerHTML={{ __html: itemBtnLabel }} />
+                    </div>;
+
                     return <div key={index} className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} `}>
                         <div className="b-slider-img">
                             {slideImg?.url && <LinkedPicture href={imageHref} linkTarget={image?.linkTarget} label={plainTitle || imageHref} lightbox={isLightbox} caption={lbCaption} clientId={clientId} attributes={attributes}>
@@ -74,20 +85,15 @@ const PostsGridFront = ({ attributes, firstPosts, totalPosts, nonce, commonDePro
 
                         <div className={'b-slider-content-area'}>
                             <div className="b-slider-caption-content">
-                                {showTitle && postTitle && createElement("h5", {
-                                    className: `bsbTitle`, dangerouslySetInnerHTML: { __html: postTitle }
-                                }, null)}
+                                {!isPlaced(attributes, 'title') && titleEl}
 
-                                {showDesc && <Excerpt attributes={attributes} post={post} />}
+                                {!isPlaced(attributes, 'desc') && descEl}
 
-                                {itemBtnLabel && <>
-                                    <div className={`b-slider-carousel-button`}>
-                                        {/* The same switch the picture follows. */}
-                                        <a href={resolveButtonLink(post, attributes)} rel={'_blank' === image?.linkTarget ? 'noopener noreferrer' : 'noreferrer'} target={image?.linkTarget || undefined} dangerouslySetInnerHTML={{ __html: itemBtnLabel }} />
-                                    </div>
-                                </>}
+                                {!isPlaced(attributes, 'button') && btnEl}
                             </div>
                         </div>
+
+                        <FreeParts parts={[['title', isPlaced(attributes, 'title') && titleEl], ['desc', isPlaced(attributes, 'desc') && descEl], ['button', isPlaced(attributes, 'button') && btnEl]]} />
 
                         {/* Last, so the ACF layer paints over the image and caption. */}
                         <AcfFields post={post} attributes={attributes} />

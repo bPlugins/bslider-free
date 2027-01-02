@@ -1,6 +1,7 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { useState, useEffect, useRef } from "react";
 import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../../utils/config';
-import { safeMediaUrl } from '../../../../utils/functions';
+import { isEmbedVideo, safeMediaUrl } from '../../../../utils/functions';
 import ImageItem from '../../single-item/ImageItem';
 import PostItem from '../../single-item/PostItem';
 import WooItem from '../../single-item/WooItem';
@@ -11,7 +12,8 @@ const Grid = ({ attributes, commonDeProps }) => {
     const { clientId, isBackEnd, isSelected = false } = commonDeProps;
     const { isPopup, icon } = videoConf;
     const { per_page } = postsQuery;
-    const { desktop, tablet, mobile } = columns;
+    // style.scss has classes for 1 to 12 columns; a larger saved number is drawn as 12.
+    const [desktop, tablet, mobile] = [columns?.desktop, columns?.tablet, columns?.mobile].map(count => Math.min(12, count) || count);
     const { paginationType } = grid;
     const [items, setItems] = useState([]);
 
@@ -94,8 +96,8 @@ const Grid = ({ attributes, commonDeProps }) => {
                                 }
                             }} />);
                         case 'video':
-                            return paginatedItems()?.map((slide, index) => !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
-                                <video controls poster={slide?.img.url} className="bsbvid">
+                            return paginatedItems()?.map((slide, index) => !(isPopup || isEmbedVideo(slide?.video?.url)) ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
+                                <video controls poster={slide?.img?.url} className="bsbvid">
                                     <source src={slide?.video?.url} type="video/mp4" /></video>
                             </div> :
                                 <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} key={index} className={`b-slider-lightbox-area b-slider-video-item ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); const realIdx = sliders.indexOf(slide); bSliderOpenVideoPopup(sliders, realIdx >= 0 ? realIdx : index, attributes); } : undefined}>
@@ -120,7 +122,7 @@ const Grid = ({ attributes, commonDeProps }) => {
             {(paginationType === 'pagination' && perPage < items?.length) && (
                 <div className="b-slider-pagination b-slider-button-area">
                     {/* Prev Button */}
-                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} >Prev</button>
+                    <button onClick={() => handlePageChange(Math.max(currentPage - 1, 1))} className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} >{__('Prev', 'b-slider')}</button>
 
                     {/* Numbered Pagination */}
                     {Array.from({ length: totalPages }, (_, i) => (
@@ -128,7 +130,7 @@ const Grid = ({ attributes, commonDeProps }) => {
                     ))}
 
                     {/* Next Button */}
-                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`b-slider-pagination__button b-slider-pagination__button--next ${currentPage === totalPages ? 'b-slider-pagination__button--disabled' : ''}`} > Next </button>
+                    <button onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))} className={`b-slider-pagination__button b-slider-pagination__button--next ${currentPage === totalPages ? 'b-slider-pagination__button--disabled' : ''}`} >{__('Next', 'b-slider')}</button>
                 </div>
             )}
 
@@ -137,11 +139,11 @@ const Grid = ({ attributes, commonDeProps }) => {
                 <div className="b-slider-load-more b-slider-button-area">
                     <button className="b-slider-load-more__button" onClick={handleLoadMore} disabled={loading}>
                         {loading ? (
-                            <span className="b-slider-loader" aria-label="Loading">
+                            <span className="b-slider-loader" aria-label={__('Loading', 'b-slider')}>
                                 {loaderIcon}
                             </span>
                         ) : (
-                            `Load More (${remainingCount})`
+                            sprintf(/* translators: %d: how many items are left. */ __('Load More (%d)', 'b-slider'), remainingCount)
                         )}
                     </button>
                 </div>

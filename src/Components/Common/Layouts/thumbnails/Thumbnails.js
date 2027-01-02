@@ -1,4 +1,6 @@
+import { __ } from '@wordpress/i18n';
 import { useState, useRef, useEffect } from 'react';
+import { prefersReducedMotion } from '../../AutoplayToggle';
 import { Navigation, Thumbs, FreeMode, Autoplay, Mousewheel } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -7,8 +9,8 @@ import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
 import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../../utils/config';
-import { isRtlSlider, safeMediaUrl, slideSpeedMs } from '../../../../utils/functions';
-import arrows from '../../../../utils/arrows';
+import { isEmbedVideo, isRtlSlider, safeMediaUrl, slideSpeedMs } from '../../../../utils/functions';
+import { arrowSvg } from '../../../../utils/arrows';
 import ImageItem from '../../single-item/ImageItem';
 import PostItem from '../../single-item/PostItem';
 import WooItem from '../../single-item/WooItem';
@@ -59,7 +61,8 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         thumbs: thumbsSwiper ? { swiper: thumbsSwiper } : {},
         loop,
         mousewheel: mousewheel ? { releaseOnEdges: true } : false,
-        autoplay: isAutoPlay ? { delay: autoPlayDelay } : false,
+        // This layout has no pause button, so it stands still for visitors who ask for less motion.
+        autoplay: isAutoPlay && !prefersReducedMotion() ? { delay: autoPlayDelay } : false,
         className: "bsb-main-slider",
         // The Thumbnails layout always shows its arrows in the free plugin.
         navigation: {
@@ -91,8 +94,8 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
         <div className="bsb-carousel-wrapper b-slider-carousel-wrapper">
 
             <div className="bsbArrowWrapper bsbButtonDesign">
-                <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
-                <button ref={nextRef} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
+                <button ref={prevRef} type="button" aria-label={__('Previous slide', 'b-slider')} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
+                <button ref={nextRef} type="button" aria-label={__('Next slide', 'b-slider')} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
             </div>
 
             <Swiper {...mainSlider} key={rtl ? 'rtl' : 'ltr'}
@@ -136,7 +139,7 @@ const Thumbnails = ({ attributes, firstPosts, commonDeProps }) => {
                             return sliders?.map((slide, index) => {
                                 return (
                                     <SwiperSlide key={index}>
-                                        {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
+                                        {!(isPopup || isEmbedVideo(slide?.video?.url)) ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
                                             <video controls poster={slide?.img?.url} className="bsbvid">
                                                 <source src={slide?.video?.url} type="video/mp4" /></video>
                                         </div> :

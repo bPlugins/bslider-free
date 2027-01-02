@@ -91,7 +91,7 @@ const ImageItem = (props) => {
     const { img, title: slideTitle, desc, altText } = slide || {};
 
     const titleCheck = titleFCaption ?
-        (img?.caption || img?.title) :
+        (img?.caption || img?.title || slideTitle) :
         ((slideTitle !== null && slideTitle !== undefined) ?
             slideTitle :
             img?.caption || img?.title);

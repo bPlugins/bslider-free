@@ -122,7 +122,7 @@ class AcfFields {
 
 		$price_html = $product->get_price_html();
 		$price_html = preg_replace( '/<span class="screen-reader-text">.*?<\/span>/is', '', $price_html );
-		$out['price'] = html_entity_decode( $price_html, ENT_QUOTES, 'UTF-8' );
+		$out['price'] = wp_kses_post( html_entity_decode( $price_html, ENT_QUOTES, 'UTF-8' ) ); // Decoding can turn escaped text back into tags.
 
 		if ( ! $product->is_on_sale() ) {
 			return $out;

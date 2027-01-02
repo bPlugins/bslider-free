@@ -259,26 +259,26 @@ class StockImporter {
 
 		$results = [];
 
-		foreach ( (array) ( $data['results'] ?? [] ) as $photo ) {
-			$id        = (string) ( $photo['id'] ?? '' );
-			$thumbnail = (string) ( $photo['thumbnail'] ?? '' );
+		foreach ( ( is_array( $data['results'] ?? null ) ? $data['results'] : [] ) as $photo ) {
+			$id        = self::text( $photo, 'id' );
+			$thumbnail = self::text( $photo, 'thumbnail' );
 
-			if ( ! preg_match( '/^[A-Za-z0-9_-]{1,40}$/', $id ) || ! self::is_pixabay_image( $thumbnail ) ) {
+			if ( ! preg_match( '/^[A-Za-z0-9_-]{1,40}$/D', $id ) || ! self::is_pixabay_image( $thumbnail ) ) {
 				continue;
 			}
 
 			$results[] = [
 				'id'         => $id,
 				'thumbnail'  => esc_url_raw( $thumbnail ),
-				'title'      => sanitize_text_field( $photo['title'] ?? '' ),
-				'creator'    => sanitize_text_field( $photo['creator'] ?? '' ),
-				'creatorUrl' => esc_url_raw( $photo['creatorUrl'] ?? '' ),
+				'title'      => sanitize_text_field( self::text( $photo, 'title' ) ),
+				'creator'    => sanitize_text_field( self::text( $photo, 'creator' ) ),
+				'creatorUrl' => esc_url_raw( self::text( $photo, 'creatorUrl' ) ),
 			];
 		}
 
 		return rest_ensure_response(
 			[
-				'pageCount' => min( 50, max( 0, (int) ( $data['pageCount'] ?? 0 ) ) ),
+				'pageCount' => min( 50, max( 0, (int) self::text( $data, 'pageCount' ) ) ),
 				'results'   => $results,
 			]
 		);
@@ -294,13 +294,13 @@ class StockImporter {
 		$id     = (string) $request->get_param( 'id' );
 
 		if ( 'pixabay' === $source ) {
-			if ( ! preg_match( '/^[0-9]{1,12}$/', $id ) ) {
+			if ( ! preg_match( '/^[0-9]{1,12}$/D', $id ) ) {
 				return new \WP_Error( 'rest_invalid_param', __( 'Invalid photo.', 'b-slider' ), [ 'status' => 400 ] );
 			}
 		} elseif ( 'openverse' === $source ) {
 			$id = strtolower( $id );
 
-			if ( ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $id ) ) {
+			if ( ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $id ) ) {
 				return new \WP_Error( 'rest_invalid_param', __( 'Invalid photo.', 'b-slider' ), [ 'status' => 400 ] );
 			}
 		}
@@ -364,15 +364,15 @@ class StockImporter {
 			return $image;
 		}
 
-		if ( empty( $image['url'] ) || ! wp_http_validate_url( $image['url'] ) ) {
+		if ( ! wp_http_validate_url( self::text( $image, 'url' ) ) ) {
 			return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
 		}
 
-		if ( ! in_array( $image['license'] ?? '', self::LICENSES, true ) || ! empty( $image['mature'] ) ) {
+		if ( ! in_array( self::text( $image, 'license' ), self::LICENSES, true ) || ! empty( $image['mature'] ) ) {
 			return new \WP_Error( 'b_slider_stock_license', __( 'This photo cannot be imported.', 'b-slider' ), [ 'status' => 403 ] );
 		}
 
-		$title = self::clean( $image['title'] ?? '' );
+		$title = self::clean( self::text( $image, 'title' ) );
 
 		return [
 			'url'         => $image['url'],
@@ -403,18 +403,28 @@ class StockImporter {
 			return $photo;
 		}
 
-		if ( empty( $photo['url'] ) || ! self::is_pixabay_image( $photo['url'] ) ) {
+		if ( ! self::is_pixabay_image( self::text( $photo, 'url' ) ) ) {
 			return new \WP_Error( 'b_slider_stock_missing', __( 'This photo is no longer available.', 'b-slider' ), [ 'status' => 404 ] );
 		}
 
-		$creator = self::clean( $photo['creator'] ?? '' );
-		$title   = self::clean( $photo['title'] ?? '' );
+		$creator = self::clean( self::text( $photo, 'creator' ) );
+		$title   = self::clean( self::text( $photo, 'title' ) );
 
 		return [
 			'url'         => $photo['url'],
 			'title'       => $title,
 			'description' => self::pixabay_credit( $photo, $creator ),
 		];
+	}
+
+	/**
+	 * One value of a remote answer as text; a list, an object or a missing value counts as empty.
+	 *
+	 * @param mixed  $data The answer.
+	 * @param string $key  The value's name.
+	 */
+	private static function text( $data, $key ) {
+		return is_array( $data ) && is_scalar( $data[ $key ] ?? null ) ? (string) $data[ $key ] : '';
 	}
 
 	/**
@@ -536,14 +546,14 @@ class StockImporter {
 	 * @param mixed $title The title.
 	 */
 	private static function openverse_credit( $image, $title ) {
-		$license = strtoupper( (string) $image['license'] ) . ( empty( $image['license_version'] ) ? '' : ' ' . $image['license_version'] );
-		$creator = self::clean( $image['creator'] ?? '' );
-		$work    = self::link( $image['foreign_landing_url'] ?? '', $title ? $title : __( 'Photo', 'b-slider' ) );
-		$terms   = self::link( $image['license_url'] ?? '', $license );
+		$license = trim( strtoupper( self::text( $image, 'license' ) ) . ' ' . self::text( $image, 'license_version' ) );
+		$creator = self::clean( self::text( $image, 'creator' ) );
+		$work    = self::link( self::text( $image, 'foreign_landing_url' ), $title ? $title : __( 'Photo', 'b-slider' ) );
+		$terms   = self::link( self::text( $image, 'license_url' ), $license );
 
 		$credit = $creator
 			/* translators: 1: photo title, 2: photographer name, 3: licence such as CC0 1.0. */
-			? sprintf( __( '%1$s by %2$s / %3$s', 'b-slider' ), $work, self::link( $image['creator_url'] ?? '', $creator ), $terms )
+			? sprintf( __( '%1$s by %2$s / %3$s', 'b-slider' ), $work, self::link( self::text( $image, 'creator_url' ), $creator ), $terms )
 			/* translators: 1: photo title, 2: licence such as CC0 1.0. */
 			: sprintf( __( '%1$s / %2$s', 'b-slider' ), $work, $terms );
 
@@ -557,11 +567,11 @@ class StockImporter {
 	 * @param mixed $creator The creator.
 	 */
 	private static function pixabay_credit( $photo, $creator ) {
-		$pixabay = self::link( $photo['link'] ?? 'https://pixabay.com/', 'Pixabay' );
+		$pixabay = self::link( self::text( $photo, 'link' ) ? self::text( $photo, 'link' ) : 'https://pixabay.com/', 'Pixabay' );
 
 		$credit = $creator
 			/* translators: 1: photographer name, 2: Pixabay. */
-			? sprintf( __( 'Image by %1$s from %2$s', 'b-slider' ), self::link( $photo['creatorUrl'] ?? '', $creator ), $pixabay )
+			? sprintf( __( 'Image by %1$s from %2$s', 'b-slider' ), self::link( self::text( $photo, 'creatorUrl' ), $creator ), $pixabay )
 			/* translators: %s: Pixabay. */
 			: sprintf( __( 'Image from %s', 'b-slider' ), $pixabay );
 

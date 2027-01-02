@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { placeholderImg, play } from '../../../../utils/icons';
 import { bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../../utils/config';
-import { safeMediaUrl } from '../../../../utils/functions';
+import { isEmbedVideo, safeMediaUrl } from '../../../../utils/functions';
 
 /** Title and text over a video slide, with the image slides' classes so the Style tab applies. */
 const VideoCaption = ({ slider, attributes, classNames = {} }) => {
@@ -44,6 +44,8 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
         {sliders?.map((slider, index) => {
             const { img, video } = slider || {};
             const posterImage = safeMediaUrl(img?.url);
+            // YouTube and Vimeo have no video file to play in place: they open in the lightbox, whatever the popup setting.
+            const opensPopup = isPopup || isEmbedVideo(video?.url);
 
             const player = <video controls poster={posterImage} className="bsbvid">
                 <source src={video?.url} type="video/mp4" /></video>;
@@ -63,7 +65,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
 
             // With text, the player sits in its own box (plyrInt empties the ref'd element) and the poster link beside the text.
             if (captioned) {
-                return !isPopup ? <div key={index} className={`b-slider-video-item carousel-item b-slider-has-video-caption ${index === 0 ? 'active' : ''}`}>
+                return !opensPopup ? <div key={index} className={`b-slider-video-item carousel-item b-slider-has-video-caption ${index === 0 ? 'active' : ''}`}>
                     <div ref={(el) => (videoRefs.current[index] = el)} className="bsbVideoPlayer">{player}</div>
                     {caption}
                 </div> : <div key={index} className={`carousel-item b-slider-video-item b-slider-has-video-caption ${index === 0 ? 'active' : ''}`}>
@@ -72,7 +74,7 @@ const CheckPopUp = ({ sliders, videoRefs, attributes, id, isBackEnd, classNames 
                 </div>;
             }
 
-            return !isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item carousel-item ${index === 0 ? 'active' : ''}`} >
+            return !opensPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item carousel-item ${index === 0 ? 'active' : ''}`} >
                 {player}
             </div> :
                 <a key={index} className={`carousel-item b-slider-video-item b-slider-lightbox-area ${index === 0 ? 'active' : ''}`} {...linkProps}>

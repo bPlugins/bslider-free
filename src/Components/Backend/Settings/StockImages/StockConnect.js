@@ -34,7 +34,7 @@ const StockConnect = ({ canConnect, onConnected }) => {
 		{
 			icon: search,
 			title: __('Your search words', 'b-slider'),
-			desc: __('Sent to Openverse from your browser, and to Pixabay through the bPlugins stock service.', 'b-slider'),
+			desc: __('Sent to Openverse from your browser, which also tells it this site’s address and your IP address, and to Pixabay through the bPlugins stock service.', 'b-slider'),
 		},
 		{
 			icon: download,
@@ -71,7 +71,7 @@ const StockConnect = ({ canConnect, onConnected }) => {
 
 			<p className='bsbStockConnectNever'>
 				<Icon icon={shield} size={18} />
-				<span><strong>{__('Never shared:', 'b-slider')}</strong> {__('your site address, your content, or anything about your visitors.', 'b-slider')}</span>
+				<span><strong>{__('Never shared:', 'b-slider')}</strong> {__('your content, or anything about your visitors.', 'b-slider')}</span>
 			</p>
 
 			{error && <Notice status='error' isDismissible={false} className='bsbStockConnectError'>{error}</Notice>}

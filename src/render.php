@@ -12,7 +12,7 @@ call_user_func(
 		// so it is dropped whole and the slider's default is used, as is a setting whose name holds anything but letters,
 		// digits, - and _. The button's label (`button.text`) is not CSS and keeps its wording.
 		// The slides and the post query are cleaned further down. Keep in step with cssSafe() in utils/functions.js.
-		$css_functions = [ 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity' ];
+		$css_functions = [ 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'light-dark', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale', 'skew', 'blur', 'brightness', 'contrast', 'drop-shadow', 'grayscale', 'saturate', 'opacity' ];
 
 		// A quote opens a CSS string that swallows the rules after it: a CSS value with one is dropped, a font name
 		// (saved without quotes) loses them, and the keyword-only typography settings keep letters, digits, spaces
@@ -79,14 +79,14 @@ call_user_func(
 		// The slider id goes into CSS selectors and the wrapper's id.
 		$attributes['cId'] = isset( $attributes['cId'] ) && is_scalar( $attributes['cId'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $attributes['cId'] ) : '';
 
-		// Both end up inside quoted SVG attributes in arrows.js, so only a number and a plain colour pass.
+		// Both end up inside quoted SVG attributes in arrows.js, so only a number and a colour without quotes or & pass ($css_safe above has checked the rest).
 		if ( isset( $attributes['arrow'] ) && is_array( $attributes['arrow'] ) ) {
 			if ( isset( $attributes['arrow']['size'] ) ) {
 				$size = is_numeric( $attributes['arrow']['size'] ) ? abs( (float) $attributes['arrow']['size'] ) : 24;
 				$attributes['arrow']['size'] = is_finite( $size ) ? $size : 24;
 			}
 
-			if ( isset( $attributes['arrow']['color'] ) && ( ! is_string( $attributes['arrow']['color'] ) || ! preg_match( '/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%\/]+\)|var\(--[\w-]+\)|[a-z]+)$/i', trim( $attributes['arrow']['color'] ) ) ) ) {
+			if ( isset( $attributes['arrow']['color'] ) && ( ! is_string( $attributes['arrow']['color'] ) || '' === trim( $attributes['arrow']['color'] ) || preg_match( '/["\'&]/', $attributes['arrow']['color'] ) ) ) {
 				$attributes['arrow']['color'] = '#fff';
 			}
 		}
@@ -175,6 +175,9 @@ call_user_func(
 					'isLazyLoad',
 					'arrowAnim',
 					'arrowAnimOn',
+					'titleAnimation',
+					'descAnimation',
+					'btnAnimation',
 				]
 			)
 		);
@@ -260,6 +263,11 @@ call_user_func(
 			$slider['title'] = isset( $slider['title'] ) && is_string( $slider['title'] ) ? wp_kses_post( $slider['title'] ) : '';
 			$slider['desc'] = isset( $slider['desc'] ) && is_string( $slider['desc'] ) ? wp_kses_post( $slider['desc'] ) : '';
 
+			// A slide without a picture (a video slide has none until a poster is picked) still needs the key: view.js reads its address.
+			if ( ! isset( $slider['img'] ) || ! is_array( $slider['img'] ) ) {
+				$slider['img'] = [ 'url' => '' ];
+			}
+
 			if ( isset( $slider['img'] ) && is_array( $slider['img'] ) ) {
 				foreach ( [ 'caption', 'title' ] as $key ) {
 					if ( isset( $slider['img'][ $key ] ) && is_string( $slider['img'][ $key ] ) ) {
@@ -325,7 +333,8 @@ call_user_func(
 				]
 			);
 			unset( $count_args['offset'], $count_args['nopaging'] );
-			$total_posts = ( new \WP_Query( $count_args ) )->found_posts;
+			// The query leaves out the first `offset` posts, so the pages must not count them.
+			$total_posts = max( 0, ( new \WP_Query( $count_args ) )->found_posts - (int) ( $query['offset'] ?? 0 ) );
 		}
 
 		?>

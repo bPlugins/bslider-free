@@ -3,6 +3,7 @@ import { createElement, useEffect } from 'react';
 import Pagination from '../Common/Layouts/grid/Pagination/Pagination';
 import Excerpt from '../Common/Layouts/grid/Excerpt';
 import AcfFields, { resolveSlideImage, resolveButtonLink, resolveButtonText, resolveTitle } from '../Common/single-item/AcfFields';
+import FreeParts, { isPlaced } from '../Common/single-item/FreeParts';
 import LinkedPicture from '../Common/single-item/LinkedPicture';
 import SlideLink from '../Common/single-item/SlideLink';
 import { bSliderLightboxConfig } from '../../utils/config';
@@ -25,7 +26,8 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
     const showTitle = title?.isVisible !== false;
     const showDesc = desc?.isVisible !== false;
 
-    const { desktop, tablet, mobile } = columns;
+    // style.scss has classes for 1 to 12 columns; a larger saved number is drawn as 12.
+    const [desktop, tablet, mobile] = [columns?.desktop, columns?.tablet, columns?.mobile].map(count => Math.min(12, count) || count);
     const shownPosts = firstPosts;
 
     /* The other four layouts bind the lightbox from their own effect; this renderer replaces `Grid`
@@ -52,6 +54,16 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
                     const lbCaption = isLightbox
                         ? lightboxCaption(captionMode, { imageCaption: slideImg?.alt || '', title: plainTitle })
                         : '';
+                    const titleEl = showTitle && postTitle && createElement('h5', {
+                        className: 'bsbTitle', dangerouslySetInnerHTML: { __html: postTitle }
+                    }, null);
+                    const descEl = showDesc && <Excerpt attributes={attributes} post={post} />;
+                    // The same new-tab switch the picture follows. `buttonHref`, not `imageHref`: in lightbox mode the
+                    // picture points at the image file, and the button still goes to the post.
+                    const btnEl = itemBtnLabel && <div className='b-slider-carousel-button'>
+                        <SlideLink href={buttonHref} linkTarget={image?.linkTarget} isBackEnd isSelected={isSelected} dangerouslySetInnerHTML={{ __html: itemBtnLabel }} />
+                    </div>;
+
                     return <div key={index} className={`b-slider-item ${index === 0 ? 'active' : ''} ${imageHref ? 'is-linked' : ''} `}>
                         <div className="b-slider-img">
                             {slideImg?.url && <LinkedPicture href={imageHref} linkTarget={image?.linkTarget} label={plainTitle || imageHref} lightbox={isLightbox} caption={lbCaption} clientId={clientId} attributes={attributes} isBackEnd isSelected={isSelected}>
@@ -61,23 +73,15 @@ const PostsGridBack = ({ attributes, firstPosts, totalPosts, updateObject, commo
 
                         <div className={'b-slider-content-area'}>
                             <div className="b-slider-caption-content">
+                                {!isPlaced(attributes, 'title') && titleEl}
 
-                                {showTitle && postTitle && createElement('h5', {
-                                    className: `bsbTitle`, dangerouslySetInnerHTML: { __html: postTitle }
-                                }, null)}
+                                {!isPlaced(attributes, 'desc') && descEl}
 
-                                {showDesc && <Excerpt attributes={attributes} post={post} />}
-
-                                {itemBtnLabel && <>
-                                    <div className={`b-slider-carousel-button`}>
-                                        {/* The same switch the picture follows. */}
-                                        {/* `buttonHref`, not `imageHref`: in lightbox mode the picture
-                                            points at the image file, and the button still goes to the post. */}
-                                        <SlideLink href={buttonHref} linkTarget={image?.linkTarget} isBackEnd isSelected={isSelected} dangerouslySetInnerHTML={{ __html: itemBtnLabel }} />
-                                    </div>
-                                </>}
+                                {!isPlaced(attributes, 'button') && btnEl}
                             </div>
                         </div>
+
+                        <FreeParts parts={[['title', isPlaced(attributes, 'title') && titleEl], ['desc', isPlaced(attributes, 'desc') && descEl], ['button', isPlaced(attributes, 'button') && btnEl]]} />
 
                         {/* Last, so the ACF layer paints over the image and caption. */}
                         <AcfFields post={post} attributes={attributes} isBackEnd isSelected={isSelected} />

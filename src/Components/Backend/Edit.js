@@ -1,4 +1,4 @@
-import { withSelect, withDispatch } from '@wordpress/data';
+import { useSelect, withSelect, withDispatch } from '@wordpress/data';
 import { compose } from "@wordpress/compose"
 const { dateI18n } = wp.date;
 import { useBlockProps, InnerBlocks } from '@wordpress/block-editor';
@@ -31,13 +31,25 @@ const Edit = (props) => {
 
 	// `isSelected` comes from WordPress, and a linked slide picture waits for it: the first click on an
 	// unselected slider is how the block is selected, so the link must not take it — see the hook.
-	const { attributes, setAttributes, clientId, isSelected, totalPosts, posts, allCategories, selectBlock, CPTType, currentPostId } = props;
+	const { attributes, setAttributes, clientId, isSelected, totalPosts, posts, allCategories, selectBlock, markNotPersistent, CPTType, currentPostId } = props;
 
 	// bpl-tools keeps Google Fonts off until told; this follows the site's "Load Google Fonts" setting.
 	syncGoogleFonts();
 
 	useIframeAssetSync(['bsb-slider-style-css', 'bootstrap-css', 'bsb-slider-editor-style-css', 'bsb-slider-editor-script-js', 'bootstrap-js']);
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]);
+	// The slider's id on the page. A saved one stays, so opening a post changes nothing; only a slider without
+	// an id, or a copy with the id of another slider in this post, gets its own.
+	const ownId = useSelect((select) => {
+		const { getClientIdsWithDescendants, getBlockName, getBlockAttributes } = select('core/block-editor');
+
+		return !!attributes.cId && getClientIdsWithDescendants().find(id => 'bsb/slider' === getBlockName(id) && getBlockAttributes(id)?.cId === attributes.cId) === clientId;
+	}, [attributes.cId, clientId]);
+	useEffect(() => {
+		if (clientId && !ownId) {
+			markNotPersistent();
+			setAttributes({ cId: clientId.substring(0, 10) });
+		}
+	}, [clientId, ownId]);
 	const [activeIndex, setActiveIndex] = useState(0);
 	// The canvas shows the previewed device's caption-part places (Style.js).
 	const device = useLayerDevice();
@@ -46,7 +58,9 @@ const Edit = (props) => {
 	const [activeSlide, setActiveSlide] = useState(0);
 
 	useEffect(() => {
-		setAttributes({ postsQuery: { ...attributes.postsQuery, paginationCurrentPage: 1 } });
+		if (1 !== (attributes.postsQuery?.paginationCurrentPage ?? 1)) {
+			setAttributes({ postsQuery: { ...attributes.postsQuery, paginationCurrentPage: 1 } });
+		}
 	}, [attributes.grid.paginationType]);
 
 	const [carousel, setCarousel] = useState(null);
@@ -255,7 +269,8 @@ export default compose(
 			}
 		}
 
-		const { getUsers, getEntityRecords, getTaxonomies, getMedia, getComments } = select('core');
+		const { getEntityRecord, getEntityRecords, getTaxonomies, getComments } = select('core');
+		const getMedia = id => (id ? getEntityRecord('postType', 'attachment', id) : undefined);
 		const { postsQuery, grid } = attributes;
 		const { post_type, selectedTaxonomies = {}, selectedCategories = [], selectedTags = [], per_page, orderby, order, offset, paginationCurrentPage, fImgSize = 'full', metaDateFormat = 'M j, Y' } = postsQuery;
 		const { paginationType } = grid;
@@ -319,7 +334,8 @@ export default compose(
 			orderby,
 			order,
 			offset,
-			status: 'publish'
+			status: 'publish',
+			_embed: true
 		}
 
 		const filteredPosts = filterPassword(getEntityRecords('postType', targetPostType, { ...query, per_page: -1, _embed: true }), 'false');
@@ -359,7 +375,9 @@ export default compose(
 				const plainContent = content?.raw?.replace(/(<([^>]+)>)/gi, '')?.trim();
 				const categoriesLink = Array.isArray(categories) && categories?.length ? getTaxonomy('category')?.filter(c => categories?.includes(c.id))?.map(c => `<a href='${c.link}' rel='category tag'>${c.name}</a>`) : [];
 
-				const authorInfo = getUsers({ who: 'authors' })?.map(({ id, name, link }) => ({ id, name, link }))?.find(a => a.id === author);
+				// From the post itself (`_embed`): the user list is refused to anyone who may not list users.
+				const { id: authorId, name: authorName, link: authorLink } = post._embedded?.author?.[0] || {};
+				const authorInfo = authorId === author && authorName ? { id: authorId, name: authorName, link: authorLink } : undefined;
 
 				const comments = commentsById(id);
 
@@ -411,6 +429,8 @@ export default compose(
 			selectBlock: () => {
 				dispatch('core/block-editor').selectBlock(ownProps.clientId);
 			},
+			// The next change adds no undo step of its own.
+			markNotPersistent: () => dispatch('core/block-editor').__unstableMarkNextChangeAsNotPersistent?.(),
 		};
 	})
 )(Edit);

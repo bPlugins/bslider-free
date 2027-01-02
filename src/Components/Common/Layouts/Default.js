@@ -4,6 +4,7 @@ import { bSliderLightboxConfig, plyrInt } from '../../../utils/config';
 import ImageItem from '../single-item/ImageItem';
 import PostItem from '../single-item/PostItem';
 import WooItem from '../single-item/WooItem';
+import { isEmbedVideo } from '../../../utils/functions';
 import CheckPopUp from '../video/Common/CheckPopUP';
 
 const Default = ({ attributes, firstPosts, products, commonDeProps }) => {
@@ -67,9 +68,10 @@ const Default = ({ attributes, firstPosts, products, commonDeProps }) => {
 
                                     return <div ref={(el) => (hiddenVideoRefs.current[index] = el)} key={index} className={`b-slider-carousel-items ${index === 0 ? 'active' : ''}`} >
 
-                                        <video controls poster={posterImage} className="bsbvid">
+                                        {/* Kept empty for YouTube and Vimeo, so the browser asks them for nothing before a click. */}
+                                        {!isEmbedVideo(video?.url) && <video controls poster={posterImage} className="bsbvid">
                                             <source src={video?.url} type="video/mp4" />
-                                        </video>
+                                        </video>}
                                     </div>
                                 })}
                             </div>

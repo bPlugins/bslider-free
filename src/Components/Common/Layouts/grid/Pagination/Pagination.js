@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { useEffect, useState } from 'react';
 
 import { usePagination, DOTS } from './usePagination';
@@ -35,7 +36,7 @@ const Pagination = ({ attributes, totalCount, onChange, isLoading }) => {
     }
 
     return paginationType === 'pagination' ? <div className={`b-slider-pagination b-slider-button-area`}>
-        <button className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>Prev</button>
+        <button className={`b-slider-pagination__button b-slider-pagination__button--prev ${currentPage === 1 ? 'b-slider-pagination__button--disabled' : ''}`} onClick={() => setPageNumber(currentPage - 1)}>{__('Prev', 'b-slider')}</button>
 
         {paginationRange.map((pageNumber, index) => {
             if (pageNumber === DOTS) {
@@ -47,13 +48,13 @@ const Pagination = ({ attributes, totalCount, onChange, isLoading }) => {
 
         <button className={`b-slider-pagination__button b-slider-pagination__button--next ${currentPage === lastPage ? 'b-slider-pagination__button--disabled' : ''}`}
             onClick={() => setPageNumber(currentPage + 1)}
-        >Next</button>
+        >{__('Next', 'b-slider')}</button>
     </div> : (paginationType === 'loadMore' && (currentPage * pageSize < totalCount)) ? <div className="b-slider-load-more b-slider-button-area">
         <button className="b-slider-load-more__button" onClick={() => setPageNumber(currentPage + 1)}>
-            {isLoading ? <span className="b-slider-loader" aria-label="Loading">
+            {isLoading ? <span className="b-slider-loader" aria-label={__('Loading', 'b-slider')}>
                 {loaderIcon}
             </span> : <>
-                Load More ({totalCount - currentPage * pageSize})
+                {sprintf(/* translators: %d: how many items are left. */ __('Load More (%d)', 'b-slider'), totalCount - currentPage * pageSize)}
             </>}
         </button>
     </div> : null;

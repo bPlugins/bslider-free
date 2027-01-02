@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
@@ -53,7 +54,7 @@ const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () 
                         {activeItem ? (
                             <span className="bPl-token-field-value">{activeItem.label}</span>
                         ) : (
-                            <span className="bPl-token-field-value">Select an option</span>
+                            <span className="bPl-token-field-value">{__('Select an option', 'b-slider')}</span>
                         )}
                         <span onClick={() => onChange("")} className="bPl-xMark-icon">
                             <svg
@@ -90,7 +91,7 @@ const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () 
                             >
                                 {!toggle && !defaultWithValue?.length > 0 && (
                                     <div className="bPl-empty-token-field">
-                                        <span>Select an option</span>
+                                        <span>{__('Select an option', 'b-slider')}</span>
                                     </div>
                                 )}
                                 {activeMultipleItem?.map((item, i) => (

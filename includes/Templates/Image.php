@@ -125,7 +125,7 @@ class Image {
 		if ( empty( $post_id ) && 'icon' !== $this->kind( $attachment['url'] ) ) {
 			$filename = basename( (string) wp_parse_url( $attachment['url'], PHP_URL_PATH ) );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once per image on import; no core API finds an attachment by file name.
-			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like( $filename ) . '%' ) );
+			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND ( meta_value = %s OR meta_value LIKE %s ) LIMIT 1", $filename, '%/' . $wpdb->esc_like( $filename ) ) );
 		}
 
 		if ( $post_id ) {
@@ -345,7 +345,7 @@ class Image {
 	 * @param mixed $link The URL.
 	 */
 	private function source_url( $link ) {
-		return str_replace( [ '&amp;', '\u0026' ], '&', $link );
+		return str_replace( [ '\u0026', '&amp;' ], '&', $link );
 	}
 
 	/**

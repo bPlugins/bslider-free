@@ -49,11 +49,11 @@ class Templates {
 	 */
 	private static function guard( $verified ) {
 		if ( ! $verified ) {
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-slider' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Insufficient Permissions' );
+			wp_send_json_error( __( 'Insufficient Permissions', 'b-slider' ) );
 		}
 	}
 
@@ -202,9 +202,9 @@ class Templates {
 
 			$body->{$typeFilter} = array_values(
 				array_filter(
-					$body->{$typeFilter},
+					(array) $body->{$typeFilter},
 					function ( $cat ) use ( $mine ) {
-						return 'pro' !== $cat->name && in_array( $cat->name, $mine, true );
+						return isset( $cat->name ) && 'pro' !== $cat->name && in_array( $cat->name, $mine, true );
 					}
 				)
 			);
@@ -290,19 +290,23 @@ class Templates {
 	 * @param mixed $perPage    The number of templates per page.
 	 */
 	private static function freeFirst( $body, $pageNumber, $perPage ) {
-		if ( ! $body || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
-			return $body;
+		// Anything but a list of templates is not passed on: only cleaned templates reach the browser.
+		if ( ! is_object( $body ) || ! isset( $body->patterns ) || ! is_array( $body->patterns ) ) {
+			return (object) [
+				'patterns' => [],
+				'count'    => 0,
+			];
 		}
 
 		$free = [];
 		$pro  = [];
 		foreach ( $body->patterns as $item ) {
-			if ( self::isRemovedTemplate( $item ) ) {
+			if ( ! is_object( $item ) || self::isRemovedTemplate( $item ) ) {
 				continue;
 			}
 
 			if ( isset( $item->title ) ) {
-				$item->title = html_entity_decode( $item->title, ENT_QUOTES, 'UTF-8' );
+				$item->title = is_scalar( $item->title ) ? html_entity_decode( (string) $item->title, ENT_QUOTES, 'UTF-8' ) : '';
 			}
 
 			if ( self::isProTemplate( $item ) ) {
@@ -438,7 +442,8 @@ class Templates {
 		$compact = strtolower( (string) preg_replace( '/[\s\x00-\x1f]+/', '', $value ) );
 
 		if ( 'style' === $name ) {
-			return (bool) preg_match( '/expression\(|javascript:|behavior:|-moz-binding/', $compact );
+			// An escape (\) or a comment can hide a url() from the check for other sites; no template uses either.
+			return (bool) preg_match( '#expression\(|javascript:|behavior:|-moz-binding|@import|\\\\|/\*#', $compact );
 		}
 
 		if ( ! in_array( $name, [ 'href', 'src', 'srcset', 'action', 'formaction', 'xlink:href', 'poster', 'background', 'data', 'cite' ], true ) ) {
@@ -454,8 +459,10 @@ class Templates {
 	}
 
 	/**
-	 * Block attributes can hold HTML that the editor prints (slide titles and descriptions): such strings go through wp_kses_post().
-	 * A block comment is rewritten only when one of its strings changed. Null when a block comment's attributes are not valid JSON.
+	 * Block attributes are checked by what they hold: words (slide titles and descriptions) go through wp_kses_post(), addresses through
+	 * esc_url_raw(), and every other text is a CSS value and is emptied when it could end its rule or load a file.
+	 * A bSlider setting of another type than its default (a list where a colour belongs) is left out, so the default is used.
+	 * A block comment is rewritten only when one of its values changed. Null when a block comment's attributes are not valid JSON.
 	 *
 	 * @param string $content The template markup.
 	 * @return string|null
@@ -464,19 +471,22 @@ class Templates {
 		$broken = false;
 
 		$content = (string) preg_replace_callback(
-			'/<!--\s+(wp:[a-z][a-z0-9_\/-]*)\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?})\s+(\/)?-->/s',
+			'/<!--\s+(wp:([a-z][a-z0-9_\/-]*))\s+({(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?})\s+(\/)?-->/s',
 			function ( $parts ) use ( &$broken ) {
-				$attrs = json_decode( $parts[2], true );
+				$attrs = json_decode( $parts[3], true );
 
 				if ( ! is_array( $attrs ) ) {
 					$broken = true;
 					return '';
 				}
 
-				$changed = false;
-				$clean   = self::cleanAttributeValues( $attrs, $changed );
+				$clean = self::cleanAttributeValues( $attrs );
 
-				return $changed ? '<!-- ' . $parts[1] . ' ' . serialize_block_attributes( $clean ) . ' ' . ( isset( $parts[3] ) ? $parts[3] : '' ) . '-->' : $parts[0];
+				if ( 0 === strpos( $parts[2], 'bsb/' ) ) {
+					$clean = self::knownSettings( $clean, $parts[2] );
+				}
+
+				return $clean !== $attrs ? '<!-- ' . $parts[1] . ' ' . ( $clean ? serialize_block_attributes( $clean ) . ' ' : '' ) . ( isset( $parts[4] ) ? $parts[4] : '' ) . '-->' : $parts[0];
 			},
 			$content
 		);
@@ -485,23 +495,93 @@ class Templates {
 	}
 
 	/**
-	 * The attribute values with HTML strings filtered and script URLs emptied.
+	 * The values with words, addresses and CSS each cleaned as what they are.
 	 *
-	 * @param array $values  The attribute values.
-	 * @param bool  $changed Set to true when a value changed.
+	 * @param array  $values The attribute values.
+	 * @param string $parent The name of the setting that holds them.
 	 */
-	private static function cleanAttributeValues( $values, &$changed ) {
+	private static function cleanAttributeValues( $values, $parent = '' ) {
 		foreach ( $values as $key => $value ) {
-			if ( is_array( $value ) ) {
-				$values[ $key ] = self::cleanAttributeValues( $value, $changed );
-			} elseif ( is_string( $value ) ) {
-				$compact = strtolower( (string) preg_replace( '/[\s\x00-\x1f]+/', '', $value ) );
-				$clean   = preg_match( '/^(javascript|vbscript|livescript):/', $compact ) ? '' : ( false !== strpos( $value, '<' ) ? wp_kses_post( $value ) : $value );
+			$name = is_int( $key ) ? $parent : $key;
 
-				if ( $clean !== $value ) {
-					$values[ $key ] = $clean;
-					$changed        = true;
-				}
+			if ( is_array( $value ) ) {
+				$values[ $key ] = self::cleanAttributeValues( $value, $name );
+			} elseif ( is_string( $value ) ) {
+				$values[ $key ] = self::cleanAttributeText( $value, $name );
+			}
+		}
+
+		return $values;
+	}
+
+	/**
+	 * One text value, cleaned by the name of its setting.
+	 *
+	 * @param string $value The value.
+	 * @param string $name  The name of the setting.
+	 */
+	private static function cleanAttributeText( $value, $name ) {
+		$compact = strtolower( (string) preg_replace( '/[\s\x00-\x1f]+/', '', $value ) );
+
+		if ( preg_match( '/^(javascript|vbscript|livescript):/', $compact ) ) {
+			return '';
+		}
+
+		if ( preg_match( '/(?:url|link|href|src|poster|video)$/i', $name ) ) {
+			// Pictures drawn as SVG inside the template and the plugin's own sample pictures are kept as they are.
+			return preg_match( '#^(?:data:image/[^"\'<>\\\\{}]*|bsb-sample:n-3[789]\.jpg)$#Di', $value ) ? $value : esc_url_raw( $value );
+		}
+
+		if ( preg_match( '/(?:text|name|format|title|desc|alt|caption|content|label|placeholder|selector|anchor|service|summary|citation|value)$/i', $name ) ) {
+			return false !== strpos( $value, '<' ) ? wp_kses_post( $value ) : $value;
+		}
+
+		$css = trim( (string) preg_replace( '/[\x00-\x1f\x7f]+/', ' ', $value ) );
+
+		$rest = (string) preg_replace( '#url\(\s*(?:"data:image/[^"<>\\\\{}]*"|\'data:image/[^\'<>\\\\{}]*\')\s*\)#i', '', $css );
+
+		return preg_match( '#[;{}<>@\\\\]|/\*|\*/|(?:url|src|image|image-set|cross-fade|element|expression|paint)\s*\(#i', $rest ) ? '' : $css;
+	}
+
+	/**
+	 * A bSlider block's settings that have the type of their default, as declared in its block.json.
+	 *
+	 * @param array  $attrs The attribute values.
+	 * @param string $block The block name.
+	 */
+	private static function knownSettings( $attrs, $block ) {
+		$type  = \WP_Block_Type_Registry::get_instance()->get_registered( $block );
+		$known = $type && is_array( $type->attributes ) ? $type->attributes : [];
+
+		foreach ( $attrs as $key => $value ) {
+			$isList = in_array( $known[ $key ]['type'] ?? '', [ 'object', 'array' ], true );
+
+			if ( isset( $known[ $key ]['type'] ) && is_array( $value ) !== $isList ) {
+				unset( $attrs[ $key ] );
+			} elseif ( $isList && is_array( $known[ $key ]['default'] ?? null ) ) {
+				$attrs[ $key ] = self::sameShape( $value, $known[ $key ]['default'] );
+			}
+		}
+
+		return $attrs;
+	}
+
+	/**
+	 * The values without those that are a list where the default is one value, or one value where the default is a list.
+	 *
+	 * @param array $values   The values.
+	 * @param array $defaults The default values.
+	 */
+	private static function sameShape( $values, $defaults ) {
+		foreach ( $values as $key => $value ) {
+			if ( ! is_string( $key ) || ! isset( $defaults[ $key ] ) ) {
+				continue;
+			}
+
+			if ( is_array( $value ) !== is_array( $defaults[ $key ] ) ) {
+				unset( $values[ $key ] );
+			} elseif ( is_array( $value ) ) {
+				$values[ $key ] = self::sameShape( $value, $defaults[ $key ] );
 			}
 		}
 
@@ -520,6 +600,8 @@ class Templates {
 
 	/**
 	 * Hosts of media still loaded from another site in imported markup: pictures, videos, backgrounds and embeds.
+	 * The attributes of each block comment are read as JSON and the markup with the HTML API, so an address is found however it is written
+	 * (escaped, without quotes, or starting with //). A link to another site (a button, a social icon) loads nothing and is not counted.
 	 *
 	 * @param string $content The imported markup.
 	 * @return string[]
@@ -533,29 +615,114 @@ class Templates {
 			]
 		);
 
-		$patterns = [
-			'/\b(?:src|poster)=["\'](https?:[^"\']+)/i',
-			'/url\(\s*["\']?(https?:[^"\')\s]+)/i',
-			'/"(?:src|video|poster)"\s*:\s*"(https?:[^"]+)"/i',
-			'/"img"\s*:\s*\{[^{}]*?"url"\s*:\s*"(https?:[^"]+)"/i',
-			'/<!--\s+wp:(?:core\/)?embed\s+\{[^}]*?"url"\s*:\s*"(https?:[^"]+)"/i',
-		];
+		$urls = [];
+		$tags = new \WP_HTML_Tag_Processor( (string) $content );
+
+		while ( $tags->next_token() ) {
+			$type = $tags->get_token_type();
+
+			if ( '#comment' === $type && preg_match( '#^\s+wp:([a-z][a-z0-9_/-]*)\s+(\{.*\})\s+/?$#s', $tags->get_modifiable_text(), $parts ) ) {
+				$isLink = in_array( preg_replace( '#^core/#', '', $parts[1] ), [ 'button', 'social-link', 'navigation-link', 'navigation-submenu' ], true );
+				$urls   = array_merge( $urls, self::attributeUrls( (array) json_decode( $parts[2], true ), $isLink ) );
+			} elseif ( '#tag' === $type && ! $tags->is_tag_closer() ) {
+				foreach ( [ 'src', 'poster', 'background' ] as $name ) {
+					$urls[] = $tags->get_attribute( $name );
+				}
+
+				foreach ( explode( ',', (string) $tags->get_attribute( 'srcset' ) ) as $candidate ) {
+					$urls[] = $candidate;
+				}
+
+				$urls = array_merge( $urls, self::cssUrls( (string) $tags->get_attribute( 'style' ) ) );
+			}
+		}
+
+		// WordPress turns an address on a line of its own, and these shortcodes, into a player.
+		$text = html_entity_decode( (string) preg_replace( '/<!--.*?-->/s', '', (string) $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		preg_match_all( '#^\s*(https?://[^\s<>"]+)\s*$|<p(?: [^>]*)?>\s*(https?://[^\s<>"]+)\s*</p>#im', $text, $lines, PREG_SET_ORDER );
+
+		foreach ( $lines as $line ) {
+			$urls[] = end( $line );
+		}
+
+		preg_match_all( '#\[(?:embed|video|audio|playlist)\b[^\]]*\][^\[<]*#i', $text, $codes );
+		preg_match_all( '#(?:https?:)?//[^\s"\'<>\[\]]+#i', implode( ' ', $codes[0] ), $found );
 
 		$hosts = [];
 
-		foreach ( $patterns as $pattern ) {
-			preg_match_all( $pattern, $content, $found );
+		foreach ( array_merge( $urls, $found[0] ) as $url ) {
+			$host = self::urlHost( $url );
 
-			foreach ( $found[1] as $url ) {
-				$host = strtolower( (string) wp_parse_url( str_replace( '\\/', '/', $url ), PHP_URL_HOST ) );
-
-				if ( $host && ! in_array( $host, $local, true ) ) {
-					$hosts[ $host ] = true;
-				}
+			if ( '' !== $host && ! in_array( $host, $local, true ) ) {
+				$hosts[ $host ] = true;
 			}
 		}
 
 		return array_keys( $hosts );
+	}
+
+	/**
+	 * The addresses in a block's attributes, without those that are only links.
+	 *
+	 * @param array $values The attribute values.
+	 * @param bool  $isLink Whether an address here is a link, not a file.
+	 * @return string[]
+	 */
+	private static function attributeUrls( $values, $isLink ) {
+		$urls = [];
+
+		foreach ( $values as $key => $value ) {
+			$link = $isLink || preg_match( '/(?:link|href|click)$/i', (string) $key );
+
+			if ( is_array( $value ) ) {
+				$urls = array_merge( $urls, self::attributeUrls( $value, $link ) );
+			} elseif ( is_string( $value ) ) {
+				if ( ! $link ) {
+					$urls[] = $value;
+				}
+				$urls = array_merge( $urls, self::cssUrls( $value ) );
+			}
+		}
+
+		return $urls;
+	}
+
+	/**
+	 * The addresses in the url() parts of a CSS value; pictures written into the CSS itself (data:) are left out.
+	 *
+	 * @param string $css The CSS.
+	 * @return string[]
+	 */
+	private static function cssUrls( $css ) {
+		preg_match_all( '/url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)]*))/i', $css, $found, PREG_SET_ORDER );
+
+		return array_map(
+			function ( $match ) {
+				return end( $match );
+			},
+			$found
+		);
+	}
+
+	/**
+	 * The host of a full address as a browser reads it, or an empty string for a relative address, a data: picture or plain text.
+	 *
+	 * @param mixed $url The address.
+	 */
+	private static function urlHost( $url ) {
+		if ( ! is_string( $url ) ) {
+			return '';
+		}
+
+		$url = (string) preg_replace( '/[\x00-\x1f]+/', '', trim( $url ) );
+
+		if ( ! preg_match( '#^(?:https?:)?[/\\\\]{2}[^/\\\\]|^https?:#i', $url ) ) {
+			return '';
+		}
+
+		$host = wp_parse_url( 'https://' . ltrim( preg_replace( '#^https?:#i', '', preg_split( '/\s/', $url )[0] ), '/\\' ), PHP_URL_HOST );
+
+		return $host ? strtolower( $host ) : 'unknown';
 	}
 
 	/**

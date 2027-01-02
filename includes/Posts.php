@@ -168,7 +168,7 @@ class Posts {
 		$fields = self::allowedAcfFields( $fields, $post_type );
 
 		foreach ( self::ACF_ROLE_KEYS as $key ) {
-			$name = trim( (string) ( $postsQuery[ $key ] ?? '' ) );
+			$name = is_scalar( $postsQuery[ $key ] ?? null ) ? trim( (string) $postsQuery[ $key ] ) : '';
 
 			if ( '' !== $name && ! in_array( $name, $fields, true ) && ! empty( self::allowedAcfFields( [ $name ], $post_type ) ) ) {
 				$fields[] = $name;

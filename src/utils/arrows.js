@@ -1,4 +1,5 @@
 import { sanitizeSVG } from '../../../bpl-tools/utils/common';
+import { cssSafe } from './functions';
 
 // Size and colour land inside quoted SVG attributes, so only a number and a plain colour get through.
 const safeSize = size => {
@@ -7,9 +8,12 @@ const safeSize = size => {
     return Number.isFinite(num) && num > 0 ? num : 24;
 };
 
-const COLOR_RE = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%/]+\)|var\(--[\w-]+\)|[a-z]+)$/i;
+// Theme colours (color-mix(), oklch(), var() with a fallback …) pass like every other colour; quotes and & cannot, as the value sits in an attribute.
+const safeColor = color => {
+    const clean = 'string' === typeof color ? cssSafe(color.trim(), false, 'color') : '';
 
-const safeColor = color => COLOR_RE.test(String(color ?? '').trim()) ? String(color).trim() : 'rgba(255, 255, 255, 100)';
+    return clean && !/["'&]/.test(clean) ? clean : 'rgba(255, 255, 255, 100)';
+};
 
 const arrows = {
     style1: {
@@ -76,5 +80,8 @@ const safeArrows = Object.fromEntries(Object.entries(arrows).map(([style, { left
     left: (size, color, direction) => cleanSVG(left(safeSize(size), safeColor(color), direction)),
     right: (size, color, direction) => cleanSVG(right(safeSize(size), safeColor(color), direction))
 }]));
+
+/** The arrows of a style; a style this plugin does not have (saved by hand or by another version) gets the first one. */
+export const arrowSvg = style => (Object.prototype.hasOwnProperty.call(safeArrows, style) ? safeArrows[style] : Object.values(safeArrows)[0]);
 
 export default safeArrows;

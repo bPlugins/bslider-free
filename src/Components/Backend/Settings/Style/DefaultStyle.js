@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { ToggleControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl, __experimentalAlignmentMatrixControl as AlignmentMatrixControl, RangeControl, BorderControl, SelectControl, PanelRow } from "@wordpress/components";
+import { ToggleControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl, RangeControl, SelectControl, PanelRow } from "@wordpress/components";
+import { AlignmentMatrixControl, BorderControl } from '../../../../utils/wpControls';
 import { PanelBody } from '../../../Panel/AccordionPanel';
 import { useState } from 'react';
 

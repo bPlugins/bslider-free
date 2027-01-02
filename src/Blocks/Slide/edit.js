@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect } from '@wordpress/element';
 import { useBlockProps, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
-import { SelectControl, TabPanel, BorderControl, ToggleControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
+import { SelectControl, TabPanel, ToggleControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
+import { BorderControl } from '../../utils/wpControls';
 import { AccordionGroup, PanelBody } from '../../Components/Panel/AccordionPanel';
 import { TipRange, TipToggle } from '../../Components/Panel/TipField';
 import Background from '../../../../bpl-tools/Components/Background/Background';

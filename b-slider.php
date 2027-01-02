@@ -3,7 +3,7 @@
  * Plugin Name: bSlider – Build Sliders That Bring Your Content to Life
  * Plugin URI: https://bplugins.com/products/b-slider/
  * Description: Build image, post, WooCommerce, video and block-built sliders with a block or a shortcode.
- * Version: 2.5.10
+ * Version: 2.5.11
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -22,10 +22,22 @@ if ( function_exists( 'b_slider_fs' ) ) {
 	return;
 }
 
+	// Versions up to 2.0.12 declare the B_Slider class in their main file, whatever is loaded before them.
+	// Beside such an active copy this one stands aside, or every page would stop with "Cannot redeclare class".
+foreach ( array_merge( (array) get_option( 'active_plugins', [] ), array_keys( (array) ( is_multisite() ? get_site_option( 'active_sitewide_plugins', [] ) : [] ) ) ) as $b_slider_other ) {
+	if ( is_string( $b_slider_other )
+		&& 'b-slider.php' === basename( $b_slider_other )
+		&& plugin_basename( __FILE__ ) !== $b_slider_other
+		&& is_file( WP_PLUGIN_DIR . '/' . $b_slider_other )
+		&& ! is_file( WP_PLUGIN_DIR . '/' . dirname( $b_slider_other ) . '/includes/Plugin.php' ) ) {
+		return;
+	}
+}
+
 	// Tells bSlider Pro (2.4.1 and newer) that this version stands aside, so Pro leaves it active.
 	define( 'B_SLIDER_YIELDS_TO_PRO', true );
 
-	define( 'B_SLIDER_PLUGIN_VERSION', '2.5.10' );
+	define( 'B_SLIDER_PLUGIN_VERSION', '2.5.11' );
 	define( 'B_SLIDER_DIR', plugin_dir_url( __FILE__ ) );
 	define( 'B_SLIDER_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'B_SLIDER_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );

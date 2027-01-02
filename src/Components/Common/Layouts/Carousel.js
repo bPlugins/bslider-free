@@ -10,9 +10,9 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { bSliderLightboxConfig, plyrInt, bSliderOpenVideoPopup, galleryOf, GALLERY_ATTR } from '../../../utils/config';
-import { isRtlSlider, isVerticalCarousel, safeMediaUrl, slideSpeedMs } from '../../../utils/functions';
+import { isEmbedVideo, isRtlSlider, isVerticalCarousel, safeMediaUrl, slideSpeedMs } from '../../../utils/functions';
 import { placeholderImg, play } from '../../../utils/icons';
-import arrows from '../../../utils/arrows';
+import { arrowSvg } from '../../../utils/arrows';
 import ImageItem from '../single-item/ImageItem';
 import { breakpointsOf } from '../../../utils/breakpoints';
 import PostItem from '../single-item/PostItem';
@@ -136,6 +136,7 @@ const Carousel = (props) => {
         // Only a slider saved as Standard (or Ticker, drawn as Standard) may run vertically, as before.
         direction: isVerticalCarousel(carousel) ? 'vertical' : 'horizontal',
         pagination: pagination ? {
+            // Only a placeholder: onBeforeInit points it at this slider's own dots.
             el: '.bsb-carousel-pagination',
             clickable: true,
             bulletClass: 'bsb-bullet',
@@ -192,9 +193,9 @@ const Carousel = (props) => {
             {arrow?.visibility && (
                 <div className="bsbArrowWrapper bsbButtonDesign">
 
-                    <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
+                    <button ref={prevRef} className="bsbArrowButtonPrev bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'right' : 'left'](arrow?.size, arrow?.color) }}></button>
 
-                    <button ref={nextRef} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrows[arrowStyle][rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
+                    <button ref={nextRef} className="bsbArrowButtonNext bsbArrowButton" dangerouslySetInnerHTML={{ __html: arrowSvg(arrowStyle)[rtl ? 'left' : 'right'](arrow?.size, arrow?.color) }}></button>
                 </div>
             )}
 
@@ -205,6 +206,12 @@ const Carousel = (props) => {
                     if (arrow?.visibility) {
                         swiper.params.navigation.prevEl = prevRef.current;
                         swiper.params.navigation.nextEl = nextRef.current;
+                    }
+
+                    // The class is on every carousel of the page; without this, all of them draw into the first one's dots.
+                    const dots = swiper.el?.closest('.bsb-main-carousel-wrapper')?.querySelector(':scope > .b-slider-indicators-wrapper > .bsb-carousel-pagination');
+                    if (dots && swiper.params.pagination) {
+                        swiper.params.pagination.el = dots;
                     }
                 }}
                 onSwiper={(swiper) => {
@@ -248,8 +255,8 @@ const Carousel = (props) => {
 
                         case 'video':
                             return sliders?.map((slide, index) => <SwiperSlide className={`b-slider-style-${carouselStyle}`} key={index}>
-                                {!isPopup ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
-                                    <video controls poster={slide?.img.url} className="bsbvid">
+                                {!(isPopup || isEmbedVideo(slide?.video?.url)) ? <div ref={(el) => (videoRefs.current[index] = el)} key={index} className={`b-slider-video-item ${index === 0 ? 'active' : ''}`} >
+                                    <video controls poster={slide?.img?.url} className="bsbvid">
                                         <source src={slide?.video?.url} type="video/mp4" /></video>
                                 </div> :
                                     <a {...{ [GALLERY_ATTR]: galleryOf(clientId) }} className={`b-slider-lightbox-area b-slider-video-item b-slider-db-carousel ${index === 0 ? 'active' : ''}`} href={safeMediaUrl(slide?.video?.url)} data-type='video' onClick={isBackEnd ? (e) => { e.preventDefault(); e.stopPropagation(); bSliderOpenVideoPopup(sliders, index, attributes); } : undefined}>

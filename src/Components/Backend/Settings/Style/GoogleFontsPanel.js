@@ -24,7 +24,8 @@ const GoogleFontsPanel = () => {
 		window.bSliderGoogleFonts = val;
 		syncGoogleFonts();
 
-		saveEntityRecord('root', 'site', { b_slider_google_fonts: val })
+		// Without throwOnError a refused save is swallowed and the panel keeps showing the wrong state.
+		saveEntityRecord('root', 'site', { b_slider_google_fonts: val }, { throwOnError: true })
 			.catch(() => {
 				setOn(!val);
 				window.bSliderGoogleFonts = !val;

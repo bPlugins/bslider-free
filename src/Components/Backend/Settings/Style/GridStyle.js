@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { __experimentalBoxControl as BoxControl, __experimentalBorderControl as BorderControl } from "@wordpress/components";
+import { __experimentalBoxControl as BoxControl } from "@wordpress/components";
+import { BorderControl } from '../../../../utils/wpControls';
 import { PanelBody } from '../../../Panel/AccordionPanel';
 import ColorsControl from '../../../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';

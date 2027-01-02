@@ -73,7 +73,7 @@ class PostsAjax {
 		// Read-only and limited to published posts. A cached page keeps its nonce past the nonce's 24-hour life,
 		// so visitors who are not logged in (the ones page caches serve) are not asked for one.
 		if ( is_user_logged_in() && ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) && ! wp_verify_nonce( $nonce, self::LEGACY_NONCE_ACTION ) ) {
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-slider' ) );
 		}
 
 		$postsQuery = isset( $_POST['queryAttr'] ) ? Posts::sanitize_array( map_deep( wp_unslash( $_POST['queryAttr'] ), 'sanitize_text_field' ) ) : [];
