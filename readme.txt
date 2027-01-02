@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.12
+Stable tag: 2.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -168,29 +168,24 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 == Changelog ==
 
-= 2.5.12 - 2 January, 2027 =
+= 2.6.0 - 2 January, 2027 =
+* Fix: A video slide without a poster picture no longer hides a Carousel or Grid slider on the page, or stops the block in the editor.
+* Fix: YouTube, YouTube Music and Vimeo links in video slides always open in the lightbox; the page asks them for nothing until a visitor clicks.
+* Fix: The Default layout's carousel no longer reacts to a theme's own Bootstrap carousels or their controls, and picture dots show their pictures.
 * Fix: An emptied Interval field no longer leaves the slider blank; the slider uses 2 seconds, and the field keeps a number.
-* Fix: Badges and ACF fields come in after the caption again (2.5.11 left out the caption's animation settings).
 * Fix: The same slider shown twice on a page, or two sliders from one template, each keep their own look and arrows.
 * Fix: Sliders start when a speed plugin delays the page's scripts.
 * Fix: A Gutenberg Blocks slider fires the page's load events again only when a slide holds a block of another plugin, Custom HTML, a shortcode, an embed or a synced pattern.
 * Fix: Google fonts picked for badges, a freely placed title or custom breakpoints load.
-* Fix: YouTube Music links open in the lightbox and are not requested before the click.
-* Fix: An imported template uses an earlier import of the same picture only, never another picture with the same file name, and icons in two colours keep their own addresses.
-* Translation: More editor and dashboard texts can be translated.
-* Readme: The list of older releases moved to "Source history" in changelog.txt, so the plugin page shows the whole text.
-
-= 2.5.11 - 2 January, 2027 =
-* Fix: A video slide without a poster picture no longer hides a Carousel or Grid slider on the page, or stops the block in the editor.
-* Fix: YouTube and Vimeo links in video slides always open in the lightbox; the page asks YouTube or Vimeo for nothing until a visitor clicks.
-* Fix: The Default layout's carousel no longer reacts to a theme's own Bootstrap carousels or their controls, and picture dots show their pictures.
 * Fix: The slide border, alignment and other style controls open on WordPress 6.6 and 6.7.
 * Fix: Two carousels on one page each keep their own dots; grid pages count the Offset setting; grid columns stop at 12; corner radius values keep their corners; autoplay starts for video slides inside the Default layout.
 * Fix: Settings that do nothing in the chosen layout or source are hidden, and the editor no longer marks a post as changed just by opening it.
 * Security: The Template Library checks every block setting of an imported template, and drops templates that do not arrive in the expected form. A product price is cleaned again after it is decoded. Arrow colours accept only colour values.
+* Fix: An imported template uses an earlier import of the same picture only, never another picture with the same file name, and icons in two colours keep their own addresses.
 * Change: Posts by users who may not post unfiltered HTML keep rgba(), hsl() and gradient colours in their saved styles.
 * Change: Uninstalling on a network cleans each site that chose "Delete data on uninstall". A second copy of bSlider up to 2.0.12 that is still active no longer stops the site; this version stands aside until it is deactivated.
-* Readme: External Services describes the YouTube, Vimeo and Openverse requests more exactly. More texts can be translated.
+* Translation: More editor and dashboard texts can be translated.
+* Readme: External Services describes the YouTube, Vimeo and Openverse requests more exactly. The list of older releases moved to "Source history" in changelog.txt, so the plugin page shows the whole text.
 * Dev: Built from bpl-tools 3.2.1 at commit 0d99103, with Immer 11.2.26.
 
 = 2.5.10 - 29 December, 2026 =
@@ -257,11 +252,8 @@ Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider
 
 == Upgrade Notice ==
 
-= 2.5.12 =
-Fixes sliders with an empty Interval, badge timing, a slider shown twice, and sliders on sites that delay scripts. Existing sliders keep working. Clear your page cache after updating.
-
-= 2.5.11 =
-Fixes video slides without a poster, YouTube and Vimeo slides, and clashes with a theme's Bootstrap carousel. Existing sliders keep working. Clear your page cache after updating.
+= 2.6.0 =
+Fixes video slides without a poster, YouTube and Vimeo slides, an empty Interval, a slider shown twice, clashes with a theme's Bootstrap carousel, and sliders on sites that delay scripts. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.5.10 =
 The Slider block works in the Widgets screen again. Unsplash is removed from the Stock Images tab; Openverse and Pixabay stay.
@@ -301,15 +293,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.12 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.12/src). To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.6.0 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.6.0/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.12` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.6.0` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm ci --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches (`v2.5.4`, `v2.5.10`, `v2.5.11` and `svn-<version>`). Tags are never moved. Which releases have no matching commit, and the history of tags `v2.5.5` and bpl-tools `v3.2.1`, are listed under "Source history" in changelog.txt.
+* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches (`v2.5.4`, `v2.5.10` and `svn-<version>`). Tags are never moved; 2.5.11 and 2.5.12 were not released. Which releases have no matching commit, and the history of tags `v2.5.5` and bpl-tools `v3.2.1`, are listed under "Source history" in changelog.txt.
 
 == External Services ==
 
