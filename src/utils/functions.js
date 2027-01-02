@@ -349,7 +349,7 @@ export const isEmbedVideo = (url) => {
     try {
         const { hostname } = new URL(String(url || '').trim(), window.location.href);
 
-        return /^(?:(?:www\.|m\.)?youtube\.com|(?:www\.)?youtube-nocookie\.com|youtu\.be|(?:www\.|player\.)?vimeo\.com)$/i.test(hostname);
+        return /^(?:(?:www\.|m\.|music\.)?youtube\.com|(?:www\.)?youtube-nocookie\.com|youtu\.be|(?:www\.|player\.)?vimeo\.com)$/i.test(hostname);
     } catch {
         return false;
     }
@@ -366,7 +366,8 @@ export const safeMediaUrl = (url) => {
     try {
         const { protocol, href } = new URL(raw, window.location.href);
 
-        return ['http:', 'https:'].includes(protocol) && !/["<>`\s\\]/.test(href) ? href : undefined;
+        // The lightbox knows YouTube Music's videos by their www.youtube.com address.
+        return ['http:', 'https:'].includes(protocol) && !/["<>`\s\\]/.test(href) ? href.replace(/^(https?:\/\/)music\.(?=youtube\.com\/)/i, '$1www.') : undefined;
     } catch {
         return undefined;
     }

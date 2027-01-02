@@ -156,7 +156,7 @@ const DefaultGeneral = ({ attributes, setAttributes, updateObject, device, setDe
                 <ToggleControl className='bPlMT20' label={__('Autoplay', 'b-slider')} checked={options.ride} onChange={(value) => updateObject('options', 'ride', value)} />
 
                 {options.ride && <>
-                    <NumberControl className='bPlMB10' label={__('Interval(ms)', 'b-slider')} labelPosition='left' value={options.interval} onChange={(value) => updateObject('options', 'interval', parseInt(value))} min={1000} max={10000} />
+                    <NumberControl className='bPlMB10' label={__('Interval(ms)', 'b-slider')} labelPosition='left' value={options.interval} onChange={(value) => updateObject('options', 'interval', parseInt(value, 10) || 2000)} min={1000} max={10000} />
                     <small className="bsb_field_hint">{__('How long each slide holds before the next one comes in, in milliseconds. 1000 is one second.', 'b-slider')}</small>
 
                     <ToggleControl className='bPlMT10' label={__('Pause on Mouse over', 'b-slider')} checked={options.pause} onChange={(value) => updateObject('options', 'pause', value)} />

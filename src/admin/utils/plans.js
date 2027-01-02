@@ -1,12 +1,13 @@
 import { __, sprintf } from '@wordpress/i18n';
 
 import data from '../data.json';
+import features from './features';
 
-// Prices and features come from ../data.json, which is bundled with the plugin: these pages send no request.
+// Prices come from ../data.json and features from ./features.js, both bundled with the plugin: these pages send no request.
 export const { moneyBackDays, pricing } = data;
 
-export const freeFeatures = data.features.filter(f => f.free).map(f => f.title);
-export const proOnlyFeatures = data.features.filter(f => !f.free).map(f => f.title);
+export const freeFeatures = features.filter(f => f.free).map(f => f.title);
+export const proOnlyFeatures = features.filter(f => !f.free).map(f => f.title);
 
 // A plain link to the checkout page; it opens only when the user clicks it.
 export const checkoutUrl = (licenses = 1) => `https://checkout.freemius.com/product/${data.productId}/plan/${data.planId}/?billing_cycle=lifetime&licenses=${licenses || 'unlimited'}`;

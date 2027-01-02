@@ -54,7 +54,8 @@ const Sliders = (props) => {
 				keyboard: false,
 				touch: false,
 			} : {
-				interval: options.interval,
+				// An emptied Interval field was saved as null, and Bootstrap stops on anything but a number.
+				interval: Number.isFinite(options?.interval) ? options.interval : 2000,
 				ride: options.ride === true && (isBackend || playingRef.current) ? 'carousel' : false,
 				pause: options.pause === true ? 'hover' : false,
 			});
@@ -205,7 +206,7 @@ const Sliders = (props) => {
 		// left to the re-fired `DOMContentLoaded`, because view.js's own listener for that
 		// event will never run again once the real one has fired. A slider already mounted has
 		// had its attributes removed, so a second pass cannot start it twice.
-		reviveSlideScripts(sliderDom.current, mountSlidersIn);
+		reviveSlideScripts(sliderDom.current, mountSlidersIn, false !== attributes._pageEvents);
 	}, [sourceType, isBackend, attributes._blocksHtml]);
 
 	/**

@@ -97,19 +97,18 @@ class Image {
 			$link_mapping[ $image_url ] = $downloaded_image['url'];
 		}
 
+		// Also written with escaped slashes. strtr() takes the longest address first, so an address that is the start of
+		// another one (the same icon with and without a colour) does not break it.
 		foreach ( $link_mapping as $old_url => $new_url ) {
-			$old_url = (string) $old_url;
-			$content = str_replace( $old_url, $new_url, $content );
-
-			$old_url = str_replace( '/', '/\\', $old_url );
-			$new_url = str_replace( '/', '/\\', $new_url );
-			$content = str_replace( $old_url, $new_url, $content );
+			$link_mapping[ str_replace( '/', '\\/', (string) $old_url ) ] = str_replace( '/', '\\/', $new_url );
 		}
-		return $content;
+
+		return strtr( $content, $link_mapping );
 	}
 
 	/**
-	 * An attachment imported earlier from the same image.
+	 * An attachment imported earlier from the same image. It is found by the image's address, never by its file name:
+	 * another picture of the site can have the same name.
 	 *
 	 * @param mixed $attachment The image URL and ID.
 	 */
@@ -120,13 +119,6 @@ class Image {
 		// New imports are marked with the prefixed key; pictures that earlier versions imported still carry the old one.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once per image on import; no core API finds an attachment by this meta.
 		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` IN ( %s, %s ) AND `meta_value` = %s LIMIT 1;', self::HASH_KEY, self::LEGACY_HASH_KEY, $this->get_hash_image( $attachment['url'] ) ) );
-
-		// Icons share file names across colours and sizes, so they are found by their URL only.
-		if ( empty( $post_id ) && 'icon' !== $this->kind( $attachment['url'] ) ) {
-			$filename = basename( (string) wp_parse_url( $attachment['url'], PHP_URL_PATH ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once per image on import; no core API finds an attachment by file name.
-			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND ( meta_value = %s OR meta_value LIKE %s ) LIMIT 1", $filename, '%/' . $wpdb->esc_like( $filename ) ) );
-		}
 
 		if ( $post_id ) {
 			$new_attachment = array(

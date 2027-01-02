@@ -28,7 +28,7 @@
  */
 let announceQueued = false;
 
-export const reviveSlideScripts = (root, onRevived) => {
+export const reviveSlideScripts = (root, onRevived, pageEvents = true) => {
 	if (!root) return;
 
 	root.querySelectorAll('script').forEach(old => {
@@ -53,6 +53,9 @@ export const reviveSlideScripts = (root, onRevived) => {
 	 * reach them, which is what the dispatch below is still for.
 	 */
 	onRevived?.(root);
+
+	// render.php says whether a slide holds anything of another plugin; without that the page's own scripts are left alone.
+	if (!pageEvents) return;
 
 	if (announceQueued) return;
 	announceQueued = true;

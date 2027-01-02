@@ -12,11 +12,6 @@ import Default from './Components/Common/Layouts/Default';
 import { setSliderMounter } from './utils/sliderMounter';
 import { syncGoogleFonts } from './utils/fontLink';
 
-// Sliders
-document.addEventListener('DOMContentLoaded', () => {
-	mountSliders(document);
-});
-
 /** The decoded JSON text of a slider's own `<script type="text/plain">` child, or ''. */
 export const readSliderData = (sliderEl, className) => {
 	// Base64 so no text filter (a second do_shortcode, texturize) can change it; render.php encodes ASCII-only JSON.
@@ -27,6 +22,33 @@ export const readSliderData = (sliderEl, className) => {
 	} catch (e) {
 		return '';
 	}
+};
+
+/**
+ * Gives a slider its own id when a slider already running on the page has it: the same slider shown twice, or two
+ * sliders made from one template. Styles and lightbox galleries hang on this id. The first keeps the saved one, so CSS
+ * written for it still works, and nothing is saved.
+ */
+const usedIds = new Set();
+
+export const ownSliderId = (sliderEl, attributes) => {
+	const id = sliderEl.id;
+
+	if (!id) {
+		return;
+	}
+
+	if (usedIds.has(id)) {
+		let n = 2;
+		while (usedIds.has(`${id}-${n}`) || document.getElementById(`${id}-${n}`)) {
+			n++;
+		}
+
+		sliderEl.id = `${id}-${n}`;
+		attributes.cId = `${attributes.cId || ''}-${n}`;
+	}
+
+	usedIds.add(sliderEl.id);
 };
 
 /**
@@ -70,6 +92,8 @@ export const mountSliders = (scope = document) => {
 		} catch (e) {
 			return;
 		}
+		ownSliderId(sliderEl, attributes);
+
 		// The site's "Load Google Fonts" setting, from render.php; bpl-tools keeps them off until told.
 		syncGoogleFonts(attributes);
 		const nonce = JSON.parse(sliderEl.dataset.nonce);
@@ -102,6 +126,24 @@ export const mountSliders = (scope = document) => {
 // Left here for `Sliders.js` to reach when it finds a slider inside one of its slides — see the
 // note in utils/sliderMounter.js for why it is handed over rather than imported.
 setSliderMounter(mountSliders);
+
+// The scripts a slider uses are printed after this one (block.json), so a late start waits for them, five seconds at most.
+const mountWhenReady = (tries = 0) => {
+	if ((window.bSliderCarousel && window.Plyr && window.wp?.ajax) || tries >= 100) {
+		mountSliders(document);
+		return;
+	}
+
+	setTimeout(() => mountWhenReady(tries + 1), 50);
+};
+
+// Speed plugins can hold scripts back until after these events; a slider that already runs is skipped.
+if ('complete' === document.readyState) {
+	mountWhenReady();
+} else {
+	document.addEventListener('DOMContentLoaded', () => mountSliders(document));
+	window.addEventListener('load', () => mountSliders(document));
+}
 
 
 export const RenderLayout = ({ attributes, firstPosts, totalPosts, nonce, }) => {

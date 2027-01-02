@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 call_user_func(
-	function ( $attributes, $content ) {
+	function ( $attributes, $content, $block ) {
 
 		// Style.js writes these settings into a <style> tag, and any contributor can save them by hand. Curly brackets,
 		// backslashes and comment marks are dropped, so nothing can close the rule it sits in. A value that still holds
@@ -175,9 +175,6 @@ call_user_func(
 					'isLazyLoad',
 					'arrowAnim',
 					'arrowAnimOn',
-					'titleAnimation',
-					'descAnimation',
-					'btnAnimation',
 				]
 			)
 		);
@@ -188,6 +185,25 @@ call_user_func(
 				// downstream expands shortcodes for us the way `the_content` would. A Shortcode block
 				// inside a slide is saved as its literal text, and without this it renders as that text.
 				$attributes['_blocksHtml'] = do_shortcode( $content );
+
+				// view.js fires the page's load events again for scripts of other plugins' blocks in the slides. Slides made only of
+				// WordPress's and this plugin's own blocks do not need that, and the second run reaches every listener on the page.
+				$needs_events = function ( $blocks ) use ( &$needs_events ) {
+					foreach ( $blocks as $inner ) {
+						$name = (string) ( $inner['blockName'] ?? '' );
+
+						if ( '' === $name ? '' !== trim( (string) ( $inner['innerHTML'] ?? '' ) ) : ( ! preg_match( '~^(?:core|bsb)/~', $name ) || in_array( $name, [ 'core/html', 'core/shortcode', 'core/freeform', 'core/embed', 'core/block', 'core/pattern' ], true ) ) ) {
+							return true;
+						}
+
+						if ( $needs_events( (array) ( $inner['innerBlocks'] ?? [] ) ) ) {
+							return true;
+						}
+					}
+
+					return false;
+				};
+				$attributes['_pageEvents'] = ! isset( $block->parsed_block['innerBlocks'] ) || $needs_events( (array) $block->parsed_block['innerBlocks'] );
 				$font_weights = [];
 
 			if ( preg_match_all( '~style="([^"]*)"~', $content, $style_matches ) ) {
@@ -350,5 +366,6 @@ call_user_func(
 			<?php
 	},
 	$attributes,
-	$content
+	$content,
+	isset( $block ) ? $block : null
 );

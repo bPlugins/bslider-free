@@ -41,7 +41,7 @@ extra_source() {
 	guard includes/custom-post.php "if \( post_password_required\( \\\$post \) \) \{\s*return get_the_password_form\( \\\$post \);" "the slider shortcode no longer checks the post password"
 	guard includes/custom-post.php "case 'private':\s*if \( current_user_can\( 'read_post', \\\$post_id \) \)" "the slider shortcode shows private sliders to anyone again"
 	# Template Library: nonce + edit_posts, fixed favourites option key, image host allow-list, consent (2.2.4, 2.5.0).
-	guard includes/Templates/Templates.php "if \( ! current_user_can\( 'edit_posts' \) \) \{\s*wp_send_json_error\( 'Insufficient Permissions' \);" "Template Library handlers lost their edit_posts check"
+	guard includes/Templates/Templates.php "private static function guard\( \\\$verified \) \{\s*if \( ! \\\$verified \) \{\s*wp_send_json_error\([^;]*;\s*\}\s*if \( ! current_user_can\( 'edit_posts' \) \) \{\s*wp_send_json_error\(" "Template Library handlers lost their nonce or edit_posts check"
 	guard includes/Templates/Templates.php '\$metaKey = .b_slider_favorite_templates.;' "the favourites meta key can be chosen by the request again (2.2.4)"
 	guard includes/Templates/Templates.php "json_decode\( sanitize_text_field\( wp_unslash\( \\\$_POST\['favorites'\] \) \), true \)" "Template Library favorites are decoded before they are sanitized again (2.5.4)"
 	guard includes/Templates/Image.php "const BPLUGINS_HOSTS = \[ 'templates\.bplugins\.com', 'b-slider\.bplugins\.com' \];" "template image import no longer limits hosts to the two bPlugins sites (2.2.4)"

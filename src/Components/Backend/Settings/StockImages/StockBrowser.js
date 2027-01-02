@@ -9,8 +9,8 @@ import './style.scss';
 const PIXABAY = 'https://pixabay.com/';
 
 const LICENSES = {
-	openverse: { url: 'https://creativecommons.org/publicdomain/zero/1.0/', label: 'CC0 / Public Domain' },
-	pixabay: { url: 'https://pixabay.com/service/license-summary/', label: 'Pixabay Content License' },
+	openverse: { url: 'https://creativecommons.org/publicdomain/zero/1.0/', label: __('CC0 / Public Domain', 'b-slider') },
+	pixabay: { url: 'https://pixabay.com/service/license-summary/', label: __('Pixabay Content License', 'b-slider') },
 };
 
 const SOURCES = [

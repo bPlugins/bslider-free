@@ -2,6 +2,33 @@ bSlider – changelog of older versions
 
 The changes of the latest versions are in readme.txt.
 
+= Source history =
+each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.10 was built from bpl-tools commit `93af000`, where tag `v3.2.1` pointed at the time; the tag was later moved to `0d99103` by the library's maintainers. 2.5.5–2.5.9 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
+
+= 2.5.4 - 10 December, 2026 =
+* New: Help & Demos → Settings → Delete plugin data on uninstall. Off by default, so deleting the plugin keeps your sliders and settings; nothing is deleted while bSlider Pro is installed.
+* Fix: Pages cached before this update load the video player's icons from the plugin, not from cdn.plyr.io.
+* Readme: The exact steps and versions to rebuild `build/` from source.
+* Fix: Built from bpl-tools 2.3.0, so the bundled Immer is 11.2.14 as listed.
+* Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
+* Fix: Settings saved by 2.5.0 (Google Fonts, the Template Library and Stock Images connections, template favorites) carry over after the update.
+* Change: Script, style, AJAX and option names now start with the plugin's own b-slider prefix.
+* Change: Pro-only demos on the Demos page are marked (Pro).
+* Change: The block settings no longer have a bSlider Pro panel.
+* Change: The Thumbnails layout always shows its arrows.
+* Fix: The lists of what bSlider Pro adds now name only what this plugin does not have.
+* Fix: Swiper's licence notice is kept in the built files.
+* Fix: Load More and page numbers on posts sliders keep working on cached pages older than a day.
+
+= 2.5.0 - 9 December, 2026 =
+* Security: Stricter checks on template import, style values, Stock Images and template favorites.
+* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
+* Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
+* Change: New lightbox (Peekbox); your settings carry over. The Black Friday banners and the Our Plugins page are removed.
+* Change: A photo you pick from Unsplash is now downloaded into your Media Library, like the other stock photos.
+* Improvement: Faster posts sliders and a lighter front end.
+* Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
+
 = 2.4.0 - 2 December, 2026 =
 * New: Stock Images tab in the media window. Select a bSlider block, open the media window to choose a slide image, and search free photos without leaving WordPress. No API key or account needed.
 * New: Three photo sources in one tab: Openverse (public domain), Pixabay and Unsplash. Switch between them and keep your search word.

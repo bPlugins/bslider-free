@@ -618,7 +618,6 @@ ${layerMotionCSS}
 	 * so nothing changes for a slider that never chose a colour.
 	 */
 	const badgeCSS = `
-	${fontLinkCSS(bStyle.typo, attributes)}
 	${getTypoCSS(badgeItem, bStyle.typo)?.styles || ''}
 
 	${badgeItem} {
@@ -695,13 +694,15 @@ ${layerMotionCSS}
 	const atWidths = (css) => (ownBreakpoints ? toPluginBreakpoints(css, breakpointsOf(attributes)) : css);
 
 	return <style dangerouslySetInnerHTML={{
+		// The font @imports come first: browsers skip an @import that follows any other rule.
 		__html: atWidths(`
-	${ownBreakpoints ? deviceRulesCSS(`#bsbCarousel-${clientId}`, attributes) : ''}
-	${placeCSS}
 	${fontLinkCSS(loadMoreBtn?.typo, attributes)}
 	${fontLinkCSS(titleTypo, attributes)}
 	${fontLinkCSS(descTypo, attributes)}
-	 
+	${fontLinkCSS(bStyle.typo, attributes)}
+	${ownBreakpoints ? deviceRulesCSS(`#bsbCarousel-${clientId}`, attributes) : ''}
+	${placeCSS}
+
 	${getTypoCSS(`#bsbCarousel-${clientId} .b-slider-grid-wrapper .b-slider-button-area button`, loadMoreBtn?.typo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} .bsbTitle`, titleTypo)?.styles}
 	${getTypoCSS(`#bsbCarousel-${clientId} p`, descTypo)?.styles}

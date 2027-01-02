@@ -15,7 +15,7 @@ const GridStyle = ({ attributes, multipleAttrChange }) => {
     const { typo, colors, hovColors, border, padding, radius } = loadMoreBtn;
 
     return (
-        paginationType !== 'none' && <PanelBody className='bPlPanelBody' title={`${paginationType === 'pagination' ? 'Pagination' : 'Load More'} Button`} initialOpen={false}>
+        paginationType !== 'none' && <PanelBody className='bPlPanelBody' title={paginationType === 'pagination' ? __('Pagination Button', 'b-slider') : __('Load More Button', 'b-slider')} initialOpen={false}>
             <Typography className="bPlMT20" label={__('Typography:', 'b-slider')} value={typo} onChange={(val) => multipleAttrChange('grid', 'loadMoreBtn', 'typo', val)} defaults={{ fontSize: 14 }} />
             <GoogleFontHint typo={typo} />
 

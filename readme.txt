@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel, slider, templates, Gutenberg block
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.5.11
+Stable tag: 2.5.12
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -138,7 +138,7 @@ Please report security bugs found in the source code of the bSlider plugin throu
 
 = Do you make other plugins? =
 
-- [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – Best audio player plugin for WordPress.
+- [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – An audio player for WordPress.
 - [PDF Poster](https://bplugins.com/products/pdf-poster/) – A fully-featured PDF Viewer Plugin for WordPress.
 - [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – A fully-featured Radio Player Plugin for WordPress.
 - [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
@@ -167,6 +167,18 @@ Please report security bugs found in the source code of the bSlider plugin throu
 12. Dark Fashion Shop, one of the free templates.
 
 == Changelog ==
+
+= 2.5.12 - 2 January, 2027 =
+* Fix: An emptied Interval field no longer leaves the slider blank; the slider uses 2 seconds, and the field keeps a number.
+* Fix: Badges and ACF fields come in after the caption again (2.5.11 left out the caption's animation settings).
+* Fix: The same slider shown twice on a page, or two sliders from one template, each keep their own look and arrows.
+* Fix: Sliders start when a speed plugin delays the page's scripts.
+* Fix: A Gutenberg Blocks slider fires the page's load events again only when a slide holds a block of another plugin, Custom HTML, a shortcode, an embed or a synced pattern.
+* Fix: Google fonts picked for badges, a freely placed title or custom breakpoints load.
+* Fix: YouTube Music links open in the lightbox and are not requested before the click.
+* Fix: An imported template uses an earlier import of the same picture only, never another picture with the same file name, and icons in two colours keep their own addresses.
+* Translation: More editor and dashboard texts can be translated.
+* Readme: The list of older releases moved to "Source history" in changelog.txt, so the plugin page shows the whole text.
 
 = 2.5.11 - 2 January, 2027 =
 * Fix: A video slide without a poster picture no longer hides a Carousel or Grid slider on the page, or stops the block in the editor.
@@ -241,33 +253,12 @@ Please report security bugs found in the source code of the bSlider plugin throu
 * Update: React Router 7.18.8. bSlider's own code no longer uses Immer, so the build carries only the one copy that comes with bpl-tools.
 * Update: Screenshots 1, 5 and 7 show the current settings.
 
-= 2.5.4 - 10 December, 2026 =
-* New: Help & Demos → Settings → Delete plugin data on uninstall. Off by default, so deleting the plugin keeps your sliders and settings; nothing is deleted while bSlider Pro is installed.
-* Fix: Pages cached before this update load the video player's icons from the plugin, not from cdn.plyr.io.
-* Readme: The exact steps and versions to rebuild `build/` from source.
-* Fix: Built from bpl-tools 2.3.0, so the bundled Immer is 11.2.14 as listed.
-* Privacy: The dashboard pages send no requests. The Pricing and Compare pages show plans and features that ship with the plugin.
-* Fix: Settings saved by 2.5.0 (Google Fonts, the Template Library and Stock Images connections, template favorites) carry over after the update.
-* Change: Script, style, AJAX and option names now start with the plugin's own b-slider prefix.
-* Change: Pro-only demos on the Demos page are marked (Pro).
-* Change: The block settings no longer have a bSlider Pro panel.
-* Change: The Thumbnails layout always shows its arrows.
-* Fix: The lists of what bSlider Pro adds now name only what this plugin does not have.
-* Fix: Swiper's licence notice is kept in the built files.
-* Fix: Load More and page numbers on posts sliders keep working on cached pages older than a day.
-
-= 2.5.0 - 9 December, 2026 =
-* Security: Stricter checks on template import, style values, Stock Images and template favorites.
-* Privacy: Google Fonts are off by default. The Template Library and Stock Images send nothing until an administrator connects them. The usage-data opt-in is removed.
-* Change: Pro features are removed from this plugin and now live only in bSlider Pro, a separate plugin. Sliders saved with Pro settings keep working, and Pro templates are marked as Pro in the Template Library.
-* Change: New lightbox (Peekbox); your settings carry over. The Black Friday banners and the Our Plugins page are removed.
-* Change: A photo you pick from Unsplash is now downloaded into your Media Library, like the other stock photos.
-* Improvement: Faster posts sliders and a lighter front end.
-* Update: Peekbox 1.1.1, Bootstrap 5.3.9, Plyr 3.8.5, Swiper 14.5.0.
-
 Older versions are listed in [changelog.txt](https://github.com/bPlugins/bslider-free/blob/main/changelog.txt), which is also in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.5.12 =
+Fixes sliders with an empty Interval, badge timing, a slider shown twice, and sliders on sites that delay scripts. Existing sliders keep working. Clear your page cache after updating.
 
 = 2.5.11 =
 Fixes video slides without a poster, YouTube and Vimeo slides, and clashes with a theme's Bootstrap carousel. Existing sliders keep working. Clear your page cache after updating.
@@ -310,15 +301,15 @@ Adds the Template Library: start a slider from a ready-made design in one click.
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.11 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.11/src). To build it yourself (Node.js 22 or newer):
+The JavaScript and CSS in `build/` are compiled from source code that is not in the plugin zip. The source of this version is [tag v2.5.12 on GitHub](https://github.com/bPlugins/bslider-free/tree/v2.5.12/src). To build it yourself (Node.js 22 or newer):
 
-1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.11` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
+1. In an empty folder, clone [bslider-free](https://github.com/bPlugins/bslider-free) at tag `v2.5.12` into a folder named `b-slider`, and the shared bPlugins editor library [bpl-tools](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) at tag `v3.2.1` (commit `0d99103`) into a folder named `bpl-tools` next to it.
 2. In the `bpl-tools` folder, run `npm ci --omit=dev --legacy-peer-deps` (it installs the versions in its package-lock.json).
 3. In the `b-slider` folder, run `npm ci --legacy-peer-deps`, then `npm run build`.
 
 The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (webpack). The release leaves out `build/Blocks/Slide/index.css`, which the build also writes but the Slide block does not load.
 
-* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches: `v2.5.4`, and `svn-<version>` for 2.0.12, 2.0.13, 2.0.15, 2.0.17, 2.0.19, 2.0.20, 2.1.0, 2.2.0–2.2.6, 2.3.0, 2.4.0 and 2.5.0 (their compiled `build/` and `languages/`, and some readme.txt edits, are only in SVN). 2.0.14 and 2.1.1 differ from `svn-2.0.15` and `svn-2.1.0` only in the version header, 2.0.18 from `svn-2.0.19` also in one Docs link. 2.0.11, 2.0.16 and older releases have no matching commit; their code is only in SVN. SVN tags/2.4.0 was changed at r3839130 after its creation; `svn-2.4.0` matches that. Tags are never moved. 2.5.10 was built from bpl-tools commit `93af000`, where tag `v3.2.1` pointed at the time; the tag was later moved to `0d99103` by the library's maintainers. 2.5.5–2.5.9 were not released; tag `v2.5.5` was re-pointed during the review (25a6faa → 2e1277d → a731998 → 7792359).
+* **Older releases:** each WordPress.org release since 2.0.12 has a git tag on the commit its code matches (`v2.5.4`, `v2.5.10`, `v2.5.11` and `svn-<version>`). Tags are never moved. Which releases have no matching commit, and the history of tags `v2.5.5` and bpl-tools `v3.2.1`, are listed under "Source history" in changelog.txt.
 
 == External Services ==
 

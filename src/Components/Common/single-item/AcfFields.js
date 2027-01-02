@@ -127,11 +127,11 @@ export const isTextishField = type => !MEDIA_TYPES.includes(type);
  * default item by item (`overrides`). Narrowest wins: override, then source, then the post.
  */
 export const FIELD_ROLES = {
-    image: { label: 'Image', field: 'imageField', source: 'imageSource', overrides: 'imageOverrides' },
-    title: { label: 'Title', field: 'titleField', source: 'titleSource', overrides: 'titleOverrides' },
-    desc: { label: 'Description', field: 'descField', source: 'descSource', overrides: 'descOverrides' },
-    buttonText: { label: 'Button label', field: 'buttonTextField', source: 'buttonTextSource', overrides: 'buttonTextOverrides' },
-    buttonLink: { label: 'Button link', field: 'buttonLinkField', source: 'buttonLinkSource', overrides: 'buttonLinkOverrides' }
+    image: { label: __('Image', 'b-slider'), field: 'imageField', source: 'imageSource', overrides: 'imageOverrides' },
+    title: { label: __('Title', 'b-slider'), field: 'titleField', source: 'titleSource', overrides: 'titleOverrides' },
+    desc: { label: __('Description', 'b-slider'), field: 'descField', source: 'descSource', overrides: 'descOverrides' },
+    buttonText: { label: __('Button label', 'b-slider'), field: 'buttonTextField', source: 'buttonTextSource', overrides: 'buttonTextOverrides' },
+    buttonLink: { label: __('Button link', 'b-slider'), field: 'buttonLinkField', source: 'buttonLinkSource', overrides: 'buttonLinkOverrides' }
 };
 
 /**

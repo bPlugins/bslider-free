@@ -14,7 +14,7 @@ export const dashboardInfo = (info) => {
     return {
         name: 'B Slider Block',
         displayName: `B Slider Block - Create Responsive Image, Post, Product, Video and Block Sliders`,
-        description: 'bSlider is a WordPress slider plugin that lets you create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks, using the block or a shortcode.',
+        description: __('bSlider is a WordPress slider plugin that lets you create responsive sliders from images, posts, WooCommerce products, videos, or slides built out of Gutenberg blocks, using the block or a shortcode.', 'b-slider'),
         slug,
         version,
         displayOurPlugins: false,
@@ -37,7 +37,7 @@ export const dashboardInfo = (info) => {
         deleteDataOnUninstall,
         uninstallNonce,
         startButton: {          // ← new — drives the primary CTA button in the hero card
-            label: 'Start Now',
+            label: __('Start Now', 'b-slider'),
             url: `${adminUrl}post-new.php?post_type=bsb`
         }
     }
@@ -54,12 +54,12 @@ export const settingsInfo = {
 };
 
 export const demoInfo = {
-    allInOneLabel: 'See All Demos',
+    allInOneLabel: __('See All Demos', 'b-slider'),
     allInOneLink: 'https://bplugins.com/products/b-slider/#demos',
     demos: [
         {
             icon: layersIcon(24, 24),
-            title: 'Gutenberg',
+            title: __('Gutenberg', 'b-slider'),
             children: [
                 {
                     title: 'Luxury Real Estate Lightbox Slider (Pro)',
@@ -113,7 +113,7 @@ export const demoInfo = {
         },
         {
             icon: businessDemoIcon(24, 24),
-            title: 'Business Sliders',
+            title: __('Business Sliders', 'b-slider'),
             children: [
                 {
                     title: 'Creative Digital Agency Slider',
@@ -327,7 +327,7 @@ export const demoInfo = {
         },
         {
             icon: fashionDemoIcon(24, 24),
-            title: 'Fashion & Beauty',
+            title: __('Fashion & Beauty', 'b-slider'),
             children: [
                 {
                     title: 'Sunglasses Shop',
@@ -377,7 +377,7 @@ export const demoInfo = {
         },
         {
             icon: realEstateDemoIcon(24, 24),
-            title: 'Real Estate',
+            title: __('Real Estate', 'b-slider'),
             children: [
                 {
                     title: 'Real Estate Listings',
@@ -423,7 +423,7 @@ export const demoInfo = {
         },
         {
             icon: shopDemoIcon(24, 24),
-            title: 'Shop Slider',
+            title: __('Shop Slider', 'b-slider'),
             children: [
                 {
                     title: 'Flower Shop',
@@ -469,7 +469,7 @@ export const demoInfo = {
         },
         {
             icon: socialFeedIcon(24, 24),
-            title: 'Social feeds (Pro)',
+            title: __('Social feeds (Pro)', 'b-slider'),
             children: [
                 {
                     icon: instagramIcon(24, 24),
@@ -525,7 +525,7 @@ export const demoInfo = {
         },
         {
             icon: imageIcon(24, 24),
-            title: 'Image Slider',
+            title: __('Image Slider', 'b-slider'),
             children: [
                 {
                     title: 'Default',
@@ -563,7 +563,7 @@ export const demoInfo = {
         },
         {
             icon: postIcon(24, 24),
-            title: 'Posts Slider',
+            title: __('Posts Slider', 'b-slider'),
             children: [
                 {
                     title: 'Default Layout',
@@ -585,7 +585,7 @@ export const demoInfo = {
         },
         {
             icon: wooIcon(24, 24),
-            title: 'WooCommerce Slider',
+            title: __('WooCommerce Slider', 'b-slider'),
             children: [
                 {
                     title: 'Carousel Layout',
@@ -607,7 +607,7 @@ export const demoInfo = {
         },
         {
             icon: videoIcon(24, 24),
-            title: 'Video Slider',
+            title: __('Video Slider', 'b-slider'),
             children: [
                 {
                     title: 'Thumbnails Layout',
@@ -627,114 +627,114 @@ export const demoInfo = {
 }
 
 export const welcomeInfo = (adminUrl) => ({
-    keywords: ['Image', 'Post', 'WooCommerce', 'Video'],
-    keywordsLabel: 'Select Source Type',
+    keywords: [__('Image', 'b-slider'), __('Post', 'b-slider'), 'WooCommerce', __('Video', 'b-slider')],
+    keywordsLabel: __('Select Source Type', 'b-slider'),
     gettingStarted: {
         tabs: [
             {
                 key: 'gutenberg',
-                label: 'Gutenberg',
+                label: __('Gutenberg', 'b-slider'),
                 icon: gutenbergTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Add the B Slider Block',
-                        body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b slider</strong> to find and insert the B Slider block.',
-                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
+                        title: __('Add the B Slider Block', 'b-slider'),
+                        body: __('Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b slider</strong> to find and insert the B Slider block.', 'b-slider'),
+                        link: { url: `${adminUrl}post-new.php`, label: __('Open Editor', 'b-slider') }
                     },
                     {
                         num: 2,
-                        title: 'Select Source Type',
-                        body: 'Pick what the slides are built from — <strong>Image</strong>, <strong>Posts</strong>, <strong>WooCommerce</strong>, <strong>Video</strong>, or <strong>Gutenberg Blocks</strong> to build each slide out of real blocks. <strong>Social &amp; External Feeds</strong> (YouTube, Instagram, RSS, JSON) is available in Pro.'
+                        title: __('Select Source Type', 'b-slider'),
+                        body: __('Pick what the slides are built from — <strong>Image</strong>, <strong>Posts</strong>, <strong>WooCommerce</strong>, <strong>Video</strong>, or <strong>Gutenberg Blocks</strong> to build each slide out of real blocks. <strong>Social &amp; External Feeds</strong> (YouTube, Instagram, RSS, JSON) is available in Pro.', 'b-slider')
                     },
                     {
                         num: 3,
-                        title: 'Select Layout Type',
-                        body: 'Choose how the slides are arranged — <strong>Slider</strong>, <strong>Carousel</strong>, <strong>Grid</strong>, or <strong>Thumbnails</strong>. Pro adds a <strong>List</strong> layout. Gutenberg Blocks slides use the Slider layout; bSlider Pro adds a Carousel layout for them.'
+                        title: __('Select Layout Type', 'b-slider'),
+                        body: __('Choose how the slides are arranged — <strong>Slider</strong>, <strong>Carousel</strong>, <strong>Grid</strong>, or <strong>Thumbnails</strong>. Pro adds a <strong>List</strong> layout. Gutenberg Blocks slides use the Slider layout; bSlider Pro adds a Carousel layout for them.', 'b-slider')
                     },
                     {
                         num: 4,
-                        title: 'Publish',
-                        body: 'Once everything is configured, click Publish. Make sure you have entered the <strong>Title</strong>, <strong>Description</strong>, <strong>Button Text</strong>, and <strong>Button URL</strong>.'
+                        title: __('Publish', 'b-slider'),
+                        body: __('Once everything is configured, click Publish. Check the <strong>Title</strong> and <strong>Description</strong> of each slide first.', 'b-slider')
                     }
                 ]
             },
             {
                 key: 'shortcode',
-                label: 'ShortCode',
+                label: __('ShortCode', 'b-slider'),
                 icon: shortcodeTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Add a New Slider',
-                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong> in your WordPress admin.',
-                        link: { url: `${adminUrl}post-new.php?post_type=bsb`, label: 'Add New Slider' }
+                        title: __('Add a New Slider', 'b-slider'),
+                        body: __('Go to <strong>bSlider &rsaquo; Add New</strong> in your WordPress admin.', 'b-slider'),
+                        link: { url: `${adminUrl}post-new.php?post_type=bsb`, label: __('Add New Slider', 'b-slider') }
                     },
                     {
                         num: 2,
-                        title: 'Select Source Type',
-                        body: 'Pick what the slides are built from — Image, Posts, WooCommerce, Video, or Gutenberg Blocks. Social &amp; External Feeds (YouTube, Instagram, RSS, JSON) is available in Pro.'
+                        title: __('Select Source Type', 'b-slider'),
+                        body: __('Pick what the slides are built from — Image, Posts, WooCommerce, Video, or Gutenberg Blocks. Social &amp; External Feeds (YouTube, Instagram, RSS, JSON) is available in Pro.', 'b-slider')
                     },
                     {
                         num: 3,
-                        title: 'Select Layout Type',
-                        body: 'Choose how the slides are arranged — Slider, Carousel, Grid, or Thumbnails. Pro adds a List layout.'
+                        title: __('Select Layout Type', 'b-slider'),
+                        body: __('Choose how the slides are arranged — Slider, Carousel, Grid, or Thumbnails. Pro adds a List layout.', 'b-slider')
                     },
                     {
                         num: 4,
-                        title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the slider. In <strong>bSlider &rsaquo; All Sliders</strong>, the <strong>Shortcode</strong> column shows <code>[bsb-slider id=POST_ID]</code>. Click it to copy it to the clipboard.'
+                        title: __('Publish & Copy the Shortcode', 'b-slider'),
+                        body: __('Publish the slider. In <strong>bSlider &rsaquo; All Sliders</strong>, the <strong>Shortcode</strong> column shows <code>[bsb-slider id=POST_ID]</code>. Click it to copy it to the clipboard.', 'b-slider')
                     },
                     {
                         num: 5,
-                        title: 'Paste Anywhere',
-                        body: 'Paste the copied shortcode (e.g. <code>[bsb-slider id=2400]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
+                        title: __('Paste Anywhere', 'b-slider'),
+                        body: __('Paste the copied shortcode (e.g. <code>[bsb-slider id=2400]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.', 'b-slider')
                     }
                 ]
             },
             {
                 key: 'elementor',
-                label: 'Elementor',
+                label: __('Elementor', 'b-slider'),
                 icon: elementorTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a Slider',
-                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its shortcode is in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'All Sliders' }
+                        title: __('Create a Slider', 'b-slider'),
+                        body: __('Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its shortcode is in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.', 'b-slider'),
+                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: __('All Sliders', 'b-slider') }
                     },
                     {
                         num: 2,
-                        title: 'Add a Shortcode Widget',
-                        body: 'Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.'
+                        title: __('Add a Shortcode Widget', 'b-slider'),
+                        body: __('Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.', 'b-slider')
                     },
                     {
                         num: 3,
-                        title: 'Enter & Preview',
-                        body: 'Type <code>[bsb-slider id=YOUR_ID]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your slider\'s ID) and click <strong>Preview</strong> to see the slider.'
+                        title: __('Enter & Preview', 'b-slider'),
+                        body: __('Type <code>[bsb-slider id=YOUR_ID]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your slider\'s ID) and click <strong>Preview</strong> to see the slider.', 'b-slider')
                     }
                 ]
             },
             {
                 key: 'php',
-                label: 'Theme / PHP',
+                label: __('Theme / PHP', 'b-slider'),
                 icon: phpTabIcon,
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a Slider',
-                        body: 'Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its ID is in the shortcode shown in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: 'All Sliders' }
+                        title: __('Create a Slider', 'b-slider'),
+                        body: __('Go to <strong>bSlider &rsaquo; Add New</strong>, build your slider, then publish it. Its ID is in the shortcode shown in the <strong>Shortcode</strong> column of <strong>bSlider &rsaquo; All Sliders</strong>.', 'b-slider'),
+                        link: { url: `${adminUrl}edit.php?post_type=bsb`, label: __('All Sliders', 'b-slider') }
                     },
                     {
                         num: 2,
-                        title: 'Open Your Template',
-                        body: 'Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        title: __('Open Your Template', 'b-slider'),
+                        body: __('Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.', 'b-slider')
                     },
                     {
                         num: 3,
-                        title: 'Render via do_shortcode',
-                        body: 'Add <code>&lt;?php echo do_shortcode(\'[bsb-slider id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
+                        title: __('Render via do_shortcode', 'b-slider'),
+                        body: __('Add <code>&lt;?php echo do_shortcode(\'[bsb-slider id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.', 'b-slider')
                     }
                 ]
             }
@@ -827,5 +827,5 @@ export const welcomeInfo = (adminUrl) => ({
 
     ],
     changelogsLimit: 6,
-    changelogsReadMoreLabel: 'View More Changelogs',
+    changelogsReadMoreLabel: __('View More Changelogs', 'b-slider'),
 });
